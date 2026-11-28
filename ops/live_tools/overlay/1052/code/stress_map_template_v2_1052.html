@@ -104,7 +104,8 @@ tr.open td{background:#fbf8ee}
 .viewbar h2{margin:0;font-size:22px;color:#990000}
 .viewbar .tlnote{max-width:900px}
 .stline{font-size:13.5px;color:#333;margin:8px 0 0;border-top:1px solid #dfe4ea;padding-top:8px}
-.mx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mxb{border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc;line-height:1.3}.mxw{grid-column:1/3}.mxl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}.mxv{font-size:21px;font-weight:700;margin:1px 0}.mxs{font-size:11.5px;color:#555}
+#fact{display:block;width:100%}#fact tbody{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}#fact tr{display:flex;flex-direction:column;border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc}#fact td{border:0;padding:0;text-align:left}#fact td:first-child{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}#fact td.n{font-size:19px;font-weight:700;color:#222}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mxb{border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc;line-height:1.3}.mxw{grid-column:1/3}.mxw .mxs{font-size:12.5px;line-height:1.5}.mxl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}.mxv{font-size:21px;font-weight:700;margin:1px 0}.mxs{font-size:11.5px;color:#555}
 .ind{margin-top:22px}
 .ind h3{font-size:17px;margin:0 0 4px;color:#111}
 #indtab td.c{width:120px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -288,13 +289,18 @@ function mxRank(tab,j,st,lowGood){var v=tab[st][j],n=0,r=1;Object.keys(tab).forE
 function mxPct(x){return (x>0?'+':(x<0?'−':''))+Math.abs(x/10).toFixed(1)+'%';}
 function mxCol(x,upBad){return x===0?'#555':((x>0)!==!!upBad?'#1a7a3a':'#b3261e');}
 function mxBox(label,val,col,sub,wide){return '<div class="mxb'+(wide?' mxw':'')+'"><div class="mxl">'+label+'</div><div class="mxv" style="color:'+col+'">'+val+'</div><div class="mxs">'+sub.join('<br>')+'</div></div>';}
-function mxLines(st,i){if(!MX)return '';var h='',k=abs_(J.start)+i,a,j,u;
- var G=MX.gdp;if(G&&G.st&&G.st[st]){var q0=G.q[0].split(':Q'),qi=Math.floor((k-((+q0[0])*12+(+q0[1]-1)*3))/3);if(qi>=0){j=mxBack(G.st[st],qi);if(j>=0&&qi-j<=4){var ql=G.q[j].split(':');
-  h+=mxBox('Real GDP, '+ql[1]+' '+ql[0],mxPct(G.st[st][j]),mxCol(G.st[st][j]),['on a year earlier'+(G.us[j]!=null?' · U.S. '+mxPct(G.us[j]):''),mxRank(G.st,j,st,false)],true);}}}
+function mxQ(G,st,k,label){if(!G||!G.st||!G.st[st])return '';var q0=G.q[0].split(':Q'),qi=Math.floor((k-((+q0[0])*12+(+q0[1]-1)*3))/3);if(qi<0)return '';var j=mxBack(G.st[st],qi);if(j<0||qi-j>4)return '';var ql=G.q[j].split(':');
+ return mxBox(label+', '+ql[1]+' '+ql[0],mxPct(G.st[st][j]),mxCol(G.st[st][j]),['on a year earlier'+(G.us[j]!=null?' · U.S. '+mxPct(G.us[j]):''),mxRank(G.st,j,st,false)]);}
+function mxLines(st,i,inState){if(!MX)return '';var h='',k=abs_(J.start)+i,a,j,u,dt=function(j){return j<i?', '+ym(mkA(abs_(J.start)+j)):'';};
+ h+=mxQ(MX.gdp,st,k,'Real GDP')+mxQ(MX.inc,st,k,'Personal income');
  a=MX.jobs[st];j=mxBack(a,i);if(j>=0&&MX.jp[st][j]!=null){u=V.ind_nat.pct['00']?V.ind_nat.pct['00'][j]:null;
-  h+=mxBox('Jobs'+(j<i?', '+ym(mkA(abs_(J.start)+j)):''),mxPct(MX.jp[st][j]),mxCol(MX.jp[st][j]),[Math.round(a[j]*100).toLocaleString('en-US')+' jobs',(u!=null?'U.S. '+mxPct(u)+' · ':'')+mxRank(MX.jp,j,st,false)]);}
- a=MX.ur[st];j=mxBack(a,i);if(j>=12){var lo=1e9;for(var q=j-12;q<j;q++)if(a[q]!=null&&a[q]<lo)lo=a[q];var d=lo<1e9?a[j]-lo:0;
-  h+=mxBox('Unemployment'+(j<i?', '+ym(mkA(abs_(J.start)+j)):''),(a[j]/10).toFixed(1)+'%',mxCol(d,true),[(lo<1e9?(d>0?'+':(d<0?'−':''))+Math.abs(d/10).toFixed(1)+' on 12-month low':''),mxRank(MX.ur,j,st,true)]);}
+  h+=mxBox('Jobs'+dt(j),mxPct(MX.jp[st][j]),mxCol(MX.jp[st][j]),[Math.round(a[j]*100).toLocaleString('en-US')+' jobs',(u!=null?'U.S. '+mxPct(u)+' · ':'')+mxRank(MX.jp,j,st,false)]);}
+ a=MX.ur[st];j=mxBack(a,i);if(!inState&&j>=12){var lo=1e9;for(var q=j-12;q<j;q++)if(a[q]!=null&&a[q]<lo)lo=a[q];var d=lo<1e9?a[j]-lo:0;
+  h+=mxBox('Unemployment'+dt(j),(a[j]/10).toFixed(1)+'%',mxCol(d,true),[(lo<1e9?(d>0?'+':(d<0?'−':''))+Math.abs(d/10).toFixed(1)+' on 12-month low':''),mxRank(MX.ur,j,st,true)]);}
+ a=MX.cl&&MX.cl[st];j=mxBack(a,i);if(j>=0)h+=mxBox('Jobless claims'+dt(j),mxPct(a[j]),mxCol(a[j],true),['continued, on a year earlier',mxRank(MX.cl,j,st,true)]);
+ a=MX.co&&MX.co[st];j=mxBack(a,i);if(!inState&&j>=0)h+=mxBox('Counties in orange or red'+dt(j),a[j]+'%',a[j]>=50?'#b3261e':'#555',[mxRank(MX.co,j,st,true)]);
+ a=MX.ig&&MX.ig[st];j=mxBack(a,i);if(!inState&&j>=0&&MX.il[st][j]){var g=a[j],l=MX.il[st][j];
+  h+='<div class="mxb mxw"><div class="mxl">Industries, 12 months'+dt(j)+'</div><div class="mxs"><b style="color:'+mxCol(g[1])+'">'+mxPct(g[1])+'</b> '+V.ind_names[g[0]]+'<br><b style="color:'+mxCol(l[1])+'">'+mxPct(l[1])+'</b> '+V.ind_names[l[0]]+'</div></div>';}
  return h?'<div class="mx">'+h+'</div>':'';}
 function describe(st,i){var c=J.states[st], k=mkA(abs_(J.start)+i), code=c.s[i], h='<b>'+STN[st]+'</b>, '+ymL(k)+'<br>';
  if(code==='G') return h+'No State payroll series yet (it begins '+ym(c.start)+').';
@@ -355,7 +361,7 @@ function draw(i){i=Math.max(0,Math.min(view.n-1,i));sl.value=i;drawKnob(i);var k
   shT.innerHTML=BN.map(function(b){return '<tr><td><i style="background:'+b[3]+'"></i>'+b[2]+'</td><td class="n">'+cnt[b[0]]+'</td></tr>';}).join('')+'<tr><td><i style="background:#d5d9de"></i>Gray: no value (gap or before the data)</td><td class="n">'+cnt.x+'</td></tr>';
   document.getElementById('shh').textContent='Counties in each band, '+ym(mkV(si))+(si!==i?' (shown for '+ym(k)+')':'')+' ('+D.order.length+' counties)';
   var ni=idxN(k);document.getElementById('stline').innerHTML=CT?'<b>'+esc(D.shapes[CT][0])+', '+ym(k)+'</b> – '+cStatus(CT,si)+'. Color: '+BC[D.b[CT][si]]:'<b>'+STN[view.st]+', '+ym(k)+'</b> – '+stStatus(view.st,k)+'. Color: '+(ni<J.n?BC[J.states[view.st].b[ni]]:'–');
-  var mxE=document.getElementById('stmx'),mxH=(!CT&&ni>=0&&ni<J.n)?mxLines(view.st,ni):'';mxE.innerHTML=mxH;mxE.style.display=mxH?'':'none';
+  var mxE=document.getElementById('stmx'),mxH=(!CT&&ni>=0&&ni<J.n)?mxLines(view.st,ni,true):'';mxE.innerHTML=mxH;mxE.style.display=mxH?'':'none';
   if(pinned&&D.c[pinned]) document.getElementById('pick').innerHTML=describeC(pinned,si);
   if(CT)cIndTable(CT,i);else indTable(D.ind,i,STN[view.st]);
  }facts(i);}

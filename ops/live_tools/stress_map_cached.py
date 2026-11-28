@@ -120,7 +120,7 @@ def main():
     # LT_SM_PAGE_ONCE=0 writes it twice.
     import inspect
     if (os.environ.get('LT_SM_PAGE_ONCE', '1') != '0'
-            and hashlib.sha256(inspect.getsource(sm.step_page).encode()).hexdigest() == '39f2e98bbaafc519ea1f0f58821ef013074ef7ae0161ba0eb7a1bbd01ff21b3e'):
+            and hashlib.sha256(inspect.getsource(sm.step_page).encode()).hexdigest() == 'b6b4f1d656dd584e1454e3e95bba5c257643795d163d4cc8011d7e7695ab3077'):
         r_page = sm.step_page; PG = {}
 
         def _fp():
