@@ -30,6 +30,7 @@ META = [
  ('dol/ar5159.csv', ('State claims and payments, ETA 5159', '', 'Department of Labor, ETA 5159', 'https://oui.doleta.gov/unemploy/DataDownloads.asp', 'monthly', 'eta5159')),
  ('state_ic_weekly', ('State initial claims, weekly, 1945 on', 'ALICLAIMS ... WYICLAIMS', 'Department of Labor, ETA (spliced history)', 'https://oui.doleta.gov/unemploy/claims.asp', 'weekly', 'eta539')),
  ('state_iur_monthly', ('State insured unemployment rates, monthly, 1948 on', 'ALINSUREDUR ... WYINSUREDUR', 'Department of Labor, ETA (spliced history)', 'https://oui.doleta.gov/unemploy/claims.asp', 'monthly', 'eta539')),
+ ('SQGDP1', ('State real GDP, quarterly (SQGDP1)', 'ALRQGSP ... WYRQGSP', 'Bureau of Economic Analysis', 'https://apps.bea.gov/regional/downloadzip.htm', 'quarterly', 'bea_spi')),   # 1232: the stress map's State GDP box
  ('SQINC4', ('State personal income, quarterly (SQINC4)', 'ALOTOT ... WYOTOT, ALWTOT ... WYWTOT', 'Bureau of Economic Analysis', 'https://apps.bea.gov/regional/downloadzip.htm', 'quarterly', 'bea_spi')),
  ('bps_state', ('State building permits, units', 'ALBPPRIV ... WYBPPRIV', 'Census Bureau, Building Permits Survey', 'https://www.census.gov/construction/bps/', 'monthly', 'census_bps')),
  ('cps_state', ('State CPS microdata tallies', '', 'Census Bureau / BLS, Current Population Survey', 'https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html', 'monthly', 'census_cps')),

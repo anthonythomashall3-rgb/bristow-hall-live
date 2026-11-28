@@ -232,6 +232,13 @@ def held(path, fs):
     if b.endswith('ar5159.csv'): return eta(f, ['c1'], 'State UI initial claims (c1), not seasonally adjusted, month')
     if 'state_ic_weekly' in b: return wide_states(f, 'initial claims, not seasonally adjusted, week ending', d=0)
     if 'state_iur_monthly' in b: return wide_states(f, 'percent, insured unemployment rate, monthly average', d=2)
+    if 'SQGDP1' in b:      # 1232: BEA real GDP by State (line 1), the newest quarter each State holds
+        with open(f, newline='', encoding='latin1') as h_: R = list(csv.reader(h_))
+        hdr = R[0]; q = [i for i, c in enumerate(hdr) if re.match(r'^\d{4}:Q[1-4]$', c)]; out = []
+        for r in R[1:]:
+            if len(r) > q[-1] and r[4].strip() == '1' and r[1].strip().rstrip(' *') in NAME:
+                j = max(i for i in q if r[i].strip() not in ('', '(NA)', '(D)')); out.append((NAME[r[1].strip().rstrip(' *')], num(r[j]), '%s-%02d' % (hdr[j][:4], 3 * int(hdr[j][-1]))))
+        return _fam(out, 'real GDP, millions of chained 2017 dollars, seasonally adjusted annual rate; quarter')
     if 'SQINC4' in b:
         with open(f, newline='', encoding='latin1') as h: R = list(csv.reader(h))
         hdr = R[0]; q = [i for i, c in enumerate(hdr) if re.match(r'^\d{4}:Q[1-4]$', c)]

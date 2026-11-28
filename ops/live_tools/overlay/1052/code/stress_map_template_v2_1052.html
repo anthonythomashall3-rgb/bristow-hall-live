@@ -104,7 +104,7 @@ tr.open td{background:#fbf8ee}
 .viewbar h2{margin:0;font-size:22px;color:#990000}
 .viewbar .tlnote{max-width:900px}
 .stline{font-size:13.5px;color:#333;margin:8px 0 0;border-top:1px solid #dfe4ea;padding-top:8px}
-#fact{display:block;width:100%}#fact tbody{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}#fact tr{display:flex;flex-direction:column;border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc}#fact td{border:0;padding:0;text-align:left}#fact td:first-child{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}#fact td.n{font-size:19px;font-weight:700;color:#222}
+#fact{display:block;width:100%}#fact tbody{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}#fact tr{display:flex;flex-direction:column;border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc}#fact td{border:0;padding:0;text-align:left}#fact td:first-child{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}#fact td.n{font-size:19px;font-weight:700;color:#222}#fact td.n span{font-weight:700}
 .mx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mxb{border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc;line-height:1.3}.mxw{grid-column:1/3}.mxw .mxs{font-size:12.5px;line-height:1.5}.mxl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}.mxv{font-size:21px;font-weight:700;margin:1px 0}.mxs{font-size:11.5px;color:#555}
 .ind{margin-top:22px}
 .ind h3{font-size:17px;margin:0 0 4px;color:#111}
@@ -297,7 +297,7 @@ function mxLines(st,i,inState){if(!MX)return '';var h='',k=abs_(J.start)+i,a,j,u
   h+=mxBox('Jobs'+dt(j),mxPct(MX.jp[st][j]),mxCol(MX.jp[st][j]),[Math.round(a[j]*100).toLocaleString('en-US')+' jobs',(u!=null?'U.S. '+mxPct(u)+' · ':'')+mxRank(MX.jp,j,st,false)]);}
  a=MX.ur[st];j=mxBack(a,i);if(!inState&&j>=12){var lo=1e9;for(var q=j-12;q<j;q++)if(a[q]!=null&&a[q]<lo)lo=a[q];var d=lo<1e9?a[j]-lo:0;
   h+=mxBox('Unemployment'+dt(j),(a[j]/10).toFixed(1)+'%',mxCol(d,true),[(lo<1e9?(d>0?'+':(d<0?'−':''))+Math.abs(d/10).toFixed(1)+' on 12-month low':''),mxRank(MX.ur,j,st,true)]);}
- a=MX.cl&&MX.cl[st];j=mxBack(a,i);if(j>=0)h+=mxBox('Jobless claims'+dt(j),mxPct(a[j]),mxCol(a[j],true),['continued, on a year earlier',mxRank(MX.cl,j,st,true)]);
+ a=MX.cl&&MX.cl[st];j=mxBack(a,i);if(j>=0)h+=mxBox('Jobless claims'+dt(j),mxPct(a[j]),mxCol(a[j],true),['continued, 3 months, on a year earlier',mxRank(MX.cl,j,st,true)]);
  a=MX.co&&MX.co[st];j=mxBack(a,i);if(!inState&&j>=0)h+=mxBox('Counties in orange or red'+dt(j),a[j]+'%',a[j]>=50?'#b3261e':'#555',[mxRank(MX.co,j,st,true)]);
  a=MX.ig&&MX.ig[st];j=mxBack(a,i);if(!inState&&j>=0&&MX.il[st][j]){var g=a[j],l=MX.il[st][j];
   h+='<div class="mxb mxw"><div class="mxl">Industries, 12 months'+dt(j)+'</div><div class="mxs"><b style="color:'+mxCol(g[1])+'">'+mxPct(g[1])+'</b> '+V.ind_names[g[0]]+'<br><b style="color:'+mxCol(l[1])+'">'+mxPct(l[1])+'</b> '+V.ind_names[l[0]]+'</div></div>';}
@@ -389,15 +389,17 @@ function at(a,i){return (a&&i>=0&&i<a.length)?a[i]:null;}
 function sgn(x,d,u){return x==null?'–':((x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d)+u);}
 function num(x){return x==null?'–':x.toLocaleString('en-US');}
 var BORROWED={'15005':'Maui County\u2019s (BLS publishes Kalawao inside Maui County)'}; /* 1157: stress_map_v2_1052.py BORROW, the one county with no figures of its own in any month */
+/* 1232: a figure green or red by its direction (a span: the cell's text is unchanged) */
+function fc(t,x,upBad){return (x==null||isNaN(x)||x===0||t==='–')?t:'<span style="color:'+(((x>0)!==!!upBad)?'#1a7a3a':'#b3261e')+'">'+t+'</span>';}
 function factRows(R){return R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>';}).join('');}
 function facts(i){var el=document.getElementById('fact'),F=view.mode==='state'?FX[view.st]:null;if(!F){el.innerHTML='';return;}
  if(CT){var c=F.c[CT]||{},u=at(c.u,i),u0=at(c.u,i-12),e=at(c.e,i),e0=at(c.e,i-12),p=at(c.p,i),jl='';
   /* 1157: a month after the last published county jobs month (QCEW comes out about five months late) shows the latest published month, named, instead of dashes */
   if(e==null&&c.e){var le=-1;for(var k=c.e.length-1;k>=0;k--)if(c.e[k]!=null){le=k;break;}
    if(le>=0&&le<i){e=at(c.e,le);e0=at(c.e,le-12);if(p==null)p=at(c.p,le);jl=' ('+ym(mkV(le))+', latest published)';}}
-  el.innerHTML=factRows([['Unemployment rate',u==null?'–':(u/10).toFixed(1)+'%'],['Change, 12 months',(u==null||u0==null)?'–':sgn((u-u0)/10,1,' points')],['Labor force',num(at(c.l,i))],['Jobs'+jl,num(e)],['Change, 12 months'+jl,(e==null||!e0)?'–':sgn((e/e0-1)*100,1,'%')],['Jobs against trend'+jl,p==null?'–':sgn(p/100,2,'%')]].concat(BORROWED[CT]?[['Figures shown',BORROWED[CT]]]:[]));return;}
+  el.innerHTML=factRows([['Unemployment rate',u==null?'–':(u/10).toFixed(1)+'%'],['Change, 12 months',(u==null||u0==null)?'–':fc(sgn((u-u0)/10,1,' points'),u-u0,true)],['Labor force',num(at(c.l,i))],['Jobs'+jl,num(e)],['Change, 12 months'+jl,(e==null||!e0)?'–':fc(sgn((e/e0-1)*100,1,'%'),e-e0)],['Jobs against trend'+jl,p==null?'–':fc(sgn(p/100,2,'%'),p)]].concat(BORROWED[CT]?[['Figures shown',BORROWED[CT]]]:[]));return;}
  var s=F.state,ni=idxN(mkV(i)),us=at(s.u,ni),us0=at(s.u,ni-12),ps=at(s.p,ni);
- el.innerHTML=factRows([[ni<seam?'Unemployment rate (from the insured rate)':'Unemployment rate',us==null?'–':(us/100).toFixed(1)+'%'],['Change, 12 months',(us==null||us0==null)?'–':sgn((us-us0)/100,1,' points')],[ni<seam?'Payroll jobs against trend':'Index against trend',ps==null?'–':sgn(ps/100,2,'%')]]);}
+ el.innerHTML=factRows([[ni<seam?'Unemployment rate (from the insured rate)':'Unemployment rate',us==null?'–':(us/100).toFixed(1)+'%'],['Change, 12 months',(us==null||us0==null)?'–':fc(sgn((us-us0)/100,1,' points'),us-us0,true)],[ni<seam?'Payroll jobs against trend':'Index against trend',ps==null?'–':fc(sgn(ps/100,2,'%'),ps)]]);}
 function ctyLine(f){return D.v[f].map(function(v,i){var s=D.s[f][i];return s==='G'?null:((s==='R'||s==='D'||s==='U')?v:0);});}
 function cStatus(f,i){var code=D.s[f][i];if(code==='G')return 'no county value this month';
  if(code==='R'||code==='D'){var pr=null;(D.per[f]||[]).forEach(function(q){if(idxV(q[0])<=i&&(q[1]==='open'||idxV(q[1])>=i))pr=q;});
