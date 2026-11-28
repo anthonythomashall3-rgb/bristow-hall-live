@@ -625,7 +625,7 @@ def state_metrics(nat_months, S, CM):
         if len(c):
             sh = (c.band.isin(['orange', 'red', 'deep red'])).groupby(c.month).mean() * 100; out['co'][st] = [None if not np.isfinite(v) else int(round(v)) for v in sh.reindex(nat_months).values]
     try:
-        FHc = pd.read_csv(INPUTS['l0_claims'], index_col=0, parse_dates=True); FHc = np.exp(FHc.apply(pd.to_numeric, errors='coerce')).resample('MS').mean(); yy = (FHc / FHc.shift(12) - 1) * 100; yy.index = [str(d)[:7] for d in yy.index]
+        FHc = pd.read_csv(INPUTS['l0_claims'], index_col=0, parse_dates=True); FHc = FHc[[c for c in FHc.columns if c.endswith('| continued weeks claimed')]]; FHc.columns = [c.split('|')[0].strip() for c in FHc.columns]; FHc = np.exp(FHc.apply(pd.to_numeric, errors='coerce')).resample('MS').mean(); yy = (FHc / FHc.shift(12) - 1) * 100; yy.index = [str(d)[:7] for d in yy.index]
         for st in STS:
             if st in yy: out['cl'][st] = [i10(v) for v in yy[st].reindex(nat_months).values]
     except Exception as e: log('state metrics: claims not read:', str(e)[:120])
