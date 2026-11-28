@@ -116,11 +116,11 @@ def main():
     # 1167b: THE PAGE WRITTEN ONCE. main() writes the page, runs the browser checks on it, then calls step_page again with the same objects
     # (TESTS2, the one argument that changes, is not read by step_page); the second call writes the first call's bytes again (about 17 s).
     # Here it returns the first call's result when every other argument is the same object, the page on disk is the one the first call
-    # wrote, the day (the page's 'built') and the template are unchanged, and step_page is the code read on 25 Nov 2026 (SHA-256).
+    # wrote, the day (the page's 'built') and the template are unchanged, and step_page is the code read on 25 Nov 2026 and again on 28 Nov 2026 with the State metrics block of 1228 (SHA-256).
     # LT_SM_PAGE_ONCE=0 writes it twice.
     import inspect
     if (os.environ.get('LT_SM_PAGE_ONCE', '1') != '0'
-            and hashlib.sha256(inspect.getsource(sm.step_page).encode()).hexdigest() == '83b1529369cff6afd53bc1f0b198654322907e648e0d949568d329366eea3896'):
+            and hashlib.sha256(inspect.getsource(sm.step_page).encode()).hexdigest() == 'b6b4f1d656dd584e1454e3e95bba5c257643795d163d4cc8011d7e7695ab3077'):
         r_page = sm.step_page; PG = {}
 
         def _fp():
