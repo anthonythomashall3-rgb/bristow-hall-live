@@ -70,7 +70,6 @@ INPUTS = dict(
     l0_payrolls=os.path.join(ROOT, '954_state_chronology_1939_bry_boschan_2026-10-31/data/state_nan/<ST>NAN.csv'),
     l0_claims=os.path.join(ROOT, '24_bristow_rule_lab/workspace/lab/fh/FH_state_claims_nsa_log.csv'),
     register=os.path.join(DI, '10_chronology_site/out_v3_2_damage_cut/chronology.csv'),
-    state_gdp=os.path.join(C, 'data', 'bea', 'SQGDP1__ALL_AREAS_2005_2026.csv'), state_income=os.path.join(C, 'data', 'bea', 'SQINC1__ALL_AREAS_1948_2026.csv'),   # 1228: BEA real GDP by State, quarterly (panel metric only)
     live_chronology=LIVE_COPY,   # 15 Nov: origin/main's published bhs_state.json (refresh_live_chronology), was the branch clone ~/bh/fix_disturbance_1114
     county_laus_fetch='https://download.bls.gov/pub/time.series/la/la.data.64.County',
     county_laus=LAUS_USED, county_laus_held=LAUS_HELD, county_qcew=os.path.join(D32, 'data/qcew_industry/<YEAR>_county_tot.csv'),
@@ -629,7 +628,8 @@ def state_metrics(nat_months, S, CM):
         for st in STS:
             if st in yy: out['cl'][st] = [i10(v) for v in yy[st].reindex(nat_months).values]
     except Exception as e: log('state metrics: claims not read:', str(e)[:120])
-    out['gdp'] = _bea_yoy(INPUTS['state_gdp']) or {}; out['inc'] = _bea_yoy(INPUTS['state_income']) or {}
+    # 1229: real GDP and personal income (BEA) are NOT read yet. The two BEA files were new inputs the data page listed as 'not classified' and the source gate
+    # could not verify, so it held every site deploy (run 46163553171). They come back once the data page classifies them and the gate reads BEA for them.
     log('state metrics: jobs', len(out['jobs']), 'States; unemployment rate', len(out['ur']), '(no file: ' + (', '.join(miss) or 'none') + '); real GDP', len(out['gdp'].get('st', {})),
         '; personal income', len(out['inc'].get('st', {})), '; claims', len(out['cl']), '; county share', len(out['co']), '; industries', len(out['ig']))
     return out
