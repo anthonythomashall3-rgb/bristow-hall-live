@@ -70,6 +70,7 @@ INPUTS = dict(
     l0_payrolls=os.path.join(ROOT, '954_state_chronology_1939_bry_boschan_2026-10-31/data/state_nan/<ST>NAN.csv'),
     l0_claims=os.path.join(ROOT, '24_bristow_rule_lab/workspace/lab/fh/FH_state_claims_nsa_log.csv'),
     register=os.path.join(DI, '10_chronology_site/out_v3_2_damage_cut/chronology.csv'),
+    state_gdp=os.path.join(D32, 'data/bea/SQGDP1__ALL_AREAS_2005_2026.csv'), state_income=os.path.join(D32, 'data/bea/SQINC4__ALL_AREAS_1948_2026.csv'), state_claims=os.path.join(D32, 'data/dol/ar5159.csv'),   # 1232: the State boxes' GDP, personal income and continued claims
     live_chronology=LIVE_COPY,   # 15 Nov: origin/main's published bhs_state.json (refresh_live_chronology), was the branch clone ~/bh/fix_disturbance_1114
     county_laus_fetch='https://download.bls.gov/pub/time.series/la/la.data.64.County',
     county_laus=LAUS_USED, county_laus_held=LAUS_HELD, county_qcew=os.path.join(D32, 'data/qcew_industry/<YEAR>_county_tot.csv'),
@@ -590,10 +591,10 @@ def depth_nation(J1):
         ok = np.isfinite(w) & np.array([c != 'G' for c in J1['states'][st]['s']])
         num[ok] += w[ok] * g[ok]; den[ok] += w[ok]
     return list(num / den)
-def _bea_yoy(f):
+def _bea_yoy(f, line='1'):
     """BEA quarterly table by State (line 1): percent on a year earlier x 10, for the nation and each State; None when the file is not held."""
     if not os.path.exists(f): return None
-    g = pd.read_csv(f, dtype=str, encoding='latin1'); g = g[g.LineCode.astype(str).str.strip() == '1'].copy(); q = [c for c in g.columns if re.fullmatch(r'\d{4}:Q\d', c)]
+    g = pd.read_csv(f, dtype=str, encoding='latin1'); g = g[g.LineCode.astype(str).str.strip() == line].copy(); q = [c for c in g.columns if re.fullmatch(r'\d{4}:Q\d', c)]
     g['fips'] = g.GeoFIPS.str.replace('"', '').str.strip().str[:2]; v = g.set_index('fips')[q].apply(pd.to_numeric, errors='coerce'); yy = (v / v.shift(4, axis=1) - 1) * 100
     byname = dict(zip(g.GeoName.str.strip().str.replace('*', '', regex=False).str.strip(), g.fips)); o = dict(q=q[4:], us=[i10(x) for x in yy.loc['00'].values[4:]], st={})
     for st in STS:
@@ -623,13 +624,13 @@ def state_metrics(nat_months, S, CM):
         c = CM[(CM.st == st) & (CM.band != 'grey')]
         if len(c):
             sh = (c.band.isin(['orange', 'red', 'deep red'])).groupby(c.month).mean() * 100; out['co'][st] = [None if not np.isfinite(v) else int(round(v)) for v in sh.reindex(nat_months).values]
-    try:
-        FHc = pd.read_csv(INPUTS['l0_claims'], index_col=0, parse_dates=True); FHc = FHc[[c for c in FHc.columns if c.endswith('| continued weeks claimed')]]; FHc.columns = [c.split('|')[0].strip() for c in FHc.columns]; FHc = np.exp(FHc.apply(pd.to_numeric, errors='coerce')).resample('MS').mean(); yy = (FHc / FHc.shift(12) - 1) * 100; yy.index = [str(d)[:7] for d in yy.index]
+    try:      # 1232: continued weeks claimed, State UI (ETA 5159 c21, the file each live-tools run fetches), three-month sum on a year earlier
+        d5 = pd.read_csv(INPUTS['state_claims'], usecols=['st', 'rptdate', 'c21']); d5['m'] = d5.rptdate.astype(str).str[:7]; cw = d5.pivot_table(index='m', columns='st', values='c21', aggfunc='last').apply(pd.to_numeric, errors='coerce')
+        cw = cw.where(cw > 0).sort_index(); s3 = cw.rolling(3).sum(); yy = (s3 / s3.shift(12) - 1) * 100
         for st in STS:
             if st in yy: out['cl'][st] = [i10(v) for v in yy[st].reindex(nat_months).values]
     except Exception as e: log('state metrics: claims not read:', str(e)[:120])
-    # 1229: real GDP and personal income (BEA) are NOT read yet. The two BEA files were new inputs the data page listed as 'not classified' and the source gate
-    # could not verify, so it held every site deploy (run 46163553171). They come back once the data page classifies them and the gate reads BEA for them.
+    out['gdp'] = _bea_yoy(INPUTS['state_gdp']) or {}; out['inc'] = _bea_yoy(INPUTS['state_income'], '10') or {}
     log('state metrics: jobs', len(out['jobs']), 'States; unemployment rate', len(out['ur']), '(no file: ' + (', '.join(miss) or 'none') + '); real GDP', len(out['gdp'].get('st', {})),
         '; personal income', len(out['inc'].get('st', {})), '; claims', len(out['cl']), '; county share', len(out['co']), '; industries', len(out['ig']))
     return out
