@@ -104,6 +104,7 @@ tr.open td{background:#fbf8ee}
 .viewbar h2{margin:0;font-size:22px;color:#990000}
 .viewbar .tlnote{max-width:900px}
 .stline{font-size:13.5px;color:#333;margin:8px 0 0;border-top:1px solid #dfe4ea;padding-top:8px}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mxb{border:1px solid #dfe4ea;border-radius:8px;padding:7px 9px;background:#fafbfc;line-height:1.3}.mxw{grid-column:1/3}.mxl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#667}.mxv{font-size:21px;font-weight:700;margin:1px 0}.mxs{font-size:11.5px;color:#555}
 .ind{margin-top:22px}
 .ind h3{font-size:17px;margin:0 0 4px;color:#111}
 #indtab td.c{width:120px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -285,14 +286,16 @@ var MX=null;
 function mxBack(a,i){if(!a)return -1;for(var j=Math.min(i,a.length-1);j>=0&&j>=i-12;j--)if(a[j]!=null)return j;return -1;}
 function mxRank(tab,j,st,lowGood){var v=tab[st][j],n=0,r=1;Object.keys(tab).forEach(function(s){var x=tab[s][j];if(x==null)return;n++;if(lowGood?x<v:x>v)r++;});return 'rank '+r+' of '+n;}
 function mxPct(x){return (x>0?'+':(x<0?'−':''))+Math.abs(x/10).toFixed(1)+'%';}
+function mxCol(x,upBad){return x===0?'#555':((x>0)!==!!upBad?'#1a7a3a':'#b3261e');}
+function mxBox(label,val,col,sub,wide){return '<div class="mxb'+(wide?' mxw':'')+'"><div class="mxl">'+label+'</div><div class="mxv" style="color:'+col+'">'+val+'</div><div class="mxs">'+sub.join('<br>')+'</div></div>';}
 function mxLines(st,i){if(!MX)return '';var h='',k=abs_(J.start)+i,a,j,u;
- a=MX.jobs[st];j=mxBack(a,i);if(j>=0&&MX.jp[st][j]!=null){u=V.ind_nat.pct['00']?V.ind_nat.pct['00'][j]:null;
-  h+='Jobs <b>'+Math.round(a[j]*100).toLocaleString('en-US')+'</b>, '+mxPct(MX.jp[st][j])+' in 12 months'+(j<i?', '+ym(mkA(abs_(J.start)+j)):'')+' ('+(u!=null?'U.S. '+mxPct(u)+'; ':'')+mxRank(MX.jp,j,st,false)+')<br>';}
- a=MX.ur[st];j=mxBack(a,i);if(j>=12){var lo=1e9;for(var q=j-12;q<j;q++)if(a[q]!=null&&a[q]<lo)lo=a[q];
-  h+='Unemployment rate <b>'+(a[j]/10).toFixed(1)+'%</b>'+(lo<1e9?', '+(a[j]-lo>0?'+':(a[j]-lo<0?'−':''))+Math.abs((a[j]-lo)/10).toFixed(1)+' on its 12-month low':'')+(j<i?', '+ym(mkA(abs_(J.start)+j)):'')+' ('+mxRank(MX.ur,j,st,true)+')<br>';}
  var G=MX.gdp;if(G&&G.st&&G.st[st]){var q0=G.q[0].split(':Q'),qi=Math.floor((k-((+q0[0])*12+(+q0[1]-1)*3))/3);if(qi>=0){j=mxBack(G.st[st],qi);if(j>=0&&qi-j<=4){var ql=G.q[j].split(':');
-  h+='Real GDP <b>'+mxPct(G.st[st][j])+'</b> on a year earlier, '+ql[1]+' '+ql[0]+' ('+(G.us[j]!=null?'U.S. '+mxPct(G.us[j])+'; ':'')+mxRank(G.st,j,st,false)+')<br>';}}}
- return h;}
+  h+=mxBox('Real GDP, '+ql[1]+' '+ql[0],mxPct(G.st[st][j]),mxCol(G.st[st][j]),['on a year earlier'+(G.us[j]!=null?' · U.S. '+mxPct(G.us[j]):''),mxRank(G.st,j,st,false)],true);}}}
+ a=MX.jobs[st];j=mxBack(a,i);if(j>=0&&MX.jp[st][j]!=null){u=V.ind_nat.pct['00']?V.ind_nat.pct['00'][j]:null;
+  h+=mxBox('Jobs'+(j<i?', '+ym(mkA(abs_(J.start)+j)):''),mxPct(MX.jp[st][j]),mxCol(MX.jp[st][j]),[Math.round(a[j]*100).toLocaleString('en-US')+' jobs',(u!=null?'U.S. '+mxPct(u)+' · ':'')+mxRank(MX.jp,j,st,false)]);}
+ a=MX.ur[st];j=mxBack(a,i);if(j>=12){var lo=1e9;for(var q=j-12;q<j;q++)if(a[q]!=null&&a[q]<lo)lo=a[q];var d=lo<1e9?a[j]-lo:0;
+  h+=mxBox('Unemployment'+(j<i?', '+ym(mkA(abs_(J.start)+j)):''),(a[j]/10).toFixed(1)+'%',mxCol(d,true),[(lo<1e9?(d>0?'+':(d<0?'−':''))+Math.abs(d/10).toFixed(1)+' on 12-month low':''),mxRank(MX.ur,j,st,true)]);}
+ return h?'<div class="mx">'+h+'</div>':'';}
 function describe(st,i){var c=J.states[st], k=mkA(abs_(J.start)+i), code=c.s[i], h='<b>'+STN[st]+'</b>, '+ymL(k)+'<br>';
  if(code==='G') return h+'No State payroll series yet (it begins '+ym(c.start)+').';
  var lay=i>=pvA?((code==='R'||code==='D')?'provisional: held from '+ymL(PV.v4_last)+' until the State indexes are published':'provisional, weekly State claims, labor only'):(i>=seam?'State chronology v4':'pre-1979 layer (payrolls and insured unemployment)');   // 1166
