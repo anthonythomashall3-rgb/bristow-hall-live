@@ -34,6 +34,11 @@
   "name": "State Coincident Indexes",
   "release_id": 109
  },
+ "ALRQGSP": {
+  "fetched": "2026-11-28",
+  "name": "Gross Domestic Product by State",
+  "release_id": 140
+ },
  "ALUR": {
   "fetched": "2026-11-15",
   "name": "State Employment and Unemployment",
@@ -491,6 +496,11 @@
   "fetched": "2026-11-15",
   "name": "State Coincident Indexes",
   "release_id": 109
+ },
+ "WYRQGSP": {
+  "fetched": "2026-11-28",
+  "name": "Gross Domestic Product by State",
+  "release_id": 140
  },
  "WYUR": {
   "fetched": "2026-11-15",

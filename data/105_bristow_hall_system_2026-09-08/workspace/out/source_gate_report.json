@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-11-28",
- "checked_at": "2026-11-28 20:05 UTC",
- "seconds": 2.3,
- "source_calls": 4,
+ "checked_at": "2026-11-28 20:16 UTC",
+ "seconds": 4.7,
+ "source_calls": 9,
  "source_errors": {},
  "counts": {
   "home": {
@@ -28,9 +28,9 @@
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 12,
+   "WARN": 14,
    "INFO": 5,
-   "PASS": 29
+   "PASS": 33
   },
   "data/forecaster": {
    "PASS": 13,
@@ -52,12 +52,12 @@
   }
  },
  "totals": {
-  "checks": 404,
-  "figures": 272,
+  "checks": 410,
+  "figures": 275,
   "fail": 0,
-  "warn": 44,
+  "warn": 46,
   "unverified": 0,
-  "passed": 354
+  "passed": 358
  },
  "failures": [],
  "rows": [
@@ -2007,6 +2007,30 @@
   },
   {
    "page": "data/stress-map",
+   "label": "state claims and payments, eta 5159",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-10-31",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state claims and payments, eta 5159",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-11-28",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
    "label": "county unemployment rates and labor force, 3,143 counties (bls flat file)",
    "check": "next published",
    "status": "WARN",
@@ -2448,6 +2472,54 @@
    "transform": null,
    "expected": null,
    "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state real gdp, quarterly (sqgdp1)",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-04-01",
+   "series": "ALRQGSP",
+   "transform": "file",
+   "expected": "2026-04-01",
+   "detail": ""
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state real gdp, quarterly (sqgdp1)",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-23",
+   "period": null,
+   "series": "ALRQGSP",
+   "transform": null,
+   "expected": "2026-12-23",
+   "detail": "FRED release 140 (Gross Domestic Product by State)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state personal income, quarterly (sqinc4)",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-04-01",
+   "series": "ALOTOT",
+   "transform": "file",
+   "expected": "2026-04-01",
+   "detail": ""
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state personal income, quarterly (sqinc4)",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-23",
+   "period": null,
+   "series": "ALOTOT",
+   "transform": null,
+   "expected": "2026-12-23",
+   "detail": "FRED release 110 (Personal Income by State)"
   },
   {
    "page": "data/stress-map",
