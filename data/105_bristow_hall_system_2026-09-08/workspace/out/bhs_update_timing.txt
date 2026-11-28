@@ -1,26 +1,20 @@
-    0.3s  FRED change check: 112 series tracked; 39 changed since last pulled (0 updated since 03:11 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
-   32.8s  search week (unemp): 1 day(s) appended, through 2026-11-27 (scale 0.078 on 249 overlap days)
-   32.8s  search week (unemp): Google's 90-day view through 2026-11-27 = 37
-   32.8s  search week (layoffs): 1 day(s) appended, through 2026-11-27 (scale 1.285 on 249 overlap days)
-   32.8s  search week (layoffs): Google's 90-day view through 2026-11-27 = 14
-   32.8s  search week (laidoff): 1 day(s) appended, through 2026-11-27 (scale 0.126 on 249 overlap days)
-   32.8s  search week (laidoff): Google's 90-day view through 2026-11-27 = 27
-   34.2s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
-   34.2s  home tiles: unchanged | 9 readings through Oct 2026 (unemployment rate), Nov 21, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-03, IURSA 2026-12-03, JTSJOL 2026-12-01, JTSQUR 2026-12-01, PAYEMS 2026-12-04, UNRATE 2026-12-04; saved to collection 109
-   34.2s  bls_fetch: requests this process (production role, run 46129746053-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
-   34.5s  PAYEMS         no new vintage since 2026-11-06 (through 2026-10-01)
-   34.8s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
-   35.1s  GDPNOW         no new vintage since 2026-11-25 (through 2026-10-01)
-   35.4s  UNEMPLOY       no new vintage since 2026-11-06 (through 2026-10-01)
-   35.6s  LNS13023621    no new vintage since 2026-11-06 (through 2026-10-01)
-   36.3s  c1021 claims NSA first prints: unchanged
-   36.4s  indeed postings  4956 rows, last 2026-11-13
-   36.4s  relcal_HOUST: unchanged (through 2026-10)
-   36.5s  relcal_UNRATE: unchanged (through 2026-10)
-   36.5s  relcal_JTSJOL: unchanged (through 2026-09)
-   36.5s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
-   37.0s  S&P 500: nothing new (through 2026-11-27)
-   37.8s  Sahm gap: unchanged (through 2026-10-01)
-   37.8s  insured rate base: unchanged (through 2026-11-14)
-   37.8s  ---- the damage index's unemployment rate ----
-   37.8s  left as they stand: 81 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+    0.5s  FRED change check: 112 series tracked; 39 changed since last pulled (0 updated since 03:17 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+    2.1s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
+    2.1s  home tiles: unchanged | 9 readings through Oct 2026 (unemployment rate), Nov 21, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-03, IURSA 2026-12-03, JTSJOL 2026-12-01, JTSQUR 2026-12-01, PAYEMS 2026-12-04, UNRATE 2026-12-04; saved to collection 109
+    2.1s  bls_fetch: requests this process (production role, run 46162472778-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+    2.4s  PAYEMS         no new vintage since 2026-11-06 (through 2026-10-01)
+    2.6s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
+    2.9s  GDPNOW         no new vintage since 2026-11-25 (through 2026-10-01)
+    3.6s  UNEMPLOY       no new vintage since 2026-11-06 (through 2026-10-01)
+    3.8s  LNS13023621    no new vintage since 2026-11-06 (through 2026-10-01)
+    4.3s  c1021 claims NSA first prints: unchanged
+    4.4s  indeed postings  4956 rows, last 2026-11-13
+    4.4s  relcal_HOUST: unchanged (through 2026-10)
+    4.5s  relcal_UNRATE: unchanged (through 2026-10)
+    4.5s  relcal_JTSJOL: unchanged (through 2026-09)
+    4.5s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
+    4.8s  S&P 500: nothing new (through 2026-11-27)
+    5.5s  Sahm gap: unchanged (through 2026-10-01)
+    5.5s  insured rate base: unchanged (through 2026-11-14)
+    5.5s  ---- the damage index's unemployment rate ----
+    5.5s  left as they stand: 82 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
