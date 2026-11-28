@@ -167,6 +167,7 @@ tr.open td{background:#fbf8ee}
     <h3 id="shh">States in each band</h3>
     <table class="shares" id="shares"></table>
     <div class="stline" id="stline" style="display:none"></div>
+    <div class="stline" id="stmx" style="display:none;border-top:0;padding-top:0;margin-top:4px"></div>
     <table class="shares" id="fact"></table>
     <div class="pick" id="pick"><span style="color:#666">Hover over a State to read it; click it to open its counties.</span></div>
   </div>
@@ -279,6 +280,19 @@ function indTable(I,i,where){var la=I.latest,rows='<tr><th>Industry (supersector
 var BN=[['D','deep red','Deep red: grade 4.0 or more',J.pal[0]],['r','red','Red: grade 2.0 to 4.0',J.pal[20]],['o','orange','Orange: period under 2.0, or index below trend',J.pal[60]],['y','yellow','Yellow: near trend, no damage',J.pal[80]],['l','light green','Light green: above trend',J.pal[100]],['g','green','Green: well above trend',J.pal[120]]];
 var BC={D:'deep red',r:'red',o:'orange',y:'yellow',l:'light green',g:'green',x:'no data'};
 var shT=document.getElementById('shares'), STN=J.names, pinned=null;
+// 1228 (28 Nov 2026): State metrics in the panel. Context only: the color stays the damage grade.
+var MX=null;
+function mxBack(a,i){if(!a)return -1;for(var j=Math.min(i,a.length-1);j>=0&&j>=i-12;j--)if(a[j]!=null)return j;return -1;}
+function mxRank(tab,j,st,lowGood){var v=tab[st][j],n=0,r=1;Object.keys(tab).forEach(function(s){var x=tab[s][j];if(x==null)return;n++;if(lowGood?x<v:x>v)r++;});return 'rank '+r+' of '+n;}
+function mxPct(x){return (x>0?'+':(x<0?'−':''))+Math.abs(x/10).toFixed(1)+'%';}
+function mxLines(st,i){if(!MX)return '';var h='',k=abs_(J.start)+i,a,j,u;
+ a=MX.jobs[st];j=mxBack(a,i);if(j>=0&&MX.jp[st][j]!=null){u=V.ind_nat.pct['00']?V.ind_nat.pct['00'][j]:null;
+  h+='Jobs <b>'+Math.round(a[j]*100).toLocaleString('en-US')+'</b>, '+mxPct(MX.jp[st][j])+' in 12 months'+(j<i?', '+ym(mkA(abs_(J.start)+j)):'')+' ('+(u!=null?'U.S. '+mxPct(u)+'; ':'')+mxRank(MX.jp,j,st,false)+')<br>';}
+ a=MX.ur[st];j=mxBack(a,i);if(j>=12){var lo=1e9;for(var q=j-12;q<j;q++)if(a[q]!=null&&a[q]<lo)lo=a[q];
+  h+='Unemployment rate <b>'+(a[j]/10).toFixed(1)+'%</b>'+(lo<1e9?', '+(a[j]-lo>0?'+':(a[j]-lo<0?'−':''))+Math.abs((a[j]-lo)/10).toFixed(1)+' on its 12-month low':'')+(j<i?', '+ym(mkA(abs_(J.start)+j)):'')+' ('+mxRank(MX.ur,j,st,true)+')<br>';}
+ var G=MX.gdp;if(G&&G.st&&G.st[st]){var q0=G.q[0].split(':Q'),qi=Math.floor((k-((+q0[0])*12+(+q0[1]-1)*3))/3);if(qi>=0){j=mxBack(G.st[st],qi);if(j>=0&&qi-j<=4){var ql=G.q[j].split(':');
+  h+='Real GDP <b>'+mxPct(G.st[st][j])+'</b> on a year earlier, '+ql[1]+' '+ql[0]+' ('+(G.us[j]!=null?'U.S. '+mxPct(G.us[j])+'; ':'')+mxRank(G.st,j,st,false)+')<br>';}}}
+ return h;}
 function describe(st,i){var c=J.states[st], k=mkA(abs_(J.start)+i), code=c.s[i], h='<b>'+STN[st]+'</b>, '+ymL(k)+'<br>';
  if(code==='G') return h+'No State payroll series yet (it begins '+ym(c.start)+').';
  var lay=i>=pvA?((code==='R'||code==='D')?'provisional: held from '+ymL(PV.v4_last)+' until the State indexes are published':'provisional, weekly State claims, labor only'):(i>=seam?'State chronology v4':'pre-1979 layer (payrolls and insured unemployment)');   // 1166
@@ -286,7 +300,7 @@ function describe(st,i){var c=J.states[st], k=mkA(abs_(J.start)+i), code=c.s[i],
    h+=(code==='R'?'In a <b>recession</b> period':'In a <b>disturbance</b> period')+(pr?' (start '+ym(pr[0])+', trough '+ym(pr[1])+(pr[4]?', provisional':'')+')':'')+'<br>Running damage grade <b>'+f2(c.g[i]/100)+'</b>'+(pr?(pr[1]==='open'?'':' (grade at the trough '+f2(pr[3])+')'):'')+'<br>';
  } else if(i>=pvA) h+='No period open. No State index is published for this month yet: colored from the rise in the State\'s insured unemployment rate (weekly claims) over its lowest of the previous 12 months<br>';   // 1166: was "above its trend by 0.00 SD"
  else h+='No period open. Index '+(c.d[i]>=0?'above':'below')+' its trend by <b>'+f2(Math.abs(c.d[i]/100))+'</b> of its quiet-record SD<br>';
- return h+'Color: '+BC[c.b[i]]+' · '+lay;}
+ return h+mxLines(st,i)+'Color: '+BC[c.b[i]]+' · '+lay;}
 function describeC(f,i){var nm=D.shapes[f][0], k=mkV(i), code=D.s[f][i], h='<b>'+esc(nm)+'</b>, '+STN[view.st]+', '+ymL(k)+'<br>';
  if(code==='G'){var sg=D.segs[f];return h+'Gray: no county value this month (missing in QCEW or LAUS; never filled), or fewer than 60 months held in both.'+(sg.length?'<br>Months held in both inputs: '+sg.map(function(x){return ym(x[0])+(x[0]===x[1]?'':'–'+ym(x[1]));}).join(', '):'<br>No month held in both inputs.');}
  var lo=abs_(k)>abs_(V.cqlast)?'<br><i>County jobs published through '+ym(V.cqlast)+': after '+ym(V.cqlast)+' counties are colored from the rise in their unemployment rate alone (no period dated).</i>':'';
@@ -338,6 +352,7 @@ function draw(i){i=Math.max(0,Math.min(view.n-1,i));sl.value=i;drawKnob(i);var k
   shT.innerHTML=BN.map(function(b){return '<tr><td><i style="background:'+b[3]+'"></i>'+b[2]+'</td><td class="n">'+cnt[b[0]]+'</td></tr>';}).join('')+'<tr><td><i style="background:#d5d9de"></i>Gray: no value (gap or before the data)</td><td class="n">'+cnt.x+'</td></tr>';
   document.getElementById('shh').textContent='Counties in each band, '+ym(mkV(si))+(si!==i?' (shown for '+ym(k)+')':'')+' ('+D.order.length+' counties)';
   var ni=idxN(k);document.getElementById('stline').innerHTML=CT?'<b>'+esc(D.shapes[CT][0])+', '+ym(k)+'</b> – '+cStatus(CT,si)+'. Color: '+BC[D.b[CT][si]]:'<b>'+STN[view.st]+', '+ym(k)+'</b> – '+stStatus(view.st,k)+'. Color: '+(ni<J.n?BC[J.states[view.st].b[ni]]:'–');
+  var mxE=document.getElementById('stmx'),mxH=(!CT&&ni>=0&&ni<J.n)?mxLines(view.st,ni):'';mxE.innerHTML=mxH;mxE.style.display=mxH?'':'none';
   if(pinned&&D.c[pinned]) document.getElementById('pick').innerHTML=describeC(pinned,si);
   if(CT)cIndTable(CT,i);else indTable(D.ind,i,STN[view.st]);
  }facts(i);}
@@ -397,6 +412,7 @@ function closeCounty(){CT=null;pinned=null;selG.innerHTML='';document.getElement
 function b64gunzip(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(JSON.parse);}
 function undelta(a){for(var i=1;i<a.length;i++)a[i]+=a[i-1];return a;}
+if(V.mx&&typeof DecompressionStream!=='undefined')b64gunzip(V.mx).then(function(d){MX=d;});
 function getState(st){if(CACHE[st])return Promise.resolve(CACHE[st]);return b64gunzip(V.st[st]).then(function(d){d.order.forEach(function(f){undelta(d.c[f]);undelta(d.v[f]);});CACHE[st]=d;return d;});}
 function openState(st){stop();getF(st).then(function(){if(view.st===st)facts(+sl.value);});return getState(st).then(function(d){D=d;var m=curM;CT=null;selG.innerHTML='';document.getElementById('back').textContent='← Back to the United States';view={mode:'state',st:st,start:V.cstart,n:V.cn};pinned=null;
  renderState();sl.max=view.n-1;drawStrip();
@@ -406,7 +422,7 @@ function openState(st){stop();getF(st).then(function(){if(view.st===st)facts(+sl
  document.getElementById('stline').style.display='block';
  document.getElementById('pick').innerHTML='<span style="color:#666">Hover over a county to read it; click it to open it.</span>';
  var i=idxV(m);draw(i<0?0:(i>=view.n?view.n-1:i));});}
-function closeState(){stop();var m=curM;CT=null;selG.innerHTML='';view={mode:'nation',st:null,start:J.start,n:J.n};D=null;pinned=null;renderNation();sl.max=view.n-1;drawStrip();
+function closeState(){stop();var m=curM;CT=null;selG.innerHTML='';view={mode:'nation',st:null,start:J.start,n:J.n};D=null;pinned=null;document.getElementById('stmx').style.display='none';renderNation();sl.max=view.n-1;drawStrip();
  document.getElementById('viewbar').style.display='none';document.getElementById('back').style.display='none';document.getElementById('graynote').textContent='No State payroll series yet';document.getElementById('stline').style.display='none';
  document.getElementById('pick').innerHTML='<span style="color:#666">Hover over a State to read it; click it to open its counties.</span>';var i=idxV(m);draw(i<0?0:(i>=view.n?view.n-1:i));}
 document.getElementById('back').addEventListener('click',function(){if(CT)closeCounty();else closeState();});

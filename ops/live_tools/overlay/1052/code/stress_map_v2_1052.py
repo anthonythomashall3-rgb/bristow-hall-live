@@ -70,6 +70,7 @@ INPUTS = dict(
     l0_payrolls=os.path.join(ROOT, '954_state_chronology_1939_bry_boschan_2026-10-31/data/state_nan/<ST>NAN.csv'),
     l0_claims=os.path.join(ROOT, '24_bristow_rule_lab/workspace/lab/fh/FH_state_claims_nsa_log.csv'),
     register=os.path.join(DI, '10_chronology_site/out_v3_2_damage_cut/chronology.csv'),
+    state_gdp=os.path.join(C, 'data', 'bea', 'SQGDP1__ALL_AREAS_2005_2026.csv'),   # 1228: BEA real GDP by State, quarterly (panel metric only)
     live_chronology=LIVE_COPY,   # 15 Nov: origin/main's published bhs_state.json (refresh_live_chronology), was the branch clone ~/bh/fix_disturbance_1114
     county_laus_fetch='https://download.bls.gov/pub/time.series/la/la.data.64.County',
     county_laus=LAUS_USED, county_laus_held=LAUS_HELD, county_qcew=os.path.join(D32, 'data/qcew_industry/<YEAR>_county_tot.csv'),
@@ -590,6 +591,30 @@ def depth_nation(J1):
         ok = np.isfinite(w) & np.array([c != 'G' for c in J1['states'][st]['s']])
         num[ok] += w[ok] * g[ok]; den[ok] += w[ok]
     return list(num / den)
+def state_metrics(nat_months, S):
+    """1228 (Anthony 28 Nov 2026: State metrics on hover and click; NOTE-1226). Context only: none of this enters the color, which stays the damage grade.
+    Per State over the nation's months: payroll jobs (thousands x 10) and their 12-month change (% x 10), from the State industry block (total nonfarm);
+    the unemployment rate (% x 10, the State files the chronology reads); real GDP on a year earlier (% x 10, BEA SQGDP1, quarterly from 2006) with the nation's."""
+    T = S[S.code == '00']; jl = T.pivot(index='month', columns='st', values='level').reindex(nat_months); jp = T.pivot(index='month', columns='st', values='pct12').reindex(nat_months)
+    delta = lambda L_: [L_[0]] + [None if (a is None or b is None) else b - a for a, b in zip(L_, L_[1:])]
+    out = dict(jobs={}, jp={}, ur={}, gdp={}); miss = []
+    for st in STS:
+        if st in jl: out['jobs'][st] = [i10(v) for v in jl[st].values]; out['jp'][st] = [i10(v) for v in jp[st].values]
+        f = INPUTS['v4_state_ur'].replace('<ST>', st)
+        if os.path.exists(f):
+            u = pd.read_csv(f); u = pd.Series(pd.to_numeric(u.iloc[:, 1], errors='coerce').values, index=[str(x)[:7] for x in u.iloc[:, 0]]); out['ur'][st] = [i10(v) for v in u.reindex(nat_months).values]
+        else: miss.append(st)
+    f = INPUTS['state_gdp']
+    if os.path.exists(f):
+        g = pd.read_csv(f, dtype=str, encoding='latin1'); g = g[g.LineCode.astype(str).str.strip() == '1']; q = [c for c in g.columns if re.fullmatch(r'\d{4}:Q\d', c)]
+        g['fips'] = g.GeoFIPS.str.replace('"', '').str.strip().str[:2]; v = g.set_index('fips')[q].apply(pd.to_numeric, errors='coerce'); yy = (v / v.shift(4, axis=1) - 1) * 100
+        byname = dict(zip(g.GeoName.str.strip().str.replace('*', '', regex=False).str.strip(), g.fips)); out['gdp'] = dict(q=q[4:], us=[i10(x) for x in yy.loc['00'].values[4:]], st={})
+        for st in STS:
+            k = byname.get(J_NAMES.get(st))
+            if k is not None: out['gdp']['st'][st] = [i10(x) for x in yy.loc[k].values[4:]]
+    log('state metrics: jobs', len(out['jobs']), 'States; unemployment rate', len(out['ur']), '(no file: ' + (', '.join(miss) or 'none') + '); real GDP', len((out['gdp'] or {}).get('st', {})))
+    return out
+J_NAMES = {}
 def b64gz(obj): return base64.b64encode(gzip.compress(json.dumps(obj, separators=(',', ':')).encode(), 9, mtime=0)).decode()
 def step_page(J1, CSH, CM, PER, N, S, B, info, TESTS2, DESC2, gapm):
     nat_months = [ym(m) for m in pd.date_range(J1['start'] + '-01', J1['last'] + '-01', freq='MS')]; assert len(nat_months) == J1['n']
@@ -622,6 +647,7 @@ def step_page(J1, CSH, CM, PER, N, S, B, info, TESTS2, DESC2, gapm):
     J['v2'] = dict(bands=B, cstart=K[0], cn=T, clast=K[-1], cqlast=info['lastQ'], gapm=gapm, lausnote=_pg(LAUSNOTE['text']), fillnote=info.get('fillnote', ''), ctrim=info.get('months_not_shown', []), built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%d'),
                    thru=dict(state=J1.get('last_v4', J1['last']), state_prov=((J1.get('prov') or {}).get('last')), county=info['LASTC'], county_laus=info['lastL'], county_qcew=info['lastQ'], ind_nat=N[N.level.notna()].month.max(), ind_st=S[S.level.notna()].month.max()),
                    ind_names=dict(SUPER), ind_nat=ind_block(N, nat_months), st=ST, desc=amer(DESC2), short=amer(SHORT[0]))
+    J_NAMES.update(J1['names']); J['v2']['mx'] = b64gz(state_metrics(nat_months, S))   # 1228: State metrics for the panel (context only)
     tpl = open(INPUTS['v2_template']).read(); assert tpl.count('__DATA__') == 1
     html = tpl.replace('__DATA__', json.dumps(J, separators=(',', ':')).replace('</', '<\\/'))
     assert not re.search(r'(src|href)\s*=\s*["\']?https?://|url\(\s*["\']?https?:|@import|fetch\(|XMLHttpRequest', html)   # self-contained: works from disk
