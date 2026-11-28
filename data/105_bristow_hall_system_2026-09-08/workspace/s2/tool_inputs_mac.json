@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T16:08:14Z",
+ "generated_at": "2026-11-28T16:56:35Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T15:59Z",
+     "refreshed": "2026-11-28T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T15:59Z",
+     "refreshed": "2026-11-28T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1177,34 +1177,6 @@
      "refresh": "manual: Mac rebuild of the tool"
     },
     {
-     "key": "state_gdp",
-     "name": "state_gdp (not classified)",
-     "ids": "state_gdp",
-     "source": "not classified",
-     "url": "",
-     "freq": "",
-     "release": "",
-     "through": "2026-06",
-     "refreshed": "2026-11-28T15:58Z",
-     "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/bea/SQGDP1__ALL_AREAS_2005_2026.csv",
-     "held": null,
-     "refresh": "manual: Mac rebuild of the tool"
-    },
-    {
-     "key": "state_income",
-     "name": "state_income (not classified)",
-     "ids": "state_income",
-     "source": "not classified",
-     "url": "",
-     "freq": "",
-     "release": "",
-     "through": "2026-06",
-     "refreshed": "2026-11-28T15:58Z",
-     "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/bea/SQINC1__ALL_AREAS_1948_2026.csv",
-     "held": null,
-     "refresh": "manual: Mac rebuild of the tool"
-    },
-    {
      "key": "live_chronology",
      "name": "Live recession chronology (the detector)",
      "ids": "",
@@ -1212,8 +1184,8 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-11-28 04:18",
-     "refreshed": "2026-11-28T15:59Z",
+     "through": "2026-11-28 10:57",
+     "refreshed": "2026-11-28T16:47Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -5069,7 +5041,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T15:59Z",
+     "refreshed": "2026-11-28T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5098,7 +5070,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T15:59Z",
+     "refreshed": "2026-11-28T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -5311,26 +5283,5 @@
    ]
   }
  },
- "unclassified": [
-  [
-   "stress-map",
-   "state_gdp",
-   "/Users/anthonyhall/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/bea/SQGDP1__ALL_AREAS_2005_2026.csv"
-  ],
-  [
-   "stress-map",
-   "state_gdp",
-   "no held value read"
-  ],
-  [
-   "stress-map",
-   "state_income",
-   "/Users/anthonyhall/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/bea/SQINC1__ALL_AREAS_1948_2026.csv"
-  ],
-  [
-   "stress-map",
-   "state_income",
-   "no held value read"
-  ]
- ]
+ "unclassified": []
 }
