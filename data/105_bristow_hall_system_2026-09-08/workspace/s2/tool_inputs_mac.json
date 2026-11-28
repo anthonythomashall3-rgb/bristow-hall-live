@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T16:56:35Z",
+ "generated_at": "2026-11-28T20:15:04Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T16:47Z",
+     "refreshed": "2026-11-28T20:05Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T16:47Z",
+     "refreshed": "2026-11-28T20:05Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1177,6 +1177,675 @@
      "refresh": "manual: Mac rebuild of the tool"
     },
     {
+     "key": "state_gdp",
+     "name": "State real GDP, quarterly (SQGDP1)",
+     "ids": "ALRQGSP ... WYRQGSP",
+     "source": "Bureau of Economic Analysis",
+     "url": "https://apps.bea.gov/regional/downloadzip.htm",
+     "freq": "quarterly",
+     "release": "bea_spi",
+     "through": "2026-06",
+     "refreshed": "2026-11-28T20:05Z",
+     "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/bea/SQGDP1__ALL_AREAS_2005_2026.csv",
+     "held": {
+      "vlist": [
+       [
+        "AL",
+        "264,356.2"
+       ],
+       [
+        "AK",
+        "56,159.6"
+       ],
+       [
+        "AZ",
+        "457,896.5"
+       ],
+       [
+        "AR",
+        "149,101.1"
+       ],
+       [
+        "CA",
+        "3,515,203.1"
+       ],
+       [
+        "CO",
+        "462,626.5"
+       ],
+       [
+        "CT",
+        "303,998.6"
+       ],
+       [
+        "DE",
+        "91,625.4"
+       ],
+       [
+        "DC",
+        "145,732.3"
+       ],
+       [
+        "FL",
+        "1,411,321.1"
+       ],
+       [
+        "GA",
+        "733,586.6"
+       ],
+       [
+        "HI",
+        "93,812.1"
+       ],
+       [
+        "ID",
+        "107,717.6"
+       ],
+       [
+        "IL",
+        "967,139.3"
+       ],
+       [
+        "IN",
+        "426,705.8"
+       ],
+       [
+        "IA",
+        "208,758.8"
+       ],
+       [
+        "KS",
+        "182,294.1"
+       ],
+       [
+        "KY",
+        "241,149.0"
+       ],
+       [
+        "LA",
+        "265,577.6"
+       ],
+       [
+        "ME",
+        "77,016.6"
+       ],
+       [
+        "MD",
+        "436,951.0"
+       ],
+       [
+        "MA",
+        "652,520.9"
+       ],
+       [
+        "MI",
+        "586,515.9"
+       ],
+       [
+        "MN",
+        "399,184.2"
+       ],
+       [
+        "MS",
+        "123,473.1"
+       ],
+       [
+        "MO",
+        "367,741.2"
+       ],
+       [
+        "MT",
+        "62,311.0"
+       ],
+       [
+        "NE",
+        "160,109.6"
+       ],
+       [
+        "NV",
+        "212,577.6"
+       ],
+       [
+        "NH",
+        "99,979.5"
+       ],
+       [
+        "NJ",
+        "697,438.5"
+       ],
+       [
+        "NM",
+        "122,530.8"
+       ],
+       [
+        "NY",
+        "1,962,063.0"
+       ],
+       [
+        "NC",
+        "695,413.8"
+       ],
+       [
+        "ND",
+        "65,057.5"
+       ],
+       [
+        "OH",
+        "751,813.9"
+       ],
+       [
+        "OK",
+        "218,818.1"
+       ],
+       [
+        "OR",
+        "267,787.8"
+       ],
+       [
+        "PA",
+        "825,662.6"
+       ],
+       [
+        "RI",
+        "67,949.0"
+       ],
+       [
+        "SC",
+        "293,939.3"
+       ],
+       [
+        "SD",
+        "61,057.4"
+       ],
+       [
+        "TN",
+        "454,363.2"
+       ],
+       [
+        "TX",
+        "2,376,525.1"
+       ],
+       [
+        "UT",
+        "249,285.6"
+       ],
+       [
+        "VT",
+        "38,329.0"
+       ],
+       [
+        "VA",
+        "639,147.7"
+       ],
+       [
+        "WA",
+        "727,417.0"
+       ],
+       [
+        "WV",
+        "85,478.7"
+       ],
+       [
+        "WI",
+        "367,898.2"
+       ],
+       [
+        "WY",
+        "40,511.7"
+       ]
+      ],
+      "units": "real GDP, millions of chained 2017 dollars, seasonally adjusted annual rate; quarter",
+      "period": "2026-06"
+     },
+     "refresh": "manual: Mac rebuild of the tool"
+    },
+    {
+     "key": "state_income",
+     "name": "State personal income, quarterly (SQINC4)",
+     "ids": "ALOTOT ... WYOTOT, ALWTOT ... WYWTOT",
+     "source": "Bureau of Economic Analysis",
+     "url": "https://apps.bea.gov/regional/downloadzip.htm",
+     "freq": "quarterly",
+     "release": "bea_spi",
+     "through": "2026-06",
+     "refreshed": "2026-09-28T15:25Z",
+     "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/bea/SQINC4__ALL_AREAS_1948_2026.csv",
+     "held": {
+      "vlist": [
+       [
+        "AL",
+        "320,837.9; 149,826.5"
+       ],
+       [
+        "AK",
+        "60,943.4; 29,783.6"
+       ],
+       [
+        "AZ",
+        "543,715.5; 259,723.6"
+       ],
+       [
+        "AR",
+        "197,060.1; 89,696.4"
+       ],
+       [
+        "CA",
+        "3,707,571.2; 1,935,502.8"
+       ],
+       [
+        "CO",
+        "541,957.5; 272,896.6"
+       ],
+       [
+        "CT",
+        "392,402.6; 164,885.6"
+       ],
+       [
+        "DE",
+        "75,321.8; 39,246.7"
+       ],
+       [
+        "DC",
+        "84,393.9; 98,088.2"
+       ],
+       [
+        "FL",
+        "1,916,916.3; 808,944.4"
+       ],
+       [
+        "GA",
+        "758,979.1; 400,512.8"
+       ],
+       [
+        "HI",
+        "111,519.4; 52,689.4"
+       ],
+       [
+        "ID",
+        "137,570.3; 61,913.1"
+       ],
+       [
+        "IL",
+        "1,046,322.6; 537,706.1"
+       ],
+       [
+        "IN",
+        "478,898.3; 229,492.8"
+       ],
+       [
+        "IA",
+        "226,731.7; 106,868.7"
+       ],
+       [
+        "KS",
+        "215,810.6; 103,275.8"
+       ],
+       [
+        "KY",
+        "289,528.1; 135,863.0"
+       ],
+       [
+        "LA",
+        "307,617.5; 137,456.3"
+       ],
+       [
+        "ME",
+        "103,947.4; 46,222.4"
+       ],
+       [
+        "MD",
+        "527,346.1; 247,497.6"
+       ],
+       [
+        "MA",
+        "731,469.0; 387,193.7"
+       ],
+       [
+        "MI",
+        "709,406.4; 334,819.1"
+       ],
+       [
+        "MN",
+        "475,981.8; 244,406.2"
+       ],
+       [
+        "MS",
+        "165,279.3; 70,771.6"
+       ],
+       [
+        "MO",
+        "455,481.3; 216,788.9"
+       ],
+       [
+        "MT",
+        "86,216.7; 35,568.6"
+       ],
+       [
+        "NE",
+        "162,493.7; 73,209.6"
+       ],
+       [
+        "NV",
+        "250,488.1; 119,042.1"
+       ],
+       [
+        "NH",
+        "129,038.2; 59,136.9"
+       ],
+       [
+        "NJ",
+        "890,188.7; 395,679.3"
+       ],
+       [
+        "NM",
+        "137,479.5; 61,174.2"
+       ],
+       [
+        "NY",
+        "1,921,707.2; 1,071,333.8"
+       ],
+       [
+        "NC",
+        "796,007.4; 402,228.6"
+       ],
+       [
+        "ND",
+        "64,813.1; 31,975.5"
+       ],
+       [
+        "OH",
+        "837,341.6; 417,831.5"
+       ],
+       [
+        "OK",
+        "283,752.9; 117,294.8"
+       ],
+       [
+        "OR",
+        "323,491.0; 158,373.3"
+       ],
+       [
+        "PA",
+        "1,021,605.6; 483,800.8"
+       ],
+       [
+        "RI",
+        "86,372.1; 38,974.0"
+       ],
+       [
+        "SC",
+        "368,182.4; 168,064.2"
+       ],
+       [
+        "SD",
+        "77,500.9; 30,745.5"
+       ],
+       [
+        "TN",
+        "525,989.0; 247,747.4"
+       ],
+       [
+        "TX",
+        "2,428,630.2; 1,200,804.2"
+       ],
+       [
+        "UT",
+        "259,009.7; 136,085.3"
+       ],
+       [
+        "VT",
+        "50,316.7; 21,970.3"
+       ],
+       [
+        "VA",
+        "741,010.8; 371,620.6"
+       ],
+       [
+        "WA",
+        "735,190.1; 388,342.8"
+       ],
+       [
+        "WV",
+        "107,928.1; 45,205.9"
+       ],
+       [
+        "WI",
+        "444,006.5; 215,281.1"
+       ],
+       [
+        "WY",
+        "55,895.5; 20,354.7"
+       ]
+      ],
+      "units": "line 10: Personal income (millions of dollars, seasonally adjusted); line 50: Wages and salaries (Millions of dollars); quarter",
+      "period": "2026-06"
+     },
+     "refresh": "manual: Mac rebuild of the tool"
+    },
+    {
+     "key": "state_claims",
+     "name": "State claims and payments, ETA 5159",
+     "ids": "",
+     "source": "Department of Labor, ETA 5159",
+     "url": "https://oui.doleta.gov/unemploy/DataDownloads.asp",
+     "freq": "monthly",
+     "release": "eta5159",
+     "through": "2026-10-31",
+     "refreshed": "2026-11-18T23:11Z",
+     "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar5159.csv",
+     "held": {
+      "vlist": [
+       [
+        "AL",
+        "6,708"
+       ],
+       [
+        "AK",
+        "2,409"
+       ],
+       [
+        "AZ",
+        "10,135"
+       ],
+       [
+        "AR",
+        "5,136"
+       ],
+       [
+        "CA",
+        "172,290"
+       ],
+       [
+        "CO",
+        "14,305"
+       ],
+       [
+        "CT",
+        "8,347"
+       ],
+       [
+        "DE",
+        "2,011"
+       ],
+       [
+        "DC",
+        "1,765"
+       ],
+       [
+        "FL",
+        "22,350"
+       ],
+       [
+        "GA",
+        "15,460"
+       ],
+       [
+        "HI",
+        "5,369"
+       ],
+       [
+        "ID",
+        "3,335"
+       ],
+       [
+        "IL",
+        "28,843"
+       ],
+       [
+        "IN",
+        "11,065"
+       ],
+       [
+        "IA",
+        "5,414"
+       ],
+       [
+        "KS",
+        "4,104"
+       ],
+       [
+        "KY",
+        "7,655"
+       ],
+       [
+        "LA",
+        "5,035"
+       ],
+       [
+        "ME",
+        "2,460"
+       ],
+       [
+        "MD",
+        "9,327"
+       ],
+       [
+        "MA",
+        "18,717"
+       ],
+       [
+        "MI",
+        "25,858"
+       ],
+       [
+        "MN",
+        "14,954"
+       ],
+       [
+        "MS",
+        "3,796"
+       ],
+       [
+        "MO",
+        "9,395"
+       ],
+       [
+        "MT",
+        "2,720"
+       ],
+       [
+        "NE",
+        "2,005"
+       ],
+       [
+        "NV",
+        "11,765"
+       ],
+       [
+        "NH",
+        "1,360"
+       ],
+       [
+        "NJ",
+        "36,224"
+       ],
+       [
+        "NM",
+        "3,714"
+       ],
+       [
+        "NY",
+        "56,360"
+       ],
+       [
+        "NC",
+        "12,587"
+       ],
+       [
+        "ND",
+        "1,020"
+       ],
+       [
+        "OH",
+        "22,181"
+       ],
+       [
+        "OK",
+        "5,050"
+       ],
+       [
+        "OR",
+        "17,447"
+       ],
+       [
+        "PA",
+        "35,298"
+       ],
+       [
+        "RI",
+        "2,891"
+       ],
+       [
+        "SC",
+        "8,931"
+       ],
+       [
+        "SD",
+        "827"
+       ],
+       [
+        "TN",
+        "12,619"
+       ],
+       [
+        "TX",
+        "61,491"
+       ],
+       [
+        "UT",
+        "6,090"
+       ],
+       [
+        "VT",
+        "1,540"
+       ],
+       [
+        "VA",
+        "10,139"
+       ],
+       [
+        "WA",
+        "29,814"
+       ],
+       [
+        "WV",
+        "2,525"
+       ],
+       [
+        "WI",
+        "9,932"
+       ],
+       [
+        "WY",
+        "884"
+       ]
+      ],
+      "units": "State UI initial claims (c1), not seasonally adjusted, month",
+      "period": "2026-10-31"
+     },
+     "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
+    },
+    {
      "key": "live_chronology",
      "name": "Live recession chronology (the detector)",
      "ids": "",
@@ -1185,7 +1854,7 @@
      "freq": "daily",
      "release": "derived_detector",
      "through": "2026-11-28 10:57",
-     "refreshed": "2026-11-28T16:47Z",
+     "refreshed": "2026-11-28T20:06Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -5041,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T16:47Z",
+     "refreshed": "2026-11-28T20:05Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5070,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T16:47Z",
+     "refreshed": "2026-11-28T20:05Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
