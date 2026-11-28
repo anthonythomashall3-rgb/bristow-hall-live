@@ -65,7 +65,7 @@ def refresher(p):
     if os.environ.get('LT_RUNNER') == 'github':   # 15 Nov 2026 (1052): these tools now run on GitHub Actions (.github/workflows/live-tools.yml), not the Mac
         if '191_standing_collector' in p: return 'each live-tools run on GitHub: BLS API v2 (add-only below a 5-year window)'
         if '/612_' in p: return 'each live-tools run on GitHub: 824 feed refresher (add-only) + live_union_823'
-        if any(k in p for k in ('coincident-revised', 'fred_state_ur', 'fred_state_payrolls', 'county_tot', '/dol/ar5')): return 'each live-tools run on GitHub: publisher fetch (held file kept, dated copy)'
+        if any(k in p for k in ('coincident-revised', 'fred_state_ur', 'fred_state_payrolls', 'county_tot', '/dol/ar5', '/bea/SQGDP1')): return 'each live-tools run on GitHub: publisher fetch (held file kept, dated copy)'
         if 'qcew_industry_county' in p: return 'each live-tools run on GitHub: BLS QCEW open data, newest quarter added (add-only, code/qcew_county_ind_refresh_1150.py)'
         if any(k in p for k in ('BH-STATE-CHRONOLOGY-V4', 'damage_line_v4')): return 'each live-tools run on GitHub: rebuilt (1032 routine step 2)'
         if 'data/spi/' in p: return 'each live-tools run on GitHub: inputs from the BLS and FRED, the index rebuilt when they change (ops/live_tools/spi_refresh_1167.py)'
