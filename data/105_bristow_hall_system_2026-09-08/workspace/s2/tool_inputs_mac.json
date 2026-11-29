@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T20:15:04Z",
+ "generated_at": "2026-11-29T02:19:06Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T20:05Z",
+     "refreshed": "2026-11-29T02:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T20:05Z",
+     "refreshed": "2026-11-29T02:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1853,8 +1853,8 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-11-28 10:57",
-     "refreshed": "2026-11-28T20:06Z",
+     "through": "2026-11-28 15:05",
+     "refreshed": "2026-11-29T02:17Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -3868,7 +3868,7 @@
      "freq": "weekly",
      "release": "eta539",
      "through": "2026-11-21",
-     "refreshed": "2026-11-27T21:23Z",
+     "refreshed": "2026-11-29T02:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar539.csv",
      "held": {
       "vlist": [
@@ -3918,7 +3918,7 @@
        ],
        [
         "HI",
-        "10,680; 6,628"
+        "1,068; 6,628"
        ],
        [
         "ID",
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T20:05Z",
+     "refreshed": "2026-11-29T02:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-09",
-     "refreshed": "2026-11-28T20:05Z",
+     "refreshed": "2026-11-29T02:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
