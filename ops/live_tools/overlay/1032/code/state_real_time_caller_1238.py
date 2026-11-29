@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real-time State caller: a Recession call and a Watch, dated from the day they fire (1238, 28 Nov 2026). No AI.
+"""Real-time State caller: a Disturbance call and a Recession call, dated from the day they fire (1238/1239, 29 Nov 2026). No AI.
 
 Anthony 28 Nov 2026: "keep working until we have the product that we desire" (RECORD-1237). NOT on any page yet: this step only
 computes and keeps the ledger; what is shown, and the wording, wait for his ruling.
@@ -14,21 +14,24 @@ At each completed month-end, from what is published by then:
   wc    weeks of State benefits compensated (ETA 5159 c38), three-month sum on a year earlier, %, read two month-ends late;
   ic13  State initial claims (ETA 539 c3 + c7), 13-week average on the same 13 weeks a year earlier, %, weeks to 10 days
         before the month-end; nic13 the same for the sum of the 50 States.
-Recession call opens when any route holds (RECORD-1226, RECORD-1237):
+Anthony 29 Nov 2026: no Watch tier; "a certain disturbance and a certain recession tier" (RECORD-1239).
+Disturbance call (a State disturbance, or a recession, is under way) opens when any route holds (RECORD-1226, RECORD-1237):
   1 sahm >= 0.50 and pay >= 0.3 and ins >= 0.4;  2 idx >= 3;  3 pay (floored at 0) summed over nine month-ends >= 6;
   4 sahm >= 0.75, pay >= 0.3 and ins >= 0.4 each within the last four month-ends;  5 sahm >= 0.50 and wc >= 39.921;
   F ic13 >= 10 and nic13 >= 20 at this month-end and the one before.
   It ends after three month-ends with no leg (sahm >= 0.50, pay >= 0.3, ins >= 0.4) and no route; its last month is the last
-  with one.
-Watch opens when ins >= 0.2 or nic13 >= 10, or a Recession call is open; it ends after three month-ends without.
-Dates never change afterwards: the ledger records each call and watch when it is made, and later data do not rewrite it.
+  with one. On the record of April 1995 to September 2026 none of its 180 calls met no State period.
+Recession call: an open Disturbance call becomes a Recession call at the first month-end, while a leg or a route still holds,
+  at which payrolls (3-month average) are 2.0% or more below their 12-month high (pay >= 2.0). It stays one until the call
+  ends. On the same record none of the 115 such calls met no State recession.
+Dates never change afterwards: the ledger records each call when it is made, and later data do not rewrite it.
 
 usage: state_real_time_caller_1238.py --ur DIR --pay DIR --ar539 CSV --ar5159 CSV --index XLS --ledger JSON --out JSON [--asof YYYY-MM-DD]
 """
 import sys, os, json, argparse, calendar, datetime as dt
 import numpy as np, pandas as pd
 STS = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
-LINES = dict(sahm=0.5, sahm_hi=0.75, pay=0.3, ins=0.4, idx=3.0, pay9=6.0, wc=39.921, ic13=10.0, nic13=20.0, watch_ins=0.2, watch_nic13=10.0)
+LINES = dict(sahm=0.5, sahm_hi=0.75, pay=0.3, ins=0.4, idx=3.0, pay9=6.0, wc=39.921, ic13=10.0, nic13=20.0, recession_pay=2.0)
 mi = lambda s: int(s[:4]) * 12 + int(s[5:7]) - 1
 ms = lambda i: '%04d-%02d' % (i // 12, i % 12 + 1)
 mend = lambda m: pd.Timestamp('%s-%02d' % (ms(m), calendar.monthrange(m // 12, m % 12 + 1)[1]))
@@ -95,23 +98,21 @@ def step(S, m, r):
     if g(r, 'sahm') >= L['sahm'] and g(r, 'wc') >= L['wc']: routes.append('5')
     if f0 and prev and prev[0]['f0']: routes.append('F')
     leg = g(r, 'sahm') >= L['sahm'] or g(r, 'pay') >= L['pay'] or g(r, 'ins') >= L['ins']
-    def level(key, on, keep, why):
-        cur = S.get(key)
-        if cur is None:
-            if on: S[key] = dict(start=ms(m), quiet=0, routes_at_start=why)
-        else:
-            cur['quiet'] = 0 if (on or keep) else cur['quiet'] + 1
-            if cur['quiet'] >= 3: S.setdefault('history', []).append(dict(level=key, start=cur['start'], end=ms(m - 2), routes_at_start=cur.get('routes_at_start'))); S[key] = None
-    level('call', bool(routes), leg or 'F' in routes, routes)
-    wwhy = (['insured rate'] if g(r, 'ins') >= L['watch_ins'] else []) + (['national claims'] if g(r, 'nic13') >= L['watch_nic13'] else []) + (['recession call'] if S.get('call') else [])
-    level('watch', bool(wwhy), bool(wwhy), wwhy)
+    cur = S.get('call'); on = bool(routes); keep = leg or 'F' in routes
+    if cur is None:
+        if on: S['call'] = cur = dict(start=ms(m), quiet=0, routes_at_start=routes, recession_since=None)
+    else:
+        cur['quiet'] = 0 if (on or keep) else cur['quiet'] + 1
+        if cur['quiet'] >= 3:
+            S.setdefault('history', []).append(dict(start=cur['start'], end=ms(m - 2), routes_at_start=cur.get('routes_at_start'), recession_since=cur.get('recession_since'))); S['call'] = cur = None
+    if cur is not None and cur['quiet'] == 0 and cur.get('recession_since') is None and g(r, 'pay') >= L['recession_pay']: cur['recession_since'] = ms(m)
     return routes
 def summary(led, m, R):
     out = dict(mark='state-real-time-caller-1238', month_end=ms(m), lines=LINES, states={})
     for st in STS:
-        S = led['states'].get(st, {}); c, w = S.get('call'), S.get('watch')
-        out['states'][st] = dict(level='recession call' if c else ('watch' if w else 'none'), since=(c or w or {}).get('start'), watch_since=(w or {}).get('start'), readings=R.get(st), history=S.get('history', [])[-6:])
-    out['counts'] = dict(recession_call=sum(1 for s in out['states'].values() if s['level'] == 'recession call'), watch=sum(1 for s in out['states'].values() if s['level'] == 'watch'))
+        S = led['states'].get(st, {}); c = S.get('call')
+        out['states'][st] = dict(level='none' if not c else ('recession call' if c.get('recession_since') else 'disturbance call'), since=(c or {}).get('start'), recession_since=(c or {}).get('recession_since'), readings=R.get(st), history=S.get('history', [])[-6:])
+    out['counts'] = dict(recession_call=sum(1 for s in out['states'].values() if s['level'] == 'recession call'), disturbance_call=sum(1 for s in out['states'].values() if s['level'] == 'disturbance call'))
     return out
 def main():
     ap = argparse.ArgumentParser(); [ap.add_argument('--' + k, required=k != 'asof') for k in ('ur', 'pay', 'ar539', 'ar5159', 'index', 'ledger', 'out', 'asof')]; a = ap.parse_args()
@@ -125,5 +126,5 @@ def main():
         tmp = a.ledger + '.tmp'; json.dump(led, open(tmp, 'w'), indent=0, sort_keys=True); os.replace(tmp, a.ledger)
     if not R: R = I.readings(mi(led['last_month']))
     out = summary(led, mi(led['last_month']), R); out['evaluated_this_run'] = done; json.dump(out, open(a.out, 'w'), indent=1)
-    print('State real-time caller: evaluated', done or 'nothing new', '| through', led['last_month'], '| recession calls', out['counts']['recession_call'], '| watches', out['counts']['watch'])
+    print('State real-time caller: evaluated', done or 'nothing new', '| through', led['last_month'], '| disturbance calls', out['counts']['disturbance_call'], '| recession calls', out['counts']['recession_call'])
 if __name__ == '__main__': main()

@@ -8,84 +8,28 @@
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1999-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-02"
-},
-{
-"end": "2003-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2008-09"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2018-03",
-"level": "call",
+"recession_since": "2017-03",
 "routes_at_start": [
 "2"
 ],
 "start": "2016-12"
 },
 {
-"end": "2018-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2016-04"
-},
-{
 "end": "2021-10",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -173,23 +117,14 @@
 "pay": -0.0,
 "sahm": -0.1
 }
-],
-"watch": null
+]
 },
 "AL": {
 "call": null,
 "history": [
 {
-"end": "1996-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "1",
 "F"
@@ -197,33 +132,16 @@
 "start": "2001-03"
 },
 {
-"end": "2004-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-03",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-08",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "1",
 "2",
@@ -233,34 +151,10 @@
 "start": "2020-05"
 },
 {
-"end": "2021-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-05"
-},
-{
 "end": "2024-09",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
-],
-"start": "2024-07"
-},
-{
-"end": "2024-11",
-"level": "watch",
-"routes_at_start": [
-"recession call"
 ],
 "start": "2024-07"
 }
@@ -350,92 +244,34 @@
 "pay": -0.0,
 "sahm": 0.633
 }
-],
-"watch": null
+]
 },
 "AR": {
 "call": null,
 "history": [
 {
-"end": "1996-08",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1995-09"
-},
-{
 "end": "2003-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2007-08",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-01"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-09"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2024-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2024-02"
 }
 ],
 "recent": [
@@ -523,75 +359,34 @@
 "pay": 0.0,
 "sahm": -0.033
 }
-],
-"watch": null
+]
 },
 "AZ": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2003-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2008-11",
 "routes_at_start": [
 "5"
 ],
 "start": "2008-03"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-11"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -679,39 +474,22 @@
 "pay": 0.013,
 "sahm": 0.6
 }
-],
-"watch": null
+]
 },
 "CA": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-06"
 },
 {
-"end": "2003-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "1",
 "4",
@@ -720,36 +498,12 @@
 "start": "2008-08"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-09"
-},
-{
 "end": "2021-12",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-06"
 }
 ],
 "recent": [
@@ -837,83 +591,42 @@
 "pay": 0.0,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "CO": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-08",
-"level": "call",
+"recession_since": "2002-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-03",
-"level": "call",
+"recession_since": "2009-04",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-10",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2021-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
 "end": "2025-08",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
 ],
 "start": "2024-01"
-},
-{
-"end": "2025-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -1001,84 +714,34 @@
 "pay": -0.0,
 "sahm": 0.133
 }
-],
-"watch": null
+]
 },
 "CT": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2004-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-12",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2026-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-10"
 }
 ],
 "recent": [
@@ -1166,31 +829,22 @@
 "pay": -0.0,
 "sahm": 1.3
 }
-],
-"watch": null
+]
 },
 "DE": {
 "call": null,
 "history": [
 {
 "end": "1997-04",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
 ],
 "start": "1996-02"
 },
 {
-"end": "1997-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1995-10"
-},
-{
 "end": "2001-04",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
@@ -1198,31 +852,15 @@
 },
 {
 "end": "2004-07",
-"level": "call",
+"recession_since": "2003-01",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-11"
 },
 {
-"end": "2004-09",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2007-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-04"
-},
-{
 "end": "2011-03",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "4",
 "F"
@@ -1230,36 +868,12 @@
 "start": "2008-08"
 },
 {
-"end": "2011-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-06",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-08",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -1347,75 +961,34 @@
 "pay": 0.04,
 "sahm": 0.133
 }
-],
-"watch": null
+]
 },
 "FL": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-04",
-"level": "call",
+"recession_since": "2008-12",
 "routes_at_start": [
 "5"
 ],
 "start": "2007-09"
 },
 {
-"end": "2011-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-05"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -1503,75 +1076,34 @@
 "pay": -0.0,
 "sahm": 0.8
 }
-],
-"watch": null
+]
 },
 "GA": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-10",
-"level": "call",
+"recession_since": "2002-01",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2008-12",
 "routes_at_start": [
 "5"
 ],
 "start": "2008-06"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-02"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -1659,47 +1191,30 @@
 "pay": 0.222,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "HI": {
 "call": null,
 "history": [
 {
 "end": "2000-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "3"
 ],
 "start": "1995-11"
 },
 {
-"end": "2000-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1995-09"
-},
-{
 "end": "2003-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2003-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "1",
 "4",
@@ -1708,44 +1223,12 @@
 "start": "2008-07"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-02"
-},
-{
-"end": "2017-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2017-02"
-},
-{
 "end": "2021-08",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-04",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -1833,75 +1316,34 @@
 "pay": 0.197,
 "sahm": 0.533
 }
-],
-"watch": null
+]
 },
 "IA": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-06",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -1989,75 +1431,34 @@
 "pay": 0.0,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "ID": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1995-05"
-},
-{
 "end": "2003-09",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2003-11",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-09",
-"level": "call",
+"recession_since": "2009-01",
 "routes_at_start": [
 "5"
 ],
 "start": "2008-06"
 },
 {
-"end": "2011-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-10"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-03"
 }
 ],
 "recent": [
@@ -2145,75 +1546,34 @@
 "pay": -0.0,
 "sahm": 0.033
 }
-],
-"watch": null
+]
 },
 "IL": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-05",
-"level": "call",
+"recession_since": "2002-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-11",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-04",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-06"
 }
 ],
 "recent": [
@@ -2301,23 +1661,14 @@
 "pay": -0.0,
 "sahm": 0.6
 }
-],
-"watch": null
+]
 },
 "IN": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-11",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5",
 "F"
@@ -2325,17 +1676,8 @@
 "start": "2001-03"
 },
 {
-"end": "2004-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-04",
-"level": "call",
+"recession_since": "2009-01",
 "routes_at_start": [
 "1",
 "4",
@@ -2344,37 +1686,12 @@
 "start": "2008-08"
 },
 {
-"end": "2011-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -2462,91 +1779,42 @@
 "pay": 0.0,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "KS": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-06",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-10"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-04",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2021-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
 "end": "2025-06",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
 ],
 "start": "2025-02"
-},
-{
-"end": "2025-09",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-01"
 }
 ],
 "recent": [
@@ -2634,77 +1902,35 @@
 "pay": -0.0,
 "sahm": 0.1
 }
-],
-"watch": null
+]
 },
 "KY": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-07",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2002-09",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "2",
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -2792,47 +2018,22 @@
 "pay": 0.0,
 "sahm": 0.467
 }
-],
-"watch": null
+]
 },
 "LA": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1999-08",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-05"
-},
-{
 "end": "2003-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2006-09",
-"level": "call",
+"recession_since": "2005-10",
 "routes_at_start": [
 "1",
 "4"
@@ -2840,79 +2041,30 @@
 "start": "2005-10"
 },
 {
-"end": "2006-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"recession call"
-],
-"start": "2005-10"
-},
-{
 "end": "2011-08",
-"level": "call",
+"recession_since": "2009-12",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
-"end": "2015-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2015-07"
-},
-{
 "end": "2016-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "3"
 ],
 "start": "2016-09"
 },
 {
-"end": "2017-02",
-"level": "watch",
-"routes_at_start": [
-"recession call"
-],
-"start": "2016-09"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "1",
 "4",
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -3000,91 +2152,34 @@
 "pay": -0.0,
 "sahm": 0.133
 }
-],
-"watch": null
+]
 },
 "MA": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1999-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-02"
-},
-{
 "end": "2004-11",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2005-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-04"
-},
-{
-"end": "2026-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-07"
 }
 ],
 "recent": [
@@ -3172,91 +2267,34 @@
 "pay": 0.065,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "MD": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2003-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2009-04",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-02"
-},
-{
 "end": "2021-06",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-08",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2024-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2024-03"
-},
-{
-"end": "2026-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-11"
 }
 ],
 "recent": [
@@ -3344,97 +2382,40 @@
 "pay": 0.0,
 "sahm": 0.1
 }
-],
-"watch": null
+]
 },
 "ME": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-07",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2002-09",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2007-07",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-05"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-09"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
 "end": "2024-07",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
-],
-"start": "2024-01"
-},
-{
-"end": "2024-09",
-"level": "watch",
-"routes_at_start": [
-"recession call"
 ],
 "start": "2024-01"
 }
@@ -3524,108 +2505,34 @@
 "pay": 0.151,
 "sahm": 0.033
 }
-],
-"watch": null
+]
 },
 "MI": {
 "call": null,
 "history": [
 {
-"end": "1996-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1998-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1998-08"
-},
-{
 "end": "2005-11",
-"level": "call",
+"recession_since": "2002-04",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2006-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2006-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2006-04"
-},
-{
-"end": "2007-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2006-10"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": "2008-12",
 "routes_at_start": [
 "3"
 ],
 "start": "2007-08"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"recession call"
-],
-"start": "2007-08"
-},
-{
 "end": "2022-03",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2025-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-02"
 }
 ],
 "recent": [
@@ -3713,84 +2620,34 @@
 "pay": -0.0,
 "sahm": 0.067
 }
-],
-"watch": null
+]
 },
 "MN": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-11"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-11",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-12",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2024-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2024-06"
 }
 ],
 "recent": [
@@ -3878,75 +2735,34 @@
 "pay": -0.0,
 "sahm": 0.6
 }
-],
-"watch": null
+]
 },
 "MO": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-12",
-"level": "call",
+"recession_since": "2002-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-04",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -4034,15 +2850,14 @@
 "pay": -0.0,
 "sahm": -0.1
 }
-],
-"watch": null
+]
 },
 "MS": {
 "call": null,
 "history": [
 {
 "end": "1996-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "1",
 "4"
@@ -4050,32 +2865,16 @@
 "start": "1996-01"
 },
 {
-"end": "1996-07",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1995-08"
-},
-{
 "end": "2003-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2000-11"
-},
-{
 "end": "2006-09",
-"level": "call",
+"recession_since": "2005-11",
 "routes_at_start": [
 "1",
 "4"
@@ -4083,53 +2882,20 @@
 "start": "2005-10"
 },
 {
-"end": "2006-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"recession call"
-],
-"start": "2005-10"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-12",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -4217,23 +2983,14 @@
 "pay": -0.0,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "MT": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2001-08",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
@@ -4241,81 +2998,33 @@
 },
 {
 "end": "2002-06",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2002-01"
 },
 {
-"end": "2002-08",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2004-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2003-09"
-},
-{
 "end": "2011-03",
-"level": "call",
+"recession_since": "2010-01",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-03"
-},
-{
 "end": "2021-04",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2021-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-05"
-},
-{
 "end": "2024-07",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "2"
-],
-"start": "2024-01"
-},
-{
-"end": "2024-09",
-"level": "watch",
-"routes_at_start": [
-"recession call"
 ],
 "start": "2024-01"
 }
@@ -4405,23 +3114,14 @@
 "pay": 0.0,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "NC": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "4",
 "F"
@@ -4429,16 +3129,8 @@
 "start": "2001-03"
 },
 {
-"end": "2003-09",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-09",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "1",
 "4"
@@ -4446,44 +3138,12 @@
 "start": "2008-07"
 },
 {
-"end": "2010-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-03"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2025-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-01"
 }
 ],
 "recent": [
@@ -4571,137 +3231,48 @@
 "pay": -0.0,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "ND": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1997-08",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1997-05"
-},
-{
-"end": "1999-08",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-01"
-},
-{
 "end": "2003-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2003-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2008-10"
 },
 {
-"end": "2010-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
-"end": "2013-07",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2013-05"
-},
-{
 "end": "2017-08",
-"level": "call",
+"recession_since": "2015-10",
 "routes_at_start": [
 "3"
 ],
 "start": "2015-09"
 },
 {
-"end": "2017-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2015-05"
-},
-{
 "end": "2021-09",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2021-11",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2024-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2024-09"
-},
-{
 "end": "2025-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
-],
-"start": "2025-01"
-},
-{
-"end": "2025-05",
-"level": "watch",
-"routes_at_start": [
-"recession call"
 ],
 "start": "2025-01"
 }
@@ -4791,75 +3362,34 @@
 "pay": 0.0,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "NE": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-11",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": "2009-06",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-04",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -4947,97 +3477,40 @@
 "pay": 0.0,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "NH": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-09",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-11",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2007-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-05"
-},
-{
 "end": "2010-07",
-"level": "call",
+"recession_since": "2009-06",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-09",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-11",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2022-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
 "end": "2024-09",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
-],
-"start": "2024-01"
-},
-{
-"end": "2024-11",
-"level": "watch",
-"routes_at_start": [
-"recession call"
 ],
 "start": "2024-01"
 }
@@ -5127,83 +3600,42 @@
 "pay": -0.0,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "NJ": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-06"
 },
 {
-"end": "2003-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-04",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-11",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2022-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
 "end": "2024-07",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
 ],
 "start": "2023-09"
-},
-{
-"end": "2024-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-04"
 }
 ],
 "recent": [
@@ -5291,75 +3723,34 @@
 "pay": 0.399,
 "sahm": -0.133
 }
-],
-"watch": null
+]
 },
 "NM": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2004-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-07",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-09"
 },
 {
-"end": "2011-09",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-12",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -5447,55 +3838,22 @@
 "pay": -0.0,
 "sahm": 0.767
 }
-],
-"watch": null
+]
 },
 "NV": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1999-12",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-09"
-},
-{
-"end": "2000-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2000-04"
-},
-{
 "end": "2002-09",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2002-11",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2012-06",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "1",
 "4"
@@ -5503,37 +3861,13 @@
 "start": "2007-10"
 },
 {
-"end": "2012-08",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-01"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "2",
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-05"
 }
 ],
 "recent": [
@@ -5621,75 +3955,34 @@
 "pay": -0.0,
 "sahm": -0.133
 }
-],
-"watch": null
+]
 },
 "NY": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2004-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-06",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-08",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -5777,85 +4070,34 @@
 "pay": 0.21,
 "sahm": 0.133
 }
-],
-"watch": null
+]
 },
 "OH": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1998-10",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1998-08"
-},
-{
 "end": "2005-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2005-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-03",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-04",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -5943,31 +4185,14 @@
 "pay": -0.0,
 "sahm": -0.133
 }
-],
-"watch": null
+]
 },
 "OK": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1999-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-04"
-},
-{
 "end": "2002-09",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
@@ -5975,75 +4200,35 @@
 },
 {
 "end": "2004-04",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "4"
 ],
 "start": "2003-07"
 },
 {
-"end": "2004-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-07",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-11"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2016-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
 ],
 "start": "2015-11"
 },
 {
-"end": "2016-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2015-05"
-},
-{
 "end": "2021-07",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-09",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2019-12"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -6131,12 +4316,12 @@
 "pay": -0.0,
 "sahm": 1.067
 }
-],
-"watch": null
+]
 },
 "OR": {
 "call": {
 "quiet": 0,
+"recession_since": null,
 "routes_at_start": [
 "1",
 "4"
@@ -6145,32 +4330,16 @@
 },
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-12",
-"level": "call",
+"recession_since": "2001-12",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2003-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "1",
 "4"
@@ -6178,16 +4347,8 @@
 "start": "2003-06"
 },
 {
-"end": "2004-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2003-05"
-},
-{
 "end": "2010-12",
-"level": "call",
+"recession_since": "2009-01",
 "routes_at_start": [
 "1",
 "F"
@@ -6195,36 +4356,12 @@
 "start": "2008-08"
 },
 {
-"end": "2011-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-01"
-},
-{
 "end": "2021-12",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-04"
 }
 ],
 "recent": [
@@ -6312,89 +4449,42 @@
 "pay": 0.814,
 "sahm": -0.033
 }
-],
-"watch": {
-"quiet": 0,
-"routes_at_start": [
-"insured rate"
-],
-"start": "2025-05"
-}
+]
 },
 "PA": {
 "call": null,
 "history": [
 {
 "end": "1996-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "1"
 ],
 "start": "1996-03"
 },
 {
-"end": "1996-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-11",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2004-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-09"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -6482,12 +4572,12 @@
 "pay": 0.01,
 "sahm": -0.167
 }
-],
-"watch": null
+]
 },
 "RI": {
 "call": {
 "quiet": 1,
+"recession_since": null,
 "routes_at_start": [
 "1",
 "4"
@@ -6496,32 +4586,16 @@
 },
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-05"
 },
 {
-"end": "2002-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-04",
-"level": "call",
+"recession_since": "2008-07",
 "routes_at_start": [
 "1",
 "4"
@@ -6529,53 +4603,21 @@
 "start": "2008-03"
 },
 {
-"end": "2011-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-04"
-},
-{
 "end": "2012-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "3"
 ],
 "start": "2012-03"
 },
 {
-"end": "2013-02",
-"level": "watch",
-"routes_at_start": [
-"recession call"
-],
-"start": "2012-03"
-},
-{
 "end": "2021-12",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "2",
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-04"
 }
 ],
 "recent": [
@@ -6663,46 +4705,22 @@
 "pay": 0.0,
 "sahm": -0.2
 }
-],
-"watch": {
-"quiet": 0,
-"routes_at_start": [
-"insured rate"
-],
-"start": "2024-07"
-}
+]
 },
 "SC": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-09",
-"level": "call",
+"recession_since": "2003-08",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-01",
-"level": "call",
+"recession_since": "2009-01",
 "routes_at_start": [
 "4",
 "F"
@@ -6710,36 +4728,12 @@
 "start": "2008-08"
 },
 {
-"end": "2011-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-03"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -6827,75 +4821,34 @@
 "pay": -0.0,
 "sahm": -0.133
 }
-],
-"watch": null
+]
 },
 "SD": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-03",
-"level": "call",
+"recession_since": "2003-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2010-01",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-11"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-04",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -6983,84 +4936,34 @@
 "pay": 0.085,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "TN": {
 "call": null,
 "history": [
 {
-"end": "1996-07",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-01",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
 ],
 "start": "2001-02"
 },
 {
-"end": "2003-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2000-11"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
-},
-{
-"end": "2024-09",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2024-07"
 }
 ],
 "recent": [
@@ -7148,91 +5051,34 @@
 "pay": -0.0,
 "sahm": -0.067
 }
-],
-"watch": null
+]
 },
 "TX": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "1999-09",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "1999-03"
-},
-{
 "end": "2003-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-04"
 },
 {
-"end": "2003-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-09",
-"level": "call",
+"recession_since": "2009-07",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-11",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
-"end": "2016-04",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2015-09"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2024-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-06"
 }
 ],
 "recent": [
@@ -7320,76 +5166,35 @@
 "pay": -0.0,
 "sahm": 0.3
 }
-],
-"watch": null
+]
 },
 "UT": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-10",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2011-03",
-"level": "call",
+"recession_since": "2009-01",
 "routes_at_start": [
 "5"
 ],
 "start": "2008-03"
 },
 {
-"end": "2011-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2008-02"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "2",
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-12",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-03"
 }
 ],
 "recent": [
@@ -7477,81 +5282,40 @@
 "pay": -0.0,
 "sahm": 0.067
 }
-],
-"watch": null
+]
 },
 "VA": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-11",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-08",
-"level": "call",
+"recession_since": "2009-04",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-07",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
 },
 {
-"end": "2021-09",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
 "end": "2023-07",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "5"
-],
-"start": "2023-05"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"recession call"
 ],
 "start": "2023-05"
 }
@@ -7641,76 +5405,34 @@
 "pay": 0.0,
 "sahm": 0.433
 }
-],
-"watch": null
+]
 },
 "VT": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2022-01",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-03",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -7798,76 +5520,34 @@
 "pay": 0.0,
 "sahm": 0.0
 }
-],
-"watch": null
+]
 },
 "WA": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2003-12",
-"level": "call",
+"recession_since": "2002-04",
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2004-02",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-05",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2026-03",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2023-04"
 }
 ],
 "recent": [
@@ -7955,84 +5635,34 @@
 "pay": -0.0,
 "sahm": 0.5
 }
-],
-"watch": null
+]
 },
 "WI": {
 "call": null,
 "history": [
 {
-"end": "1996-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2002-12",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "F"
 ],
 "start": "2001-03"
 },
 {
-"end": "2003-02",
-"level": "watch",
-"routes_at_start": [
-"insured rate",
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2007-05",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-04"
-},
-{
 "end": "2010-10",
-"level": "call",
+"recession_since": "2009-03",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-08"
 },
 {
-"end": "2010-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2021-11",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2022-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -8120,12 +5750,12 @@
 "pay": -0.0,
 "sahm": 0.2
 }
-],
-"watch": null
+]
 },
 "WV": {
 "call": {
 "quiet": 0,
+"recession_since": null,
 "routes_at_start": [
 "2"
 ],
@@ -8134,7 +5764,7 @@
 "history": [
 {
 "end": "1996-05",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "1",
 "4"
@@ -8142,16 +5772,8 @@
 "start": "1996-03"
 },
 {
-"end": "1996-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
 "end": "2004-03",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "1",
 "4"
@@ -8159,72 +5781,32 @@
 "start": "2002-06"
 },
 {
-"end": "2004-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
-"end": "2007-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2007-04"
-},
-{
 "end": "2010-08",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-09"
 },
 {
-"end": "2010-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2013-09",
-"level": "call",
+"recession_since": "2012-12",
 "routes_at_start": [
 "2"
 ],
 "start": "2012-09"
 },
 {
-"end": "2013-11",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2012-08"
-},
-{
 "end": "2016-06",
-"level": "call",
+"recession_since": "2015-08",
 "routes_at_start": [
 "2"
 ],
 "start": "2015-05"
 },
 {
-"end": "2016-08",
-"level": "watch",
-"routes_at_start": [
-"recession call"
-],
-"start": "2015-05"
-},
-{
 "end": "2021-11",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "1",
 "2",
@@ -8234,28 +5816,12 @@
 "start": "2020-04"
 },
 {
-"end": "2022-01",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2019-11"
-},
-{
 "end": "2024-10",
-"level": "call",
+"recession_since": null,
 "routes_at_start": [
 "2"
 ],
 "start": "2023-11"
-},
-{
-"end": "2024-12",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -8343,89 +5909,34 @@
 "pay": 0.517,
 "sahm": 0.033
 }
-],
-"watch": {
-"quiet": 0,
-"routes_at_start": [
-"recession call"
-],
-"start": "2026-01"
-}
+]
 },
 "WY": {
 "call": null,
 "history": [
 {
-"end": "1996-05",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "1995-11"
-},
-{
-"end": "2003-07",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2000-12"
-},
-{
 "end": "2010-11",
-"level": "call",
+"recession_since": "2009-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2008-10"
 },
 {
-"end": "2011-01",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2008-04"
-},
-{
 "end": "2018-04",
-"level": "call",
+"recession_since": "2016-03",
 "routes_at_start": [
 "3"
 ],
 "start": "2015-12"
 },
 {
-"end": "2018-06",
-"level": "watch",
-"routes_at_start": [
-"insured rate"
-],
-"start": "2015-05"
-},
-{
 "end": "2021-04",
-"level": "call",
+"recession_since": "2020-05",
 "routes_at_start": [
 "F"
 ],
 "start": "2020-04"
-},
-{
-"end": "2021-06",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2020-03"
-},
-{
-"end": "2023-10",
-"level": "watch",
-"routes_at_start": [
-"national claims"
-],
-"start": "2023-07"
 }
 ],
 "recent": [
@@ -8513,8 +6024,7 @@
 "pay": 0.09,
 "sahm": -0.133
 }
-],
-"watch": null
+]
 }
 }
 }
