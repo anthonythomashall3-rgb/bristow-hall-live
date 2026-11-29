@@ -81,6 +81,12 @@ fi
   fi
   echo "$SH" > "$LT_OUT/shadow.status" ) &
 SHP=$!
+# 1243 (Anthony, 29 Nov 2026, "go"): the real-time State caller before the chronology is rebuilt. It evaluates any month-end whose data are all on
+# file, keeps its ledger in the 1032 collection (kept between runs with the rest of the state; seeded once from the repo) and writes the States with
+# a live call for the chronology's builder (state_calls_1243.py). If it fails the last summary stands and the chronology is built as before.
+D32="$P/1032_state_recession_indicator_all_states_dc_2026-11-09"; RTC="$D32/data/real_time_caller"; mkdir -p "$RTC"
+[ -f "$RTC/ledger_1243.json" ] || cp "$OPS/real_time_caller/ledger_seed_two_tiers_through_2026-09_1239.json" "$RTC/ledger_1243.json"
+step "real-time State caller (1243)" $PY "$OPS/overlay/1032/code/state_real_time_caller_1238.py" --ur "$HOME/Projects/Disturbance Indicator Data/03_data/state/fred_state_ur" --pay "$HOME/Projects/Disturbance Indicator Data/03_data/state/fred_state_payrolls" --ar539 "$D32/data/dol/ar539.csv" --ar5159 "$D32/data/dol/ar5159.csv" --index "$D32/data/philly/coincident-revised.xls" --ledger "$RTC/ledger_1243.json" --out "$D32/out/state_real_time_caller_1243.json" || say "real-time State caller returned non-zero (the last summary stands)"
 step "1032 routine step 2" $PY code/state_v4_rebuild_1052.py || STOP="1032 routine step 2 (six scripts or a check) failed"
 # 1167 (25 Nov 2026; Anthony: "under 3 minutes of data releases"): the State page's render check (a headless Chrome over all 50 States, 33 s)
 # runs beside the stress map instead of before it. It reads only the State page and writes nothing; the stress map does not read the
