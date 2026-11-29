@@ -40,6 +40,7 @@ if [ "${MODE:-full}" != "parity" ]; then
   SI=$!
   step "QCEW county" $PY code/qcew_county_refresh_1052.py || say "QCEW county refresh returned non-zero (held files kept)"
   step "DOL State claims" $PY code/dol_refresh_1052.py || say "DOL refresh returned non-zero (held files kept)"
+  step "BEA State GDP" $PY code/bea_state_refresh_1234.py || say "BEA State GDP refresh returned non-zero (held file kept)"   # 1234: the stress map's State GDP box
   # 15 Nov 2026: the State page's other inputs (CPI, NSA State series, weekly State claims and monthly insured rate from ETA 539, permits, CPS, SQINC4) and the
   # stress map's disturbance register (from the repo copy the cloud update rebuilds); add-only, see the script's first lines
   step "State page other inputs" $PY "$OPS/state_fast.py" extra || say "other State inputs refresh returned non-zero (held files kept)"
