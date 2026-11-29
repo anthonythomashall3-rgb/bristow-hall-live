@@ -1,0 +1,8520 @@
+{
+"evaluated": [],
+"last_month": "2026-09",
+"mark": "state-real-time-caller-1238",
+"seeded_from": "research readings as published, collections 1219/1201/1226/1236, through 2026-09",
+"states": {
+"AK": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1999-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-02"
+},
+{
+"end": "2003-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-09"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2018-03",
+"level": "call",
+"routes_at_start": [
+"2"
+],
+"start": "2016-12"
+},
+{
+"end": "2018-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2016-04"
+},
+{
+"end": "2021-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.046,
+"m": "2025-10",
+"pay": 0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.069,
+"m": "2025-11",
+"pay": 0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.099,
+"m": "2025-12",
+"pay": 0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.097,
+"m": "2026-01",
+"pay": 0.334,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.087,
+"m": "2026-02",
+"pay": 0.334,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.067,
+"m": "2026-03",
+"pay": 0.334,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.064,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.058,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.06,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.075,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.088,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": -0.105,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.1
+}
+],
+"watch": null
+},
+"AL": {
+"call": null,
+"history": [
+{
+"end": "1996-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-03",
+"level": "call",
+"routes_at_start": [
+"1",
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-08",
+"level": "call",
+"routes_at_start": [
+"1",
+"2",
+"4",
+"F"
+],
+"start": "2020-05"
+},
+{
+"end": "2021-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-05"
+},
+{
+"end": "2024-09",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2024-07"
+},
+{
+"end": "2024-11",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2024-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.013,
+"m": "2025-10",
+"pay": 0.063,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.01,
+"m": "2025-11",
+"pay": 0.063,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.013,
+"m": "2025-12",
+"pay": 0.063,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.007,
+"m": "2026-01",
+"pay": 0.161,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.009,
+"m": "2026-02",
+"pay": 0.161,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.022,
+"m": "2026-03",
+"pay": 0.161,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.028,
+"m": "2026-04",
+"pay": 0.161,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.046,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.056,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.066,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.075,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.085,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.633
+}
+],
+"watch": null
+},
+"AR": {
+"call": null,
+"history": [
+{
+"end": "1996-08",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1995-09"
+},
+{
+"end": "2003-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2007-08",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-01"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-09"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2024-02"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.043,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.038,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.029,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.043,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.089,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.152,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.202,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.198,
+"m": "2026-05",
+"pay": 0.055,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.192,
+"m": "2026-06",
+"pay": 0.037,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.206,
+"m": "2026-07",
+"pay": 0.069,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.207,
+"m": "2026-08",
+"pay": 0.139,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.184,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": -0.033
+}
+],
+"watch": null
+},
+"AZ": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2003-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2008-03"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-11"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.03,
+"m": "2025-10",
+"pay": 0.327,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.078,
+"m": "2025-11",
+"pay": 0.327,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.098,
+"m": "2025-12",
+"pay": 0.327,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": -0.116,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.124,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.139,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.158,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.171,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.193,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": -0.206,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.567
+},
+{
+"f0": false,
+"ins": -0.236,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": -0.238,
+"m": "2026-09",
+"pay": 0.013,
+"sahm": 0.6
+}
+],
+"watch": null
+},
+"CA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-06"
+},
+{
+"end": "2003-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"1",
+"4",
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-09"
+},
+{
+"end": "2021-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-06"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.058,
+"m": "2025-10",
+"pay": 0.019,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.052,
+"m": "2025-11",
+"pay": 0.019,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.069,
+"m": "2025-12",
+"pay": 0.019,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.099,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.135,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.153,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.19,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.209,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.232,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.236,
+"m": "2026-07",
+"pay": 0.034,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.242,
+"m": "2026-08",
+"pay": 0.073,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.246,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"CO": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-08",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2025-08",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2024-01"
+},
+{
+"end": "2025-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.135,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.129,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.126,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.12,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.098,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.091,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.069,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.06,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.041,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.029,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.002,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.011,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.133
+}
+],
+"watch": null
+},
+"CT": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2004-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2026-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-10"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.278,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": 0.445,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": 0.358,
+"m": "2025-12",
+"pay": 0.085,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": 0.178,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": 0.042,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": 0.015,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": 0.002,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.967
+},
+{
+"f0": false,
+"ins": -0.04,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 1.167
+},
+{
+"f0": false,
+"ins": -0.074,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 1.233
+},
+{
+"f0": false,
+"ins": -0.122,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 1.333
+},
+{
+"f0": false,
+"ins": -0.132,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 1.333
+},
+{
+"f0": false,
+"ins": -0.235,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 1.3
+}
+],
+"watch": null
+},
+"DE": {
+"call": null,
+"history": [
+{
+"end": "1997-04",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "1996-02"
+},
+{
+"end": "1997-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1995-10"
+},
+{
+"end": "2001-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-11"
+},
+{
+"end": "2004-09",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2007-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-04"
+},
+{
+"end": "2011-03",
+"level": "call",
+"routes_at_start": [
+"4",
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-06",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-08",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.045,
+"m": "2025-10",
+"pay": 0.0,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": 0.042,
+"m": "2025-11",
+"pay": 0.0,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": 0.047,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": 0.054,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 1.267
+},
+{
+"f0": false,
+"ins": 0.056,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 1.267
+},
+{
+"f0": false,
+"ins": 0.057,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 1.267
+},
+{
+"f0": false,
+"ins": 0.064,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 1.333
+},
+{
+"f0": false,
+"ins": 0.029,
+"m": "2026-05",
+"pay": 0.336,
+"sahm": 1.1
+},
+{
+"f0": false,
+"ins": -0.023,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.867
+},
+{
+"f0": false,
+"ins": -0.08,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.115,
+"m": "2026-08",
+"pay": 0.0,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": -0.132,
+"m": "2026-09",
+"pay": 0.04,
+"sahm": 0.133
+}
+],
+"watch": null
+},
+"FL": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-04",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2007-09"
+},
+{
+"end": "2011-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-05"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.025,
+"m": "2025-10",
+"pay": 0.159,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.028,
+"m": "2025-11",
+"pay": 0.159,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.033,
+"m": "2025-12",
+"pay": 0.159,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": -0.04,
+"m": "2026-01",
+"pay": 0.245,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": -0.041,
+"m": "2026-02",
+"pay": 0.245,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": -0.042,
+"m": "2026-03",
+"pay": 0.245,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2026-04",
+"pay": 0.245,
+"sahm": 0.967
+},
+{
+"f0": false,
+"ins": -0.043,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 1.133
+},
+{
+"f0": false,
+"ins": -0.041,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 1.133
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 1.1
+},
+{
+"f0": false,
+"ins": -0.043,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.967
+},
+{
+"f0": false,
+"ins": -0.047,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.8
+}
+],
+"watch": null
+},
+"GA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2008-06"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-02"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.059,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.038,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.037,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.071,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.074,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.071,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.082,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.081,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.078,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.064,
+"m": "2026-08",
+"pay": 0.135,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.064,
+"m": "2026-09",
+"pay": 0.222,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"HI": {
+"call": null,
+"history": [
+{
+"end": "2000-01",
+"level": "call",
+"routes_at_start": [
+"3"
+],
+"start": "1995-11"
+},
+{
+"end": "2000-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1995-09"
+},
+{
+"end": "2003-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2003-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"1",
+"4",
+"5"
+],
+"start": "2008-07"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-02"
+},
+{
+"end": "2017-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2017-02"
+},
+{
+"end": "2021-08",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-04",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.052,
+"m": "2025-10",
+"pay": 0.061,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.078,
+"m": "2025-11",
+"pay": 0.061,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.068,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": -0.001,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": 0.025,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": 0.043,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": 0.055,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.073,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": 0.072,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": 0.042,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": 0.015,
+"m": "2026-08",
+"pay": 0.067,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.026,
+"m": "2026-09",
+"pay": 0.197,
+"sahm": 0.533
+}
+],
+"watch": null
+},
+"IA": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.082,
+"m": "2025-10",
+"pay": 0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.134,
+"m": "2025-11",
+"pay": 0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.149,
+"m": "2025-12",
+"pay": 0.0,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": -0.175,
+"m": "2026-01",
+"pay": 0.031,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.176,
+"m": "2026-02",
+"pay": 0.031,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.215,
+"m": "2026-03",
+"pay": 0.031,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.187,
+"m": "2026-04",
+"pay": 0.031,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.158,
+"m": "2026-05",
+"pay": 1.138,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.095,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.074,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.082,
+"m": "2026-08",
+"pay": 0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.087,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"ID": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1995-05"
+},
+{
+"end": "2003-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2003-11",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-09",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2008-06"
+},
+{
+"end": "2011-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-10"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-03"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.078,
+"m": "2025-10",
+"pay": 0.019,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.074,
+"m": "2025-11",
+"pay": 0.019,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.047,
+"m": "2025-12",
+"pay": 0.019,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.008,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.042,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.084,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.112,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.106,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.082,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.062,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.07,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.08,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.033
+}
+],
+"watch": null
+},
+"IL": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-04",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-06"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.085,
+"m": "2025-10",
+"pay": 0.065,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.061,
+"m": "2025-11",
+"pay": 0.065,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": 0.028,
+"m": "2025-12",
+"pay": 0.065,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2026-01",
+"pay": 0.21,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.092,
+"m": "2026-02",
+"pay": 0.21,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.143,
+"m": "2026-03",
+"pay": 0.21,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.153,
+"m": "2026-04",
+"pay": 0.21,
+"sahm": 0.567
+},
+{
+"f0": false,
+"ins": -0.148,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.767
+},
+{
+"f0": false,
+"ins": -0.136,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": -0.146,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": -0.155,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": -0.163,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.6
+}
+],
+"watch": null
+},
+"IN": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-11",
+"level": "call",
+"routes_at_start": [
+"5",
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-04",
+"level": "call",
+"routes_at_start": [
+"1",
+"4",
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.042,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.068,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.073,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.069,
+"m": "2026-01",
+"pay": 0.22,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.08,
+"m": "2026-02",
+"pay": 0.22,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.083,
+"m": "2026-03",
+"pay": 0.22,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.081,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.068,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.068,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.068,
+"m": "2026-07",
+"pay": 0.381,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.072,
+"m": "2026-08",
+"pay": 0.521,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.072,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"KS": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-10"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2025-06",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2025-02"
+},
+{
+"end": "2025-09",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-01"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.128,
+"m": "2025-10",
+"pay": 0.353,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.056,
+"m": "2025-11",
+"pay": 0.353,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.013,
+"m": "2025-12",
+"pay": 0.353,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.063,
+"m": "2026-01",
+"pay": 0.23,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.112,
+"m": "2026-02",
+"pay": 0.23,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.159,
+"m": "2026-03",
+"pay": 0.23,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.155,
+"m": "2026-04",
+"pay": 0.23,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.146,
+"m": "2026-05",
+"pay": 0.253,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.116,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.099,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.072,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.072,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.1
+}
+],
+"watch": null
+},
+"KY": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2002-09",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"2",
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.078,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": 0.099,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": 0.08,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.047,
+"m": "2026-01",
+"pay": 0.384,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.024,
+"m": "2026-02",
+"pay": 0.384,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2026-03",
+"pay": 0.384,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.072,
+"m": "2026-04",
+"pay": 0.384,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.072,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.024,
+"m": "2026-06",
+"pay": 0.296,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.001,
+"m": "2026-07",
+"pay": 0.356,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.028,
+"m": "2026-08",
+"pay": 0.303,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.017,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.467
+}
+],
+"watch": null
+},
+"LA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1999-08",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-05"
+},
+{
+"end": "2003-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2006-09",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2005-10"
+},
+{
+"end": "2006-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"recession call"
+],
+"start": "2005-10"
+},
+{
+"end": "2011-08",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2015-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2015-07"
+},
+{
+"end": "2016-12",
+"level": "call",
+"routes_at_start": [
+"3"
+],
+"start": "2016-09"
+},
+{
+"end": "2017-02",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2016-09"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"1",
+"4",
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.18,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.185,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.185,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.208,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.234,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.255,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.258,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.251,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.238,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.228,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.209,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.185,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.133
+}
+],
+"watch": null
+},
+"MA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1999-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-02"
+},
+{
+"end": "2004-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2005-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-04"
+},
+{
+"end": "2026-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.392,
+"m": "2025-10",
+"pay": 0.048,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": 0.379,
+"m": "2025-11",
+"pay": 0.048,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": 0.381,
+"m": "2025-12",
+"pay": 0.048,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": 0.352,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": 0.338,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": 0.333,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": 0.325,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": 0.273,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.149,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": 0.054,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.036,
+"m": "2026-08",
+"pay": 0.024,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.035,
+"m": "2026-09",
+"pay": 0.065,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"MD": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2003-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-02"
+},
+{
+"end": "2021-06",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-08",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2024-03"
+},
+{
+"end": "2026-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-11"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.175,
+"m": "2025-10",
+"pay": 0.068,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.218,
+"m": "2025-11",
+"pay": 0.068,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.21,
+"m": "2025-12",
+"pay": 0.068,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": 0.156,
+"m": "2026-01",
+"pay": 0.733,
+"sahm": 1.067
+},
+{
+"f0": false,
+"ins": 0.096,
+"m": "2026-02",
+"pay": 0.733,
+"sahm": 1.067
+},
+{
+"f0": false,
+"ins": 0.05,
+"m": "2026-03",
+"pay": 0.733,
+"sahm": 1.067
+},
+{
+"f0": false,
+"ins": 0.015,
+"m": "2026-04",
+"pay": 0.733,
+"sahm": 0.833
+},
+{
+"f0": false,
+"ins": -0.043,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": -0.078,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": -0.122,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": -0.158,
+"m": "2026-08",
+"pay": 0.0,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.187,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.1
+}
+],
+"watch": null
+},
+"ME": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2002-09",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2007-07",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-05"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-09"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-07",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2024-01"
+},
+{
+"end": "2024-09",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2024-01"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.125,
+"m": "2025-10",
+"pay": 0.379,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.103,
+"m": "2025-11",
+"pay": 0.379,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.087,
+"m": "2025-12",
+"pay": 0.379,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2026-01",
+"pay": 0.779,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.055,
+"m": "2026-02",
+"pay": 0.779,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.048,
+"m": "2026-03",
+"pay": 0.779,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.046,
+"m": "2026-04",
+"pay": 0.779,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.017,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.027,
+"m": "2026-06",
+"pay": 0.166,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.065,
+"m": "2026-07",
+"pay": 0.156,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.095,
+"m": "2026-08",
+"pay": 0.196,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.097,
+"m": "2026-09",
+"pay": 0.151,
+"sahm": 0.033
+}
+],
+"watch": null
+},
+"MI": {
+"call": null,
+"history": [
+{
+"end": "1996-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1998-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1998-08"
+},
+{
+"end": "2005-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2006-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2006-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2006-04"
+},
+{
+"end": "2007-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2006-10"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"3"
+],
+"start": "2007-08"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2007-08"
+},
+{
+"end": "2022-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2025-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-02"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.088,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.1,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.076,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.048,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.06,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.1,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.109,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.068,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.01,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.015,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.053,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.067
+}
+],
+"watch": null
+},
+"MN": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-11"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-12",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2024-06"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.089,
+"m": "2025-10",
+"pay": 0.092,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.034,
+"m": "2025-11",
+"pay": 0.092,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.018,
+"m": "2025-12",
+"pay": 0.092,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": -0.005,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.933
+},
+{
+"f0": false,
+"ins": -0.017,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.933
+},
+{
+"f0": false,
+"ins": -0.048,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.933
+},
+{
+"f0": false,
+"ins": -0.051,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 1.033
+},
+{
+"f0": false,
+"ins": -0.058,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 1.0
+},
+{
+"f0": false,
+"ins": -0.073,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.9
+},
+{
+"f0": false,
+"ins": -0.098,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": -0.118,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": -0.081,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.6
+}
+],
+"watch": null
+},
+"MO": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.027,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.068,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": 0.002,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.042,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.061,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.061,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.056,
+"m": "2026-05",
+"pay": 0.186,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.055,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.048,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.045,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.042,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.1
+}
+],
+"watch": null
+},
+"MS": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "1996-01"
+},
+{
+"end": "1996-07",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1995-08"
+},
+{
+"end": "2003-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2000-11"
+},
+{
+"end": "2006-09",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2005-10"
+},
+{
+"end": "2006-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"recession call"
+],
+"start": "2005-10"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.004,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.833
+},
+{
+"f0": false,
+"ins": 0.002,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.833
+},
+{
+"f0": false,
+"ins": -0.003,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": -0.018,
+"m": "2026-01",
+"pay": 0.041,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.029,
+"m": "2026-02",
+"pay": 0.041,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.041,
+"m": "2026-03",
+"pay": 0.041,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.042,
+"m": "2026-04",
+"pay": 0.041,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.03,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.014,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.0,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.021,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.031,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"MT": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2001-08",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2002-06",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2002-01"
+},
+{
+"end": "2002-08",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2004-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2003-09"
+},
+{
+"end": "2011-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-03"
+},
+{
+"end": "2021-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-05"
+},
+{
+"end": "2024-07",
+"level": "call",
+"routes_at_start": [
+"2"
+],
+"start": "2024-01"
+},
+{
+"end": "2024-09",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2024-01"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.03,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.015,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.002,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.007,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.068,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.095,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.098,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": -0.029,
+"m": "2026-05",
+"pay": 0.386,
+"sahm": 0.567
+},
+{
+"f0": false,
+"ins": 0.009,
+"m": "2026-06",
+"pay": 0.582,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.007,
+"m": "2026-07",
+"pay": 0.847,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.005,
+"m": "2026-08",
+"pay": 0.999,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.015,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"NC": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-05",
+"level": "call",
+"routes_at_start": [
+"4",
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-09",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-09",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2008-07"
+},
+{
+"end": "2010-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-03"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2025-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-01"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.005,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.104,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.176,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.217,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.184,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.157,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.142,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.123,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.102,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.079,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.067,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.064,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"ND": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1997-08",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1997-05"
+},
+{
+"end": "1999-08",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-01"
+},
+{
+"end": "2003-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2003-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-10"
+},
+{
+"end": "2010-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2013-07",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2013-05"
+},
+{
+"end": "2017-08",
+"level": "call",
+"routes_at_start": [
+"3"
+],
+"start": "2015-09"
+},
+{
+"end": "2017-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2015-05"
+},
+{
+"end": "2021-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-11",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2024-09"
+},
+{
+"end": "2025-03",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2025-01"
+},
+{
+"end": "2025-05",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2025-01"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.026,
+"m": "2025-10",
+"pay": 0.244,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.023,
+"m": "2025-11",
+"pay": 0.244,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.006,
+"m": "2025-12",
+"pay": 0.244,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.011,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.001,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.04,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.045,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.026,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.032,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.129,
+"m": "2026-07",
+"pay": 0.364,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.157,
+"m": "2026-08",
+"pay": 0.431,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.127,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"NE": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.032,
+"m": "2025-10",
+"pay": 0.059,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.01,
+"m": "2025-11",
+"pay": 0.059,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.008,
+"m": "2025-12",
+"pay": 0.059,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.004,
+"m": "2026-01",
+"pay": 0.748,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.01,
+"m": "2026-02",
+"pay": 0.748,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.012,
+"m": "2026-03",
+"pay": 0.748,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.037,
+"m": "2026-04",
+"pay": 0.748,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.038,
+"m": "2026-05",
+"pay": 0.653,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.035,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.015,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.006,
+"m": "2026-08",
+"pay": 0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.016,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"NH": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-11",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2007-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-05"
+},
+{
+"end": "2010-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-09",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-09",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2024-01"
+},
+{
+"end": "2024-11",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2024-01"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.098,
+"m": "2025-10",
+"pay": 0.296,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": 0.1,
+"m": "2025-11",
+"pay": 0.296,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": 0.103,
+"m": "2025-12",
+"pay": 0.296,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": 0.108,
+"m": "2026-01",
+"pay": 0.493,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": 0.102,
+"m": "2026-02",
+"pay": 0.493,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": 0.095,
+"m": "2026-03",
+"pay": 0.493,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": 0.086,
+"m": "2026-04",
+"pay": 0.493,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": 0.054,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.017,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.012,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.032,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": -0.035,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"NJ": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-06"
+},
+{
+"end": "2003-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-07",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2023-09"
+},
+{
+"end": "2024-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-04"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.018,
+"m": "2025-10",
+"pay": 0.251,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.031,
+"m": "2025-11",
+"pay": 0.251,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.037,
+"m": "2025-12",
+"pay": 0.251,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": -0.034,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": -0.033,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": -0.018,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.056,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": -0.112,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": -0.172,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": -0.154,
+"m": "2026-08",
+"pay": 0.216,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": -0.138,
+"m": "2026-09",
+"pay": 0.399,
+"sahm": -0.133
+}
+],
+"watch": null
+},
+"NM": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2004-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-09"
+},
+{
+"end": "2011-09",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.006,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.009,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.012,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.014,
+"m": "2026-01",
+"pay": 0.18,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-02",
+"pay": 0.18,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.012,
+"m": "2026-03",
+"pay": 0.18,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.03,
+"m": "2026-04",
+"pay": 0.18,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.055,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": -0.076,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.867
+},
+{
+"f0": false,
+"ins": -0.085,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.867
+},
+{
+"f0": false,
+"ins": -0.103,
+"m": "2026-08",
+"pay": 0.078,
+"sahm": 0.833
+},
+{
+"f0": false,
+"ins": -0.111,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.767
+}
+],
+"watch": null
+},
+"NV": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1999-12",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-09"
+},
+{
+"end": "2000-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2000-04"
+},
+{
+"end": "2002-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2002-11",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2012-06",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2007-10"
+},
+{
+"end": "2012-08",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-01"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"2",
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-05"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.061,
+"m": "2025-10",
+"pay": 0.328,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.083,
+"m": "2025-11",
+"pay": 0.328,
+"sahm": -0.067
+},
+{
+"f0": false,
+"ins": 0.089,
+"m": "2025-12",
+"pay": 0.328,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.103,
+"m": "2026-01",
+"pay": 0.368,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.082,
+"m": "2026-02",
+"pay": 0.368,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.077,
+"m": "2026-03",
+"pay": 0.368,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.058,
+"m": "2026-04",
+"pay": 0.368,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.023,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.004,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.063,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.0
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": 0.048,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.133
+}
+],
+"watch": null
+},
+"NY": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2004-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-06",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-08",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.001,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.02,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.049,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.101,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.161,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.19,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": 0.197,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": 0.098,
+"m": "2026-05",
+"pay": 0.122,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": 0.038,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.018,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.02,
+"m": "2026-08",
+"pay": 0.078,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.014,
+"m": "2026-09",
+"pay": 0.21,
+"sahm": 0.133
+}
+],
+"watch": null
+},
+"OH": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1998-10",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1998-08"
+},
+{
+"end": "2005-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2005-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.051,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": 0.002,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.567
+},
+{
+"f0": false,
+"ins": -0.082,
+"m": "2026-01",
+"pay": 0.323,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.084,
+"m": "2026-02",
+"pay": 0.323,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.095,
+"m": "2026-03",
+"pay": 0.323,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.098,
+"m": "2026-04",
+"pay": 0.323,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.123,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": -0.133
+},
+{
+"f0": false,
+"ins": -0.128,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": -0.136,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": -0.138,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": -0.15,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.133
+}
+],
+"watch": null
+},
+"OK": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1999-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-04"
+},
+{
+"end": "2002-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-04",
+"level": "call",
+"routes_at_start": [
+"4"
+],
+"start": "2003-07"
+},
+{
+"end": "2004-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-11"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2016-03",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2015-11"
+},
+{
+"end": "2016-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2015-05"
+},
+{
+"end": "2021-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-09",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2019-12"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.021,
+"m": "2025-10",
+"pay": 0.006,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.093,
+"m": "2025-11",
+"pay": 0.006,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.096,
+"m": "2025-12",
+"pay": 0.006,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.078,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": 0.055,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": 0.03,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": 0.014,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.833
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.9
+},
+{
+"f0": false,
+"ins": 0.025,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 1.0
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 1.067
+},
+{
+"f0": false,
+"ins": 0.039,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 1.067
+}
+],
+"watch": null
+},
+"OR": {
+"call": {
+"quiet": 0,
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2025-08"
+},
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2003-12",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2003-06"
+},
+{
+"end": "2004-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2003-05"
+},
+{
+"end": "2010-12",
+"level": "call",
+"routes_at_start": [
+"1",
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-01"
+},
+{
+"end": "2021-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-04"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.394,
+"m": "2025-10",
+"pay": 0.363,
+"sahm": 0.767
+},
+{
+"f0": false,
+"ins": 0.322,
+"m": "2025-11",
+"pay": 0.363,
+"sahm": 0.767
+},
+{
+"f0": false,
+"ins": 0.279,
+"m": "2025-12",
+"pay": 0.363,
+"sahm": 0.833
+},
+{
+"f0": false,
+"ins": 0.275,
+"m": "2026-01",
+"pay": 0.227,
+"sahm": 0.933
+},
+{
+"f0": false,
+"ins": 0.268,
+"m": "2026-02",
+"pay": 0.227,
+"sahm": 0.933
+},
+{
+"f0": false,
+"ins": 0.266,
+"m": "2026-03",
+"pay": 0.227,
+"sahm": 0.933
+},
+{
+"f0": false,
+"ins": 0.232,
+"m": "2026-04",
+"pay": 0.227,
+"sahm": 0.567
+},
+{
+"f0": false,
+"ins": 0.191,
+"m": "2026-05",
+"pay": 1.081,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": 0.152,
+"m": "2026-06",
+"pay": 1.074,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": 0.136,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.127,
+"m": "2026-08",
+"pay": 0.921,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.111,
+"m": "2026-09",
+"pay": 0.814,
+"sahm": -0.033
+}
+],
+"watch": {
+"quiet": 0,
+"routes_at_start": [
+"insured rate"
+],
+"start": "2025-05"
+}
+},
+"PA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "call",
+"routes_at_start": [
+"1"
+],
+"start": "1996-03"
+},
+{
+"end": "1996-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2004-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-09"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.058,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": 0.042,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": 0.007,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.035,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.059,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.071,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.08,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.119,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.155,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.189,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": -0.202,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": -0.199,
+"m": "2026-09",
+"pay": 0.01,
+"sahm": -0.167
+}
+],
+"watch": null
+},
+"RI": {
+"call": {
+"quiet": 1,
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2024-09"
+},
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-05"
+},
+{
+"end": "2002-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-04",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2008-03"
+},
+{
+"end": "2011-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-04"
+},
+{
+"end": "2012-12",
+"level": "call",
+"routes_at_start": [
+"3"
+],
+"start": "2012-03"
+},
+{
+"end": "2013-02",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2012-03"
+},
+{
+"end": "2021-12",
+"level": "call",
+"routes_at_start": [
+"2",
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-04"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.032,
+"m": "2025-10",
+"pay": 0.452,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": 0.005,
+"m": "2025-11",
+"pay": 0.452,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": 0.037,
+"m": "2025-12",
+"pay": 0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.034,
+"m": "2026-01",
+"pay": 0.433,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": 0.031,
+"m": "2026-02",
+"pay": 0.433,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": 0.068,
+"m": "2026-03",
+"pay": 0.433,
+"sahm": -0.1
+},
+{
+"f0": false,
+"ins": 0.068,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.007,
+"m": "2026-05",
+"pay": 0.464,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.145,
+"m": "2026-06",
+"pay": 0.522,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.247,
+"m": "2026-07",
+"pay": 0.58,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.322,
+"m": "2026-08",
+"pay": 0.529,
+"sahm": -0.167
+},
+{
+"f0": false,
+"ins": -0.311,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": -0.2
+}
+],
+"watch": {
+"quiet": 0,
+"routes_at_start": [
+"insured rate"
+],
+"start": "2024-07"
+}
+},
+"SC": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-01",
+"level": "call",
+"routes_at_start": [
+"4",
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-03"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.033,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.033,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.031,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.008,
+"m": "2026-01",
+"pay": 0.139,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.003,
+"m": "2026-02",
+"pay": 0.139,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.015,
+"m": "2026-03",
+"pay": 0.139,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-04",
+"pay": 0.139,
+"sahm": 0.767
+},
+{
+"f0": false,
+"ins": -0.03,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.767
+},
+{
+"f0": false,
+"ins": -0.035,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.6
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": -0.028,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.035,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.133
+}
+],
+"watch": null
+},
+"SD": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-03",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-11"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.012,
+"m": "2025-10",
+"pay": 0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.008,
+"m": "2025-11",
+"pay": 0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.005,
+"m": "2025-12",
+"pay": 0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.002,
+"m": "2026-01",
+"pay": 0.007,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.012,
+"m": "2026-02",
+"pay": 0.007,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.017,
+"m": "2026-03",
+"pay": 0.007,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.016,
+"m": "2026-04",
+"pay": 0.007,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.012,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.007,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.007,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.017,
+"m": "2026-09",
+"pay": 0.085,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"TN": {
+"call": null,
+"history": [
+{
+"end": "1996-07",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-01",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2001-02"
+},
+{
+"end": "2003-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2000-11"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+},
+{
+"end": "2024-09",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2024-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.048,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.003,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.021,
+"m": "2026-01",
+"pay": 0.021,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.034,
+"m": "2026-02",
+"pay": 0.021,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.039,
+"m": "2026-03",
+"pay": 0.021,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.019,
+"m": "2026-04",
+"pay": 0.021,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.002,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.022,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.031,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": -0.044,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.057,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": -0.067
+}
+],
+"watch": null
+},
+"TX": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "1999-09",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "1999-03"
+},
+{
+"end": "2003-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-04"
+},
+{
+"end": "2003-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-09",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-11",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2016-04",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2015-09"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2024-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-06"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.078,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.086,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.071,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": 0.043,
+"m": "2026-01",
+"pay": 0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.027,
+"m": "2026-02",
+"pay": 0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.018,
+"m": "2026-03",
+"pay": 0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.003,
+"m": "2026-04",
+"pay": 0.0,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.046,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.086,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.114,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.149,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": -0.168,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.3
+}
+],
+"watch": null
+},
+"UT": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2011-03",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2008-03"
+},
+{
+"end": "2011-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2008-02"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"2",
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-12",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-03"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.055,
+"m": "2025-10",
+"pay": 0.334,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.045,
+"m": "2025-11",
+"pay": 0.334,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.037,
+"m": "2025-12",
+"pay": 0.334,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": 0.033,
+"m": "2026-01",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": 0.031,
+"m": "2026-02",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": 0.021,
+"m": "2026-03",
+"pay": -0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": 0.011,
+"m": "2026-04",
+"pay": -0.0,
+"sahm": 0.467
+},
+{
+"f0": false,
+"ins": 0.001,
+"m": "2026-05",
+"pay": -0.0,
+"sahm": 0.433
+},
+{
+"f0": false,
+"ins": -0.012,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": -0.028,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.062,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.076,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.067
+}
+],
+"watch": null
+},
+"VA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-08",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-07",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-09",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-07",
+"level": "call",
+"routes_at_start": [
+"5"
+],
+"start": "2023-05"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2023-05"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.106,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": 0.094,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.733
+},
+{
+"f0": false,
+"ins": 0.08,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": 0.078,
+"m": "2026-01",
+"pay": 0.385,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": 0.08,
+"m": "2026-02",
+"pay": 0.385,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": 0.079,
+"m": "2026-03",
+"pay": 0.385,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": 0.068,
+"m": "2026-04",
+"pay": 0.385,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": 0.037,
+"m": "2026-05",
+"pay": 1.016,
+"sahm": 0.567
+},
+{
+"f0": false,
+"ins": 0.012,
+"m": "2026-06",
+"pay": 1.032,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": -0.007,
+"m": "2026-07",
+"pay": 1.034,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.022,
+"m": "2026-08",
+"pay": 1.122,
+"sahm": 0.5
+},
+{
+"f0": false,
+"ins": -0.018,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.433
+}
+],
+"watch": null
+},
+"VT": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2022-01",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-03",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.085,
+"m": "2025-10",
+"pay": 0.011,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.098,
+"m": "2025-11",
+"pay": 0.011,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": 0.108,
+"m": "2025-12",
+"pay": 0.011,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.092,
+"m": "2026-01",
+"pay": 0.18,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.072,
+"m": "2026-02",
+"pay": 0.18,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.059,
+"m": "2026-03",
+"pay": 0.18,
+"sahm": 0.067
+},
+{
+"f0": false,
+"ins": 0.055,
+"m": "2026-04",
+"pay": 0.18,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.026,
+"m": "2026-05",
+"pay": 0.384,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.003,
+"m": "2026-06",
+"pay": 0.289,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.013,
+"m": "2026-07",
+"pay": 0.332,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.008,
+"m": "2026-08",
+"pay": 0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.004,
+"m": "2026-09",
+"pay": 0.0,
+"sahm": 0.0
+}
+],
+"watch": null
+},
+"WA": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2004-02",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-05",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2026-03",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2023-04"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.309,
+"m": "2025-10",
+"pay": 0.06,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.3,
+"m": "2025-11",
+"pay": 0.06,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.286,
+"m": "2025-12",
+"pay": 0.06,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": 0.302,
+"m": "2026-01",
+"pay": 0.178,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": 0.244,
+"m": "2026-02",
+"pay": 0.178,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": 0.188,
+"m": "2026-03",
+"pay": 0.178,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": 0.116,
+"m": "2026-04",
+"pay": 0.178,
+"sahm": 0.667
+},
+{
+"f0": false,
+"ins": 0.059,
+"m": "2026-05",
+"pay": 0.116,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": 0.006,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": -0.045,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": -0.109,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.138,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.5
+}
+],
+"watch": null
+},
+"WI": {
+"call": null,
+"history": [
+{
+"end": "1996-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2002-12",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2001-03"
+},
+{
+"end": "2003-02",
+"level": "watch",
+"routes_at_start": [
+"insured rate",
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2007-05",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-04"
+},
+{
+"end": "2010-10",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-08"
+},
+{
+"end": "2010-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2021-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.115,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.045,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.2
+},
+{
+"f0": false,
+"ins": -0.018,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.037,
+"m": "2026-01",
+"pay": 0.42,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.072,
+"m": "2026-02",
+"pay": 0.42,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.105,
+"m": "2026-03",
+"pay": 0.42,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.102,
+"m": "2026-04",
+"pay": 0.621,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.095,
+"m": "2026-05",
+"pay": 0.58,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.07,
+"m": "2026-06",
+"pay": 0.0,
+"sahm": 0.4
+},
+{
+"f0": false,
+"ins": -0.073,
+"m": "2026-07",
+"pay": 0.0,
+"sahm": 0.333
+},
+{
+"f0": false,
+"ins": -0.075,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.267
+},
+{
+"f0": false,
+"ins": -0.077,
+"m": "2026-09",
+"pay": -0.0,
+"sahm": 0.2
+}
+],
+"watch": null
+},
+"WV": {
+"call": {
+"quiet": 0,
+"routes_at_start": [
+"2"
+],
+"start": "2026-01"
+},
+"history": [
+{
+"end": "1996-05",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "1996-03"
+},
+{
+"end": "1996-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2004-03",
+"level": "call",
+"routes_at_start": [
+"1",
+"4"
+],
+"start": "2002-06"
+},
+{
+"end": "2004-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2007-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2007-04"
+},
+{
+"end": "2010-08",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-09"
+},
+{
+"end": "2010-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2013-09",
+"level": "call",
+"routes_at_start": [
+"2"
+],
+"start": "2012-09"
+},
+{
+"end": "2013-11",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2012-08"
+},
+{
+"end": "2016-06",
+"level": "call",
+"routes_at_start": [
+"2"
+],
+"start": "2015-05"
+},
+{
+"end": "2016-08",
+"level": "watch",
+"routes_at_start": [
+"recession call"
+],
+"start": "2015-05"
+},
+{
+"end": "2021-11",
+"level": "call",
+"routes_at_start": [
+"1",
+"2",
+"3",
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2022-01",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2019-11"
+},
+{
+"end": "2024-10",
+"level": "call",
+"routes_at_start": [
+"2"
+],
+"start": "2023-11"
+},
+{
+"end": "2024-12",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": -0.053,
+"m": "2025-10",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.055,
+"m": "2025-11",
+"pay": -0.0,
+"sahm": 0.033
+},
+{
+"f0": false,
+"ins": -0.083,
+"m": "2025-12",
+"pay": -0.0,
+"sahm": 0.133
+},
+{
+"f0": false,
+"ins": -0.168,
+"m": "2026-01",
+"pay": 0.731,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.185,
+"m": "2026-02",
+"pay": 0.731,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.198,
+"m": "2026-03",
+"pay": 0.731,
+"sahm": 0.633
+},
+{
+"f0": false,
+"ins": -0.169,
+"m": "2026-04",
+"pay": 0.731,
+"sahm": 0.8
+},
+{
+"f0": false,
+"ins": -0.136,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.7
+},
+{
+"f0": false,
+"ins": -0.135,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.533
+},
+{
+"f0": false,
+"ins": -0.144,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": -0.138,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.233
+},
+{
+"f0": false,
+"ins": -0.131,
+"m": "2026-09",
+"pay": 0.517,
+"sahm": 0.033
+}
+],
+"watch": {
+"quiet": 0,
+"routes_at_start": [
+"recession call"
+],
+"start": "2026-01"
+}
+},
+"WY": {
+"call": null,
+"history": [
+{
+"end": "1996-05",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "1995-11"
+},
+{
+"end": "2003-07",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2000-12"
+},
+{
+"end": "2010-11",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2008-10"
+},
+{
+"end": "2011-01",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2008-04"
+},
+{
+"end": "2018-04",
+"level": "call",
+"routes_at_start": [
+"3"
+],
+"start": "2015-12"
+},
+{
+"end": "2018-06",
+"level": "watch",
+"routes_at_start": [
+"insured rate"
+],
+"start": "2015-05"
+},
+{
+"end": "2021-04",
+"level": "call",
+"routes_at_start": [
+"F"
+],
+"start": "2020-04"
+},
+{
+"end": "2021-06",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2020-03"
+},
+{
+"end": "2023-10",
+"level": "watch",
+"routes_at_start": [
+"national claims"
+],
+"start": "2023-07"
+}
+],
+"recent": [
+{
+"f0": false,
+"ins": 0.06,
+"m": "2025-10",
+"pay": 0.022,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.062,
+"m": "2025-11",
+"pay": 0.022,
+"sahm": -0.033
+},
+{
+"f0": false,
+"ins": 0.068,
+"m": "2025-12",
+"pay": 0.022,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": 0.085,
+"m": "2026-01",
+"pay": 0.538,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.058,
+"m": "2026-02",
+"pay": 0.538,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": 0.022,
+"m": "2026-03",
+"pay": 0.538,
+"sahm": 0.1
+},
+{
+"f0": false,
+"ins": -0.005,
+"m": "2026-04",
+"pay": 0.538,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": 0.008,
+"m": "2026-05",
+"pay": 0.0,
+"sahm": 0.367
+},
+{
+"f0": false,
+"ins": 0.013,
+"m": "2026-06",
+"pay": -0.0,
+"sahm": 0.3
+},
+{
+"f0": false,
+"ins": 0.002,
+"m": "2026-07",
+"pay": -0.0,
+"sahm": 0.167
+},
+{
+"f0": false,
+"ins": -0.033,
+"m": "2026-08",
+"pay": -0.0,
+"sahm": 0.0
+},
+{
+"f0": false,
+"ins": -0.052,
+"m": "2026-09",
+"pay": 0.09,
+"sahm": -0.133
+}
+],
+"watch": null
+}
+}
+}
