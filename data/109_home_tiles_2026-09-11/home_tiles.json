@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28",
+ "built": "2026-11-29",
  "tiles": [
   {
    "lab": "Unemployment rate",
@@ -144,11 +144,11 @@
  "source_check": {
   "routes": {
    "JTSJOL": "FRED API",
-   "UNRATE": "FRED API",
    "PAYEMS": "FRED API",
-   "CPIAUCSL": "FRED API",
-   "JTSQUR": "FRED API",
+   "UNRATE": "FRED API",
    "UNEMPLOY": "FRED API",
+   "JTSQUR": "FRED API",
+   "CPIAUCSL": "FRED API",
    "IURSA": "FRED API",
    "ICSA": "FRED API"
   },

@@ -3,10 +3,10 @@
  "mode": "hold",
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
- "build_day": "2026-11-28",
- "checked_at": "2026-11-29 02:20 UTC",
- "seconds": 4.1,
- "source_calls": 4,
+ "build_day": "2026-11-29",
+ "checked_at": "2026-11-29 13:16 UTC",
+ "seconds": 34.1,
+ "source_calls": 60,
  "source_errors": {},
  "counts": {
   "home": {
@@ -391,7 +391,7 @@
    "check": "matches the detector",
    "status": "PASS",
    "value": 0.286,
-   "period": "2026-11-28",
+   "period": "2026-11-29",
    "series": "BHRREALTIME",
    "transform": "the detector reading",
    "expected": 0.286,
@@ -1607,7 +1607,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1787,7 +1787,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1823,7 +1823,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1847,7 +1847,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1991,7 +1991,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2027,7 +2027,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2399,7 +2399,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2423,7 +2423,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -3415,10 +3415,10 @@
    "check": "phantom",
    "status": "PASS",
    "value": 0.286,
-   "period": "2026-11-28",
+   "period": "2026-11-29",
    "series": "BHRREALTIME",
    "transform": null,
-   "expected": "2026-11-28",
+   "expected": "2026-11-29",
    "detail": ""
   },
   {
@@ -3427,7 +3427,7 @@
    "check": "cadence",
    "status": "PASS",
    "value": 0.286,
-   "period": "2026-11-28",
+   "period": "2026-11-29",
    "series": null,
    "transform": null,
    "expected": null,
