@@ -11,6 +11,7 @@ import os, sys, json, numpy as np, pandas as pd
 C = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(C, 'out'); DI = os.path.expanduser('~/Projects/Disturbance Indicator Data')
 sys.path.insert(0, os.path.join(DI, '10_chronology_site/code')); import disturbance_chronology as dc, damage_dimensions_live_v376 as dd
 import state_payroll_activity_1207 as spa   # 1207: the class rule reads payrolls as well as the State index
+import state_calls_1243 as sc; CALLS = sc.live_calls(C); CALLED = []   # 1243: States the real-time caller has called
 CUT = 2.0; NODMG = 0.05
 X = pd.read_excel(os.path.join(C, 'data/philly/coincident-revised.xls'), sheet_name='Indexes'); X = X.set_index(pd.to_datetime(X.iloc[:, 0])).iloc[:, 1:].astype(float)
 STS = [c for c in X.columns if len(c) == 2 and c != 'US']; assert len(STS) == 50 and 'DC' not in STS
@@ -62,6 +63,16 @@ for st in STS:
     for r in R:
         if r['status']: continue
         r['status'] = 'runup' if any(q > r['te'] and mdiff(q, r['te']) < r['mp'] for q in rp) else ('no_damage' if r['g'] < NODMG else 'disturbance')
+    # 1243 (Anthony, 29 Nov 2026): a State the real-time caller has called, with no period of the chronology from the call on, gets an open period
+    # from the call. It is graded and classed exactly as every other period (the same functions, to the last month); nothing else is changed.
+    if st in CALLS:
+        p = sc.called_peak(CALLS[st], last); own = [r for r in R if r['status'] in ('recession', 'disturbance')]; pre = UR[(UR.index < p) & (UR.index >= p - pd.DateOffset(months=12))]
+        if p in dev.index and p < last and len(pre) >= 11 and not any(r['te'] >= p for r in own):
+            lo = max([r['te'] for r in own], default=None); gp, gt, on, act, ab, pfl = graded(y, p, last, last, W, lo, None); pre = UR[(UR.index < gp) & (UR.index >= gp - pd.DateOffset(months=12))]
+            if len(pre) >= 11:
+                Pm = SPI[st].dropna() if st in SPI else None; base = float(pre.min()); L, o, rise, q = parts(UR, base, Gq, gp, gt, Pm); g = grade3(L, o, q)
+                r = dict(st=st, p=p, t=None, te=last, mp=0, f=max(fall(p, None), 0.0), base=base, L=L, O=o['score'], P=(q['score'] if q is not None else None), pt=o['pt'], ppt=(q['pt'] if q is not None else None), rise=rise, g=g, gp=gp, gt=gt, on=on, act=act, ab=ab, pfl=pfl, Pm=Pm)
+                r['status'] = 'recession' if (round(g, 2) >= CUT and on == 'activity') else 'disturbance'; R.append(r); CALLED.append(dict(st=st, called=CALLS[st], first_month=(p + pd.DateOffset(months=1)).strftime('%Y-%m'), status=r['status'], grade=round(g, 2)))
     per = [r for r in R if r['status'] in ('recession', 'disturbance')]; ln = {}
     for i, r in enumerate(per):
         v = None; nxt = per[i + 1]['p'] if i + 1 < len(per) else last + pd.DateOffset(months=1)
@@ -76,11 +87,12 @@ for st in STS:
     LINE[st] = sorted(ln.items())
     for r in R:
         rows.append({'st': st, 'peak': r['p'].strftime('%Y-%m'), 'trough': r['t'].strftime('%Y-%m') if r['t'] is not None else None, 'open': r['t'] is None, 'months': mdiff(r['te'], r['p']),
-                     'dating': 'OECD 5/15' if r['mp'] == 5 else ('floor 2/6' if r['mp'] == 2 else 'one month 1/3'), 'status': r['status'], 'class': r['status'] if r['status'] in ('recession', 'disturbance') else '',
+                     'dating': 'OECD 5/15' if r['mp'] == 5 else ('floor 2/6' if r['mp'] == 2 else ('called' if r['mp'] == 0 else 'one month 1/3')), 'status': r['status'], 'class': r['status'] if r['status'] in ('recession', 'disturbance') else '',
                      'dev_fall_pp': round(r['f'], 2), 'ur_rise_pp': round(r['rise'], 2), 'index_fall_pct': round(r['pt'], 2), 'L': round(r['L'], 2), 'O': round(r['O'], 2),
                      'P': (round(r['P'], 2) if r['P'] is not None else None), 'production_fall_pct': (round(r['ppt'], 2) if r['ppt'] is not None else None),
                      'graded_on': r['on'], 'graded_from': r['gp'].strftime('%Y-%m'), 'graded_to': r['gt'].strftime('%Y-%m'), 'activity_fall_pct': round(r['act'], 2), 'activity_fall_on': r['ab'], 'payroll_fall_pct': (round(r['pfl'], 2) if r['pfl'] is not None else None), 'grade': round(r['g'], 2),
                      'line_at_end': r.get('line_at_end'), 'line_high': r.get('line_high'), 'provisional': bool(r['t'] is None or mdiff(last, r['t']) < dc.PROVISIONAL_MONTHS)})
+json.dump(dict(calls=CALLS, periods_added=CALLED, through=last.strftime('%Y-%m')), open(os.path.join(OUT, 'called_periods_1243.json'), 'w'), indent=1); print('1243 called periods added:', CALLED)
 T = pd.DataFrame(rows); T.to_csv(os.path.join(OUT, 'BH-STATE-CHRONOLOGY-V4-1032.csv'), index=False); P = T[T['class'] != ''].copy()
 json.dump({'through': last.strftime('%Y-%m'), 'unemployment_through': URL, 'states': {st: {'line': LINE[st]} for st in STS}}, open(os.path.join(OUT, 'damage_line_v4_a198_1032.json'), 'w'))
 N = pd.read_csv(os.path.join(DI, '10_chronology_site/out_v3_2_damage_cut/chronology.csv')); idx = pd.period_range('1979-07', last.strftime('%Y-%m'), freq='M'); rec = pd.Series(0.0, index=idx); anyb = pd.Series(0.0, index=idx)
