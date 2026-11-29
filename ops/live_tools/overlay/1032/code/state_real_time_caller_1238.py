@@ -107,6 +107,19 @@ def step(S, m, r):
             S.setdefault('history', []).append(dict(start=cur['start'], end=ms(m - 2), routes_at_start=cur.get('routes_at_start'), recession_since=cur.get('recession_since'))); S['call'] = cur = None
     if cur is not None and cur['quiet'] == 0 and cur.get('recession_since') is None and g(r, 'pay') >= L['recession_pay']: cur['recession_since'] = ms(m)
     return routes
+def release_day_upgrade(led, I, today):
+    """1248 (Anthony, 29 Nov 2026, "yes"; RECORD-1247): the Recession call is made on the first run after the State jobs release, not held for the
+    month-end. For the month in progress, once the release for the month before is on file (45 States), a State whose call was live at the last
+    month-end and whose payrolls (3-month average) are 2.0% or more below their 12-month high and not rising becomes a Recession call, dated today.
+    On the record this was a median 9 days sooner with no Recession call meeting no recession. Opening a call stays at month-ends."""
+    m = mi(led['last_month']) + 1; need = m - 1; up = []
+    if mend(m) <= today or sum(1 for st in STS if st in I.pay and I.pay[st].index.max() >= need) < 45: return up
+    for st in STS:
+        c = led['states'].get(st, {}).get('call')
+        if not c or c.get('quiet') != 0 or c.get('recession_since') or st not in I.pay or I.pay[st].index.max() < need: continue
+        v = pay_of(I.pay[st][I.pay[st].index <= need].to_numpy()[-40:])
+        if v is not None and v >= LINES['recession_pay']: c['recession_since'] = str(today.date()); c['recession_on_release_day'] = dict(data_month=ms(need), payrolls_below_high=round(v, 2)); up.append(st)
+    return up
 def summary(led, m, R):
     out = dict(mark='state-real-time-caller-1238', month_end=ms(m), lines=LINES, states={})
     for st in STS:
@@ -122,9 +135,11 @@ def main():
         R = I.readings(m)
         for st in STS: step(led['states'].setdefault(st, {}), m, R[st])
         led['last_month'] = ms(m); led.setdefault('evaluated', []).append(dict(month_end=ms(m), on=str(today.date()), newest=I.newest())); done.append(ms(m)); m += 1
-    if done:
+    up = release_day_upgrade(led, I, today)
+    if up: print('Recession call on the release day (1248):', up)
+    if done or up:
         tmp = a.ledger + '.tmp'; json.dump(led, open(tmp, 'w'), indent=0, sort_keys=True); os.replace(tmp, a.ledger)
     if not R: R = I.readings(mi(led['last_month']))
-    out = summary(led, mi(led['last_month']), R); out['evaluated_this_run'] = done; json.dump(out, open(a.out, 'w'), indent=1)
+    out = summary(led, mi(led['last_month']), R); out['evaluated_this_run'] = done; out['recession_calls_made_on_release_day_this_run'] = up; json.dump(out, open(a.out, 'w'), indent=1)
     print('State real-time caller: evaluated', done or 'nothing new', '| through', led['last_month'], '| disturbance calls', out['counts']['disturbance_call'], '| recession calls', out['counts']['recession_call'])
 if __name__ == '__main__': main()
