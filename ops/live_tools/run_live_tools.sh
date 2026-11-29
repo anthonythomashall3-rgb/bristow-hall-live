@@ -29,7 +29,6 @@ PY=${PY:-python3}; OPS="$GITHUB_WORKSPACE/ops/live_tools"; L="$LT_OUT/run.log"; 
 [ "${LT_BLAS_SPIN:-0}" = "1" ] || export OPENBLAS_THREAD_TIMEOUT=4
 say() { echo "$(date -u '+%F %T')Z $*" | tee -a "$L"; }
 STOP=""
-export LT_TEST_CALLS="CA:2026-08,TX:2026-06"   # TEST ONLY (1243), removed before any merge: a pretend call in California (no period now) and in Texas (period open: nothing may be added)
 step() { local name="$1"; shift; say "-- $name"; "$@" >> "$L" 2>&1; local rc=$?; say "   $name rc=$rc"; return $rc; }
 cd "$C"
 if [ "${MODE:-full}" != "parity" ]; then
