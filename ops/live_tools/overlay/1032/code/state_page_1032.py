@@ -144,6 +144,13 @@ for st in R.STATES:
         _r['slow'] = _r['peak']
         if _on: _r['peak'] = max(_r['peak'], str(pd.Period(_on[0], 'M') - 1))
     nb.sort(key=lambda r: r['peak'])
+    # 1240 (Anthony, 29 Nov 2026: the stress map agrees 100% with the State chronology): the line holds a grade only inside a period of the table,
+    # from the month after its peak to its trough, the months the stress map colours; outside every period it is 0. Before, it was the raw v4 line,
+    # which held a grade at or before a peak in 255 State-months where the table and the map showed no period. The status now follows the table too.
+    _inp = {str(q) for _r in nb for q in pd.period_range(pd.Period(_r['peak'], 'M') + 1, _r['trough'], freq='M')}
+    ser_vals = [(v if (v is None or mm[:7] in _inp) else 0.0) for mm, v in zip(ser_dates, ser_vals)]
+    _opn = [_r for _r in nb if _r['open'] and not _r.get('nested')]
+    _now = dict(d['now'], **({'in': True, 'since': str(pd.Period(_opn[-1]['peak'], 'M') + 1), 'class': _opn[-1]['cls']} if _opn else {'in': False, 'since': None, 'class': None}))
     # speed panels: each dated recession from 1977 with a trough: the rule's first call inside [peak end-200 d, trough end]
     ann = []; notcalled = []
     for r in nb:
@@ -194,7 +201,7 @@ for st in R.STATES:
                'nber': nb, 'episodes': eps, 'announcements': ann, 'notcalled': notcalled,
                'sahm': {'dates': [k for k in cid if k[:7] >= '1979-01'], 'values': [ci[k][0] for k in cid if k[:7] >= '1979-01']}, 'sahm_other': [],
                'through': {'claims': ic.dropna().index.max().strftime('%Y-%m-%d')}, 'notes': {},
-               'now': dict(d['now'], last_month=ser_dates[-1][:7] if ser_dates else d['now']['last_month']), 'signal_on': _live(LASTD),
+               'now': dict(_now, last_month=ser_dates[-1][:7] if ser_dates else d['now']['last_month']), 'signal_on': _live(LASTD),
                'record': rec, 'calls_view': calls_view, 'claims': {'dates': ser_dates, 'values': ser_claims}, 'rule': {'dates': ser_dates, 'values': ser_rule}}
     ALL[st].update({'episodes': [], 'announcements': [], 'notcalled': [], 'calls_view': [], 'record': {}, 'claims': {'dates': [], 'values': []}, 'rule': {'dates': [], 'values': []}, 'signal_on': False})
 import collections as _co

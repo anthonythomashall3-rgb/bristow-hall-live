@@ -113,6 +113,8 @@ EOF
 DET=code/stress_map_detail_1150.py; [ "${LT_PYBOOT:-1}" = "1" ] && DET="$OPS/pyboot/run_rewritten.py $DET"
 [ -z "$STOP" ] && { step "stress map detail" $PY $DET || STOP="stress map detail files failed their checks"; }
 [ -z "$STOP" ] && { step "county view check" $PY code/county_view_check_1150.py "$C" "$C/out/county_view_check_1150.json" || STOP="stress map county view check failed"; }
+# 1240 (Anthony, 29 Nov 2026): the stress map agrees with the State chronology on every State and every month, or neither page is published
+[ -z "$STOP" ] && { step "map agrees with State chronology (1240)" $PY "$OPS/map_vs_state_page_check_1240.py" "$C/web/stress-map/index.html" "$P/1032_state_recession_indicator_all_states_dc_2026-11-09/web/state-onset/index.html" "$LT_OUT/map_vs_state_page_1240.json" || STOP="the stress map and the State chronology disagree (1240)"; }
 wait $SHP; cat "$LT_OUT/run_shadow.log" >> "$L"; SH=$(cat "$LT_OUT/shadow.status" 2>/dev/null); [ -n "$SH" ] || SH="the shadow tool did not finish"
 $PY - "$LT_OUT/status.json" "$STOP" "$SH" <<'EOF'
 import json, sys, time
