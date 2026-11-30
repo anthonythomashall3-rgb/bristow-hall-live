@@ -5,21 +5,20 @@
   "count door",
   "FS"
  ],
- "built": "2026-11-30 04:37:09Z",
+ "built": "2026-11-30 14:06:18Z",
  "grid": {
   "day0": "2012-01-01",
-  "days": 5447
+  "days": 5448
  },
  "record_cut": "2024-07-01",
  "today": {
-  "day": "2026-11-29",
-  "reading": 0.2857,
+  "day": "2026-11-30",
+  "reading": 0.3333,
   "route": {
    "on": false,
-   "share": 0.286,
+   "share": 0.333,
    "pillars": {
     "I4": false,
-    "HW": false,
     "SY": false,
     "IP": true,
     "BAA": true,
@@ -52,7 +51,7 @@
    "sp_last_day": "2026-11-27",
    "yoy_pct": 6.55,
    "last_day_below_year_ago": "2025-04-08",
-   "days_since": 600
+   "days_since": 601
   },
   "BAA": {
    "month": "2026-10",
@@ -181,7 +180,7 @@
    "basis": "record"
   },
   {
-   "day": "1969-10-11",
+   "day": "1969-10-06",
    "door": "route",
    "basis": "record"
   },
@@ -276,7 +275,7 @@
    "basis": "record"
   },
   {
-   "day": "1990-12-25",
+   "day": "1990-10-15",
    "door": "route",
    "basis": "record"
   },
@@ -314,10 +313,9 @@
  "live_calls": [],
  "pillar_last_on": {
   "I4": "2026-01-28",
-  "HW": "2026-04-29",
   "SY": "2025-05-02",
-  "IP": "2026-11-29",
-  "BAA": "2026-11-29",
+  "IP": "2026-11-30",
+  "BAA": "2026-11-30",
   "HH": "2024-10-03",
   "P": "2026-09-03",
   "CNT": "2026-01-08",

@@ -1,7 +1,7 @@
 {
- "built_at": "2026-11-29 23:37",
+ "built_at": "2026-11-30 09:07",
  "version": "C1019+E22",
- "census_date": "2026-11-29",
+ "census_date": "2026-11-30",
  "feeds": [
   {
    "feed": "Initial claims and continued claims, seasonally adjusted and not (the route's insured-unemployment pillar, the count door's claims condition, the closer)",
@@ -27,19 +27,6 @@
    "value": "4.1; 159,293; 7,068; 3,166",
    "backup": "ALFRED's vintage tables appended each release (bhs_update); the last vintage in hand stands until the next; a missing table stops the run (c1021.py); when FRED fails, the BLS API print appended as a vintage (bhs_update, s2/second_source.py; 1043: identical to ALFRED on every month of every table)",
    "format_check": "c1021.py: each vintage read by its dated column; q41 C1021 checks (the thirteen opens, the starter ran today)",
-   "auto": "yes"
-  },
-  {
-   "feed": "Job openings (the help-wanted pillar: openings growing slower than claims)",
-   "series": "JTSJOL",
-   "source": "Bureau of Labor Statistics, JOLTS (ALFRED JTSJOL, each month as first printed)",
-   "every": "Monthly - about five weeks after the month, 10:00 AM ET",
-   "through": "2026-09",
-   "next": "2026-12-01",
-   "link": "https://www.bls.gov/jlt/",
-   "value": "7,523",
-   "backup": "the Indeed Hiring Lab postings index, at most two months (s2/vacancy_bridge.py; collection 330)",
-   "format_check": "walk39 asserts the vacancy first prints are not stale (>150 rows, within 8 months)",
    "auto": "yes"
   },
   {
@@ -216,14 +203,14 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "PAYEMS": "FRED API",
-   "UNRATE": "FRED API",
    "JTSJOL": "FRED API",
+   "UNRATE": "FRED API",
+   "PAYEMS": "FRED API",
    "UNEMPLOY": "FRED API",
-   "CPIAUCSL": "FRED API",
    "JTSQUR": "FRED API",
    "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "CPIAUCSL": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",

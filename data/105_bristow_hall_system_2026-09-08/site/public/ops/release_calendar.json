@@ -1,12 +1,12 @@
 {
- "built_at": "2026-11-29 23:37",
+ "built_at": "2026-11-30 09:07",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-11-30T04:41:11Z",
+ "generated_utc": "2026-11-30T14:08:27Z",
  "rows": [
   {
    "agrees_with_build": true,
    "build_next": "2026-11-30",
-   "confirmed_through": "2027-03-19",
+   "confirmed_through": "2027-03-22",
    "fred_clock": null,
    "freq": "daily",
    "ids": "sp500",
@@ -422,6 +422,11 @@
      "expected": false,
      "ny": "2027-03-19 16:00",
      "utc": "2027-03-19T20:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-03-22 16:00",
+     "utc": "2027-03-22T20:00:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1274,7 +1279,7 @@
    "short": "JOLTS (job openings)",
    "slots": true,
    "source": "FRED release 192 (Job Openings and Labor Turnover Survey)",
-   "through": "2026-09-30",
+   "through": "2026-09-01",
    "time_known": true,
    "time_note": null,
    "times": [

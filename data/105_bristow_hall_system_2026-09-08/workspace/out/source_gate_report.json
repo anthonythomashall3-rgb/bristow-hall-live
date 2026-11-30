@@ -3,10 +3,10 @@
  "mode": "hold",
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
- "build_day": "2026-11-29",
- "checked_at": "2026-11-30 04:41 UTC",
- "seconds": 4.0,
- "source_calls": 4,
+ "build_day": "2026-11-30",
+ "checked_at": "2026-11-30 14:08 UTC",
+ "seconds": 43.7,
+ "source_calls": 60,
  "source_errors": {},
  "counts": {
   "home": {
@@ -16,8 +16,8 @@
    "WARN": 1
   },
   "data/detector": {
-   "PASS": 69,
-   "WARN": 3
+   "PASS": 68,
+   "WARN": 4
   },
   "data/disturbance": {
    "PASS": 18
@@ -37,8 +37,8 @@
    "WARN": 5
   },
   "detector": {
-   "PASS": 58,
-   "WARN": 7
+   "PASS": 55,
+   "WARN": 6
   },
   "state-onset": {
    "PASS": 100
@@ -52,12 +52,12 @@
   }
  },
  "totals": {
-  "checks": 410,
-  "figures": 275,
+  "checks": 406,
+  "figures": 271,
   "fail": 0,
   "warn": 46,
   "unverified": 0,
-  "passed": 358
+  "passed": 354
  },
  "failures": [],
  "rows": [
@@ -390,11 +390,11 @@
    "label": "Bristow-Hall Rule, recession indicator",
    "check": "matches the detector",
    "status": "PASS",
-   "value": 0.286,
-   "period": "2026-11-29",
+   "value": 0.333,
+   "period": "2026-11-30",
    "series": "BHRREALTIME",
    "transform": "the detector reading",
-   "expected": 0.286,
+   "expected": 0.333,
    "detail": ""
   },
   {
@@ -442,7 +442,7 @@
    "period": null,
    "series": "SP500",
    "transform": null,
-   "expected": "2026-11-30",
+   "expected": "2026-12-01",
    "detail": "the next NYSE trading day"
   },
   {
@@ -1131,26 +1131,26 @@
   },
   {
    "page": "data/detector",
-   "label": "job openings: JTSJOL",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "7,523",
+   "label": "job openings",
+   "check": "value",
+   "status": "WARN",
+   "value": "7.5 million",
    "period": "2026-09-01",
-   "series": "JTSJOL",
-   "transform": "level",
-   "expected": "2026-09-01",
-   "detail": ""
+   "series": "jtsjol",
+   "transform": "derived",
+   "expected": null,
+   "detail": "a derived value with no recipe here: not recomputed (listed as remaining risk)"
   },
   {
    "page": "data/detector",
-   "label": "job openings: JTSJOL",
-   "check": "value",
+   "label": "job openings",
+   "check": "freshness",
    "status": "PASS",
-   "value": 7523.0,
+   "value": "7.5 million",
    "period": "2026-09-01",
    "series": "JTSJOL",
-   "transform": "level",
-   "expected": 7523.0,
+   "transform": "file",
+   "expected": "2026-09-01",
    "detail": ""
   },
   {
@@ -1607,7 +1607,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1787,7 +1787,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1823,7 +1823,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1847,7 +1847,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1991,7 +1991,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2027,7 +2027,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2399,7 +2399,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2423,7 +2423,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2832,42 +2832,6 @@
    "transform": null,
    "expected": "2026-12-03",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
-  },
-  {
-   "page": "detector",
-   "label": "route: job openings (JOLTS) growing slower than initial claims - openings year-on-year les",
-   "check": "freshness",
-   "status": "PASS",
-   "value": 19.17,
-   "period": "2026-09-01",
-   "series": "JTSJOL",
-   "transform": "reading",
-   "expected": "2026-09-01",
-   "detail": ""
-  },
-  {
-   "page": "detector",
-   "label": "route: job openings (JOLTS) growing slower than initial claims - openings year-on-year les",
-   "check": "value",
-   "status": "WARN",
-   "value": 19.17,
-   "period": "2026-09-01",
-   "series": "JTSJOL",
-   "transform": "derived",
-   "expected": null,
-   "detail": "first-print reading with no recipe here: its period is checked, its value is not recomputed"
-  },
-  {
-   "page": "detector",
-   "label": "route: job openings (JOLTS) growing slower than initial claims - openings year-on-year les (next)",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-01",
-   "period": null,
-   "series": "JTSJOL",
-   "transform": null,
-   "expected": "2026-12-01",
-   "detail": "FRED release 192 (Job Openings and Labor Turnover Survey)"
   },
   {
    "page": "detector",
@@ -3414,11 +3378,11 @@
    "label": "reading series: last day",
    "check": "phantom",
    "status": "PASS",
-   "value": 0.286,
-   "period": "2026-11-29",
+   "value": 0.333,
+   "period": "2026-11-30",
    "series": "BHRREALTIME",
    "transform": null,
-   "expected": "2026-11-29",
+   "expected": "2026-11-30",
    "detail": ""
   },
   {
@@ -3426,8 +3390,8 @@
    "label": "reading series: last day",
    "check": "cadence",
    "status": "PASS",
-   "value": 0.286,
-   "period": "2026-11-29",
+   "value": 0.333,
+   "period": "2026-11-30",
    "series": null,
    "transform": null,
    "expected": null,
@@ -3468,18 +3432,6 @@
    "transform": null,
    "expected": "2026-12-04",
    "detail": "FRED release 50 (Employment Situation)"
-  },
-  {
-   "page": "detector",
-   "label": "feed: Job openings (the help-wanted pillar: openings growing slowe (next)",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-01",
-   "period": null,
-   "series": "JTSJOL",
-   "transform": null,
-   "expected": "2026-12-01",
-   "detail": "FRED release 192 (Job Openings and Labor Turnover Survey)"
   },
   {
    "page": "detector",
@@ -3538,7 +3490,7 @@
    "period": null,
    "series": "SP500",
    "transform": null,
-   "expected": "2026-11-30",
+   "expected": "2026-12-01",
    "detail": "the next NYSE trading day"
   },
   {
