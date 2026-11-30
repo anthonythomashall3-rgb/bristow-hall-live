@@ -1407,7 +1407,6 @@ def _c1row(name,val,line,through,nxt,kind):
         import calendar as _cal1; through='%s-%02d'%(through,_cal1.monthrange(int(through[:4]),int(through[5:7]))[1])
     R.append(dict(side='open',object=name,reading=(None if val is None else round(float(val),4)),line=line,ratio=(None if (val is None or not line) else round(float(val)/line,3)),through=through,next=nxt,next_kind=kind))
 _c1row('route: insured unemployment (not seasonally adjusted, 4-week sum) above the same weeks a year earlier, log points (on at 0; first prints, known on the release day)',_CV['I4'].get('yoy_log_pts_4wk'),0,_CV['I4'].get('week'),nxt_claims(_CV['I4'].get('week'),12),'claims')
-_c1row('route: job openings (JOLTS) growing slower than initial claims - openings year-on-year less claims 4-week NSA year-on-year, points (on below 0; passes while no openings print stands)',(None if _CV['HW'].get('jolts_yoy_pct') is None or _CV['HW'].get('claims_4wk_yoy_log_pts') is None else _CV['HW']['jolts_yoy_pct']-_CV['HW']['claims_4wk_yoy_log_pts']),0,_CV['HW'].get('jolts_month'),'JOLTS, next release','jolts')
 _c1row('route: S&P 500 against its close 365 days earlier, percent (on when below a year ago on any of the last 25 days)',_CV['SY'].get('yoy_pct'),0,_CV['SY'].get('sp_last_day'),'daily','daily')
 _c1row('route: industrial production, the newest G.17 print, against its high of the prior 12 months, percent (on below 0)',_CV['IP'].get('pct_below_high'),0,_CV['IP'].get('month'),_nxg17(),'g17')
 _c1row("route: Moody's Baa yield, monthly average, above its low of the prior 12 months, points (on above 0; known the 7th of the next month)",_CV['BAA'].get('pp_above_low'),0,_CV['BAA'].get('month'),(pd.Timestamp(_CV['BAA']['month']+'-01')+pd.DateOffset(months=2)).replace(day=7).date().isoformat(),'month')
@@ -1613,7 +1612,6 @@ for _f in FEEDS:
     if _f['name'].startswith('S&P 500'): _f['name']='S&P 500 daily close (the market pillar: below its close a year earlier; a confirmation of the claims closer)'
 FEEDS[1:1]=[
  dict(name='Unemployment rate, payrolls, the unemployed count, job losers (the household pillar, the payroll pillar, the count door, the job-losers door)',source='Bureau of Labor Statistics, Employment Situation (each month as first printed: ALFRED vintages UNRATE, PAYEMS, UNEMPLOY, LNS13023621)',every='Monthly - usually the first Friday, 8:30 AM ET',through=_CV['HH'].get('month'),next=_nxj,url='https://www.bls.gov/news.release/empsit.toc.htm',value=None,auto='yes'),
- dict(name='Job openings (the help-wanted pillar: openings growing slower than claims)',source='Bureau of Labor Statistics, JOLTS (ALFRED JTSJOL, each month as first printed)',every='Monthly - about five weeks after the month, 10:00 AM ET',through=_CV['HW'].get('jolts_month'),next=_nxt('JOLTS'),url='https://www.bls.gov/jlt/',value=None,auto='yes'),
  dict(name='Industrial production (the production pillar)',source='Federal Reserve, G.17 Industrial Production and Capacity Utilization (ALFRED INDPRO, each month as first printed)',every='Monthly - about the 16th, 9:15 AM ET',through=_CV['IP'].get('month'),next=_nxg17(),url='https://www.federalreserve.gov/releases/g17/current/',value=None,auto='yes'),
  dict(name="Moody's Baa corporate bond yield, monthly average (the credit pillar)",source='Federal Reserve H.15 via FRED (BAA); read the 7th of the month after',every='Monthly - the month\'s average, posted by FRED on the first business day of the next month; read the 7th',through=_CV['BAA'].get('month'),next=(pd.Timestamp(_CV['BAA']['month']+'-01')+pd.DateOffset(months=2)).replace(day=7).date().isoformat(),url='https://fred.stlouisfed.org/series/BAA',value=None,auto='yes'),
  dict(name='Effective federal funds rate, monthly average (the fed-shock door)',source='Federal Reserve H.15 via FRED (FEDFUNDS)',every='Monthly - the month\'s average, known the day after month end',through=_CV['FS'].get('month'),next=(pd.Timestamp(_CV['FS']['month']+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),url='https://fred.stlouisfed.org/series/FEDFUNDS',value=None,auto='yes'),
@@ -2036,7 +2034,7 @@ state['walked_record']=_wr
 # ---- on the website ... all things on the page must be updated to reflect version c1021"). The starter is C1021 (s2/c1021.py); the
 # ---- closers and the damage grade are v3.76's, untouched. The v3.76 starter's own blocks leave the state; the schema keeps walked_record.
 _C1DOOR={c['day']:c['door'] for c in (C1021.get('calls') or [])}
-_C1NAME={'route':'C1021 route: insured unemployment, help-wanted, market, production, credit, household and payroll pillars all on',
+_C1NAME={'route':'C1021 route: insured unemployment, market, production, credit, household and payroll pillars all on',
          'door':'C1021 count door: the unemployed count at a 12-month high of first prints, claims seasonally adjusted in real time at a 365-day high, the market below a year earlier',
          'FS':'C1021 fed-shock door: the federal funds rate up 1.5 points in a month',
          'JL':'C1021 job-losers door: job losers up 15 log points on the year after an inverted curve'}
@@ -2061,8 +2059,8 @@ for _k in ('backstop_opener','activity_opener','concurrence_branch','state_bread
     state.pop(_k,None)   # sahm_other stays: the template hard-reads it (the Sahm comparator)
 state['version']='C1019+E22'   # 1168: the job-losers door retired
 state['ender']=dict(tool='E22',collection='1031',episodes=E22.get('episodes'),values=E22.get('values'),inputs=E22.get('inputs'),built=E22.get('built'))
-state['core']=('C1021: one starter, four ways in, all read on the release day from first prints. The route: seven pillars on the same day - insured '
-               'unemployment (NSA, 4-week sum) above a year earlier; job openings growing slower than initial claims (passes when no openings print stands); '
+state['core']=('C1021: one starter, four ways in, all read on the release day from first prints. The route: six pillars on the same day - insured '
+               'unemployment (NSA, 4-week sum) above a year earlier; '
                'the S&P 500 below its close a year earlier on any of the last 25 days; industrial production below its 12-month high; the Baa yield above '
                'its 12-month low; the unemployment rate\'s two-month average 0.3 above the two months before (0.2 with payrolls falling); payrolls below '
                'their 12-month high and below last month. The count door: the unemployed count\'s first print at a 12-month high of first prints, claims '
@@ -2084,17 +2082,17 @@ state['walk']=('C1021 (collections 1016-1022, November 2026): the route and the 
                'the plateau, noise, quiet-world and 78-world batteries 0 false alarms (RECORD-1021). Record cut 2024-07-01: every call after it is live.')
 state['realtime_note']=('C1021 (8 November 2026, collection 1022): the starter replaces the v3.76 labour core, activity opener, concurrence branch, state '
                         'breadth and backstop on this page; their auto-updates are retired. The record shown is the record the site would have shown on the '
-                        'day, from first prints: 1948 +31, 1953 +74, 1957 -123, 1960 +44, 1969 -81, 1973 -121, 1980 -91, 1981 -60, 1990 -60, 2001 +6, '
+                        'day, from first prints: 1948 +31, 1953 +74, 1957 -123, 1960 +44, 1969 -86, 1973 -121, 1980 -91, 1981 -60, 1990 -60, 2001 +6, '
                         '2007 -59, 2020 +34, 2024 -55 days to the end of the peak month; zero false alarms. E22 (9 November 2026, collection 1031) replaces v3.76\'s '
                         'closers: its ends, on first prints and release days, are 1949 +2, 1954 -4, 1958 +50, 1961 -4, 1970 -18, 1975 -53, 1980 -9, 1982 +2, '
                         '1991 -52, 2001 +6, 2009 -5, 2020 +36 days to the end of the trough month (mean absolute miss 20.1 days) and 2024-10-01. The '
                         'three-dimension damage grade is v3.76\'s (collection 327), read unchanged.')
-state['notes']=dict(vintage=('every monthly pillar - the unemployment rate, payrolls, the unemployed count, job losers, job openings, industrial '
+state['notes']=dict(vintage=('every monthly pillar - the unemployment rate, payrolls, the unemployed count, job losers, industrial '
                              'production - is read within the vintage that stood on the day (ALFRED); weekly claims from the Department of Labor\'s '
                              'first prints; the Baa yield, the funds rate and the Treasury yields are monthly averages known the day after month end '
                              '(Baa read the 7th); the S&P 500 is never revised'),
                     arithmetic='every pillar is a sign: on at or above its line; a reading equal to its line is at the line',
-                    doors='the route needs all seven pillars on the same release day; each door is its own call; any one opens the episode',
+                    doors='the route needs all six pillars on the same release day; each door is its own call; any one opens the episode',
                     closers='E22 (collection 1031; RECORD-1027/1028/1030/1032): leg A on insured unemployment and leg S on the S&P 500, both under the policy-rate condition, leg Q (the S&P 500 with insured unemployment below a quarter earlier, no policy-rate condition) and leg QG (insured unemployment or initial claims below a quarter earlier, after a one-third rise; collection 1034), and in a bear market deeper than the 20-year quiet record legs S and QG wait for industrial production off its low (collection 1041); the end is the first leg\'s fire day',
                     damage='v3.76\'s three-dimension damage grade, unchanged (collection 327)')
 state['walked_record']=dict(first_cut=1948,record_cut=C1021.get('record_cut'),calls_in_record=len(C1021.get('calls') or []),live_calls=C1021.get('live_calls'),

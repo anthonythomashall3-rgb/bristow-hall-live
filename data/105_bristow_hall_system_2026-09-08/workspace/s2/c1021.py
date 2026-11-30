@@ -4,7 +4,7 @@ noise 0/99, 78 unseen worlds 0 FA). No number in it is fitted: every line is a n
 one month, 15 per cent, 1.5 points). This file computes, from the bundle's own data as the update refreshes it, every pillar as of
 every day since 2012 and the door firings since the record's cut, writes the call pool bhs_build.py opens episodes from, and the
 daily reading the site charts. The record's calls before the cut are frozen (data/c1021_record.json, from the 1021 harness).
-  ROUTE (all seven on the same day): I4 insured unemployment NSA, 4-week sum above the same weeks a year earlier (first prints, known
+  ROUTE (all six on the same day; 1244, 30 Nov 2026: HW below is no longer a condition): I4 insured unemployment NSA, 4-week sum above the same weeks a year earlier (first prints, known
   on the release day); HW help-wanted: JOLTS openings' year-on-year growth below initial claims' (NSA 4-week, first prints); SY the
   S&P 500 below its close 365 days earlier on any of the last 25 days (a market fall held a month); IP industrial production (the newest G.17 print) below its high
   of the prior 12 months; BAA Moody's Baa yield above its low of the prior 12 months (known the 7th of the next month); HH the
@@ -285,7 +285,7 @@ def build2(P, VAL, SRC, D):
     return cl, fs_days, jl_days, D
 
 # ---------------------------------------------------------------- the doors, the calls, the reading
-ROUTE_KEYS = ('I4', 'HW', 'SY', 'IP', 'BAA', 'HH', 'P'); DOOR_KEYS = ('CNT', 'CHI', 'SY')
+ROUTE_KEYS = ('I4', 'SY', 'IP', 'BAA', 'HH', 'P'); DOOR_KEYS = ('CNT', 'CHI', 'SY')   # 1244 (30 Nov 2026): the job-openings condition (HW) left the route - identical on every battery (RECORD-1244c); HW is still computed, read by nothing
 def payroll_ok(VPA, t, prev_call):
     """the recovery convention: a new route or door call needs payrolls (the newest print on day t) above their high of the 12 months to the previous call's month"""
     vint = max((k for k in VPA if k <= t), default=None)
