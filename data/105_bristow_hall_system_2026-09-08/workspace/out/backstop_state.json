@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T21:06:11",
+ "built_at": "2026-12-01T01:21:47",
  "standing": {
   "state": "closed",
   "since": "2020-06-05",
@@ -22,7 +22,7 @@
    "on": false,
    "since": "2021-04-10",
    "data_through": "2026-11-14",
-   "reporting": 49,
+   "reporting": 51,
    "states_accelerating": [],
    "unit": "states of 51 whose 13-week average insured rate is >= 0.20 pp above a year earlier",
    "vintage": "ETA 539 c8/c18 by c2, administrative, unrevised",
