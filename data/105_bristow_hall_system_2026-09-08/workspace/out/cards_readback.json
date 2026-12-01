@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T16:40:37Z",
+ "at": "2026-12-01T16:43:04Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=b0bd0329",
@@ -14,13 +14,13 @@
    "ok": true
   },
   "/state-onset/": {
-   "img": "/state-onset/card.png?v=cca30d73",
+   "img": "/state-onset/card.png?v=53b62138",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
   },
   "/stress-map/": {
-   "img": "/stress-map/card.png?v=81dea38a",
+   "img": "/stress-map/card.png?v=ae64504a",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
@@ -32,11 +32,11 @@
    "ok": true
   },
   "/time-machine/": {
-   "img": "/time-machine/card.png?v=46feae0a",
-   "same_as_build": false,
-   "page_vs_card_pixels_differing": 0.0082,
-   "ok": false
+   "img": "/time-machine/card.png?v=e6af2ef1",
+   "same_as_build": true,
+   "page_vs_card_pixels_differing": 0.0,
+   "ok": true
   }
  },
- "ok": false
+ "ok": true
 }
