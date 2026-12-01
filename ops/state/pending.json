@@ -1,6 +1,11 @@
 {
  "came_in": [],
- "early": {},
+ "early": {
+  "alphci ... wyphci": {
+   "at": "2026-12-01 11:38",
+   "through": "2026-10-31"
+  }
+ },
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -23,7 +28,26 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-11-30 21:15",
- "pending": [],
+ "last_check_ny": "2026-12-01 11:33",
+ "pending": [
+  {
+   "due_ny": "2026-12-01 10:00",
+   "expected_day": false,
+   "ids": "jtsjol",
+   "short": "JOLTS (job openings)",
+   "since_ny": "2026-12-01 11:38",
+   "through_before": "2026-09-01",
+   "value_before": "7.5 million"
+  },
+  {
+   "due_ny": "2026-12-01 10:00",
+   "expected_day": false,
+   "ids": "jtsqur",
+   "short": "JOLTS (job openings)",
+   "since_ny": "2026-12-01 11:38",
+   "through_before": "2026-09-01",
+   "value_before": "2.1%"
+  }
+ ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }

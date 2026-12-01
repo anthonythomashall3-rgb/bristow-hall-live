@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T02:21:45Z",
+ "at": "2026-12-01T16:40:37Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=b0bd0329",
@@ -33,10 +33,10 @@
   },
   "/time-machine/": {
    "img": "/time-machine/card.png?v=46feae0a",
-   "same_as_build": true,
-   "page_vs_card_pixels_differing": 0.0,
-   "ok": true
+   "same_as_build": false,
+   "page_vs_card_pixels_differing": 0.0082,
+   "ok": false
   }
  },
- "ok": true
+ "ok": false
 }

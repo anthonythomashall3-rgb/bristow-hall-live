@@ -4,17 +4,18 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-11-30",
- "checked_at": "2026-12-01 02:20 UTC",
- "seconds": 5.7,
- "source_calls": 4,
+ "checked_at": "2026-12-01 16:39 UTC",
+ "seconds": 11.5,
+ "source_calls": 12,
  "source_errors": {},
  "counts": {
   "home": {
-   "PASS": 28
+   "PASS": 25,
+   "WARN": 3
   },
   "data/detector": {
-   "PASS": 68,
-   "WARN": 4
+   "PASS": 63,
+   "WARN": 7
   },
   "data/disturbance": {
    "PASS": 18
@@ -26,16 +27,16 @@
   },
   "data/stress-map": {
    "WARN": 14,
-   "INFO": 5,
-   "PASS": 33
+   "PASS": 33,
+   "INFO": 5
   },
   "data/forecaster": {
    "PASS": 13,
    "WARN": 5
   },
   "detector": {
-   "PASS": 55,
-   "WARN": 6
+   "PASS": 53,
+   "WARN": 8
   },
   "state-onset": {
    "PASS": 100
@@ -49,12 +50,12 @@
   }
  },
  "totals": {
-  "checks": 405,
+  "checks": 403,
   "figures": 270,
   "fail": 0,
-  "warn": 45,
+  "warn": 53,
   "unverified": 0,
-  "passed": 354
+  "passed": 344
  },
  "failures": [],
  "rows": [
@@ -242,13 +243,13 @@
    "page": "home",
    "label": "Job openings",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "7.5 million",
    "period": "2026-09-01",
    "series": "JTSJOL",
    "transform": "level",
-   "expected": "2026-09-01",
-   "detail": ""
+   "expected": "2026-10-01",
+   "detail": "a newer period (2026-10-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "home",
@@ -278,13 +279,13 @@
    "page": "home",
    "label": "Unemployed per opening",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "0.94",
    "period": "2026-09-01",
    "series": "UNEMPLOY/JTSJOL",
    "transform": "ratio",
-   "expected": "2026-09-01",
-   "detail": ""
+   "expected": "2026-10-01",
+   "detail": "stale: both series have 2026-10-01 (published 2026-12-01)"
   },
   {
    "page": "home",
@@ -314,13 +315,13 @@
    "page": "home",
    "label": "Quits rate",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2.1%",
    "period": "2026-09-01",
    "series": "JTSQUR",
    "transform": "level",
-   "expected": "2026-09-01",
-   "detail": ""
+   "expected": "2026-10-01",
+   "detail": "a newer period (2026-10-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "home",
@@ -878,13 +879,13 @@
    "page": "data/detector",
    "label": "moody's baa corporate bond yield, monthly average: BAA",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "6.59%",
    "period": "2026-10-01",
    "series": "BAA",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": "2026-11-01",
+   "detail": "a newer period (2026-11-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
@@ -1130,37 +1131,25 @@
    "page": "data/detector",
    "label": "job openings",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "7.5 million",
    "period": "2026-09-01",
    "series": "JTSJOL",
    "transform": "file",
-   "expected": "2026-09-01",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "job openings",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-01",
-   "period": null,
-   "series": "JTSJOL",
-   "transform": null,
-   "expected": "2026-12-01",
-   "detail": "FRED release 192 (Job Openings and Labor Turnover Survey)"
+   "expected": "2026-10-01",
+   "detail": "a newer period (2026-10-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
    "label": "quits rate",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2.1%",
    "period": "2026-09-01",
    "series": "JTSQUR",
    "transform": "level",
-   "expected": "2026-09-01",
-   "detail": ""
+   "expected": "2026-10-01",
+   "detail": "a newer period (2026-10-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
@@ -1173,18 +1162,6 @@
    "transform": "level",
    "expected": 2.1,
    "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "quits rate",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-01",
-   "period": null,
-   "series": "JTSQUR",
-   "transform": null,
-   "expected": "2026-12-01",
-   "detail": "FRED release 192 (Job Openings and Labor Turnover Survey)"
   },
   {
    "page": "data/detector",
@@ -1596,6 +1573,30 @@
   },
   {
    "page": "data/state-onset",
+   "label": "state coincident indexes, 50 states",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-10-01",
+   "series": "ALPHCI",
+   "transform": "file",
+   "expected": "2026-10",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state coincident indexes, 50 states",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-04",
+   "period": null,
+   "series": "ALPHCI",
+   "transform": null,
+   "expected": "2026-12-04",
+   "detail": "FRED release 109 (State Coincident Indexes)"
+  },
+  {
+   "page": "data/state-onset",
    "label": "state payrolls by industry, as first published",
    "check": "freshness",
    "status": "PASS",
@@ -1617,6 +1618,42 @@
    "transform": null,
    "expected": "2026-12-18",
    "detail": "FRED release 112 (State Employment and Unemployment)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "bristow-hall state chronology v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-01",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "bristow-hall state damage line v4",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-10-31",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "bristow-hall state damage line v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-01",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1776,66 +1813,6 @@
   },
   {
    "page": "data/state-onset",
-   "label": "state coincident indexes, 50 states",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "",
-   "period": "2026-09-01",
-   "series": "ALPHCI",
-   "transform": "file",
-   "expected": "2026-09-01",
-   "detail": ""
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state coincident indexes, 50 states",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
-   "period": null,
-   "series": "ALPHCI",
-   "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 109 (State Coincident Indexes)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "bristow-hall state chronology v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-01",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "bristow-hall state damage line v4",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-09-30",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "bristow-hall state damage line v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-01",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/state-onset",
    "label": "qcew release dates",
    "check": "value",
    "status": "WARN",
@@ -1977,6 +1954,66 @@
    "transform": null,
    "expected": null,
    "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "bristow-hall state chronology v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-01",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "bristow-hall state damage line v4",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-10-31",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "bristow-hall state damage line v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-01",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state coincident indexes, 50 states",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-10-01",
+   "series": "ALPHCI",
+   "transform": "file",
+   "expected": "2026-10",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state coincident indexes, 50 states",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-04",
+   "period": null,
+   "series": "ALPHCI",
+   "transform": null,
+   "expected": "2026-12-04",
+   "detail": "FRED release 109 (State Coincident Indexes)"
   },
   {
    "page": "data/stress-map",
@@ -2373,66 +2410,6 @@
    "transform": null,
    "expected": "2026-12-18",
    "detail": "FRED release 112 (State Employment and Unemployment)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "bristow-hall state chronology v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-01",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "bristow-hall state damage line v4",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-09-30",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "bristow-hall state damage line v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-01",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state coincident indexes, 50 states",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "",
-   "period": "2026-09-01",
-   "series": "ALPHCI",
-   "transform": "file",
-   "expected": "2026-09-01",
-   "detail": ""
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state coincident indexes, 50 states",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
-   "period": null,
-   "series": "ALPHCI",
-   "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 109 (State Coincident Indexes)"
   },
   {
    "page": "data/stress-map",
@@ -2882,13 +2859,13 @@
    "page": "detector",
    "label": "route: Moody's Baa yield",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": 0.85,
    "period": "2026-10-01",
    "series": "BAA",
    "transform": "vs_low12",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": "2026-11-01",
+   "detail": "a newer period (2026-11-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "detector",
@@ -3338,13 +3315,13 @@
    "page": "detector",
    "label": "current through: vacancy",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-09-01",
    "period": "2026-09-01",
    "series": "JTSJOL",
    "transform": "through",
-   "expected": "2026-09-01",
-   "detail": ""
+   "expected": "2026-10-01",
+   "detail": "a newer period (2026-10-01) was published 2026-12-01, on or after the build day: the next run takes it"
   },
   {
    "page": "detector",
@@ -3519,11 +3496,11 @@
    "label": "AK chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "AKPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "AKUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3543,11 +3520,11 @@
    "label": "AL chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "ALPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "ALUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3567,11 +3544,11 @@
    "label": "AR chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "ARPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "ARUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3591,11 +3568,11 @@
    "label": "AZ chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "AZPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "AZUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3615,11 +3592,11 @@
    "label": "CA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "CAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "CAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3639,11 +3616,11 @@
    "label": "CO chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "COPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "COUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3663,11 +3640,11 @@
    "label": "CT chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "CTPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "CTUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3687,11 +3664,11 @@
    "label": "DE chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "DEPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "DEUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3711,11 +3688,11 @@
    "label": "FL chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "FLPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "FLUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3735,11 +3712,11 @@
    "label": "GA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "GAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "GAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3759,11 +3736,11 @@
    "label": "HI chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "HIPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "HIUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3783,11 +3760,11 @@
    "label": "IA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "IAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "IAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3807,11 +3784,11 @@
    "label": "ID chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "IDPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "IDUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3831,11 +3808,11 @@
    "label": "IL chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "ILPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "ILUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3855,11 +3832,11 @@
    "label": "IN chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "INPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "INUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3879,11 +3856,11 @@
    "label": "KS chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "KSPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "KSUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3903,11 +3880,11 @@
    "label": "KY chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "KYPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "KYUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3927,11 +3904,11 @@
    "label": "LA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "LAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "LAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3951,11 +3928,11 @@
    "label": "MA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3975,11 +3952,11 @@
    "label": "MD chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MDPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MDUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -3999,11 +3976,11 @@
    "label": "ME chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MEPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MEUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4023,11 +4000,11 @@
    "label": "MI chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MIPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MIUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4047,11 +4024,11 @@
    "label": "MN chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MNPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MNUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4071,11 +4048,11 @@
    "label": "MO chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MOPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MOUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4095,11 +4072,11 @@
    "label": "MS chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MSPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MSUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4119,11 +4096,11 @@
    "label": "MT chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "MTPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "MTUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4143,11 +4120,11 @@
    "label": "NC chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NCPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NCUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4167,11 +4144,11 @@
    "label": "ND chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NDPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NDUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4191,11 +4168,11 @@
    "label": "NE chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NEPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NEUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4215,11 +4192,11 @@
    "label": "NH chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NHPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NHUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4239,11 +4216,11 @@
    "label": "NJ chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NJPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NJUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4263,11 +4240,11 @@
    "label": "NM chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NMPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NMUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4287,11 +4264,11 @@
    "label": "NV chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NVPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NVUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4311,11 +4288,11 @@
    "label": "NY chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "NYPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "NYUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4335,11 +4312,11 @@
    "label": "OH chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "OHPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "OHUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4359,11 +4336,11 @@
    "label": "OK chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "OKPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "OKUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4383,11 +4360,11 @@
    "label": "OR chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "ORPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "ORUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4407,11 +4384,11 @@
    "label": "PA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "PAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "PAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4431,11 +4408,11 @@
    "label": "RI chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "RIPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "RIUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4455,11 +4432,11 @@
    "label": "SC chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "SCPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "SCUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4479,11 +4456,11 @@
    "label": "SD chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "SDPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "SDUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4503,11 +4480,11 @@
    "label": "TN chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "TNPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "TNUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4527,11 +4504,11 @@
    "label": "TX chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "TXPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "TXUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4551,11 +4528,11 @@
    "label": "UT chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "UTPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "UTUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4575,11 +4552,11 @@
    "label": "VA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "VAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "VAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4599,11 +4576,11 @@
    "label": "VT chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "VTPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "VTUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4623,11 +4600,11 @@
    "label": "WA chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "WAPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "WAUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4647,11 +4624,11 @@
    "label": "WI chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "WIPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "WIUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4671,11 +4648,11 @@
    "label": "WV chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "WVPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "WVUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4695,11 +4672,11 @@
    "label": "WY chronology: last month",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09-01",
-   "series": "WYPHCI",
+   "value": "2026-10",
+   "period": "2026-10-01",
+   "series": "WYUR",
    "transform": "month",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -4719,36 +4696,36 @@
    "label": "thru.state",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09",
+   "value": "2026-10",
+   "period": "2026-10",
    "series": "xxUR+xxPHCI",
    "transform": "month",
-   "expected": "2026-09",
-   "detail": "v4 inputs: State unemployment rates through 2026-10, State coincident indexes through 2026-09"
+   "expected": "2026-10",
+   "detail": "v4 inputs: State unemployment rates through 2026-10, State coincident indexes through 2026-10"
   },
   {
    "page": "stress-map",
    "label": "last_v4",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09",
+   "value": "2026-10",
+   "period": "2026-10",
    "series": "xxUR+xxPHCI",
    "transform": "month",
-   "expected": "2026-09",
-   "detail": "v4 inputs: State unemployment rates through 2026-10, State coincident indexes through 2026-09"
+   "expected": "2026-10",
+   "detail": "v4 inputs: State unemployment rates through 2026-10, State coincident indexes through 2026-10"
   },
   {
    "page": "stress-map",
    "label": "prov.v4_last",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-09",
-   "period": "2026-09",
+   "value": "2026-10",
+   "period": "2026-10",
    "series": "xxUR+xxPHCI",
    "transform": "month",
-   "expected": "2026-09",
-   "detail": "v4 inputs: State unemployment rates through 2026-10, State coincident indexes through 2026-09"
+   "expected": "2026-10",
+   "detail": "v4 inputs: State unemployment rates through 2026-10, State coincident indexes through 2026-10"
   },
   {
    "page": "stress-map",

@@ -1,12 +1,12 @@
 {
  "built_at": "2026-11-30 21:16",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-01T02:20:45Z",
+ "generated_utc": "2026-12-01T16:38:47Z",
  "rows": [
   {
    "agrees_with_build": true,
    "build_next": "2026-12-01",
-   "confirmed_through": "2027-03-22",
+   "confirmed_through": "2027-03-23",
    "fred_clock": null,
    "freq": "daily",
    "ids": "sp500",
@@ -23,11 +23,6 @@
    "time_known": true,
    "time_note": "the market close",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-11-23 16:00",
-     "utc": "2026-11-23T21:00:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-11-24 16:00",
@@ -427,6 +422,11 @@
      "expected": false,
      "ny": "2027-03-22 16:00",
      "utc": "2027-03-22T20:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-03-23 16:00",
+     "utc": "2027-03-23T20:00:00Z"
     }
    ],
    "waiting_since_due": null
@@ -971,7 +971,7 @@
   {
    "agrees_with_build": true,
    "build_next": "2026-12-01",
-   "confirmed_through": "2027-12-01",
+   "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
    "ids": "fedfunds",
@@ -1052,6 +1052,11 @@
      "expected": false,
      "ny": "2027-12-01 16:15",
      "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1059,7 +1064,7 @@
   {
    "agrees_with_build": true,
    "build_next": "2026-12-01",
-   "confirmed_through": "2027-12-01",
+   "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
    "ids": "gs10, gs1",
@@ -1140,6 +1145,11 @@
      "expected": false,
      "ny": "2027-12-01 16:15",
      "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1265,15 +1275,15 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
-   "confirmed_through": "2026-12-01",
+   "build_next": "",
+   "confirmed_through": null,
    "fred_clock": "10:10",
    "freq": "monthly",
    "ids": "jtsjol",
    "link": "/detector/",
    "name": "job openings",
-   "next_expected": false,
-   "next_ny": "2026-12-01 10:00",
+   "next_expected": true,
+   "next_ny": "2027-01-05 10:00",
    "read_lag_min": 11,
    "release_id": 192,
    "short": "JOLTS (job openings)",
@@ -1297,21 +1307,26 @@
      "expected": true,
      "ny": "2027-02-02 10:00",
      "utc": "2027-02-02T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-09 10:00",
+     "utc": "2027-03-09T15:00:00Z"
     }
    ],
-   "waiting_since_due": null
+   "waiting_since_due": "2026-12-01 10:00"
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
-   "confirmed_through": "2026-12-01",
+   "build_next": "",
+   "confirmed_through": null,
    "fred_clock": "10:10",
    "freq": "monthly",
    "ids": "jtsqur",
    "link": "/detector/",
    "name": "quits rate",
-   "next_expected": false,
-   "next_ny": "2026-12-01 10:00",
+   "next_expected": true,
+   "next_ny": "2027-01-05 10:00",
    "read_lag_min": 11,
    "release_id": 192,
    "short": "JOLTS (job openings)",
@@ -1335,9 +1350,14 @@
      "expected": true,
      "ny": "2027-02-02 10:00",
      "utc": "2027-02-02T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-09 10:00",
+     "utc": "2027-03-09T15:00:00Z"
     }
    ],
-   "waiting_since_due": null
+   "waiting_since_due": "2026-12-01 10:00"
   },
   {
    "agrees_with_build": true,
@@ -1733,6 +1753,44 @@
   },
   {
    "agrees_with_build": true,
+   "build_next": "2026-12-04",
+   "confirmed_through": "2026-12-23",
+   "fred_clock": null,
+   "freq": "monthly",
+   "ids": "alphci ... wyphci",
+   "link": "/state-onset/",
+   "name": "state coincident indexes, 50 states",
+   "next_expected": false,
+   "next_ny": "2026-12-04 10:00",
+   "read_lag_min": 0,
+   "release_id": 109,
+   "short": "state coincident indexes, 50 states",
+   "slots": false,
+   "source": "FRED release 109 (State Coincident Indexes)",
+   "through": "2026-10-31",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-04 10:00",
+     "utc": "2026-12-04T15:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2026-12-23 10:00",
+     "utc": "2026-12-23T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-08 10:00",
+     "utc": "2027-01-08T15:00:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
    "build_next": "2026-12-18",
    "confirmed_through": "2026-12-18",
    "fred_clock": "10:53",
@@ -1847,44 +1905,6 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-23",
-   "fred_clock": null,
-   "freq": "monthly",
-   "ids": "alphci ... wyphci",
-   "link": "/state-onset/",
-   "name": "state coincident indexes, 50 states",
-   "next_expected": false,
-   "next_ny": "2026-12-04 10:00",
-   "read_lag_min": 0,
-   "release_id": 109,
-   "short": "state coincident indexes, 50 states",
-   "slots": false,
-   "source": "FRED release 109 (State Coincident Indexes)",
-   "through": "2026-09-30",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-04 10:00",
-     "utc": "2026-12-04T15:00:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2026-12-23 10:00",
-     "utc": "2026-12-23T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-08 10:00",
-     "utc": "2027-01-08T15:00:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
    "build_next": "2026-12-23",
    "confirmed_through": "2026-12-23",
    "fred_clock": null,
@@ -1915,8 +1935,8 @@
     },
     {
      "expected": true,
-     "ny": "2027-02-25 08:30",
-     "utc": "2027-02-25T13:30:00Z"
+     "ny": "2027-02-23 08:30",
+     "utc": "2027-02-23T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2029,8 +2049,8 @@
     },
     {
      "expected": true,
-     "ny": "2027-02-25 08:30",
-     "utc": "2027-02-25T13:30:00Z"
+     "ny": "2027-02-23 08:30",
+     "utc": "2027-02-23T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2038,7 +2058,7 @@
   {
    "agrees_with_build": true,
    "build_next": "2026-12-01",
-   "confirmed_through": "2027-12-01",
+   "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
    "ids": "gs10",
@@ -2119,6 +2139,11 @@
      "expected": false,
      "ny": "2027-12-01 16:15",
      "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2126,7 +2151,7 @@
   {
    "agrees_with_build": true,
    "build_next": "2026-12-01",
-   "confirmed_through": "2027-12-01",
+   "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
    "ids": "gs1",
@@ -2207,6 +2232,11 @@
      "expected": false,
      "ny": "2027-12-01 16:15",
      "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2214,7 +2244,7 @@
   {
    "agrees_with_build": true,
    "build_next": "2026-12-01",
-   "confirmed_through": "2027-12-01",
+   "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
    "ids": "tb3ms",
@@ -2295,6 +2325,11 @@
      "expected": false,
      "ny": "2027-12-01 16:15",
      "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
     }
    ],
    "waiting_since_due": null
