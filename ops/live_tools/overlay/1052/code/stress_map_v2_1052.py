@@ -584,8 +584,12 @@ def depth_nation(J1):
         w = pd.read_csv(INPUTS['l0_payrolls'].replace('<ST>', st), index_col=0, parse_dates=True).iloc[:, 0]; w = pd.to_numeric(w, errors='coerce'); w = payroll_prints_1161.extend(st, w.dropna()) if w.dropna().index[0] > months[0] else w   # 1161: the weight of the months printed before the BLS series begins
         w0 = w
         pv = (J1.get('prov') or {}).get('first')   # provisional months (PREREG v3 Amendments 2-3): the State's last payroll weight carried forward; grade 0 outside an open period, as in v4 months
-        w = np.array((w.reindex(w.index.union(months)).ffill().reindex(months) if pv else w.reindex(months)).values, dtype=float)
-        if pv: w[np.array([m < pd.Timestamp(pv + '-01') for m in months]) & ~np.isfinite(w0.reindex(months).values)] = np.nan
+        # 1250 (1 Dec 2026): the State's last payroll weight is carried forward over every month after its last print, not only over the provisional
+        # months. The weights file ends at September 2026; when the chronology first reached October 2026 every State's weight for that month was
+        # missing, the nation line was 0/0 and the map could not be built. Months with no print at or before the last print stay left out.
+        lastw = w0.dropna().index[-1]
+        w = np.array(w.reindex(w.index.union(months)).ffill().reindex(months).values, dtype=float)
+        w[np.array([m <= lastw for m in months]) & ~np.isfinite(w0.reindex(months).values)] = np.nan
         g = np.array(J1['states'][st]['g'], float) / 100
         if pv: g = np.where(np.array([c in 'RD' for c in J1['states'][st]['s']]) | (np.arange(len(months)) < len(months) - len(J1['prov']['months'])), g, 0.0)
         ok = np.isfinite(w) & np.array([c != 'G' for c in J1['states'][st]['s']])
