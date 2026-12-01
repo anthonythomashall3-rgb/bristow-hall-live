@@ -664,7 +664,7 @@ class Gate:
         if sid in DOL_OF: d = self.src.dol_press() or {}; return d.get(DOL_OF[sid][0])
         # 1253 (1 Dec 2026): a State coincident index (<ST>PHCI) is read from the Philadelphia Fed's own file, which the State chronology uses and which
         # is posted before FRED has it. On 1 Dec 2026 the file had October, FRED had September, and the data-page row was held as 'carried forward'.
-        if len(sid) == 6 and sid.endswith('PHCI'): return self.philly_newest()
+        if len(sid) == 6 and sid.endswith('PHCI'): return self.src.philly_newest()
         return None
 
     def bls_newest(self, sid):
