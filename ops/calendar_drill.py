@@ -41,7 +41,7 @@ for k in range(DAYS):
     bd = day.isoformat()
     for back in (1, 2, 3):          # the newest month in hand: last month, or one or two before it (a late post)
         through = SG.madd(bd[:7], -back)
-        for sid, dday in (('FEDFUNDS', 1), ('BAA', 7)):
+        for sid, dday in (('FEDFUNDS', 1), ('BAA', 1)):
             got = g['_mavg_next'](through, dday)
             days_ = (1, 7) if SG.MONTH_AVG_RULE[sid] == 'bday_or_day7' else (1,)
             exp = set()
