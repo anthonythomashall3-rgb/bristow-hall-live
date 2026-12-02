@@ -42,7 +42,7 @@ PASS  feed next release is not in the past: Industrial production (the productio
 PASS  feed has a source link: Industrial production (the production pi  got=True  want=True
 PASS  feed reading matches the readings table: Moody's Baa corporate bond yield, monthl  got=0.7  want=0.7
 PASS  feed line matches the readings table: Moody's Baa corporate bond yield, monthl  got=0  want=0
-PASS  feed next release is not in the past: Moody's Baa corporate bond yield, monthl  got=2027-01-07  want=>= 2026-12-02
+PASS  feed next release is not in the past: Moody's Baa corporate bond yield, monthl  got=2027-01-04  want=>= 2026-12-02
 PASS  feed has a source link: Moody's Baa corporate bond yield, monthl  got=True  want=True
 PASS  feed reading matches the readings table: Effective federal funds rate, monthly av  got=0.0  want=0.0
 PASS  feed line matches the readings table: Effective federal funds rate, monthly av  got=1.5  want=1.5
@@ -118,7 +118,7 @@ PASS  378: the Department's latest iusa first print agrees with FRED (CCSA, week
 PASS  378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-14)  got=1.1  want=1.1
 PASS  data page: every leg channel has a title  got=[]  want=[]
 PASS  record: every episode carries a damage score  got=[]  want=[]
-PASS  public state copies are this build  got=('2026-12-02 07:41', '2026-12-02 07:41')  want=('2026-12-02 07:41', '2026-12-02 07:41')
+PASS  public state copies are this build  got=('2026-12-02 08:51', '2026-12-02 08:51')  want=('2026-12-02 08:51', '2026-12-02 08:51')
 PASS  front-page tiles fetched today  got=2026-12-02  want=2026-12-02
 PASS  no leg channel stale past its cadence  got=[]  want=[]
 PASS  data page: every leg channel shows where it stands  got=[]  want=[]

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02 07:41",
+ "built_at": "2026-12-02 08:51",
  "version": "C1019+E22",
  "census_date": "2026-12-02",
  "feeds": [
@@ -48,7 +48,7 @@
    "source": "Federal Reserve H.15 via FRED (BAA); read the 7th of the month after",
    "every": "Monthly - the month's average, posted by FRED on the first business day of the next month; read the 7th",
    "through": "2026-11",
-   "next": "2027-01-07",
+   "next": "2027-01-04",
    "link": "https://fred.stlouisfed.org/series/BAA",
    "value": "6.51",
    "backup": "the FRED monthly series cached (cache/c1021/BAA.csv, private); the cache stands when FRED is unreachable; when FRED fails, two re-publishers on other hosts (macroradar.io, equibles.com), a month taken only where both agree (s2/second_source.py; 1047: equal to FRED on 1294 of 1294 and 82 of 82 months); Moody's itself has no free publisher",
@@ -203,14 +203,14 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "UNRATE": "FRED API",
    "JTSJOL": "FRED API",
    "PAYEMS": "FRED API",
+   "UNRATE": "FRED API",
    "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "ICSA": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",
