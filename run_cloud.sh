@@ -102,6 +102,38 @@ else
     BHS_STARTER_DONE_FILE="$DONE_F" python3 $BPY bhs_build.py > "$BLOG" 2>&1 &
     BUILD_PID=$!
     end_build() { BRC=0; wait "$BUILD_PID" || BRC=$?; cat "$BLOG"; rm -f "$DONE_F"; return $BRC; }
+    if [ "${OPS_SIMULATE:-}" = "compare_se" ]; then   # 1266 TEMPORARY (this branch only): the old starter and ender against the new, file for file
+      for S in c1021 e22; do
+        T0=$(date +%s.%N); python3 s2/${S}_old_1266.py > out/${S}_old.run 2>&1; echo "COMPARE $S old: exit $? in $(python3 -c "print(round($(date +%s.%N)-$T0,1))") s"
+        mkdir -p /tmp/cmp_old_$S; cp -r out /tmp/cmp_old_$S/; cp -r cache/c1021 /tmp/cmp_old_$S/ 2>/dev/null; cp -r cache/e22 /tmp/cmp_old_$S/ 2>/dev/null
+        T0=$(date +%s.%N); python3 s2/$S.py > out/${S}_new.run 2>&1; echo "COMPARE $S new: exit $? in $(python3 -c "print(round($(date +%s.%N)-$T0,1))") s"
+        python3 - "$S" <<'CMP'
+import sys,os,json,hashlib,re
+S=sys.argv[1]; old='/tmp/cmp_old_'+S; diff=[]; n=0
+def norm(p):
+    b=open(p,'rb').read()
+    if p.endswith('.json'):
+        try:
+            j=json.loads(b)
+            def strip(x):
+                if isinstance(x,dict): return {k:strip(v) for k,v in x.items() if k not in ('built','built_at','ran','run_at','now','elapsed','seconds','log','fetched')}
+                if isinstance(x,list): return [strip(v) for v in x]
+                return x
+            return json.dumps(strip(j),sort_keys=True).encode()
+        except Exception: pass
+    return b
+for sub,cur in (('out','out'),('c1021','cache/c1021'),('e22','cache/e22')):
+    for d,_,fs in os.walk(os.path.join(old,sub)):
+        for f in fs:
+            if f.endswith(('.run','.prof','.profrun','.out','.log')): continue
+            a=os.path.join(d,f); b=os.path.join(cur,os.path.relpath(a,os.path.join(old,sub)))
+            if not os.path.exists(b): diff.append('missing '+b); continue
+            n+=1
+            if norm(a)!=norm(b): diff.append('DIFFERS '+b)
+print('COMPARE %s: %d files compared, %d differ %s'%(S,n,len(diff),diff[:12]))
+CMP
+      done
+    fi
     if ! python3 s2/c1021.py; then done_mark starter-failed; end_build || true; echo 'C1021: the starter failed - the run stops'; exit 1; fi
     if ! python3 s2/e22.py; then
       bash s2/alert.sh 'ENDER FAILED' "s2/e22.py failed on run ${GITHUB_RUN_ID:-local}; the ender's last state stands ($(python3 -c "import json;print(json.load(open('out/e22_state.json')).get('today'))" 2>/dev/null || echo none))" || true
