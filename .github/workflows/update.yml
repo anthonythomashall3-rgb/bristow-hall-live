@@ -717,6 +717,21 @@ jobs:
           nohup bash -c 'python3 ops/drift_report.py; python3 ops/parity_check.py' > "$RUNNER_TEMP/drift_parity.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/drift_parity.pid"
 
+      # 1260 (1 Dec 2026): THE FAST LANE, CONFIRMED BY THE BUILD. Every figure the fast lane wrote in this run is compared with the tile
+      # the build has just made (s2/fast_lane.py --confirm): equal, it says so with the seconds between the two; different, the fast
+      # lane's file is emptied at once and the phone is told. Never fails the run.
+      - name: the fast lane, confirmed by the build
+        if: steps.when.outputs.go == 'true' && ((inputs.origin == 'slot' && inputs.slot != '' && github.ref_name == 'main') || (github.ref_name != 'main' && inputs.simulate == 'fast_lane'))
+        continue-on-error: true
+        working-directory: ${{ steps.tool.outputs.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT_NTFY_TOPIC: ${{ github.ref_name == 'main' && secrets.NTFY_TOPIC || '' }}
+          FLAG: ${{ github.ref_name != 'main' && '--test' || '' }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/fast_lane.log" ] || ! grep -q "figure(s) written" "$RUNNER_TEMP/fast_lane.log"; then echo "fast lane: nothing written by this run"; exit 0; fi
+          timeout 60 python3 s2/fast_lane.py --confirm $FLAG 2>&1 | tee -a "$GITHUB_WORKSPACE/run.log" || true
+
       - name: do not leave the keys behind
         if: always() && steps.when.outputs.go == 'true'
         run: rm -f data/onset-detector-new-2026-08-23/live_data/config/local.env ~/.ssh/private_data
