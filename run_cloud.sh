@@ -41,6 +41,7 @@ case "${OPS_SIMULATE:-}" in
   memo_cold)      export BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=0 ;;
   memo_cold_warm) export BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=1 ;;
   serial_build)   export BHS_SERIAL_BUILD=1 BHS_MEMO_WARM=0 ;;
+  tm_late)        export BHS_RELEASE_RUN=1 ;;   # 1266: a hand run takes the release run's path (the time machine's pull taken before the second publish)
   profile_build)  export BHS_PROFILE=1 BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=0 ;;   # bhs_build.py under cProfile from an empty store (out/bhs_build.prof)
 esac
 # THE RELEASE CALENDAR, ONCE A MONTH (21 September 2026, collection 278). bhs_calendar_fetch.py reads FRED's calendars for
@@ -136,7 +137,7 @@ fi
 # vintage from ALFRED, in the background while the pages are built, waited for before the run ends. Each file is written whole or not at
 # all; a failure leaves the held files; never fails the run.
 python3 s2/time_machine/tm_build.py --fast || echo "time machine fast: failed; the held files stand"
-( rc=0; timeout 170 python3 s2/time_machine/tm_build.py > out/tm_build.out 2>&1 || rc=$?; echo "time machine pull: exit $rc" >> out/tm_build.out ) &
+( rc=0; timeout 170 python3 s2/time_machine/tm_build.py > out/tm_build.out 2>&1 || rc=$?; echo "time machine pull: exit $rc" >> out/tm_build.out ) > /dev/null 2>&1 &   # 1266: holds none of the run's own output open
 TM_PULL=$!
 trap 'kill "$TM_PULL" 2>/dev/null || true' EXIT     # a run that stops early leaves no pull writing behind it
 # THE CALL ALERT (20 September 2026, collection 257; ask 42): a build whose standing differs from the LAST PUBLISHED state
@@ -232,6 +233,16 @@ CHECK
 # the time machine's ALFRED pull, started above, is in before the run ends (1162). 1167: a release slot's run (BHS_RELEASE_RUN=1, set by the wait)
 # gives it at most 25 s more: the release's own vintage is already in (--fast, above), and anything ALFRED posts later is taken by the
 # time-machine workflow, which looks again after this run and starts a site run when ALFRED has more. Its files are written whole or not at all.
+# 1266 (2 Dec 2026; Anthony: "go", under a minute for the indicator): ON A RELEASE RUN THE FIGURES DO NOT WAIT FOR ALFRED. The 25 s were
+# spent here, before the checks, the gate and the publish (24 s on 2 December, run 46913946590). When the workflow publishes the figures
+# first (BHS_TM_LATE=1, update.yml), the pull goes on beside the checks and the first publish and is taken, with the same 25 s limit,
+# before the second publish (the step that makes the pictures). Its files are written whole or not at all, so either publish carries
+# whole files; what ALFRED posts later is the time-machine workflow's, as before.
+if [ "${BHS_RELEASE_RUN:-0}" = "1" ] && [ "${BHS_TM_LATE:-0}" = "1" ] && [ -n "${RUNNER_TEMP:-}" ] && kill -0 "$TM_PULL" 2>/dev/null; then
+  echo "$TM_PULL" > "$RUNNER_TEMP/tm_pull.pid"; trap - EXIT
+  echo "time machine pull: still asking ALFRED; it goes on beside the checks and is taken before the second publish (1266)"
+  exit 0
+fi
 if [ "${BHS_RELEASE_RUN:-0}" = "1" ]; then
   for i in $(seq 1 250); do kill -0 "$TM_PULL" 2>/dev/null || break; sleep 0.1; done
   kill -0 "$TM_PULL" 2>/dev/null && { kill "$TM_PULL" 2>/dev/null || true; echo "time machine pull: still asking ALFRED 25 s after the build; left to the time-machine workflow" >> out/tm_build.out; }
