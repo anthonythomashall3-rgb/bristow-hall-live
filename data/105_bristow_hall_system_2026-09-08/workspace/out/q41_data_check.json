@@ -309,7 +309,7 @@
 },
 {
 "name": "feed next release is not in the past: Moody's Baa corporate bond yield, monthl",
-"got": "2027-01-07",
+"got": "2027-01-04",
 "want": ">= 2026-12-02",
 "status": "PASS",
 "gate": null
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-02 08:48', '2026-12-02 08:48')",
-"want": "('2026-12-02 08:48', '2026-12-02 08:48')",
+"got": "('2026-12-02 08:55', '2026-12-02 08:55')",
+"want": "('2026-12-02 08:55', '2026-12-02 08:55')",
 "status": "PASS",
 "gate": "hard"
 },
