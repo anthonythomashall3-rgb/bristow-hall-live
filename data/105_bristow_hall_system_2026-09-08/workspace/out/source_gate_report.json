@@ -4,9 +4,9 @@
  "decision": "HOLD",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-02",
- "checked_at": "2026-12-02 16:48 UTC",
- "seconds": 137.1,
- "source_calls": 233,
+ "checked_at": "2026-12-02 16:53 UTC",
+ "seconds": 4.3,
+ "source_calls": 4,
  "source_errors": {},
  "counts": {
   "home": {
