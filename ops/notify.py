@@ -47,6 +47,7 @@ try:
 except Exception:                              # a broken tool.json must never silence the message
     TOOL = dict(DEFAULT_TOOL)
 E = os.environ.get
+sys.path.insert(0, OPS)
 DRY = '--dry' in sys.argv
 
 
@@ -605,6 +606,13 @@ def main():
     if status in ('OK', 'OK_FALLBACK') and not test and (new or {}).get('built_at') and not live_check(new['built_at']):
         lines.append('WARNING: the live site does not show this build yet (Cloudflare); the next update republishes it.')
         prio = max(prio, 4)
+    # 1264 (2 Dec 2026): A HOLD IN PART. The source gate held some pages and the rest was published (ops/partial_hold.py): which
+    # pages keep their last good version, and the cause. Something went wrong, so it goes to the phone.
+    ph = jload(os.path.join(OPS, 'out', 'partial_hold.json'), {}) or {}
+    if status in ('OK', 'OK_FALLBACK') and ph.get('held'):
+        lines.insert(0, 'HELD: %s (the last good version stays). Updated: %s. Cause: %s' % (', '.join(ph.get('names') or ph['held']), ', '.join(ph.get('published') or []), (ph.get('why') or '?')[:300]))
+        title = 'Updated in part · ' + ', '.join(ph.get('names') or ph['held'])[:60] + ' held'
+        prio = max(prio, 4); tags = ['warning']
     # 1261 (1 Dec 2026, Anthony 20:38 PT: "only have the ntfy notifications sent to me if something went wrong with the data auto update
     # or if a tool has changed its reading"; this replaces his 22 Sep rule of one message for every update). A run's message goes to
     # the phone only when (1) the run failed, was held or fell back to the last good code, or anything in it raised the priority (a
@@ -616,9 +624,16 @@ def main():
     fc_new, fc_old = _fc(jload(os.path.join(ROOT, fc_rel))), _fc(git_json(sha, fc_rel))
     fc_changed = bool(fc_new and fc_old and fc_new != fc_old)
     if fc_changed: lines.insert(0, 'Recession forecaster: %s → %s' % (fc_old, fc_new))
-    reading_changed = bool((lv is not None and olv is not None and abs(lv - olv) >= 0.0005) or standing_changed or fc_changed)
+    # 1264 (2 Dec 2026): THE OTHER TOOLS' READINGS. The State chronology (each State's standing and signal) and the disturbance tool
+    # (the indicator on or off, its confirmed dates, the newest episode) carry their readings inside their pages; ops/tool_readings.py
+    # --diff (a step before the run's commit) reads them against ops/state/tool_readings.json, what was last told, and leaves the
+    # differences in ops/out/tool_changes.json. A difference is a changed reading: one line each, to the phone.
+    tr_lines = (jload(os.path.join(OPS, 'out', 'tool_changes.json'), {}) or {}).get('lines') or [] if status in ('OK', 'OK_FALLBACK') else []
+    for x in reversed(tr_lines[:6]): lines.insert(0, x)
+    if tr_lines and title.startswith('Updated · '): title = 'Reading changed · ' + tr_lines[0][:70]
+    reading_changed = bool((lv is not None and olv is not None and abs(lv - olv) >= 0.0005) or standing_changed or fc_changed or tr_lines)
     late = any(str(x).startswith('Not posted yet') for x in lines)
-    wrong = status != 'OK' or prio > 3 or late or not title.startswith('Updated · ')
+    wrong = status != 'OK' or prio > 3 or late or not title.startswith(('Updated · ', 'Reading changed · '))
     quiet = not wrong and not reading_changed
     if test:
         title = '[TEST] ' + title

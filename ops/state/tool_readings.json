@@ -1,0 +1,363 @@
+{
+"disturbance": {
+"end_confirmed": null,
+"episodes": 20,
+"last_peak": "2023-05",
+"last_status": "disturbance_class1",
+"last_trough": null,
+"on": true,
+"start_confirmed": "2024-07-05"
+},
+"states": {
+"AK": {
+"class": null,
+"in": false,
+"name": "Alaska",
+"signal": false,
+"since": null
+},
+"AL": {
+"class": "disturbance",
+"in": true,
+"name": "Alabama",
+"signal": false,
+"since": "2026-03"
+},
+"AR": {
+"class": "disturbance",
+"in": true,
+"name": "Arkansas",
+"signal": false,
+"since": "2023-04"
+},
+"AZ": {
+"class": "disturbance",
+"in": true,
+"name": "Arizona",
+"signal": false,
+"since": "2024-04"
+},
+"CA": {
+"class": null,
+"in": false,
+"name": "California",
+"signal": false,
+"since": null
+},
+"CO": {
+"class": "disturbance",
+"in": true,
+"name": "Colorado",
+"signal": false,
+"since": "2026-01"
+},
+"CT": {
+"class": null,
+"in": false,
+"name": "Connecticut",
+"signal": false,
+"since": null
+},
+"DE": {
+"class": null,
+"in": false,
+"name": "Delaware",
+"signal": false,
+"since": null
+},
+"FL": {
+"class": null,
+"in": false,
+"name": "Florida",
+"signal": false,
+"since": null
+},
+"GA": {
+"class": "disturbance",
+"in": true,
+"name": "Georgia",
+"signal": false,
+"since": "2022-08"
+},
+"HI": {
+"class": "disturbance",
+"in": true,
+"name": "Hawaii",
+"signal": false,
+"since": "2021-11"
+},
+"IA": {
+"class": null,
+"in": false,
+"name": "Iowa",
+"signal": false,
+"since": null
+},
+"ID": {
+"class": null,
+"in": false,
+"name": "Idaho",
+"signal": false,
+"since": null
+},
+"IL": {
+"class": "disturbance",
+"in": true,
+"name": "Illinois",
+"signal": false,
+"since": "2025-08"
+},
+"IN": {
+"class": null,
+"in": false,
+"name": "Indiana",
+"signal": false,
+"since": null
+},
+"KS": {
+"class": null,
+"in": false,
+"name": "Kansas",
+"signal": false,
+"since": null
+},
+"KY": {
+"class": "disturbance",
+"in": true,
+"name": "Kentucky",
+"signal": false,
+"since": "2026-04"
+},
+"LA": {
+"class": null,
+"in": false,
+"name": "Louisiana",
+"signal": false,
+"since": null
+},
+"MA": {
+"class": null,
+"in": false,
+"name": "Massachusetts",
+"signal": false,
+"since": null
+},
+"MD": {
+"class": null,
+"in": false,
+"name": "Maryland",
+"signal": false,
+"since": null
+},
+"ME": {
+"class": "disturbance",
+"in": true,
+"name": "Maine",
+"signal": false,
+"since": "2023-03"
+},
+"MI": {
+"class": null,
+"in": false,
+"name": "Michigan",
+"signal": false,
+"since": null
+},
+"MN": {
+"class": null,
+"in": false,
+"name": "Minnesota",
+"signal": false,
+"since": null
+},
+"MO": {
+"class": null,
+"in": false,
+"name": "Missouri",
+"signal": false,
+"since": null
+},
+"MS": {
+"class": null,
+"in": false,
+"name": "Mississippi",
+"signal": false,
+"since": null
+},
+"MT": {
+"class": null,
+"in": false,
+"name": "Montana",
+"signal": false,
+"since": null
+},
+"NC": {
+"class": null,
+"in": false,
+"name": "North Carolina",
+"signal": false,
+"since": null
+},
+"ND": {
+"class": null,
+"in": false,
+"name": "North Dakota",
+"signal": false,
+"since": null
+},
+"NE": {
+"class": null,
+"in": false,
+"name": "Nebraska",
+"signal": false,
+"since": null
+},
+"NH": {
+"class": null,
+"in": false,
+"name": "New Hampshire",
+"signal": false,
+"since": null
+},
+"NJ": {
+"class": null,
+"in": false,
+"name": "New Jersey",
+"signal": false,
+"since": null
+},
+"NM": {
+"class": null,
+"in": false,
+"name": "New Mexico",
+"signal": false,
+"since": null
+},
+"NV": {
+"class": null,
+"in": false,
+"name": "Nevada",
+"signal": false,
+"since": null
+},
+"NY": {
+"class": "disturbance",
+"in": true,
+"name": "New York",
+"signal": false,
+"since": "2022-09"
+},
+"OH": {
+"class": null,
+"in": false,
+"name": "Ohio",
+"signal": false,
+"since": null
+},
+"OK": {
+"class": "disturbance",
+"in": true,
+"name": "Oklahoma",
+"signal": false,
+"since": "2025-06"
+},
+"OR": {
+"class": null,
+"in": false,
+"name": "Oregon",
+"signal": false,
+"since": null
+},
+"PA": {
+"class": null,
+"in": false,
+"name": "Pennsylvania",
+"signal": false,
+"since": null
+},
+"RI": {
+"class": null,
+"in": false,
+"name": "Rhode Island",
+"signal": false,
+"since": null
+},
+"SC": {
+"class": null,
+"in": false,
+"name": "South Carolina",
+"signal": false,
+"since": null
+},
+"SD": {
+"class": null,
+"in": false,
+"name": "South Dakota",
+"signal": false,
+"since": null
+},
+"TN": {
+"class": null,
+"in": false,
+"name": "Tennessee",
+"signal": false,
+"since": null
+},
+"TX": {
+"class": "disturbance",
+"in": true,
+"name": "Texas",
+"signal": false,
+"since": "2023-05"
+},
+"UT": {
+"class": null,
+"in": false,
+"name": "Utah",
+"signal": false,
+"since": null
+},
+"VA": {
+"class": "disturbance",
+"in": true,
+"name": "Virginia",
+"signal": false,
+"since": "2025-06"
+},
+"VT": {
+"class": null,
+"in": false,
+"name": "Vermont",
+"signal": false,
+"since": null
+},
+"WA": {
+"class": "disturbance",
+"in": true,
+"name": "Washington",
+"signal": false,
+"since": "2022-04"
+},
+"WI": {
+"class": null,
+"in": false,
+"name": "Wisconsin",
+"signal": false,
+"since": null
+},
+"WV": {
+"class": null,
+"in": false,
+"name": "West Virginia",
+"signal": false,
+"since": null
+},
+"WY": {
+"class": null,
+"in": false,
+"name": "Wyoming",
+"signal": false,
+"since": null
+}
+}
+}

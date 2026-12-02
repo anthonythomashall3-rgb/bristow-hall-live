@@ -1,0 +1,48 @@
+# THE CLOCK DRILL (1264, 2 December 2026; RECORD-1254 item 1). ops/clock_drill.sh runs the whole build and the pages, from the committed
+# data, with the clock moved to the first days of the next three months, New Year's Day and the next jobs Friday: the days on which a
+# build breaks when a date rule is wrong (1 December 2026: three such faults at once). A crash, a blank 'Next published' cell or a
+# missing page is a failure and a message to the phone, weeks before that day. Every Monday and by hand. Publishes and commits nothing.
+name: clock drill
+on:
+  schedule:
+    - cron: '41 9 * * 1'
+  workflow_dispatch:
+concurrency: clock-drill
+permissions:
+  contents: read
+jobs:
+  drill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: the private data, in
+        env:
+          PRIVATE_DATA_KEY: ${{ secrets.PRIVATE_DATA_KEY }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$PRIVATE_DATA_KEY" > ~/.ssh/private_data && chmod 600 ~/.ssh/private_data
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/private_data -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          P="$RUNNER_TEMP/private-data"
+          for i in 1 2 3; do git clone -q --depth 1 git@github.com:anthonythomashall3-rgb/bristow-hall-private-data.git "$P" && break || { rm -rf "$P"; sleep 15; }; done
+          [ -d "$P/.git" ] || exit 1
+          ( cd "$P" && git ls-files -z | tar --null -T - -cf - ) | tar -xf - -C "$GITHUB_WORKSPACE"
+          rm -f ~/.ssh/private_data
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install --quiet --retries 10 --timeout 60 -r requirements.txt && sudo apt-get install -y -qq faketime >/dev/null
+      - name: the whole build on the days that break builds
+        run: |
+          mkdir -p ops/out
+          set +e; bash ops/clock_drill.sh 2>&1 | tee ops/out/clock_drill.txt; RC=${PIPESTATUS[0]}; set -e
+          exit $RC
+      - name: tell Anthony when a coming day would break the build
+        if: failure()
+        env:
+          TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          LINE="$(grep -E 'FAIL|failure' ops/out/clock_drill.txt 2>/dev/null | head -4)"; [ -n "$LINE" ] || LINE="clock drill: the drill itself failed (see the run)"
+          [ -n "$TOPIC" ] && curl -s -m 20 -H "Title: CHECK: a coming day would break the build (clock drill)" -H "Priority: 4" -H "Click: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$LINE" "https://ntfy.sh/$TOPIC" -o /dev/null || true
