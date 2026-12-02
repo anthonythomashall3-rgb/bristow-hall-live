@@ -1366,8 +1366,46 @@ def nxt_claims(through,days=12):
     # posted)' - the next Thursday is. A feed that stops arriving is for the checks and the watchdogs, not for the page.
     while _claims_day(t)<pd.Timestamp(today): t=t+pd.Timedelta(days=7)
     return _claims_day(t).date().isoformat()
+# 1257 (1 Dec 2026; Anthony: "will work forever"): THE NEXT DAYS ARE BUSINESS DAYS, AND THE FIRST OF A MONTH IS NOT SKIPPED.
+#  - first_fri: on the first day of a month (1 Dec 2026) MonthBegin(1) stepped to the month after, so the jobs report read 1 Jan 2027
+#    instead of 4 Dec 2026. It is now the day FRED's calendar lists for the Employment Situation (ops/cache/fred_release_dates.json,
+#    release 50, what the source gate checks against), else the first Friday after today, a holiday moving it to the Thursday.
+#  - _mavg_next: a month's average was dated the 1st (the Baa the 7th) of the month after next whatever day that was: 1 Jan 2027 is a
+#    holiday, the gate's rule is the first business day (4 Jan), and every full build from 1 December would have been held until then.
+#    It is the gate's own rule now: the first business day on or after that day, and a day already reached moves to the month after.
+def _fedhol_1257(y):
+    _D=datetime.date; _T=datetime.timedelta
+    def nth(m,wd,n): d=_D(y,m,1); d+=_T(days=(wd-d.weekday())%7); return d+_T(weeks=n-1)
+    def last(m,wd): d=_D(y+(m==12),m%12+1,1)-_T(days=1); return d-_T(days=(d.weekday()-wd)%7)
+    def obs(d): return d-_T(days=1) if d.weekday()==5 else (d+_T(days=1) if d.weekday()==6 else d)
+    fixed=[_D(y,1,1),_D(y,7,4),_D(y,11,11),_D(y,12,25),_D(y+1,1,1)]+([_D(y,6,19)] if y>=2021 else [])
+    return {d for d in map(obs,fixed) if d.year==y}|{nth(1,0,3),nth(2,0,3),last(5,0),nth(9,0,1),nth(10,0,2),nth(11,3,4)}
+def _bday_1257(d):
+    while d.weekday()>=5 or d in _fedhol_1257(d.year): d+=datetime.timedelta(days=1)
+    return d
+def _mavg_next(month,day):
+    _t=pd.Timestamp(today).date(); _y,_m=int(str(month)[:4]),int(str(month)[5:7])
+    for _k in range(2,2400):
+        _n=_y*12+_m-1+_k; _c=_bday_1257(datetime.date(_n//12,_n%12+1,day))
+        if _c>_t: return _c.isoformat()
 def first_fri(d):
-    m=(pd.Timestamp(d)+pd.offsets.MonthBegin(1)); f=m+pd.offsets.Week(weekday=4) if m.weekday()!=4 else m; return f.date().isoformat()
+    _t=pd.Timestamp(d).date()
+    try:
+        _ds=(json.load(open(os.path.join('..','..','..','ops','cache','fred_release_dates.json'))).get('50') or {}).get('dates') or []
+        _ds=sorted(str(_x)[:10] for _x in _ds if str(_x)[:10]>_t.isoformat())
+        if _ds: return _ds[0]
+    except Exception: pass
+    try:   # FRED's list has run out (the Bureau's next-year schedule not yet loaded): the release calendar's expected day
+        _rows=json.load(open(os.path.join('..','site','public','ops','release_calendar.json'))).get('rows') or []
+        _ds=sorted(x['ny'][:10] for r in _rows if str(r.get('ids','')).lower().strip()=='unrate' for x in r.get('times',[]) if x['ny'][:10]>_t.isoformat())
+        if _ds: return _ds[0]
+    except Exception: pass
+    _y,_m=_t.year,_t.month
+    for _ in range(3):
+        _f=datetime.date(_y,_m,1); _f+=datetime.timedelta(days=(4-_f.weekday())%7)
+        if _f in _fedhol_1257(_f.year): _f-=datetime.timedelta(days=1)
+        if _f>_t: return _f.isoformat()
+        _y,_m=(_y+(_m==12),_m%12+1)
 R=[]
 _tick('readings')
 def nxt_survey(through):
@@ -1409,14 +1447,14 @@ def _c1row(name,val,line,through,nxt,kind):
 _c1row('route: insured unemployment (not seasonally adjusted, 4-week sum) above the same weeks a year earlier, log points (on at 0; first prints, known on the release day)',_CV['I4'].get('yoy_log_pts_4wk'),0,_CV['I4'].get('week'),nxt_claims(_CV['I4'].get('week'),12),'claims')
 _c1row('route: S&P 500 against its close 365 days earlier, percent (on when below a year ago on any of the last 25 days)',_CV['SY'].get('yoy_pct'),0,_CV['SY'].get('sp_last_day'),'daily','daily')
 _c1row('route: industrial production, the newest G.17 print, against its high of the prior 12 months, percent (on below 0)',_CV['IP'].get('pct_below_high'),0,_CV['IP'].get('month'),_nxg17(),'g17')
-_c1row("route: Moody's Baa yield, monthly average, above its low of the prior 12 months, points (on above 0; known the 7th of the next month)",_CV['BAA'].get('pp_above_low'),0,_CV['BAA'].get('month'),(pd.Timestamp(_CV['BAA']['month']+'-01')+pd.DateOffset(months=2)).replace(day=7).date().isoformat(),'month')
+_c1row("route: Moody's Baa yield, monthly average, above its low of the prior 12 months, points (on above 0; known the 7th of the next month)",_CV['BAA'].get('pp_above_low'),0,_CV['BAA'].get('month'),_mavg_next(_CV['BAA']['month'],7),'month')
 _c1row('route: unemployment rate, the two-month average against its level three months earlier, points (on at 0.3; at 0.2 with payrolls below their high; the newest Employment Situation vintage)',_CV['HH'].get('two_month_rise'),0.3,_CV['HH'].get('month'),_nxj,'jobs')
 _c1row('route: payrolls, the newest print, below their high of the prior 12 months, thousands (on above 0 with the month down on the last)',_CV['P'].get('thousands_below_high'),0,_CV['P'].get('month'),_nxj,'jobs')
 _c1row("count door: the unemployed count's first print against the highest of the prior 12 months' first prints, thousands (on at 0 or above)",(None if _CV['CNT'].get('max_prior_12_first_prints') is None else _CV['CNT']['first_print']-_CV['CNT']['max_prior_12_first_prints']),0,_CV['CNT'].get('month'),_nxj,'jobs')
 _c1row('count door: initial or insured claims, seasonally adjusted in real time, 4-week mean against its highest print of the prior 365 days, ratio (on at 1)',_CV['CHI'].get('ratio_to_365d_max'),1.0,_CV['CHI'].get('ic_week'),nxt_claims(_CV['CHI'].get('ic_week'),12),'claims')   # 1167 (25 Nov 2026): + 12 as every claims row (+ 5 named the release of the week in hand: 'next 2026-11-25' after it)
-_c1row('fed-shock door: the effective federal funds rate, monthly average, rise over the previous month, points (on at 1.5; known the day after month end)',_CV['FS'].get('rise_pp'),1.5,_CV['FS'].get('month'),(pd.Timestamp(_CV['FS']['month']+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),'month')
+_c1row('fed-shock door: the effective federal funds rate, monthly average, rise over the previous month, points (on at 1.5; known the day after month end)',_CV['FS'].get('rise_pp'),1.5,_CV['FS'].get('month'),_mavg_next(_CV['FS']['month'],1),'month')
 _c1row('job-losers door: unemployed job losers, the first print against a year earlier, log points (on at 15 while the 10-year minus 1-year Treasury spread was negative in any of the prior 12 months)',_CV['JL'].get('yoy_log_pts'),15.0,_CV['JL'].get('month'),_nxj,'jobs')
-_c1row("job-losers door's witness: the 10-year minus 1-year Treasury spread, monthly average, points (the door is armed while negative in any of the prior 12 months)",(_CV['JL'].get('spread_last') or {}).get('gs10_minus_gs1'),0,(_CV['JL'].get('spread_last') or {}).get('month'),(pd.Timestamp((_CV['JL'].get('spread_last') or {}).get('month','2026-01')+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),'month')
+_c1row("job-losers door's witness: the 10-year minus 1-year Treasury spread, monthly average, points (the door is armed while negative in any of the prior 12 months)",(_CV['JL'].get('spread_last') or {}).get('gs10_minus_gs1'),0,(_CV['JL'].get('spread_last') or {}).get('month'),_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),'month')
 if False:   # C1021 (1022): v3.76's opener and confirmer rows
     add('open',f"insured rate, rise above its {p['look']}-week low"+(' (co-signed within 0.2 of the line)' if COS else ''),RAW['U']*p['u45'],p['u45'],nxt=nxt_claims(lastv(RAW['U'])[1],19))
     add('open','insured rate, rise above its 52-week low',RAW['L']*p['low'],p['low'],nxt=nxt_claims(lastv(RAW['L'])[1],19))
@@ -1456,7 +1494,7 @@ def _e22row(name,val,line,through,nxt,kind):
 _e22row('E22 leg A: insured unemployment, 4-week mean of the seasonally adjusted first prints, thousands (inside an episode: primed by 8 straight weekly rises; ends when it falls more than 3 times its median weekly move below its high, its 8-week second difference is negative and the policy rate is below a year earlier)',
         (None if (_EV.get('iu4') or {}).get('value') is None else _EV['iu4']['value']/1000.0),None,(_EV.get('iu4') or {}).get('week'),nxt_claims((_EV.get('iu4') or {}).get('week'),12),'claims')
 _e22row('E22 legs A and S: the federal funds rate, monthly average, against its level 12 months earlier, points (on below 0; known the first business day after the month)',
-        (_EV.get('rate') or {}).get('diff'),0,(_EV.get('rate') or {}).get('month'),(pd.Timestamp((_EV.get('rate') or {}).get('month','2026-01')+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),'month')
+        (_EV.get('rate') or {}).get('diff'),0,(_EV.get('rate') or {}).get('month'),_mavg_next((_EV.get('rate') or {}).get('month','2026-01'),1),'month')
 _e22row('E22 leg S: the S&P 500 against its lowest close since the episode opened, ratio (on at 1.20, the bull-market definition, with insured unemployment off its high; read only inside an episode)',
         (_EV.get('sp') or {}).get('ratio_to_low_since_open'),1.2,(_EV.get('sp') or {}).get('day'),'daily','daily')
 logp=os.path.join(LIVE,'live','LIVE_LOG_v321.tsv'); new=not os.path.exists(logp)
@@ -1519,8 +1557,8 @@ def _g17_what(_d):   # 1116i (17 Nov 2026): the annual revision is issued at noo
     except Exception: _rv=False
     return 'G.17 Industrial Production (the route\'s production pillar), Federal Reserve, '+('the annual revision, 12:00 noon ET' if _rv else '9:15 ET')
 NEXT.append(dict(date=_nxg17(),what=_g17_what(_nxg17())))
-NEXT.append(dict(date=(pd.Timestamp(_CV['BAA']['month']+'-01')+pd.DateOffset(months=2)).replace(day=7).date().isoformat(),what='Baa yield, monthly average (FRED BAA), read the 7th of the next month'))
-NEXT.append(dict(date=(pd.Timestamp(_CV['FS']['month']+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),what='Federal funds effective rate, monthly average (FRED FEDFUNDS), and the 10-year and 1-year Treasury yields (GS10, GS1): the month\'s average known the day after month end'))
+NEXT.append(dict(date=_mavg_next(_CV['BAA']['month'],7),what='Baa yield, monthly average (FRED BAA), read the 7th of the next month'))
+NEXT.append(dict(date=_mavg_next(_CV['FS']['month'],1),what='Federal funds effective rate, monthly average (FRED FEDFUNDS), and the 10-year and 1-year Treasury yields (GS10, GS1): the month\'s average known the day after month end'))
 NEXT.sort(key=lambda z:(0,z['date']) if len(z['date'])==10 else (1,z['date']))
 
 # ---- v3.71b (22 September 2026, collection 310): the H.15 and S&P 500 rows' texts made exact ----
@@ -1613,9 +1651,9 @@ for _f in FEEDS:
 FEEDS[1:1]=[
  dict(name='Unemployment rate, payrolls, the unemployed count, job losers (the household pillar, the payroll pillar, the count door, the job-losers door)',source='Bureau of Labor Statistics, Employment Situation (each month as first printed: ALFRED vintages UNRATE, PAYEMS, UNEMPLOY, LNS13023621)',every='Monthly - usually the first Friday, 8:30 AM ET',through=_CV['HH'].get('month'),next=_nxj,url='https://www.bls.gov/news.release/empsit.toc.htm',value=None,auto='yes'),
  dict(name='Industrial production (the production pillar)',source='Federal Reserve, G.17 Industrial Production and Capacity Utilization (ALFRED INDPRO, each month as first printed)',every='Monthly - about the 16th, 9:15 AM ET',through=_CV['IP'].get('month'),next=_nxg17(),url='https://www.federalreserve.gov/releases/g17/current/',value=None,auto='yes'),
- dict(name="Moody's Baa corporate bond yield, monthly average (the credit pillar)",source='Federal Reserve H.15 via FRED (BAA); read the 7th of the month after',every='Monthly - the month\'s average, posted by FRED on the first business day of the next month; read the 7th',through=_CV['BAA'].get('month'),next=(pd.Timestamp(_CV['BAA']['month']+'-01')+pd.DateOffset(months=2)).replace(day=7).date().isoformat(),url='https://fred.stlouisfed.org/series/BAA',value=None,auto='yes'),
- dict(name='Effective federal funds rate, monthly average (the fed-shock door)',source='Federal Reserve H.15 via FRED (FEDFUNDS)',every='Monthly - the month\'s average, known the day after month end',through=_CV['FS'].get('month'),next=(pd.Timestamp(_CV['FS']['month']+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),url='https://fred.stlouisfed.org/series/FEDFUNDS',value=None,auto='yes'),
- dict(name="10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)",source='Federal Reserve H.15 via FRED (GS10, GS1)',every='Monthly - the month\'s averages, known the day after month end',through=(_CV['JL'].get('spread_last') or {}).get('month'),next=(pd.Timestamp((_CV['JL'].get('spread_last') or {}).get('month','2026-01')+'-01')+pd.DateOffset(months=2)).replace(day=1).date().isoformat(),url='https://fred.stlouisfed.org/series/GS10',value=None,auto='yes')]
+ dict(name="Moody's Baa corporate bond yield, monthly average (the credit pillar)",source='Federal Reserve H.15 via FRED (BAA); read the 7th of the month after',every='Monthly - the month\'s average, posted by FRED on the first business day of the next month; read the 7th',through=_CV['BAA'].get('month'),next=_mavg_next(_CV['BAA']['month'],7),url='https://fred.stlouisfed.org/series/BAA',value=None,auto='yes'),
+ dict(name='Effective federal funds rate, monthly average (the fed-shock door)',source='Federal Reserve H.15 via FRED (FEDFUNDS)',every='Monthly - the month\'s average, known the day after month end',through=_CV['FS'].get('month'),next=_mavg_next(_CV['FS']['month'],1),url='https://fred.stlouisfed.org/series/FEDFUNDS',value=None,auto='yes'),
+ dict(name="10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)",source='Federal Reserve H.15 via FRED (GS10, GS1)',every='Monthly - the month\'s averages, known the day after month end',through=(_CV['JL'].get('spread_last') or {}).get('month'),next=_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),url='https://fred.stlouisfed.org/series/GS10',value=None,auto='yes')]
 _FEED_IDS=[('Initial claims','ICSA, CCSA, ICNSA, CCNSA'),('Unemployment rate, payrolls','UNRATE, PAYEMS, UNEMPLOY, LNS13023621'),('Job openings (the help','JTSJOL'),('Industrial production (the production','INDPRO'),("Moody's Baa",'BAA'),('Effective federal funds','FEDFUNDS'),('10-year and 1-year','GS10, GS1'),('State insured','ETA 539 state insured rates'),('Unemployment rate, factory','UNRATE, AWHMAN, NDMANEMP, PAYEMS'),('Job openings','JTSJOL, CLF16OV'),
            ('Housing starts','HOUST, PERMIT'),('Commercial paper','DCPF1M, DCPN30, WTB3MS'),('S&P 500','SP500'),('Sahm rule','SAHMREALTIME'),('Industrial production','INDPRO'),('Federal funds target','DFEDTARU'),('State continued weeks','ETA 539'),('State unemployment rates','LAUS state rates (51)'),('Real GDP','GDPC1'),('GDPNow','GDPNOW')]   # GDPC1, GDPNOW, PAYEMS: v3.73
 from zoneinfo import ZoneInfo as _ZI0

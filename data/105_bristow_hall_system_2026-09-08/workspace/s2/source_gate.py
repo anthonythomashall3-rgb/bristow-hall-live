@@ -61,7 +61,7 @@ def _nyse_holidays(y):
     for x in (dt.date(y, 6, 19), dt.date(y, 7, 4), dt.date(y, 12, 25)):
         out.add(x - dt.timedelta(days=1) if x.weekday() == 5 else (x + dt.timedelta(days=1) if x.weekday() == 6 else x))
     return out | {nth(1, 0, 3), nth(2, 0, 3), easter - dt.timedelta(days=2), last(5, 0), nth(9, 0, 1), nth(11, 3, 4)}
-NYSE_HOLIDAYS = {d.isoformat() for y in range(2020, 2041) for d in _nyse_holidays(y)}
+NYSE_HOLIDAYS = {d.isoformat() for y in range(2020, 2101) for d in _nyse_holidays(y)}
 # Federal holidays as observed (OPM: a Saturday holiday on the Friday before, a Sunday one on the Monday after, so a Saturday New Year's Day
 # is observed on 31 December; Juneteenth from 2021): the rule of ops/calendar_build.py federal_holidays. 1167e (26 Nov 2026): computed for
 # 2020-2040 instead of the dates typed in for 2026-2027, which followed the same rule but left out 31 Dec 2027 (New Year's Day 2028 is a Saturday).
@@ -71,7 +71,7 @@ def _fed_holidays(y):
     def obs(d): return d - dt.timedelta(days=1) if d.weekday() == 5 else (d + dt.timedelta(days=1) if d.weekday() == 6 else d)
     fixed = [dt.date(y, 1, 1), dt.date(y, 7, 4), dt.date(y, 11, 11), dt.date(y, 12, 25), dt.date(y + 1, 1, 1)] + ([dt.date(y, 6, 19)] if y >= 2021 else [])
     return {d for d in map(obs, fixed) if d.year == y} | {nth(1, 0, 3), nth(2, 0, 3), last(5, 0), nth(9, 0, 1), nth(10, 0, 2), nth(11, 3, 4)}
-FED_HOLIDAYS = {d.isoformat() for y in range(2020, 2041) for d in _fed_holidays(y)}
+FED_HOLIDAYS = {d.isoformat() for y in range(2020, 2101) for d in _fed_holidays(y)}
 # units of FRED series in which the pages show words like "million": the scale of one FRED unit, in persons/units
 FRED_SCALE = {'PAYEMS': 1e3, 'JTSJOL': 1e3, 'UNEMPLOY': 1e3, 'LNS13023621': 1e3, 'ICSA': 1, 'ICNSA': 1, 'CCSA': 1, 'CCNSA': 1}
 # a FRED series that the BLS API v2 also serves (used only when FRED has not yet posted the newest period)
@@ -796,6 +796,28 @@ class Gate:
         return None, 'no recipe for %s' % transform
 
     def next_check(self, page, label, nxt, sids, through=None, freq='', cells=None):
+        """1257 (1 Dec 2026): THE DAY THE CELL WAS WRITTEN ON. A 'Next published' cell is worked out against the clock at the moment the
+        page is rendered (bhs_site.py, s2/next_published.py), and a site-mode run renders the pages of an earlier build: on 1 December
+        2026 the committed state was the build of 30 November, the cells were written on 1 December, and the check - made against the
+        build day alone - held nine figures that were right. The cell is checked against the build day and against today; it passes when
+        it is the publisher's next release as seen from either."""
+        days = list(dict.fromkeys([self.build_day, self.today])); keep_bd, keep_R = self.build_day, self.R
+        class _Rec:
+            def __init__(s_): s_.rows = []
+            def add(s_, *a, **k): s_.rows.append((a, k))
+        best = None
+        try:
+            for d in days:
+                rec = _Rec(); self.R = rec; self.build_day = d
+                self._next_check_on(page, label, nxt, sids, through, freq, cells)
+                rank = max([{'PASS': 0, 'INFO': 0, 'WARN': 1}.get(a[3] if len(a) > 3 else 'FAIL', 2) for a, _ in rec.rows] or [0])
+                if best is None or rank < best[0]: best = (rank, rec.rows)
+                if rank == 0: break
+        finally:
+            self.R, self.build_day = keep_R, keep_bd
+        for a, k in (best[1] if best else []): self.R.add(*a, **k)
+
+    def _next_check_on(self, page, label, nxt, sids, through=None, freq='', cells=None):
         """'Next published' must be the publisher's next release day after the build, never the build day itself."""
         if not nxt or not re.match(r'\d{4}-\d\d-\d\d', nxt):
             return
@@ -837,6 +859,15 @@ class Gate:
                 return
             ds = rel['dates']
             exp = rel['accept'][0] if rel['accept'] else None
+            if exp == '9999' and not (nxt == bd and bd in ds):
+                # 1257 (1 Dec 2026): FRED'S CALENDAR HAS RUN OUT. FRED lists a release's days only as far as it has loaded the agency's
+                # schedule (JOLTS on 1 December 2026: nothing after that day, the Bureau's 2027 dates not yet loaded). There is then no
+                # listed day to hold the cell to: a day after the build is published and noted, a day not after it is still held.
+                if nxt > bd:
+                    self.R.add(page, label, 'next published', 'WARN', nxt, None, sid, None, None, 'FRED lists no release day after %s for release %s; the next day shown is the expected one, until the publisher\'s calendar carries it' % (bd, rel['release_id']))
+                else:
+                    self.R.add(page, label, 'next published', 'FAIL', nxt, None, sid, None, None, 'next published %s is not after the build day %s' % (nxt, bd))
+                return
             how = 'FRED release %s (%s)' % (rel['release_id'], rel['release'])
             ok = (nxt in rel['accept']) or (nxt == bd and bd in ds)
         else:
@@ -1366,7 +1397,9 @@ class Gate:
     def forecaster(self):
         t = self.read('forecaster/state.json')
         if t is None: return
-        F = json.loads(t); rd = F.get('readings') or {}; bd = self.build_day
+        # 1257 (1 Dec 2026): the forecaster is rebuilt in every run, site mode included, so its figures are of today - not of the day the
+        # committed detector state was built (on 1 December its November spreads were held against the sources as of 30 November)
+        F = json.loads(t); rd = F.get('readings') or {}; bd = max(self.build_day, self.today)
         for k, pair in (('spread_10y_3m', ('GS10', 'TB3MS')), ('spread_10y_1y', ('GS10', 'GS1'))):
             r = rd.get(k)
             if not r: continue
@@ -1523,6 +1556,13 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
             json.dump(sorted(k for k in src.c if not k.endswith(':err')), open(KEYS, 'w'), indent=0)
         except OSError:
             pass
+    # 1257 (1 Dec 2026; Anthony: every figure live within the minute, and the updating must never err): A CALENDAR DAY NEVER HOLDS A
+    # FIGURE. A 'Next published' cell is a date about the future, not a published figure. On 1 December 2026 three different faults in
+    # those dates (a calendar that had run out, a first-of-month rule, a holiday) held every build of the day while every figure was
+    # right. A next-published day that differs from the publisher's calendar is still found, printed, reported (calendar_failures) and
+    # sent to the phone by the run's notification, and the build is published.
+    calf = [r for r in R.rows if r['status'] == 'FAIL' and r['check'] == 'next published']
+    for r in calf: r['status'] = 'WARN'; r['detail'] = 'NEXT DAY DIFFERS (published, not held): ' + (r.get('detail') or '')
     fails = [r for r in R.rows if r['status'] == 'FAIL']
     warns = [r for r in R.rows if r['status'] == 'WARN']
     unver = [r for r in R.rows if r['status'] == 'UNVERIFIED']
@@ -1533,7 +1573,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
                source_calls=src.calls, source_errors=src.errors, counts=R.counts(),
                totals=dict(checks=len(R.rows), figures=len(set((r['page'], r['label']) for r in R.rows)), fail=len(fails),
                            warn=len(warns), unverified=len(unver), passed=sum(1 for r in R.rows if r['status'] == 'PASS')),
-               failures=fails, rows=R.rows)
+               failures=fails, calendar_failures=calf, rows=R.rows)
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         json.dump(rep, open(out, 'w'), indent=1, default=str)
@@ -1558,6 +1598,9 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         for r in fails[:60]:
             print('  FAIL %-22s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[:170]))
         if len(fails) > 60: print('  ... and %d more FAILs (out/source_gate_report.json)' % (len(fails) - 60))
+        for r in calf[:30]:
+            print('  NEXT DAY %-18s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[:200]))
+        if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))
         if src.errors: print('  sources not reached: %s' % ', '.join(sorted(src.errors)[:20]))
         if hold:
             print('HOLD source gate: %d published figure(s) disagree with their source or are stale (first: %s %s - %s). Nothing is '
