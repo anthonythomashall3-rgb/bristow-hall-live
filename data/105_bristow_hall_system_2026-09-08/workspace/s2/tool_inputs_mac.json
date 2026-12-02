@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T15:09:38Z",
+ "generated_at": "2026-12-02T16:57:25Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-02T15:08Z",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-02T15:08Z",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1853,8 +1853,8 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-12-02 08:55",
-     "refreshed": "2026-12-02T15:08Z",
+     "through": "2026-12-02 10:07",
+     "refreshed": "2026-12-02T16:48Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -1929,19 +1929,19 @@
      "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
      "freq": "quarterly",
      "release": "bls_qcew",
-     "through": "2026-03",
-     "refreshed": "2026-11-14T00:21Z",
+     "through": "2026-06",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/qcew_industry/<YEAR>_county_tot.csv",
      "held": {
       "values": [
        [
         "U.S., from the county file",
-        "148,941,462",
+        "151,467,594",
         "covered employment, persons (sum of 3,143 county rows, not seasonally adjusted)"
        ]
       ],
       "units": "",
-      "period": "2026-03"
+      "period": "2026-06"
      },
      "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
     },
@@ -2272,24 +2272,24 @@
      "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
      "freq": "quarterly",
      "release": "bls_qcew",
-     "through": "2026-03",
-     "refreshed": "2026-11-20T01:44Z",
+     "through": "2026-06",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/qcew_industry_county/<YEAR>.csv.gz",
      "held": {
       "values": [
        [
         "U.S., all jobs, from the county file",
-        "148,941,462",
+        "151,467,594",
         "covered employment, persons (sum of 3,143 county rows, not seasonally adjusted)"
        ],
        [
         "U.S., private jobs, from the county file",
-        "126,186,276",
+        "129,039,894",
         "covered employment, persons (sum of 3,122 county rows, not seasonally adjusted)"
        ]
       ],
       "units": "",
-      "period": "2026-03"
+      "period": "2026-06"
      },
      "refresh": "each live-tools run on GitHub: BLS QCEW open data, newest quarter added (add-only, code/qcew_county_ind_refresh_1150.py)"
     }
@@ -5020,19 +5020,19 @@
      "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
      "freq": "quarterly",
      "release": "bls_qcew",
-     "through": "2026-03",
-     "refreshed": "2026-11-14T00:21Z",
+     "through": "2026-06",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/qcew_industry/<YEAR>_county_tot.csv",
      "held": {
       "values": [
        [
         "U.S., from the county file",
-        "148,941,462",
+        "151,467,594",
         "covered employment, persons (sum of 3,143 county rows, not seasonally adjusted)"
        ]
       ],
       "units": "",
-      "period": "2026-03"
+      "period": "2026-06"
      },
      "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
     },
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-02T15:08Z",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-02T15:08Z",
+     "refreshed": "2026-12-02T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
