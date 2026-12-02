@@ -7,15 +7,13 @@ on:
   schedule:
     - cron: '41 9 * * 1'
   workflow_dispatch:
-  push:
-    branches: [reliability-1264]   # TEMPORARY: the first test, before the file is on main
 concurrency: clock-drill
 permissions:
   contents: read
 jobs:
   drill:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v5
         with:

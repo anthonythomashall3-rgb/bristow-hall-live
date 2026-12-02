@@ -28,6 +28,9 @@ bad=0
 for D in $DAYS; do
   git checkout -q -- data 2>/dev/null; git clean -fdq data 2>/dev/null
   LOG="/tmp/clock_drill_$D.log"
+  # the clock must really be moved, for Python as for the shell, or the drill proves nothing
+  SEEN="$(faketime "$D 10:31:00" python3 -c 'import datetime;print(datetime.date.today())' 2>/dev/null)"
+  if [ "$SEEN" != "$D" ]; then echo "clock drill $D: FAIL (the clock was not moved: Python sees $SEEN)"; bad=$((bad+1)); continue; fi
   faketime "$D 10:31:00" env BHS_MODE=build TZ=America/Chicago bash run_cloud.sh > "$LOG" 2>&1; rc=$?
   tb=$(grep -c "^Traceback" "$LOG")
   cells=$(python3 - "$SITE" <<'PY'
