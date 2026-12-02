@@ -1159,6 +1159,14 @@ jobs:
           [ "$ok" = 1 ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "the private data was not saved"; exit 1; }
           echo "private files out: $(git ls-files | wc -l | tr -d ' '); the private repository at $(git rev-parse --short HEAD)"
 
+      # 1264 (2 Dec 2026; Anthony: the phone hears "if a tool has changed its reading"): the State chronology's and the disturbance
+      # tool's readings as just published, against what was last told (ops/tool_readings.py). Before the commit below, so the commit
+      # carries what was told and a change is told once. Never fails the run.
+      - name: the readings of the State chronology and the disturbance tool
+        if: always() && steps.when.outputs.go == 'true' && steps.publish.outcome == 'success' && env.OPS_TEST != '1'
+        continue-on-error: true
+        run: python3 ops/tool_readings.py --diff | tee -a run.log
+
       - name: keep the built site in the repository too
         id: commit
         # whenever the site was published and the new code is back in place (22 September 2026: a later step failing must
