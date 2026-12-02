@@ -119,7 +119,74 @@ def upcoming(spec, now=None, inputs=()):
         sl = sorted(dt.datetime.strptime(s['ny'], '%Y-%m-%d %H:%M').replace(tzinfo=ET) for s in SLOTS if s.get('ny'))
         nxt = next((t for t in sl if t > now), now); ts = lt_runs(nxt)
     else: ts = []
-    return sorted(t for t in set(ts) if t > now)
+    out = sorted(t for t in set(ts) if t > now)
+    if out: return out
+    return _never_blank(spec, now)
+
+
+# 1257 (1 Dec 2026; Anthony: "will work forever"): A ROW IS NEVER LEFT WITHOUT A NEXT TIME. On 1 December 2026 FRED's calendar for
+# JOLTS ended at that day's release (FRED had not loaded the Bureau's 2027 schedule); once 10:00 passed the two JOLTS rows had no next
+# time, the page printed a dash, and the checks held every build for the rest of the day. When the publisher's listed days run out the
+# row takes (1) the calendar's own expected times (ops/calendar_build.py project(): the same week of the month as a year earlier), then
+# (2) the release's usual gap carried forward from its last listed day, on a business day. The listed day replaces it as soon as the
+# publisher's calendar carries one.
+def _bday(d):
+    while d.weekday() >= 5: d += dt.timedelta(days=1)
+    return d
+
+
+def _carry(days, hm, now, n=4):
+    ds = sorted({dt.date.fromisoformat(x[:10]) for x in days})
+    if not ds: return []
+    gaps = sorted((b - a).days for a, b in zip(ds, ds[1:]))
+    med = max(1, gaps[len(gaps) // 2]) if gaps else 30
+    out, d = [], ds[-1]
+    for _ in range(4000):
+        if len(out) >= n: break
+        if med >= 27:   # monthly or slower: the same day of the month, months on
+            k = max(1, round(med / 30.4)); y, m = d.year, d.month + k
+            y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+            d = dt.date(y, m, min(ds[-1].day, 28))
+        else: d = d + dt.timedelta(days=med)
+        t = _at(_bday(d).isoformat(), hm)
+        if t > now: out.append(t)
+    return out
+
+
+def _expected(rid, now):
+    """the calendar's own times (listed or expected) of a FRED release, after now"""
+    ts = set()
+    for r in CALR.values():
+        if r.get('release_id') == rid:
+            for x in r.get('times', []):
+                try: ts.add(dt.datetime.strptime(x['ny'], '%Y-%m-%d %H:%M').replace(tzinfo=ET))
+                except Exception: pass
+    return sorted(t for t in ts if t > now)
+
+
+def _never_blank(spec, now):
+    k = spec[0]
+    try:
+        if k == 'cal':
+            r = CALR.get(re.sub(r'\s+', ' ', str(spec[1]).lower()).strip()) or {}
+            ts = sorted(t for t in (dt.datetime.strptime(x['ny'], '%Y-%m-%d %H:%M').replace(tzinfo=ET) for x in r.get('times', [])) if t > now)
+            if ts: return ts
+            rid = r.get('release_id')
+            if rid is None:
+                first = re.split(r'[,/ ]+', str(spec[1]).strip())[0].upper(); rid = (SER.get(first) or {}).get('release_id')
+            if rid in RID_PUB: return _carry(_days(rid), TIMES[RID_PUB[rid]]['hm'], now)
+            past = [x['ny'] for x in r.get('times', [])]
+            return _carry(past, past[-1][11:16], now) if past else []
+        if k == 'pub':
+            pub, rid = KEY.get(spec[1], (spec[1], None))
+            if rid is None: rid = next((r for r, p_ in RID_PUB.items() if p_ == pub), None)
+            if rid and _expected(rid, now): return [t.replace(hour=int(TIMES[pub]['hm'][:2]), minute=int(TIMES[pub]['hm'][3:])) for t in _expected(rid, now)]
+            return _carry(_days(rid, spec[2] if len(spec) > 2 else ()), TIMES[pub]['hm'], now)
+        if k == 'inputs':
+            return sorted(t for rid in spec[1] if rid in RID_PUB for t in (_expected(rid, now)[:2] or _carry(_days(rid), TIMES[RID_PUB[rid]]['hm'], now, 2)))
+    except Exception as e:
+        print('NEXT PUBLISHED: no listed day and the carry-forward failed for', spec, e)
+    return []
 
 
 def fmt(t):
