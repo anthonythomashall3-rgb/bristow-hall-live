@@ -99,6 +99,7 @@ else
   done_mark() { echo "$1" > "$DONE_F.tmp" && mv -f "$DONE_F.tmp" "$DONE_F"; }
   if [ "${BHS_SERIAL_BUILD:-0}" != "1" ] && grep -q BHS_STARTER_DONE_FILE bhs_build.py; then
     if [ "${BHS_PROFILE:-0}" = "1" ]; then BPY="-m cProfile -o out/bhs_build.prof"; else BPY=""; fi
+    [ "${OPS_SIMULATE:-}" = "profile_warm" ] && BPY="-m cProfile -o out/bhs_build.prof"   # 1266 TEMPORARY: the build as it runs, memo store warm
     BHS_STARTER_DONE_FILE="$DONE_F" python3 $BPY bhs_build.py > "$BLOG" 2>&1 &
     BUILD_PID=$!
     end_build() { BRC=0; wait "$BUILD_PID" || BRC=$?; cat "$BLOG"; rm -f "$DONE_F"; return $BRC; }
@@ -141,6 +142,7 @@ CMP
     fi
     done_mark 0
     end_build
+    if [ "${OPS_SIMULATE:-}" = "profile_warm" ]; then cat out/bhs_build_timing.txt | sed 's/^/BPROF timing | /'; python3 -c "import pstats;pstats.Stats('out/bhs_build.prof').sort_stats('cumulative').print_stats(70)" | grep -v "^$" | cut -c1-200 | sed 's/^/BPROF | /'; python3 -c "import pstats;pstats.Stats('out/bhs_build.prof').sort_stats('tottime').print_stats(25)" | grep -v "^$" | cut -c1-200 | sed 's/^/BPROF tot | /'; fi
   else
     python3 s2/c1021.py
     if ! python3 s2/e22.py; then
