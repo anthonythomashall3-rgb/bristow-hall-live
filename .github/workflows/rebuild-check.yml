@@ -54,5 +54,6 @@ jobs:
         run: |
           LINE="$(cat ops/out/rebuild_check.txt 2>/dev/null | head -1)"; [ -n "$LINE" ] || LINE="R7 rebuild check: the build itself failed (see the run)"
           if [ "$VERDICT" = "IDENTICAL" ]; then T="Rebuild check: identical"; P=2; else T="CHECK (R7): the rebuild differs from the live site"; P=4; fi
-          [ -n "$TOPIC" ] && curl -s -m 20 -H "Title: $T" -H "Priority: $P" -H "Click: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$LINE" "https://ntfy.sh/$TOPIC" >/dev/null || true
+          # 1261 (1 Dec 2026, Anthony): the phone hears only when something is wrong
+          [ -n "$TOPIC" ] && [ "$VERDICT" != "IDENTICAL" ] && curl -s -m 20 -H "Title: $T" -H "Priority: $P" -H "Click: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$LINE" "https://ntfy.sh/$TOPIC" >/dev/null || true
           echo "$LINE"
