@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-01 23:31",
+ "built_at": "2026-12-01 23:42",
  "version": "C1019+E22",
  "census_date": "2026-12-01",
  "feeds": [
@@ -204,8 +204,8 @@
  "tiles": {
   "routes": {
    "PAYEMS": "FRED API",
-   "JTSJOL": "FRED API",
    "UNRATE": "FRED API",
+   "JTSJOL": "FRED API",
    "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
