@@ -796,6 +796,28 @@ class Gate:
         return None, 'no recipe for %s' % transform
 
     def next_check(self, page, label, nxt, sids, through=None, freq='', cells=None):
+        """1257 (1 Dec 2026): THE DAY THE CELL WAS WRITTEN ON. A 'Next published' cell is worked out against the clock at the moment the
+        page is rendered (bhs_site.py, s2/next_published.py), and a site-mode run renders the pages of an earlier build: on 1 December
+        2026 the committed state was the build of 30 November, the cells were written on 1 December, and the check - made against the
+        build day alone - held nine figures that were right. The cell is checked against the build day and against today; it passes when
+        it is the publisher's next release as seen from either."""
+        days = list(dict.fromkeys([self.build_day, self.today])); keep_bd, keep_R = self.build_day, self.R
+        class _Rec:
+            def __init__(s_): s_.rows = []
+            def add(s_, *a, **k): s_.rows.append((a, k))
+        best = None
+        try:
+            for d in days:
+                rec = _Rec(); self.R = rec; self.build_day = d
+                self._next_check_on(page, label, nxt, sids, through, freq, cells)
+                rank = max([{'PASS': 0, 'INFO': 0, 'WARN': 1}.get(a[3] if len(a) > 3 else 'FAIL', 2) for a, _ in rec.rows] or [0])
+                if best is None or rank < best[0]: best = (rank, rec.rows)
+                if rank == 0: break
+        finally:
+            self.R, self.build_day = keep_R, keep_bd
+        for a, k in (best[1] if best else []): self.R.add(*a, **k)
+
+    def _next_check_on(self, page, label, nxt, sids, through=None, freq='', cells=None):
         """'Next published' must be the publisher's next release day after the build, never the build day itself."""
         if not nxt or not re.match(r'\d{4}-\d\d-\d\d', nxt):
             return
@@ -837,6 +859,15 @@ class Gate:
                 return
             ds = rel['dates']
             exp = rel['accept'][0] if rel['accept'] else None
+            if exp == '9999' and not (nxt == bd and bd in ds):
+                # 1257 (1 Dec 2026): FRED'S CALENDAR HAS RUN OUT. FRED lists a release's days only as far as it has loaded the agency's
+                # schedule (JOLTS on 1 December 2026: nothing after that day, the Bureau's 2027 dates not yet loaded). There is then no
+                # listed day to hold the cell to: a day after the build is published and noted, a day not after it is still held.
+                if nxt > bd:
+                    self.R.add(page, label, 'next published', 'WARN', nxt, None, sid, None, None, 'FRED lists no release day after %s for release %s; the next day shown is the expected one, until the publisher\'s calendar carries it' % (bd, rel['release_id']))
+                else:
+                    self.R.add(page, label, 'next published', 'FAIL', nxt, None, sid, None, None, 'next published %s is not after the build day %s' % (nxt, bd))
+                return
             how = 'FRED release %s (%s)' % (rel['release_id'], rel['release'])
             ok = (nxt in rel['accept']) or (nxt == bd and bd in ds)
         else:
@@ -1366,7 +1397,9 @@ class Gate:
     def forecaster(self):
         t = self.read('forecaster/state.json')
         if t is None: return
-        F = json.loads(t); rd = F.get('readings') or {}; bd = self.build_day
+        # 1257 (1 Dec 2026): the forecaster is rebuilt in every run, site mode included, so its figures are of today - not of the day the
+        # committed detector state was built (on 1 December its November spreads were held against the sources as of 30 November)
+        F = json.loads(t); rd = F.get('readings') or {}; bd = max(self.build_day, self.today)
         for k, pair in (('spread_10y_3m', ('GS10', 'TB3MS')), ('spread_10y_1y', ('GS10', 'GS1'))):
             r = rd.get(k)
             if not r: continue
