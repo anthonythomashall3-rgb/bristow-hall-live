@@ -47,6 +47,7 @@ try:
 except Exception:                              # a broken tool.json must never silence the message
     TOOL = dict(DEFAULT_TOOL)
 E = os.environ.get
+sys.path.insert(0, OPS)
 DRY = '--dry' in sys.argv
 
 
@@ -623,9 +624,16 @@ def main():
     fc_new, fc_old = _fc(jload(os.path.join(ROOT, fc_rel))), _fc(git_json(sha, fc_rel))
     fc_changed = bool(fc_new and fc_old and fc_new != fc_old)
     if fc_changed: lines.insert(0, 'Recession forecaster: %s → %s' % (fc_old, fc_new))
-    reading_changed = bool((lv is not None and olv is not None and abs(lv - olv) >= 0.0005) or standing_changed or fc_changed)
+    # 1264 (2 Dec 2026): THE OTHER TOOLS' READINGS. The State chronology (each State's standing and signal) and the disturbance tool
+    # (the indicator on or off, its confirmed dates, the newest episode) carry their readings inside their pages; ops/tool_readings.py
+    # --diff (a step before the run's commit) reads them against ops/state/tool_readings.json, what was last told, and leaves the
+    # differences in ops/out/tool_changes.json. A difference is a changed reading: one line each, to the phone.
+    tr_lines = (jload(os.path.join(OPS, 'out', 'tool_changes.json'), {}) or {}).get('lines') or [] if status in ('OK', 'OK_FALLBACK') else []
+    for x in reversed(tr_lines[:6]): lines.insert(0, x)
+    if tr_lines and title.startswith('Updated · '): title = 'Reading changed · ' + tr_lines[0][:70]
+    reading_changed = bool((lv is not None and olv is not None and abs(lv - olv) >= 0.0005) or standing_changed or fc_changed or tr_lines)
     late = any(str(x).startswith('Not posted yet') for x in lines)
-    wrong = status != 'OK' or prio > 3 or late or not title.startswith('Updated · ')
+    wrong = status != 'OK' or prio > 3 or late or not title.startswith(('Updated · ', 'Reading changed · '))
     quiet = not wrong and not reading_changed
     if test:
         title = '[TEST] ' + title
