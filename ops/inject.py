@@ -14,6 +14,16 @@ def main():
     os.makedirs(os.path.join(pub, 'ops'), exist_ok=True)
     shutil.copyfile(os.path.join(OPS, 'site', 'next_published.js'), os.path.join(pub, 'ops', 'next_published.js'))
     done = []
+    # 1259 (1 Dec 2026): the fast lane's script (ops/site/fast_lane.js), on the front page only: its tiles are what a release changes first
+    try:
+        shutil.copyfile(os.path.join(OPS, 'site', 'fast_lane.js'), os.path.join(pub, 'ops', 'fast_lane.js'))
+        hp = os.path.join(ROOT, tool.get('home_page', '')); FT = '<script src="/ops/fast_lane.js" defer></script>'
+        if tool.get('home_page') and os.path.isfile(hp):
+            t = open(hp, encoding='utf-8').read(); i = t.rfind('</body>')
+            if FT not in t and i >= 0:
+                open(hp + '.tmp', 'w', encoding='utf-8').write(t[:i] + FT + '\n' + t[i:]); os.replace(hp + '.tmp', hp)
+    except Exception as e:
+        print('ops inject: fast_lane.js not linked (%s); the page stands' % e)
     for key in ('data_page', 'home_page'):
         p = os.path.join(ROOT, tool.get(key, ''))
         if not tool.get(key) or not os.path.isfile(p):

@@ -47,7 +47,7 @@ on:
         description: "the release slot (New York time) a slot or mac start is for"
         default: ""
       simulate:
-        description: "tests on a branch only: fail_first | fail_primary (see ops/run.sh) | bad_fred_key (the planted-key drill); ignored on main"
+        description: "tests on a branch only: fail_first | fail_primary (see ops/run.sh) | bad_fred_key (the planted-key drill) | fast_lane (1259: writes the branch fast-lane-test); ignored on main"
         default: ""
 
 concurrency:
@@ -557,6 +557,29 @@ jobs:
           # 1167b: the S&P 500 close found settled on the chart feed: the update takes today's close now (bhs_update.py BHS_SPX_SETTLED)
           if grep -q "publisher wait: spx_close is out" "$RUNNER_TEMP/pf_wait.log" 2>/dev/null; then echo "BHS_SPX_SETTLED=$(TZ=America/New_York date +%F)" >> "$GITHUB_ENV"; fi
 
+      # 1259 (1 Dec 2026; Anthony: "as close to the minute as possible"; "Yes, provisional"): THE FAST LANE. The moment the wait above has
+      # found a release, its front-page figures are read from the publisher, checked, and written to fast.json on the branch fast-lane
+      # (s2/fast_lane.py); the pages show them marked provisional until this run's full build is live (ops/site/fast_lane.js, read through
+      # the starter's /fast.json). In the background: the build below does not wait for it, and it can never fail the run. A run off main
+      # writes only the branch fast-lane-test, and only when started with simulate=fast_lane.
+      - name: the fast lane (the release's own figures, at once)
+        if: steps.when.outputs.go == 'true' && ((inputs.origin == 'slot' && inputs.slot != '' && github.ref_name == 'main') || (github.ref_name != 'main' && inputs.simulate == 'fast_lane'))
+        continue-on-error: true
+        working-directory: ${{ steps.tool.outputs.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLS_API_KEY: ${{ github.ref_name == 'main' && secrets.BLS_API_KEY || '' }}
+          BLS_API_KEY_2: ${{ github.ref_name == 'main' && secrets.BLS_API_KEY_2 || '' }}
+          BLS_API_KEY_TEST: ${{ github.ref_name != 'main' && secrets.BLS_API_KEY_TEST || '' }}
+          BLS_CONTACT: ${{ secrets.BLS_CONTACT }}
+          SIM: ${{ github.ref_name != 'main' && inputs.simulate || '' }}
+        run: |
+          if [ "$SIM" = "fast_lane" ]; then FOUND="dol_claims"; FLAG="--test"
+          else FOUND=$(grep -o "publisher wait: [a-z_0-9]* is out" "$RUNNER_TEMP/pf_wait.log" 2>/dev/null | awk '{print $3}' | sort -u | tr '\n' ' '); FLAG=""; fi
+          if [ -z "$FOUND" ]; then echo "fast lane: the wait found no release"; exit 0; fi
+          nohup bash -c "timeout 60 python3 s2/fast_lane.py $FOUND $FLAG" > "$RUNNER_TEMP/fast_lane.log" 2>&1 &
+          echo "fast lane: started for $FOUND (pid $!)"
+
       # 1167 (24 Nov 2026; Anthony: "under 3 minutes of data releases"): THE LIVE TOOLS START AS SOON AS THEIR RELEASE IS OUT, not after this
       # run has built and published (about 2 minutes later). The same decision as the step below (the slot feeds the live tools; for the
       # ETA 539, only when the poll found the Department's new week and the State page does not carry it yet); that step then starts nothing.
@@ -678,6 +701,7 @@ jobs:
           WS: ${{ steps.tool.outputs.workspace }}
         run: |
           python3 ops/inject.py
+          [ -s "$RUNNER_TEMP/fast_lane.log" ] && cat "$RUNNER_TEMP/fast_lane.log" | tee -a "$GITHUB_WORKSPACE/run.log" || true   # 1259: what the fast lane wrote
           # the card camera's packages, installed before the release (or now, if that has not finished)
           if [ -f "$RUNNER_TEMP/card_tools.pid" ]; then P=$(cat "$RUNNER_TEMP/card_tools.pid"); for i in $(seq 1 1200); do kill -0 "$P" 2>/dev/null || break; sleep 0.1; done; fi
           python3 -c "import playwright, PIL" 2>/dev/null || pip install --quiet --retries 10 --timeout 60 playwright pillow || { sleep 30; pip install --quiet --retries 10 --timeout 60 playwright pillow; }
