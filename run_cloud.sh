@@ -79,7 +79,14 @@ else
     PC=$(cat "$RUNNER_TEMP/pre_calendar.pid"); for i in $(seq 1 600); do kill -0 "$PC" 2>/dev/null || break; sleep 0.1; done
     tail -2 "$RUNNER_TEMP/pre_calendar.log" 2>/dev/null || true
   fi
-  python3 "$HERE/ops/calendar_refresh.py" || true
+  python3 "$HERE/ops/calendar_refresh.py" && CAL_ASKED=$(date +%s) || true
+  # 1265 (2 Dec 2026; Anthony: "as close to the minute as possible"): THE DISTURBANCE SERIES ARE DOWNLOADED BESIDE THE STARTER AND THE ENDER,
+  # not after the build. s2/disturbance/fred_refresh.py reads six FRED series (no key: it cannot crowd the keyed readers) into a
+  # temporary folder and moves them into place whole; nothing the starter, the ender or bhs_build.py reads. It took 4 s between the
+  # build and the pages (run 46511570675); it is waited for at the place it used to run.
+  FR_LOG="${RUNNER_TEMP:-$PWD/out}/fred_refresh.log"; FR_RC="${RUNNER_TEMP:-$PWD/out}/fred_refresh.rc"; rm -f "$FR_RC"
+  ( rc=0; python3 s2/disturbance/fred_refresh.py > "$FR_LOG" 2>&1 || rc=$?; echo "$rc" > "$FR_RC" ) &
+  FR_PID=$!
   # E22 (1031, 9 November 2026; Anthony: "lets port e22"): THE ENDER (s2/e22.py) after the starter: C1021's opens, E22's closes, the closing reading.
   # If it fails, the run does NOT stop (1031b, 9 Nov 2026: the starter's alarm must keep publishing): the alert goes out on every channel,
   # the ender's last state (out/e22_state.json, committed by the last good run) stands, and the watchdog reports 'ENDER DID NOT RUN' each run
@@ -158,11 +165,17 @@ cp out/bhs_state.json ../bhs_state.json
 # FRED series are downloaded BEFORE the site build, so the data page shows this run's read, not the last run's (three updates were held
 # on 17 Nov by a revision the data page could never catch up with: s2/disturbance/fred_refresh.py). The chronology step below then uses
 # these same files. If the download fails the old files stand and the chronology step downloads as before. Never fails the run.
-if python3 s2/disturbance/fred_refresh.py; then export BHS_DIST_FRED_READY=1; else export BHS_DIST_FRED_READY=0; fi
+if [ -n "${FR_PID:-}" ]; then
+  wait "$FR_PID" 2>/dev/null || true; cat "$FR_LOG" 2>/dev/null || true
+  if [ "$(cat "$FR_RC" 2>/dev/null)" = "0" ]; then export BHS_DIST_FRED_READY=1; else export BHS_DIST_FRED_READY=0; fi
+elif python3 s2/disturbance/fred_refresh.py; then export BHS_DIST_FRED_READY=1; else export BHS_DIST_FRED_READY=0; fi
 # 1116g (17 November 2026; Anthony: "Check ntfy and fix the issue"): FRED's release calendar is asked BEFORE the site build too, so the
 # pages' "next published" days are this run's (FRED listed the G.17 annual revision of 24 Nov in the afternoon; the pages said 16 Dec and
 # the gate held the 4:20 PM update twice). Never fails the run.
-python3 "$HERE/ops/calendar_refresh.py" || true
+# 1265 (2 Dec 2026): asked once a run. The ask before the build (above) is seconds old in a full run; a second ask of the same 20
+# releases cost 3.4 s for "none changed". It is asked again only when the first did not succeed or is more than two minutes old.
+if [ -n "${CAL_ASKED:-}" ] && [ $(( $(date +%s) - CAL_ASKED )) -lt 120 ]; then echo "release calendar asked $(( $(date +%s) - CAL_ASKED )) s ago in this run: not asked again"
+else python3 "$HERE/ops/calendar_refresh.py" || true; fi
 # THE BACKSTOP TIER (20 September 2026, collection 249): three outside zero-false-alarm rules run as a SHADOW tier beside
 # the rule - they never open, move or close an episode. Writes out/backstop_state.json and site/public/detector/backstop.json. A
 # failure here never fails the run. 1052 speed (19 Nov 2026): run BEFORE the site build - the data page's backstop rows read
