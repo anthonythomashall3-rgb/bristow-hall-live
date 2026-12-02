@@ -136,11 +136,14 @@ RELEASE_TIME = {
     148: '08:05',   # Census Building Permits Survey, State monthly files (measured Last-Modified 8:00-8:05 AM; census_bps)
     109: '10:00',   # Philadelphia Fed State Coincident Indexes (philly_state)
     110: '08:30',   # BEA Personal Income by State (SQINC4)
+    140: '08:30',   # 1263 (2 Dec 2026): BEA GDP by State (SQGDP1), released with Personal Income by State (the same news release, the same
+                    # hour). The row came in with the map's boxes (1233) and had no hour: "a release day with no clock time" on every run,
+                    # which raised a CHECK to the phone each time
     465: '11:30',   # Weekly Economic Index: the Dallas Fed publishes it "at or shortly after 10:30 a.m. CT" on Thursdays
                     # (11:30 AM ET; audit-0924). Was 11:45 until 25 Sep 2026. FRED posts it about nine minutes later (11:39 both
                     # Thursdays read), so the run reads it after that (ops/tool.json calendar_read_lag_min)
 }
-NO_SLOT = {148, 109, 110}     # a release read at a run the day already has gets no slot of its own (GDPNow had none until 358); 1167: the State rows the live tools read
+NO_SLOT = {148, 109, 110, 140}     # a release read at a run the day already has gets no slot of its own (GDPNow had none until 358); 1167: the State rows the live tools read
 # where a time is not the publisher's own announced hour, the page and the message say whose it is (22 September 2026,
 # collection 306; Anthony: "make sure that everything includes a release day and time ... and all the release days and
 # times are 100% accurate")
