@@ -1230,6 +1230,20 @@ jobs:
       # Anthony itself when no ping arrives for a day - the one case nothing here could report (GitHub and Cloudflare both
       # down, or the account's minutes gone). A failed or held run pings /fail, so the check also shows the last outcome.
       # Inert until the repository secret HEALTHCHECK_URL holds the check's ping address.
+      # 1265 (2 Dec 2026): WHAT THE PHONE WAS TOLD IS KEPT. The once-a-day checks (parity, drift, the NBER watch) remember the day they
+      # last spoke in ops/state/*_seen.json, written by the message step above, which runs after the run's commit: the next run began
+      # from a fresh checkout without them, and a standing check would have spoken on every run instead of once a day. The files are
+      # committed here, after the message. Never fails the run; a test branch does not write them.
+      - name: remember what the phone was told
+        if: always() && steps.when.outputs.go == 'true' && env.OPS_TEST != '1' && github.ref_name == 'main'
+        continue-on-error: true
+        run: |
+          git config user.name  "bristow-hall runner"; git config user.email "noreply@users.noreply.github.com"
+          git add -f ops/state/parity_seen.json ops/state/drift_seen.json ops/state/nber_seen.json 2>/dev/null || true
+          if git diff --staged --quiet; then echo "nothing new was told"; exit 0; fi
+          git commit -q -m "told $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && { echo "kept"; break; } || sleep 10; done
+
       - name: the outside dead-man switch (healthchecks.io)
         if: always() && github.ref_name == 'main' && env.OPS_TEST != '1'
         continue-on-error: true

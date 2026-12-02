@@ -1383,6 +1383,8 @@ def _fedhol_1257(y):
 def _bday_1257(d):
     while d.weekday()>=5 or d in _fedhol_1257(d.year): d+=datetime.timedelta(days=1)
     return d
+# 1265 (2 Dec 2026; Anthony: "go"): the Baa's next day is the day FRED posts it, the first business day of the next month, on every
+# page (it was the 7th here, the 7th of the month before on the calendar, and FRED's day on the data page: three days for one figure).
 def _mavg_next(month,day):
     _t=pd.Timestamp(today).date(); _y,_m=int(str(month)[:4]),int(str(month)[5:7])
     for _k in range(2,2400):
@@ -1447,7 +1449,7 @@ def _c1row(name,val,line,through,nxt,kind):
 _c1row('route: insured unemployment (not seasonally adjusted, 4-week sum) above the same weeks a year earlier, log points (on at 0; first prints, known on the release day)',_CV['I4'].get('yoy_log_pts_4wk'),0,_CV['I4'].get('week'),nxt_claims(_CV['I4'].get('week'),12),'claims')
 _c1row('route: S&P 500 against its close 365 days earlier, percent (on when below a year ago on any of the last 25 days)',_CV['SY'].get('yoy_pct'),0,_CV['SY'].get('sp_last_day'),'daily','daily')
 _c1row('route: industrial production, the newest G.17 print, against its high of the prior 12 months, percent (on below 0)',_CV['IP'].get('pct_below_high'),0,_CV['IP'].get('month'),_nxg17(),'g17')
-_c1row("route: Moody's Baa yield, monthly average, above its low of the prior 12 months, points (on above 0; known the 7th of the next month)",_CV['BAA'].get('pp_above_low'),0,_CV['BAA'].get('month'),_mavg_next(_CV['BAA']['month'],7),'month')
+_c1row("route: Moody's Baa yield, monthly average, above its low of the prior 12 months, points (on above 0; known the 7th of the next month)",_CV['BAA'].get('pp_above_low'),0,_CV['BAA'].get('month'),_mavg_next(_CV['BAA']['month'],1),'month')
 _c1row('route: unemployment rate, the two-month average against its level three months earlier, points (on at 0.3; at 0.2 with payrolls below their high; the newest Employment Situation vintage)',_CV['HH'].get('two_month_rise'),0.3,_CV['HH'].get('month'),_nxj,'jobs')
 _c1row('route: payrolls, the newest print, below their high of the prior 12 months, thousands (on above 0 with the month down on the last)',_CV['P'].get('thousands_below_high'),0,_CV['P'].get('month'),_nxj,'jobs')
 _c1row("count door: the unemployed count's first print against the highest of the prior 12 months' first prints, thousands (on at 0 or above)",(None if _CV['CNT'].get('max_prior_12_first_prints') is None else _CV['CNT']['first_print']-_CV['CNT']['max_prior_12_first_prints']),0,_CV['CNT'].get('month'),_nxj,'jobs')
@@ -1557,7 +1559,7 @@ def _g17_what(_d):   # 1116i (17 Nov 2026): the annual revision is issued at noo
     except Exception: _rv=False
     return 'G.17 Industrial Production (the route\'s production pillar), Federal Reserve, '+('the annual revision, 12:00 noon ET' if _rv else '9:15 ET')
 NEXT.append(dict(date=_nxg17(),what=_g17_what(_nxg17())))
-NEXT.append(dict(date=_mavg_next(_CV['BAA']['month'],7),what='Baa yield, monthly average (FRED BAA), read the 7th of the next month'))
+NEXT.append(dict(date=_mavg_next(_CV['BAA']['month'],1),what='Baa yield, monthly average (FRED BAA), posted the first business day of the next month'))
 NEXT.append(dict(date=_mavg_next(_CV['FS']['month'],1),what='Federal funds effective rate, monthly average (FRED FEDFUNDS), and the 10-year and 1-year Treasury yields (GS10, GS1): the month\'s average known the day after month end'))
 NEXT.sort(key=lambda z:(0,z['date']) if len(z['date'])==10 else (1,z['date']))
 
@@ -1651,7 +1653,7 @@ for _f in FEEDS:
 FEEDS[1:1]=[
  dict(name='Unemployment rate, payrolls, the unemployed count, job losers (the household pillar, the payroll pillar, the count door, the job-losers door)',source='Bureau of Labor Statistics, Employment Situation (each month as first printed: ALFRED vintages UNRATE, PAYEMS, UNEMPLOY, LNS13023621)',every='Monthly - usually the first Friday, 8:30 AM ET',through=_CV['HH'].get('month'),next=_nxj,url='https://www.bls.gov/news.release/empsit.toc.htm',value=None,auto='yes'),
  dict(name='Industrial production (the production pillar)',source='Federal Reserve, G.17 Industrial Production and Capacity Utilization (ALFRED INDPRO, each month as first printed)',every='Monthly - about the 16th, 9:15 AM ET',through=_CV['IP'].get('month'),next=_nxg17(),url='https://www.federalreserve.gov/releases/g17/current/',value=None,auto='yes'),
- dict(name="Moody's Baa corporate bond yield, monthly average (the credit pillar)",source='Federal Reserve H.15 via FRED (BAA); read the 7th of the month after',every='Monthly - the month\'s average, posted by FRED on the first business day of the next month; read the 7th',through=_CV['BAA'].get('month'),next=_mavg_next(_CV['BAA']['month'],7),url='https://fred.stlouisfed.org/series/BAA',value=None,auto='yes'),
+ dict(name="Moody's Baa corporate bond yield, monthly average (the credit pillar)",source='Federal Reserve H.15 via FRED (BAA); read the 7th of the month after',every='Monthly - the month\'s average, posted by FRED on the first business day of the next month; read the 7th',through=_CV['BAA'].get('month'),next=_mavg_next(_CV['BAA']['month'],1),url='https://fred.stlouisfed.org/series/BAA',value=None,auto='yes'),
  dict(name='Effective federal funds rate, monthly average (the fed-shock door)',source='Federal Reserve H.15 via FRED (FEDFUNDS)',every='Monthly - the month\'s average, known the day after month end',through=_CV['FS'].get('month'),next=_mavg_next(_CV['FS']['month'],1),url='https://fred.stlouisfed.org/series/FEDFUNDS',value=None,auto='yes'),
  dict(name="10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)",source='Federal Reserve H.15 via FRED (GS10, GS1)',every='Monthly - the month\'s averages, known the day after month end',through=(_CV['JL'].get('spread_last') or {}).get('month'),next=_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),url='https://fred.stlouisfed.org/series/GS10',value=None,auto='yes')]
 _FEED_IDS=[('Initial claims','ICSA, CCSA, ICNSA, CCNSA'),('Unemployment rate, payrolls','UNRATE, PAYEMS, UNEMPLOY, LNS13023621'),('Job openings (the help','JTSJOL'),('Industrial production (the production','INDPRO'),("Moody's Baa",'BAA'),('Effective federal funds','FEDFUNDS'),('10-year and 1-year','GS10, GS1'),('State insured','ETA 539 state insured rates'),('Unemployment rate, factory','UNRATE, AWHMAN, NDMANEMP, PAYEMS'),('Job openings','JTSJOL, CLF16OV'),

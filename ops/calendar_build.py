@@ -168,7 +168,7 @@ SHORT = {10: 'CPI', 13: 'industrial production (G.17)', 18: 'H.15 rates', 27: 'h
 RULE_SHORT = {'h15_week': 'the H.15 week (paper and bill rates)', 'fomc': 'the FOMC statement', 'nyse_close': 'the S&P 500 close',
               'daily_next_morning': 'Google searches', 'month_end_plus_21': 'state breadth (the ETA 539 month)',
               'h15_daily': 'the H.15 rates (daily post)', 'fred_every_day': 'the fed funds target (FRED, daily)',
-              'utc_day_end': 'Google searches', 'month_avg_next_bday': 'the month-end averages (funds rate, Treasury yields)', 'rule_day7': 'the Baa monthly average (read the 7th)',
+              'utc_day_end': 'Google searches', 'month_avg_next_bday': 'the month-end averages (funds rate, Treasury yields)', 'rule_day7': 'the Baa monthly average',
               'eta539': 'the State weekly claims (ETA 539)'}
 
 # FRED'S OWN POSTING CLOCK (23 September 2026, collection 358; Anthony: "MAKE SURE THAT ALL THE NEXT RELEASE DAYS ARE ACCURATE AND
@@ -463,10 +463,10 @@ def rule_times(rule, today):
         out, d = [], dt.date(today.year, today.month, 1) - dt.timedelta(days=62)
         for _ in range(16):
             end = dt.date(d.year + (d.month == 12), d.month % 12 + 1, 1) - dt.timedelta(days=1)
-            x = end + dt.timedelta(days=1 if rule == 'month_avg_next_bday' else 7)
+            x = end + dt.timedelta(days=1)     # 1265 (2 Dec 2026; Anthony: "go"): the Baa too is dated the day FRED posts it (was the 7th)
             while not business_day(x):
                 x += dt.timedelta(days=1)
-            out.append((at(x, '16:15'), False))
+            out.append((at(x, '15:30' if rule == 'rule_day7' else '16:15'), False))   # 1265: FRED's measured hour for the Baa (ops/release_times_measured.json)
             d = end + dt.timedelta(days=1)
         return out, True, 'monthly'
     # 1167 (24 Nov 2026): THE ETA 539 STATE FILE. The State weekly claims rows read the Department's file, posted on the national claims day
