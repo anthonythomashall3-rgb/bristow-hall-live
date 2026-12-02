@@ -1,0 +1,48 @@
+# THE CALENDAR DRILL (1257, 1 December 2026; Anthony: "will work forever"). ops/calendar_drill.py moves the clock over every day of
+# the next three years, with the calendars as they are held now, and asks every kind of data-page row for its next published time and
+# the build for its next release days. A blank, a past day, or a day the source gate would not accept is a failure and a message to
+# the phone, weeks or months before that day arrives. On 1 December 2026 three such faults arrived on the same morning and held the
+# site all day. Runs every Monday, on any change to the files it reads, and by hand. It reads no network and publishes nothing.
+name: calendar drill
+on:
+  schedule:
+    - cron: '23 9 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'ops/calendar_drill.py'
+      - 'data/105_bristow_hall_system_2026-09-08/workspace/s2/next_published.py'
+      - 'data/105_bristow_hall_system_2026-09-08/workspace/s2/tool_inputs.py'
+      - 'data/105_bristow_hall_system_2026-09-08/workspace/s2/source_gate.py'
+      - 'data/105_bristow_hall_system_2026-09-08/workspace/bhs_build.py'
+      - '.github/workflows/calendar-drill.yml'
+  workflow_dispatch:
+concurrency: calendar-drill
+permissions:
+  contents: read
+jobs:
+  drill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install --quiet --retries 10 --timeout 60 pandas
+      - name: every day of the next three years
+        id: drill
+        run: |
+          mkdir -p ops/out
+          set +e; python3 ops/calendar_drill.py 1100 | tee ops/out/calendar_drill.txt; RC=${PIPESTATUS[0]}; set -e
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"; exit $RC
+      - name: tell Anthony when a coming day would fail
+        if: failure()
+        env:
+          TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          LINE="$(sed -n 1,4p ops/out/calendar_drill.txt 2>/dev/null)"; [ -n "$LINE" ] || LINE="calendar drill: the drill itself failed (see the run)"
+          [ -n "$TOPIC" ] && curl -s -m 20 -H "Title: CHECK: a coming day would hold the site (calendar drill)" -H "Priority: 4" -H "Click: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$LINE" "https://ntfy.sh/$TOPIC" -o /dev/null || true
