@@ -435,6 +435,11 @@ jobs:
         run: |
           nohup bash -c 'pip install --quiet --retries 5 --timeout 60 playwright pillow opentimestamps-client; echo "exit $?"' > "$RUNNER_TEMP/card_tools.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/card_tools.pid"; echo "card tools (and the ledger's stamp client): installing in the background"
+          # 1258 (1 Dec 2026; Anthony: "as close to the minute as possible"): THE PUBLISHING TOOL, FETCHED BEFORE THE RELEASE. On 30 Nov the
+          # publish step spent 11 s getting wrangler from the registry before its first upload (21:06:50 to 21:07:01Z, run 46511570675). It
+          # is fetched here, in the background, into npm's cache; the publish step then starts it from the cache. Never fails the run.
+          nohup bash -c 'npx --yes wrangler@4.136.0 --version; echo "exit $?"' > "$RUNNER_TEMP/wrangler_warm.log" 2>&1 &
+          echo "the publishing tool: fetched in the background"
           : > "$RUNNER_TEMP/pf_slot.txt"
           if [ "$ORIGIN" = "slot" ] && [ -n "$SLOT" ]; then
           python3 - > "$RUNNER_TEMP/pf_slot.txt" <<'PY'
