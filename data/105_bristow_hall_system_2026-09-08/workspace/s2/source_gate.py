@@ -61,7 +61,7 @@ def _nyse_holidays(y):
     for x in (dt.date(y, 6, 19), dt.date(y, 7, 4), dt.date(y, 12, 25)):
         out.add(x - dt.timedelta(days=1) if x.weekday() == 5 else (x + dt.timedelta(days=1) if x.weekday() == 6 else x))
     return out | {nth(1, 0, 3), nth(2, 0, 3), easter - dt.timedelta(days=2), last(5, 0), nth(9, 0, 1), nth(11, 3, 4)}
-NYSE_HOLIDAYS = {d.isoformat() for y in range(2020, 2041) for d in _nyse_holidays(y)}
+NYSE_HOLIDAYS = {d.isoformat() for y in range(2020, 2101) for d in _nyse_holidays(y)}
 # Federal holidays as observed (OPM: a Saturday holiday on the Friday before, a Sunday one on the Monday after, so a Saturday New Year's Day
 # is observed on 31 December; Juneteenth from 2021): the rule of ops/calendar_build.py federal_holidays. 1167e (26 Nov 2026): computed for
 # 2020-2040 instead of the dates typed in for 2026-2027, which followed the same rule but left out 31 Dec 2027 (New Year's Day 2028 is a Saturday).
@@ -71,7 +71,7 @@ def _fed_holidays(y):
     def obs(d): return d - dt.timedelta(days=1) if d.weekday() == 5 else (d + dt.timedelta(days=1) if d.weekday() == 6 else d)
     fixed = [dt.date(y, 1, 1), dt.date(y, 7, 4), dt.date(y, 11, 11), dt.date(y, 12, 25), dt.date(y + 1, 1, 1)] + ([dt.date(y, 6, 19)] if y >= 2021 else [])
     return {d for d in map(obs, fixed) if d.year == y} | {nth(1, 0, 3), nth(2, 0, 3), last(5, 0), nth(9, 0, 1), nth(10, 0, 2), nth(11, 3, 4)}
-FED_HOLIDAYS = {d.isoformat() for y in range(2020, 2041) for d in _fed_holidays(y)}
+FED_HOLIDAYS = {d.isoformat() for y in range(2020, 2101) for d in _fed_holidays(y)}
 # units of FRED series in which the pages show words like "million": the scale of one FRED unit, in persons/units
 FRED_SCALE = {'PAYEMS': 1e3, 'JTSJOL': 1e3, 'UNEMPLOY': 1e3, 'LNS13023621': 1e3, 'ICSA': 1, 'ICNSA': 1, 'CCSA': 1, 'CCNSA': 1}
 # a FRED series that the BLS API v2 also serves (used only when FRED has not yet posted the newest period)
@@ -1556,6 +1556,13 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
             json.dump(sorted(k for k in src.c if not k.endswith(':err')), open(KEYS, 'w'), indent=0)
         except OSError:
             pass
+    # 1257 (1 Dec 2026; Anthony: every figure live within the minute, and the updating must never err): A CALENDAR DAY NEVER HOLDS A
+    # FIGURE. A 'Next published' cell is a date about the future, not a published figure. On 1 December 2026 three different faults in
+    # those dates (a calendar that had run out, a first-of-month rule, a holiday) held every build of the day while every figure was
+    # right. A next-published day that differs from the publisher's calendar is still found, printed, reported (calendar_failures) and
+    # sent to the phone by the run's notification, and the build is published.
+    calf = [r for r in R.rows if r['status'] == 'FAIL' and r['check'] == 'next published']
+    for r in calf: r['status'] = 'WARN'; r['detail'] = 'NEXT DAY DIFFERS (published, not held): ' + (r.get('detail') or '')
     fails = [r for r in R.rows if r['status'] == 'FAIL']
     warns = [r for r in R.rows if r['status'] == 'WARN']
     unver = [r for r in R.rows if r['status'] == 'UNVERIFIED']
@@ -1566,7 +1573,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
                source_calls=src.calls, source_errors=src.errors, counts=R.counts(),
                totals=dict(checks=len(R.rows), figures=len(set((r['page'], r['label']) for r in R.rows)), fail=len(fails),
                            warn=len(warns), unverified=len(unver), passed=sum(1 for r in R.rows if r['status'] == 'PASS')),
-               failures=fails, rows=R.rows)
+               failures=fails, calendar_failures=calf, rows=R.rows)
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         json.dump(rep, open(out, 'w'), indent=1, default=str)
@@ -1591,6 +1598,9 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         for r in fails[:60]:
             print('  FAIL %-22s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[:170]))
         if len(fails) > 60: print('  ... and %d more FAILs (out/source_gate_report.json)' % (len(fails) - 60))
+        for r in calf[:30]:
+            print('  NEXT DAY %-18s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[:200]))
+        if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))
         if src.errors: print('  sources not reached: %s' % ', '.join(sorted(src.errors)[:20]))
         if hold:
             print('HOLD source gate: %d published figure(s) disagree with their source or are stale (first: %s %s - %s). Nothing is '
