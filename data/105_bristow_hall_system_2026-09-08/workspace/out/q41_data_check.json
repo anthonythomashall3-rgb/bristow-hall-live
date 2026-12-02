@@ -50,22 +50,22 @@
 },
 {
 "name": "tile: job openings (thousands -> millions)",
-"got": "7.5 million",
-"want": "7.5 million",
+"got": "7.7 million",
+"want": "7.7 million",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: unemployed per opening reads ONE month",
-"got": "0.94",
-"want": "0.94",
+"got": "0.91",
+"want": "0.91",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: unemployed per opening labels that month",
-"got": "Sep 2026",
-"want": "Sep 2026",
+"got": "Oct 2026",
+"want": "Oct 2026",
 "status": "PASS",
 "gate": null
 },
@@ -100,63 +100,63 @@
 {
 "name": "tile: Unemployment rate next release is not in the past",
 "got": "2026-12-04",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Nonfarm payrolls next release is not in the past",
 "got": "2026-12-04",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Payroll growth next release is not in the past",
 "got": "2026-12-04",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Initial claims (week) next release is not in the past",
 "got": "2026-12-03",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Insured unemployment rate next release is not in the past",
 "got": "2026-12-03",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Job openings next release is not in the past",
 "got": "2026-12-01",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Unemployed per opening next release is not in the past",
 "got": "2026-12-01",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Quits rate next release is not in the past",
 "got": "2026-12-01",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: CPI inflation next release is not in the past",
 "got": "2026-12-10",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -176,7 +176,7 @@
 },
 {
 "name": "units: job openings between 1 and 25 million",
-"got": "7.5",
+"got": "7.7",
 "want": "1-25",
 "status": "PASS",
 "gate": "hard"
@@ -219,14 +219,14 @@
 {
 "name": "feed is not dated in the future: Initial claims and continued claims, sea",
 "got": "2026-11-21",
-"want": "<= 2026-11-30",
+"want": "<= 2026-12-01",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: Initial claims and continued claims, sea",
 "got": "2026-12-03",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -254,7 +254,7 @@
 {
 "name": "feed next release is not in the past: Unemployment rate, payrolls, the unemplo",
 "got": "2026-12-04",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -282,7 +282,7 @@
 {
 "name": "feed next release is not in the past: Industrial production (the production pi",
 "got": "2026-12-16",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -295,8 +295,8 @@
 },
 {
 "name": "feed reading matches the readings table: Moody's Baa corporate bond yield, monthl",
-"got": "0.85",
-"want": "0.85",
+"got": "0.7",
+"want": "0.7",
 "status": "PASS",
 "gate": "soft"
 },
@@ -309,8 +309,8 @@
 },
 {
 "name": "feed next release is not in the past: Moody's Baa corporate bond yield, monthl",
-"got": "2026-12-07",
-"want": ">= 2026-11-30",
+"got": "2027-01-07",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -323,8 +323,8 @@
 },
 {
 "name": "feed reading matches the readings table: Effective federal funds rate, monthly av",
-"got": "0.13",
-"want": "0.13",
+"got": "0.0",
+"want": "0.0",
 "status": "PASS",
 "gate": "soft"
 },
@@ -337,8 +337,8 @@
 },
 {
 "name": "feed next release is not in the past: Effective federal funds rate, monthly av",
-"got": "2026-12-01",
-"want": ">= 2026-11-30",
+"got": "2027-01-04",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -351,8 +351,8 @@
 },
 {
 "name": "feed reading matches the readings table: 10-year and 1-year Treasury yields, mont",
-"got": "0.67",
-"want": "0.67",
+"got": "0.45",
+"want": "0.45",
 "status": "PASS",
 "gate": "soft"
 },
@@ -365,8 +365,8 @@
 },
 {
 "name": "feed next release is not in the past: 10-year and 1-year Treasury yields, mont",
-"got": "2026-12-01",
-"want": ">= 2026-11-30",
+"got": "2027-01-04",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -379,8 +379,8 @@
 },
 {
 "name": "feed reading matches the readings table: S&P 500 daily close (the market pillar: ",
-"got": "7.24",
-"want": "7.24",
+"got": "8.68",
+"want": "8.68",
 "status": "PASS",
 "gate": "soft"
 },
@@ -393,15 +393,15 @@
 },
 {
 "name": "feed is not dated in the future: S&P 500 daily close (the market pillar: ",
-"got": "2026-11-30",
-"want": "<= 2026-11-30",
+"got": "2026-12-01",
+"want": "<= 2026-12-01",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: S&P 500 daily close (the market pillar: ",
-"got": "2026-12-01",
-"want": ">= 2026-11-30",
+"got": "2026-12-02",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -415,7 +415,7 @@
 {
 "name": "feed next release is not in the past: Real GDP (the damage grade's output dime",
 "got": "2026-12-23",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -428,15 +428,15 @@
 },
 {
 "name": "feed is not dated in the future: GDPNow (the output dimension's bridge fo",
-"got": "2026-11-25",
-"want": "<= 2026-11-30",
+"got": "2026-12-01",
+"want": "<= 2026-12-01",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: GDPNow (the output dimension's bridge fo",
-"got": "2026-12-01",
-"want": ">= 2026-11-30",
+"got": "2026-12-08",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -450,7 +450,7 @@
 {
 "name": "feed next release is not in the past: Sahm rule, real time (the comparator on ",
 "got": "2026-12-04",
-"want": ">= 2026-11-30",
+"want": ">= 2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -477,7 +477,7 @@
 },
 {
 "name": "feed value date: ICNSA newest week within the weekly cadence",
-"got": "9",
+"got": "10",
 "want": "4-14 days",
 "status": "PASS",
 "gate": "hard"
@@ -498,7 +498,7 @@
 },
 {
 "name": "feed value date: CCNSA newest week within the weekly cadence",
-"got": "16",
+"got": "17",
 "want": "11-21 days",
 "status": "PASS",
 "gate": "hard"
@@ -526,8 +526,8 @@
 },
 {
 "name": "headline date = last day of the daily series",
-"got": "2026-11-30",
-"want": "2026-11-30",
+"got": "2026-12-01",
+"want": "2026-12-01",
 "status": "PASS",
 "gate": "soft"
 },
@@ -617,8 +617,8 @@
 },
 {
 "name": "E22: the ender ran today (out/e22_state.json)",
-"got": "2026-11-30",
-"want": "2026-11-30",
+"got": "2026-12-01",
+"want": "2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -631,8 +631,8 @@
 },
 {
 "name": "C1021: the starter ran today (out/c1021_state.json)",
-"got": "2026-11-30",
-"want": "2026-11-30",
+"got": "2026-12-01",
+"want": "2026-12-01",
 "status": "PASS",
 "gate": null
 },
@@ -841,15 +841,15 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-11-30 21:16', '2026-11-30 21:16')",
-"want": "('2026-11-30 21:16', '2026-11-30 21:16')",
+"got": "('2026-12-01 22:29', '2026-12-01 22:29')",
+"want": "('2026-12-01 22:29', '2026-12-01 22:29')",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "front-page tiles fetched today",
-"got": "2026-11-30",
-"want": "2026-11-30",
+"got": "2026-12-01",
+"want": "2026-12-01",
 "status": "PASS",
 "gate": null
 },

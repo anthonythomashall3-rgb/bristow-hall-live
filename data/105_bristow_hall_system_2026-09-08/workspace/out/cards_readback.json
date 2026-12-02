@@ -1,8 +1,8 @@
 {
- "at": "2026-12-01T16:56:02Z",
+ "at": "2026-12-02T03:34:50Z",
  "cards": {
   "/detector/": {
-   "img": "/detector/card.png?v=b0bd0329",
+   "img": "/detector/card.png?v=5cf71b80",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
@@ -26,7 +26,7 @@
    "ok": true
   },
   "/forecaster/": {
-   "img": "/forecaster/card.png?v=f43f7af8",
+   "img": "/forecaster/card.png?v=efa7aac4",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
