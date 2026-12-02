@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-02 07:32",
+ "built_at": "2026-12-02 07:41",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-02T12:32:34Z",
+ "generated_utc": "2026-12-02T12:41:52Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -2031,10 +2031,10 @@
    "read_lag_min": 0,
    "release_id": 140,
    "short": "state real gdp, quarterly (sqgdp1)",
-   "slots": true,
+   "slots": false,
    "source": "FRED release 140 (Gross Domestic Product by State)",
    "through": "2026-06-30",
-   "time_known": false,
+   "time_known": true,
    "time_note": null,
    "times": [
     {
