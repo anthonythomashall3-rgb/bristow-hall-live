@@ -605,6 +605,13 @@ def main():
     if status in ('OK', 'OK_FALLBACK') and not test and (new or {}).get('built_at') and not live_check(new['built_at']):
         lines.append('WARNING: the live site does not show this build yet (Cloudflare); the next update republishes it.')
         prio = max(prio, 4)
+    # 1264 (2 Dec 2026): A HOLD IN PART. The source gate held some pages and the rest was published (ops/partial_hold.py): which
+    # pages keep their last good version, and the cause. Something went wrong, so it goes to the phone.
+    ph = jload(os.path.join(OPS, 'out', 'partial_hold.json'), {}) or {}
+    if status in ('OK', 'OK_FALLBACK') and ph.get('held'):
+        lines.insert(0, 'HELD: %s (the last good version stays). Updated: %s. Cause: %s' % (', '.join(ph.get('names') or ph['held']), ', '.join(ph.get('published') or []), (ph.get('why') or '?')[:300]))
+        title = 'Updated in part · ' + ', '.join(ph.get('names') or ph['held'])[:60] + ' held'
+        prio = max(prio, 4); tags = ['warning']
     # 1261 (1 Dec 2026, Anthony 20:38 PT: "only have the ntfy notifications sent to me if something went wrong with the data auto update
     # or if a tool has changed its reading"; this replaces his 22 Sep rule of one message for every update). A run's message goes to
     # the phone only when (1) the run failed, was held or fell back to the last good code, or anything in it raised the priority (a

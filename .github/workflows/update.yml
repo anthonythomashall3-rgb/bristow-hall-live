@@ -47,7 +47,7 @@ on:
         description: "the release slot (New York time) a slot or mac start is for"
         default: ""
       simulate:
-        description: "tests on a branch only: fail_first | fail_primary (see ops/run.sh) | bad_fred_key (the planted-key drill) | fast_lane (1259: writes the branch fast-lane-test); ignored on main"
+        description: "tests on a branch only: fail_first | fail_primary (see ops/run.sh) | bad_fred_key (the planted-key drill) | fast_lane (1259: writes the branch fast-lane-test) | partial_hold (1264: the forecaster's page held, the rest published); ignored on main"
         default: ""
 
 concurrency:
@@ -845,6 +845,7 @@ jobs:
           BLS_CONTACT: ${{ secrets.BLS_CONTACT }}
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
           SITE: ${{ github.workspace }}/${{ steps.tool.outputs.site_dir }}/${{ steps.tool.outputs.site_sub }}
+          OPS_SIMULATE: ${{ github.ref_name != 'main' && inputs.simulate || '' }}
         run: |
           set +e
           # the prefetch started before the build (1052 speed): wait for it while it is still fetching, then start from it. 1167 (24 Nov
@@ -859,6 +860,17 @@ jobs:
           elif [ -s "$RUNNER_TEMP/gate_cache/sources.json" ]; then cp "$RUNNER_TEMP/gate_cache/sources.json" "$RUNNER_TEMP/gate_prev.json"; WARM="--warm $RUNNER_TEMP/gate_prev.json"; fi
           python3 s2/source_gate.py --site "$SITE" $WARM --cache-out "$RUNNER_TEMP/gate_cache/sources.json" 2>&1 | tee "$RUNNER_TEMP/source_gate.log"; rc=${PIPESTATUS[0]}
           grep -E '^(HOLD source gate|source gate)' "$RUNNER_TEMP/source_gate.log" | tail -1 >> "$GITHUB_WORKSPACE/run.log"
+          # 1264 (2 Dec 2026; Anthony: "holds limited to the pages that use the failing input"): A HOLD STOPS ONLY THE PAGES THAT READ THE
+          # FAILING INPUT (ops/partial_hold.py). When the gate holds, the failing pages (and the pages that show the same reading) are
+          # put back exactly as the live site serves them, and the rest of this build is published; the phone is told which were held.
+          # A whole hold, as before, when every page would be held, a failure is not on a page, or the live pages cannot be fetched.
+          # Off main, simulate=partial_hold pretends a failure on the forecaster's page (the drill).
+          rm -f "$GITHUB_WORKSPACE/ops/out/partial_hold.json"; PRE=""
+          if [ "$OPS_TEST" = "1" ] && [ "$OPS_SIMULATE" = "partial_hold" ] && [ "$rc" = "0" ]; then PRE="--pretend forecaster"; rc=10; fi
+          if [ "$rc" = "10" ]; then
+            python3 "$GITHUB_WORKSPACE/ops/partial_hold.py" --report out/source_gate_report.json --site "$SITE" $PRE 2>&1 | tee -a "$GITHUB_WORKSPACE/run.log"; prc=${PIPESTATUS[0]}
+            if [ "$prc" = "0" ]; then echo "partial=$(python3 -c "import json;print(' '.join(json.load(open('$GITHUB_WORKSPACE/ops/out/partial_hold.json'))['held']))")" >> "$GITHUB_OUTPUT"; rc=0; fi
+          fi
           exit $rc
 
       # 15 NOVEMBER 2026 (collection 1052; Anthony 09:34 PT: the home page images must always show what each live tool looks like right now):
@@ -911,7 +923,7 @@ jobs:
       # State data and, when it has committed, starts the site deploy (update.yml, mode site), which publishes. At most two starts by
       # the workflows in 3 hours (a State figure the refresh cannot bring forward must not start a loop). No AI.
       - name: a hold on State figures starts the live tools
-        if: always() && steps.srcgate.outcome == 'failure' && github.ref_name == 'main'
+        if: always() && (steps.srcgate.outcome == 'failure' || contains(steps.srcgate.outputs.partial, 'state')) && github.ref_name == 'main'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
