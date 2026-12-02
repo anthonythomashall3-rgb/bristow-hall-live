@@ -1,7 +1,7 @@
 {
- "built_at": "2026-11-30 21:16",
+ "built_at": "2026-12-01 22:21",
  "version": "C1019+E22",
- "census_date": "2026-11-30",
+ "census_date": "2026-12-01",
  "feeds": [
   {
    "feed": "Initial claims and continued claims, seasonally adjusted and not (the route's insured-unemployment pillar, the count door's claims condition, the closer)",
@@ -47,10 +47,10 @@
    "series": "BAA",
    "source": "Federal Reserve H.15 via FRED (BAA); read the 7th of the month after",
    "every": "Monthly - the month's average, posted by FRED on the first business day of the next month; read the 7th",
-   "through": "2026-10",
-   "next": "2026-12-07",
+   "through": "2026-11",
+   "next": "2027-01-07",
    "link": "https://fred.stlouisfed.org/series/BAA",
-   "value": "6.59",
+   "value": "6.51",
    "backup": "the FRED monthly series cached (cache/c1021/BAA.csv, private); the cache stands when FRED is unreachable; when FRED fails, two re-publishers on other hosts (macroradar.io, equibles.com), a month taken only where both agree (s2/second_source.py; 1047: equal to FRED on 1294 of 1294 and 82 of 82 months); Moody's itself has no free publisher",
    "format_check": "c1021.py: fredgraph csv parsed by header, a bad parse stops the run; q41 feed checks",
    "auto": "yes"
@@ -60,8 +60,8 @@
    "series": "FEDFUNDS",
    "source": "Federal Reserve H.15 via FRED (FEDFUNDS)",
    "every": "Monthly - the month's average, known the day after month end",
-   "through": "2026-10",
-   "next": "2026-12-01",
+   "through": "2026-11",
+   "next": "2027-01-04",
    "link": "https://fred.stlouisfed.org/series/FEDFUNDS",
    "value": "3.88",
    "backup": "the New York Fed EFFR, monthly calendar-day average (s2/second_source.py; 1043: equal to FRED on 127 of 128 months, never more than 0.01 apart), then the cache",
@@ -73,10 +73,10 @@
    "series": "GS10, GS1",
    "source": "Federal Reserve H.15 via FRED (GS10, GS1)",
    "every": "Monthly - the month's averages, known the day after month end",
-   "through": "2026-10",
-   "next": "2026-12-01",
+   "through": "2026-11",
+   "next": "2027-01-04",
    "link": "https://fred.stlouisfed.org/series/GS10",
-   "value": "5.13; 4.46",
+   "value": "4.97; 4.52",
    "backup": "the Treasury daily par yield curve, monthly average (s2/second_source.py; 1043: GS10 equal on 129 of 130 months, GS1 on 130 of 130, never more than 0.01 apart), then the cache",
    "format_check": "c1021.py: fredgraph csv parsed by header; q41 feed checks",
    "auto": "yes"
@@ -86,10 +86,10 @@
    "series": "SP500",
    "source": "Yahoo Finance close at the 5:05 PM ET run, corrected to the official close on FRED (SP500), which FRED posts the same evening, about 8 PM ET",
    "every": "Every trading day - read at the 5:05 PM ET run",
-   "through": "2026-11-30",
-   "next": "2026-12-01",
+   "through": "2026-12-01",
+   "next": "2026-12-02",
    "link": "https://finance.yahoo.com/quote/%5EGSPC/",
-   "value": "7,344.73",
+   "value": "7,404.20",
    "backup": "the official FRED SP500 close when the chart feed fails (two independent quotes)",
    "format_check": "q41: reading matches the readings table; two sources compared",
    "auto": "yes"
@@ -112,10 +112,10 @@
    "series": "GDPNOW",
    "source": "Federal Reserve Bank of Atlanta, GDPNow (FRED GDPNOW, every update as a vintage)",
    "every": "Several times a month, on the days of the releases it reads (FRED carries each update between about 10:30 AM and 1 PM ET); the Atlanta Fed posts its schedule",
-   "through": "2026-11-25",
-   "next": "2026-12-01",
+   "through": "2026-12-01",
+   "next": "2026-12-08",
    "link": "https://www.atlantafed.org/cqer/research/gdpnow",
-   "value": "2.90",
+   "value": "3.10",
    "backup": "the Atlanta Fed page; the last printed quarter carried",
    "format_check": "the vintage appender names each vintage by its FRED date",
    "auto": "yes"
@@ -152,21 +152,21 @@
   {
    "channel": "Moody's Baa yield, monthly average (the credit pillar)",
    "status": "current",
-   "last": "2026-10",
+   "last": "2026-11",
    "limit_days": 45,
    "substitute": null
   },
   {
    "channel": "the effective federal funds rate, monthly average (the fed-shock door)",
    "status": "current",
-   "last": "2026-10",
+   "last": "2026-11",
    "limit_days": 40,
    "substitute": null
   },
   {
    "channel": "the 10-year and 1-year Treasury yields, monthly averages (the job-losers witness)",
    "status": "current",
-   "last": "2026-10",
+   "last": "2026-11",
    "limit_days": 40,
    "substitute": null
   },
@@ -187,14 +187,14 @@
   {
    "channel": "job openings (BLS JOLTS; the help-wanted pillar)",
    "status": "current",
-   "last": "2026-09-01",
+   "last": "2026-10-01",
    "limit_days": 80,
    "substitute": null
   },
   {
    "channel": "S&P 500 close",
    "status": "current",
-   "last": "2026-11-30",
+   "last": "2026-12-01",
    "limit_days": 5,
    "substitute": null
   }
@@ -203,11 +203,11 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "UNRATE": "FRED API",
    "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
-   "JTSQUR": "FRED API",
+   "UNRATE": "FRED API",
    "UNEMPLOY": "FRED API",
+   "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
    "ICSA": "FRED API",
    "IURSA": "FRED API"

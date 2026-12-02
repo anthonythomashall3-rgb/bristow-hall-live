@@ -1,11 +1,11 @@
 {
- "built_at": "2026-11-30 21:16",
+ "built_at": "2026-12-01 22:21",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-01T16:54:52Z",
+ "generated_utc": "2026-12-02T03:22:06Z",
  "rows": [
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
+   "build_next": "2026-12-02",
    "confirmed_through": "2027-03-23",
    "fred_clock": null,
    "freq": "daily",
@@ -13,13 +13,13 @@
    "link": "/detector/",
    "name": "s&p 500 daily close",
    "next_expected": false,
-   "next_ny": "2026-12-01 16:00",
+   "next_ny": "2026-12-02 16:00",
    "read_lag_min": 0,
    "release_id": null,
    "short": "the S&P 500 close",
    "slots": false,
    "source": "rule: nyse_close",
-   "through": "2026-11-30",
+   "through": "2026-12-01",
    "time_known": true,
    "time_note": "the market close",
    "times": [
@@ -433,7 +433,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
+   "build_next": "2026-12-08",
    "confirmed_through": "2026-12-23",
    "fred_clock": "12:02",
    "freq": "weekly",
@@ -441,13 +441,13 @@
    "link": "/detector/",
    "name": "gdpnow",
    "next_expected": false,
-   "next_ny": "2026-12-01 12:02",
+   "next_ny": "2026-12-08 12:02",
    "read_lag_min": 1,
    "release_id": 386,
    "short": "GDPNow",
    "slots": true,
    "source": "FRED release 386 (GDPNow)",
-   "through": "2026-11-25",
+   "through": "2026-12-01",
    "time_known": true,
    "time_note": "FRED's posting clock, the median of its last nine posts (the Atlanta Fed publishes no hour)",
    "times": [
@@ -485,6 +485,280 @@
      "expected": false,
      "ny": "2026-12-23 12:02",
      "utc": "2026-12-23T17:02:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": false,
+   "build_next": "2027-01-04",
+   "confirmed_through": "2027-12-07",
+   "fred_clock": null,
+   "freq": "monthly",
+   "ids": "baa",
+   "link": "/detector/",
+   "name": "moody's baa corporate bond yield, monthly average",
+   "next_expected": false,
+   "next_ny": "2026-12-07 16:15",
+   "read_lag_min": 0,
+   "release_id": null,
+   "short": "the Baa monthly average (read the 7th)",
+   "slots": true,
+   "source": "rule: rule_day7",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": "the rule reads the month's Baa average on the 7th of the next month (the first business day on or after it); FRED posts it earlier",
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-07 16:15",
+     "utc": "2026-12-07T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-01-07 16:15",
+     "utc": "2027-01-07T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-02-08 16:15",
+     "utc": "2027-02-08T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-03-08 16:15",
+     "utc": "2027-03-08T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-07 16:15",
+     "utc": "2027-04-07T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-05-07 16:15",
+     "utc": "2027-05-07T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-06-07 16:15",
+     "utc": "2027-06-07T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-07-07 16:15",
+     "utc": "2027-07-07T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-08-09 16:15",
+     "utc": "2027-08-09T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-09-07 16:15",
+     "utc": "2027-09-07T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-10-07 16:15",
+     "utc": "2027-10-07T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-11-08 16:15",
+     "utc": "2027-11-08T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-12-07 16:15",
+     "utc": "2027-12-07T21:15:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-04",
+   "confirmed_through": "2028-01-03",
+   "fred_clock": null,
+   "freq": "monthly",
+   "ids": "fedfunds",
+   "link": "/detector/",
+   "name": "effective federal funds rate, monthly average",
+   "next_expected": false,
+   "next_ny": "2027-01-04 16:15",
+   "read_lag_min": 0,
+   "release_id": null,
+   "short": "the month-end averages (funds rate, Treasury yields)",
+   "slots": true,
+   "source": "rule: month_avg_next_bday",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-01 16:15",
+     "utc": "2026-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-01-04 16:15",
+     "utc": "2027-01-04T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-02-01 16:15",
+     "utc": "2027-02-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-03-01 16:15",
+     "utc": "2027-03-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-01 16:15",
+     "utc": "2027-04-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-05-03 16:15",
+     "utc": "2027-05-03T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-06-01 16:15",
+     "utc": "2027-06-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-07-01 16:15",
+     "utc": "2027-07-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-08-02 16:15",
+     "utc": "2027-08-02T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-09-01 16:15",
+     "utc": "2027-09-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-10-01 16:15",
+     "utc": "2027-10-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-11-01 16:15",
+     "utc": "2027-11-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-12-01 16:15",
+     "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-04",
+   "confirmed_through": "2028-01-03",
+   "fred_clock": null,
+   "freq": "monthly",
+   "ids": "gs10, gs1",
+   "link": "/detector/",
+   "name": "10-year and 1-year treasury yields, monthly averages",
+   "next_expected": false,
+   "next_ny": "2027-01-04 16:15",
+   "read_lag_min": 0,
+   "release_id": null,
+   "short": "the month-end averages (funds rate, Treasury yields)",
+   "slots": true,
+   "source": "rule: month_avg_next_bday",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-01 16:15",
+     "utc": "2026-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-01-04 16:15",
+     "utc": "2027-01-04T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-02-01 16:15",
+     "utc": "2027-02-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-03-01 16:15",
+     "utc": "2027-03-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-01 16:15",
+     "utc": "2027-04-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-05-03 16:15",
+     "utc": "2027-05-03T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-06-01 16:15",
+     "utc": "2027-06-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-07-01 16:15",
+     "utc": "2027-07-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-08-02 16:15",
+     "utc": "2027-08-02T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-09-01 16:15",
+     "utc": "2027-09-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-10-01 16:15",
+     "utc": "2027-10-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-11-01 16:15",
+     "utc": "2027-11-01T20:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-12-01 16:15",
+     "utc": "2027-12-01T21:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2028-01-03 16:15",
+     "utc": "2028-01-03T21:15:00Z"
     }
    ],
    "waiting_since_due": null
@@ -881,280 +1155,6 @@
    "waiting_since_due": null
   },
   {
-   "agrees_with_build": false,
-   "build_next": "2026-12-01",
-   "confirmed_through": "2027-12-07",
-   "fred_clock": null,
-   "freq": "monthly",
-   "ids": "baa",
-   "link": "/detector/",
-   "name": "moody's baa corporate bond yield, monthly average",
-   "next_expected": false,
-   "next_ny": "2026-12-07 16:15",
-   "read_lag_min": 0,
-   "release_id": null,
-   "short": "the Baa monthly average (read the 7th)",
-   "slots": true,
-   "source": "rule: rule_day7",
-   "through": "2026-10-31",
-   "time_known": true,
-   "time_note": "the rule reads the month's Baa average on the 7th of the next month (the first business day on or after it); FRED posts it earlier",
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-07 16:15",
-     "utc": "2026-12-07T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-01-07 16:15",
-     "utc": "2027-01-07T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-02-08 16:15",
-     "utc": "2027-02-08T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-03-08 16:15",
-     "utc": "2027-03-08T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-04-07 16:15",
-     "utc": "2027-04-07T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-05-07 16:15",
-     "utc": "2027-05-07T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-06-07 16:15",
-     "utc": "2027-06-07T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-07-07 16:15",
-     "utc": "2027-07-07T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-08-09 16:15",
-     "utc": "2027-08-09T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-09-07 16:15",
-     "utc": "2027-09-07T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-10-07 16:15",
-     "utc": "2027-10-07T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-11-08 16:15",
-     "utc": "2027-11-08T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-12-07 16:15",
-     "utc": "2027-12-07T21:15:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "2026-12-01",
-   "confirmed_through": "2028-01-03",
-   "fred_clock": null,
-   "freq": "monthly",
-   "ids": "fedfunds",
-   "link": "/detector/",
-   "name": "effective federal funds rate, monthly average",
-   "next_expected": false,
-   "next_ny": "2026-12-01 16:15",
-   "read_lag_min": 0,
-   "release_id": null,
-   "short": "the month-end averages (funds rate, Treasury yields)",
-   "slots": true,
-   "source": "rule: month_avg_next_bday",
-   "through": "2026-10-31",
-   "time_known": true,
-   "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-01-04 16:15",
-     "utc": "2027-01-04T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-02-01 16:15",
-     "utc": "2027-02-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-03-01 16:15",
-     "utc": "2027-03-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-04-01 16:15",
-     "utc": "2027-04-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-05-03 16:15",
-     "utc": "2027-05-03T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-06-01 16:15",
-     "utc": "2027-06-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-07-01 16:15",
-     "utc": "2027-07-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-08-02 16:15",
-     "utc": "2027-08-02T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-09-01 16:15",
-     "utc": "2027-09-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-10-01 16:15",
-     "utc": "2027-10-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-11-01 16:15",
-     "utc": "2027-11-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-12-01 16:15",
-     "utc": "2027-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2028-01-03 16:15",
-     "utc": "2028-01-03T21:15:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "2026-12-01",
-   "confirmed_through": "2028-01-03",
-   "fred_clock": null,
-   "freq": "monthly",
-   "ids": "gs10, gs1",
-   "link": "/detector/",
-   "name": "10-year and 1-year treasury yields, monthly averages",
-   "next_expected": false,
-   "next_ny": "2026-12-01 16:15",
-   "read_lag_min": 0,
-   "release_id": null,
-   "short": "the month-end averages (funds rate, Treasury yields)",
-   "slots": true,
-   "source": "rule: month_avg_next_bday",
-   "through": "2026-10-31",
-   "time_known": true,
-   "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-01-04 16:15",
-     "utc": "2027-01-04T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-02-01 16:15",
-     "utc": "2027-02-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-03-01 16:15",
-     "utc": "2027-03-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-04-01 16:15",
-     "utc": "2027-04-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-05-03 16:15",
-     "utc": "2027-05-03T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-06-01 16:15",
-     "utc": "2027-06-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-07-01 16:15",
-     "utc": "2027-07-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-08-02 16:15",
-     "utc": "2027-08-02T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-09-01 16:15",
-     "utc": "2027-09-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-10-01 16:15",
-     "utc": "2027-10-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-11-01 16:15",
-     "utc": "2027-11-01T20:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2027-12-01 16:15",
-     "utc": "2027-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2028-01-03 16:15",
-     "utc": "2028-01-03T21:15:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
    "agrees_with_build": true,
    "build_next": "2026-12-04",
    "confirmed_through": "2026-12-04",
@@ -1188,6 +1188,92 @@
      "expected": true,
      "ny": "2027-02-12 09:36",
      "utc": "2027-02-12T14:36:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-05",
+   "confirmed_through": null,
+   "fred_clock": "10:10",
+   "freq": "monthly",
+   "ids": "jtsjol",
+   "link": "/detector/",
+   "name": "job openings",
+   "next_expected": true,
+   "next_ny": "2027-01-05 10:00",
+   "read_lag_min": 11,
+   "release_id": 192,
+   "short": "JOLTS (job openings)",
+   "slots": true,
+   "source": "FRED release 192 (Job Openings and Labor Turnover Survey)",
+   "through": "2026-10-01",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-01 10:00",
+     "utc": "2026-12-01T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-05 10:00",
+     "utc": "2027-01-05T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-02 10:00",
+     "utc": "2027-02-02T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-09 10:00",
+     "utc": "2027-03-09T15:00:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-05",
+   "confirmed_through": null,
+   "fred_clock": "10:10",
+   "freq": "monthly",
+   "ids": "jtsqur",
+   "link": "/detector/",
+   "name": "quits rate",
+   "next_expected": true,
+   "next_ny": "2027-01-05 10:00",
+   "read_lag_min": 11,
+   "release_id": 192,
+   "short": "JOLTS (job openings)",
+   "slots": true,
+   "source": "FRED release 192 (Job Openings and Labor Turnover Survey)",
+   "through": "2026-10-01",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-01 10:00",
+     "utc": "2026-12-01T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-05 10:00",
+     "utc": "2027-01-05T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-02 10:00",
+     "utc": "2027-02-02T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-09 10:00",
+     "utc": "2027-03-09T15:00:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1272,92 +1358,6 @@
     }
    ],
    "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "",
-   "confirmed_through": null,
-   "fred_clock": "10:10",
-   "freq": "monthly",
-   "ids": "jtsjol",
-   "link": "/detector/",
-   "name": "job openings",
-   "next_expected": true,
-   "next_ny": "2027-01-05 10:00",
-   "read_lag_min": 11,
-   "release_id": 192,
-   "short": "JOLTS (job openings)",
-   "slots": true,
-   "source": "FRED release 192 (Job Openings and Labor Turnover Survey)",
-   "through": "2026-09-01",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 10:00",
-     "utc": "2026-12-01T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-05 10:00",
-     "utc": "2027-01-05T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-02 10:00",
-     "utc": "2027-02-02T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-09 10:00",
-     "utc": "2027-03-09T15:00:00Z"
-    }
-   ],
-   "waiting_since_due": "2026-12-01 10:00"
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "",
-   "confirmed_through": null,
-   "fred_clock": "10:10",
-   "freq": "monthly",
-   "ids": "jtsqur",
-   "link": "/detector/",
-   "name": "quits rate",
-   "next_expected": true,
-   "next_ny": "2027-01-05 10:00",
-   "read_lag_min": 11,
-   "release_id": 192,
-   "short": "JOLTS (job openings)",
-   "slots": true,
-   "source": "FRED release 192 (Job Openings and Labor Turnover Survey)",
-   "through": "2026-09-01",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 10:00",
-     "utc": "2026-12-01T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-05 10:00",
-     "utc": "2027-01-05T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-02 10:00",
-     "utc": "2027-02-02T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-09 10:00",
-     "utc": "2027-03-09T15:00:00Z"
-    }
-   ],
-   "waiting_since_due": "2026-12-01 10:00"
   },
   {
    "agrees_with_build": true,
@@ -2057,7 +2057,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
+   "build_next": "2027-01-04",
    "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
@@ -2065,13 +2065,13 @@
    "link": "/forecaster/",
    "name": "10-year treasury yield, monthly average",
    "next_expected": false,
-   "next_ny": "2026-12-01 16:15",
+   "next_ny": "2027-01-04 16:15",
    "read_lag_min": 0,
    "release_id": null,
    "short": "the month-end averages (funds rate, Treasury yields)",
    "slots": true,
    "source": "rule: month_avg_next_bday",
-   "through": "2026-10-31",
+   "through": "2026-11-30",
    "time_known": true,
    "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
    "times": [
@@ -2150,7 +2150,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
+   "build_next": "2027-01-04",
    "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
@@ -2158,13 +2158,13 @@
    "link": "/forecaster/",
    "name": "1-year treasury yield, monthly average",
    "next_expected": false,
-   "next_ny": "2026-12-01 16:15",
+   "next_ny": "2027-01-04 16:15",
    "read_lag_min": 0,
    "release_id": null,
    "short": "the month-end averages (funds rate, Treasury yields)",
    "slots": true,
    "source": "rule: month_avg_next_bday",
-   "through": "2026-10-31",
+   "through": "2026-11-30",
    "time_known": true,
    "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
    "times": [
@@ -2243,7 +2243,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-01",
+   "build_next": "2027-01-04",
    "confirmed_through": "2028-01-03",
    "fred_clock": null,
    "freq": "monthly",
@@ -2251,13 +2251,13 @@
    "link": "/forecaster/",
    "name": "3-month treasury bill rate, monthly average",
    "next_expected": false,
-   "next_ny": "2026-12-01 16:15",
+   "next_ny": "2027-01-04 16:15",
    "read_lag_min": 0,
    "release_id": null,
    "short": "the month-end averages (funds rate, Treasury yields)",
    "slots": true,
    "source": "rule: month_avg_next_bday",
-   "through": "2026-10-31",
+   "through": "2026-11-30",
    "time_known": true,
    "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
    "times": [

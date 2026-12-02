@@ -5,14 +5,14 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-01 02:16:20Z",
+ "built": "2026-12-02 03:20:46Z",
  "grid": {
   "day0": "2012-01-01",
-  "days": 5448
+  "days": 5449
  },
  "record_cut": "2024-07-01",
  "today": {
-  "day": "2026-11-30",
+  "day": "2026-12-01",
   "reading": 0.3333,
   "route": {
    "on": false,
@@ -37,7 +37,7 @@
   },
   "fs_door": {
    "on": false,
-   "ratio": 0.087
+   "ratio": 0.0
   },
   "jl_door": {
    "retired": "1168: shown for information, never called",
@@ -47,17 +47,17 @@
  },
  "values": {
   "SY": {
-   "sp_last": 7344.72998046875,
-   "sp_last_day": "2026-11-30",
-   "yoy_pct": 7.24,
+   "sp_last": 7404.2001953125,
+   "sp_last_day": "2026-12-01",
+   "yoy_pct": 8.68,
    "last_day_below_year_ago": "2025-04-08",
-   "days_since": 601
+   "days_since": 602
   },
   "BAA": {
-   "month": "2026-10",
-   "value": 6.59,
-   "low12": 5.74,
-   "pp_above_low": 0.85
+   "month": "2026-11",
+   "value": 6.51,
+   "low12": 5.81,
+   "pp_above_low": 0.7
   },
   "IP": {
    "vintage": "2026-11-24",
@@ -99,8 +99,8 @@
    }
   },
   "HW": {
-   "jolts_month": "2026-09",
-   "jolts_yoy_pct": 4.94,
+   "jolts_month": "2026-10",
+   "jolts_yoy_pct": 7.94,
    "claims_4wk_yoy_log_pts": -14.23,
    "week": "2026-11-21",
    "fills": []
@@ -113,9 +113,9 @@
    "ratio_to_365d_max": 0.8809
   },
   "FS": {
-   "month": "2026-10",
+   "month": "2026-11",
    "rate": 3.88,
-   "rise_pp": 0.13,
+   "rise_pp": 0.0,
    "line": 1.5
   },
   "JL": {
@@ -125,8 +125,8 @@
    "line": 15.0,
    "curve_inverted_in_prior_12_months": false,
    "spread_last": {
-    "month": "2026-10",
-    "gs10_minus_gs1": 0.67
+    "month": "2026-11",
+    "gs10_minus_gs1": 0.45
    }
   }
  },
@@ -314,8 +314,8 @@
  "pillar_last_on": {
   "I4": "2026-01-28",
   "SY": "2025-05-02",
-  "IP": "2026-11-30",
-  "BAA": "2026-11-30",
+  "IP": "2026-12-01",
+  "BAA": "2026-12-01",
   "HH": "2024-10-03",
   "P": "2026-09-03",
   "CNT": "2026-01-08",
