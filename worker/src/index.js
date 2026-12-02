@@ -37,7 +37,7 @@
 
 // the deployed code's version: every workflow run compares it with the repository's copy of this file, so a starter
 // redeployed from an old clone is caught (22 September 2026, collection 306)
-const VERSION = '2026-11-27 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size)';   // 1022: the starter for the C1021 version of the tool
+const VERSION = '2026-12-01 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json)';   // 1022: the starter for the C1021 version of the tool
 const REPO = 'anthonythomashall3-rgb/bristow-hall-live';
 const WORKFLOW = 'update.yml';
 const SITE = 'https://bristowhallsystem.pages.dev';   // 1155: the site's address since 18 Nov 2026 (the old one only redirects)
@@ -474,6 +474,32 @@ export default {
       }));
   },
   async fetch(request, env) {
+    // 1259 (1 Dec 2026; Anthony: "as close to the minute as possible"; "Yes, provisional"): THE FAST LANE'S FILE. /fast.json is the small
+    // file the update run writes the second a publisher's release is found (s2/fast_lane.py: branch fast-lane of the repository, written
+    // with the run's own token). The pages read it here and show its figures, marked provisional, until the full build confirms them.
+    // Read from GitHub with the starter's token, kept 3 s at the edge. It starts nothing, writes nothing, and whatever goes wrong
+    // answers an empty list: the pages then show what they were built with. The rest of this Worker is untouched by it.
+    try {
+      const u = new URL(request.url);
+      if (u.pathname === '/fast.json') {
+        const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=3' };
+        const ref = u.searchParams.get('ref') === 'test' ? 'fast-lane-test' : 'fast-lane';
+        const key = new Request(`https://fast.bhr-dispatch.internal/${ref}`);
+        let hit = null;
+        try { hit = await caches.default.match(key); } catch (e) { hit = null; }
+        if (hit) return hit;
+        let body = '{"v":1,"items":[]}';
+        try {
+          const r = await fetch(`https://api.github.com/repos/${REPO}/contents/fast.json?ref=${ref}&t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${env.GH_TOKEN}`, 'Accept': 'application/vnd.github.raw+json',
+                       'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'bhr-dispatch' } });
+          if (r.ok) { const t = await r.text(); JSON.parse(t); if (t.length < 20000) body = t; }
+        } catch (e) { /* the empty list */ }
+        const resp = new Response(body, { headers: H });
+        try { await caches.default.put(key, resp.clone()); } catch (e) { /* not kept */ }
+        return resp;
+      }
+    } catch (e) { /* fall through to the status page */ }
     // ?simulate_now=<ISO time> (23 September 2026, collection 356): the drill for the dead-man and the slot logic - what the
     // Worker would decide at that moment on the site as it stands; like every page view it starts nothing and sends nothing
     let sim = null;
