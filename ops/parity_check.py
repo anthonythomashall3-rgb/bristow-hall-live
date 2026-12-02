@@ -168,6 +168,21 @@ def latest_post(rid, posted, now):
     return post_before(rid, now, posted)
 
 
+_VER = []
+def _verified_after(sid, lp):
+    """the source gate verified a figure of this series at or after `lp` (aware datetime)"""
+    if not _VER:
+        _VER.append(cb.jload(os.path.join(OPS, 'state', 'source_gate_verified.json'), {}) or {})
+    for k, v in _VER[0].items():
+        if k.split('|')[-1].upper() != str(sid).upper() and str(sid).upper() not in [x.strip().upper() for x in k.split('|')[-1].split('-')]:
+            continue
+        try:
+            if dt.datetime.strptime(v.get('verified', ''), '%Y-%m-%d %H:%M UTC').replace(tzinfo=UTC) >= lp: return True
+        except Exception:
+            pass
+    return False
+
+
 def misses(doc, posted, now, present=None):
     """releases whose latest post is older than PARITY_HOURS with no read of their row after it; only posts since the ledger
     began count (a post the ledger never saw read is not a miss)"""
@@ -190,6 +205,14 @@ def misses(doc, posted, now, present=None):
             continue
         after = [r for r in reads if r.get('release') == rid and r.get('read_at') and
                  dt.datetime.strptime(r['read_at'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=UTC) >= lp]
+        # 1262 (1 Dec 2026): A RELEASE THE SOURCE GATE HAS CHECKED SINCE ITS POST IS READ. The ledger records a read only when a row's
+        # `through` advances, at the run's time. A release taken from the publisher BEFORE FRED's post (the G.17 revision of 24 Nov: the
+        # Board 12:00, FRED 12:07; GDP of 25 Nov: the BEA 8:30, FRED 8:57) is read before the post, and a release that only revises
+        # advances no `through` at all: both were called unread and sent to the phone every day (179 h on 1 December). The source gate
+        # compares every published figure of the series with its source at each publish and stamps it (ops/state/
+        # source_gate_verified.json): a stamp at or after the post means the site carries what the post carried.
+        if not after and _verified_after(ROW_OF[rid], lp):
+            continue
         if not after:
             out.append({'release': rid, 'name': NAMES.get(rid), 'posted': lp.strftime('%Y-%m-%d %H:%M ET'), 'hours': round(hours, 1)})
     return out
