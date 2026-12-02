@@ -41,7 +41,7 @@ case "${OPS_SIMULATE:-}" in
   memo_cold)      export BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=0 ;;
   memo_cold_warm) export BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=1 ;;
   serial_build)   export BHS_SERIAL_BUILD=1 BHS_MEMO_WARM=0 ;;
-  tm_late)        export BHS_RELEASE_RUN=1 ;;   # 1266: a hand run takes the release run's path (the time machine's pull taken before the second publish)
+  tm_late)        export BHS_RELEASE_RUN=1 ;;   # 1266: a hand run takes the release run's path, and the time machine's pull is held back 45 s so that path is the late one
   profile_build)  export BHS_PROFILE=1 BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=0 ;;   # bhs_build.py under cProfile from an empty store (out/bhs_build.prof)
 esac
 # THE RELEASE CALENDAR, ONCE A MONTH (21 September 2026, collection 278). bhs_calendar_fetch.py reads FRED's calendars for
@@ -137,7 +137,7 @@ fi
 # vintage from ALFRED, in the background while the pages are built, waited for before the run ends. Each file is written whole or not at
 # all; a failure leaves the held files; never fails the run.
 python3 s2/time_machine/tm_build.py --fast || echo "time machine fast: failed; the held files stand"
-( rc=0; timeout 170 python3 s2/time_machine/tm_build.py > out/tm_build.out 2>&1 || rc=$?; echo "time machine pull: exit $rc" >> out/tm_build.out ) > /dev/null 2>&1 &   # 1266: holds none of the run's own output open
+( rc=0; [ "${OPS_SIMULATE:-}" = "tm_late" ] && sleep 45; timeout 170 python3 s2/time_machine/tm_build.py > out/tm_build.out 2>&1 || rc=$?; echo "time machine pull: exit $rc" >> out/tm_build.out ) > /dev/null 2>&1 &   # 1266: holds none of the run's own output open
 TM_PULL=$!
 trap 'kill "$TM_PULL" 2>/dev/null || true' EXIT     # a run that stops early leaves no pull writing behind it
 # THE CALL ALERT (20 September 2026, collection 257; ask 42): a build whose standing differs from the LAST PUBLISHED state
