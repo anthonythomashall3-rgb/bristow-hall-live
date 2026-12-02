@@ -12,6 +12,7 @@ as the front page's tiles (s2/home_tiles.py), so the full build replaces it with
     python3 s2/fast_lane.py bls_empsit dol_claims bls_jolts      the groups the wait found
     --dry      print the file, write nothing        --test     the branch fast-lane-test, the period rule off (a run off main)
     --clear    write an empty list
+    --confirm  after the full build: every figure this run wrote against the tile the build made (1260)
 No AI. Never raises: every failure prints one line and exits 0 (the build follows either way)."""
 import os, re, sys, json, time, base64, datetime, subprocess, tempfile, urllib.request
 import pandas as pd
@@ -49,11 +50,43 @@ def empsit():
             dict(lab='Payroll growth', val=f'{round(g3) * 1000:+,.0f} a month', sub='3-month average, ' + mon(P.index[-1]), period=str(P.index[-1])[:10], x=float(g3), lo=-8000, hi=3000, step=None, source=src)]
 
 
+def _held(sid):
+    """a series as the last build fetched it (collection 109, fred/<id>.csv)"""
+    import glob
+    return pd.read_csv(glob.glob(os.path.join(os.path.dirname(COL), '109*', 'fred', sid + '.csv'))[0], index_col=0, parse_dates=True).iloc[:, 0].dropna()
+
+
 def jolts():
+    """1260: job openings, the quits rate, and the unemployed per opening (the unemployed count of the SAME month, as held: the jobs
+    report gave it weeks earlier). One BLS request for the two JOLTS series."""
     import publisher_first as pf
-    J = pf.publisher(['JTSJOL'], full=False)['JTSJOL'].dropna()
-    return [dict(lab='Job openings', val=f'{J.iloc[-1] / 1000:,.1f} million', sub=mon(J.index[-1]), period=str(J.index[-1])[:10], x=float(J.iloc[-1]) / 1000, lo=1, hi=25, step=3.0,
-                 source='Bureau of Labor Statistics, JOLTS')]
+    y = datetime.date.today().year
+    got = pf._bls(['JTS000000000000000JOL', 'JTS000000000000000QUR'], y - 1, y)
+    J = pd.Series(got['JTS000000000000000JOL'], dtype=float).sort_index().dropna(); src = 'Bureau of Labor Statistics, JOLTS'
+    out = [dict(lab='Job openings', val=f'{J.iloc[-1] / 1000:,.1f} million', sub=mon(J.index[-1]), period=str(J.index[-1])[:10], x=float(J.iloc[-1]) / 1000, lo=1, hi=25, step=3.0, source=src)]
+    try:
+        Q = pd.Series(got['JTS000000000000000QUR'], dtype=float).sort_index().dropna()
+        if Q.index[-1] == J.index[-1]:
+            out.append(dict(lab='Quits rate', val=f'{Q.iloc[-1]:.1f}%', sub=mon(Q.index[-1]), period=str(Q.index[-1])[:10], x=float(Q.iloc[-1]), lo=0.5, hi=6, step=1.5, source=src))
+    except Exception as e: print('fast lane: the quits rate was not read (%s)' % e)
+    try:
+        UE = _held('UNEMPLOY')
+        if J.index[-1] in UE.index:
+            upo = float(UE.loc[J.index[-1]] / J.iloc[-1])
+            out.append(dict(lab='Unemployed per opening', val=f'{upo:.2f}', sub=mon(J.index[-1]), period=str(J.index[-1])[:10], x=upo, lo=0.1, hi=10, step=1.0, source=src + '; the unemployed count as held'))
+    except Exception as e: print('fast lane: the unemployed per opening was not worked out (%s)' % e)
+    return out
+
+
+def cpi():
+    """1260: the 12-month change of the CPI, by the front page's own rule (s2/home_tiles.py): the newest month whose month a year
+    earlier was published; nothing estimated."""
+    import publisher_first as pf
+    y = datetime.date.today().year
+    C = pd.Series(pf._bls(['CUSR0000SA0'], y - 2, y)['CUSR0000SA0'], dtype=float).sort_index().dropna()
+    m = next(d for d in reversed(list(C.index)) if (d - pd.DateOffset(years=1)) in C.index)
+    v = float((C.loc[m] / C.loc[m - pd.DateOffset(years=1)] - 1) * 100)
+    return [dict(lab='CPI inflation', val=f'{v:.1f}%', sub='year over year, ' + mon(m), period=str(m)[:10], x=v, lo=-5, hi=25, step=2.0, source='Bureau of Labor Statistics, Consumer Price Index')]
 
 
 def claims():
@@ -69,7 +102,7 @@ def claims():
     return out
 
 
-READERS = {'bls_empsit': empsit, 'bls_jolts': jolts, 'dol_claims': claims}
+READERS = {'bls_empsit': empsit, 'bls_jolts': jolts, 'dol_claims': claims, 'bls_cpi': cpi}
 
 
 def _period_of(sub):
@@ -118,8 +151,31 @@ def put(doc, branch):
     urllib.request.urlopen(req, timeout=15).read()
 
 
+def confirm(test=False):
+    """1260: AFTER THE FULL BUILD. Each figure the fast lane wrote is compared with the tile the build has just made. Equal: said, with the
+    seconds between the two. Different: an alert (s2/alert.sh) and the fast lane's file is emptied at once, so no page shows the
+    provisional figure a second longer; the build's figure is the one published."""
+    tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN'); br = 'fast-lane-test' if test else 'fast-lane'
+    req = urllib.request.Request('https://api.github.com/repos/%s/contents/fast.json?ref=%s' % (REPO, br),
+                                 headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github.raw+json', 'User-Agent': 'bhr-fast-lane'})
+    doc = json.load(urllib.request.urlopen(req, timeout=10))
+    if not doc.get('items') or str(doc.get('run')) != str(os.environ.get('GITHUB_RUN_ID')): print('fast lane: nothing of this run to confirm'); return
+    T = tiles_now(); secs = time.time() - datetime.datetime.strptime(doc['made'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()
+    bad = [(i['lab'], i['val'], i['sub'], T.get(i['lab'])) for i in doc['items'] if T.get(i['lab']) != (i['val'], i['sub'])]
+    if not bad:
+        print('fast lane: CONFIRMED by the full build %.0f s after it wrote: %s' % (secs, '; '.join('%s %s' % (i['lab'], i['val']) for i in doc['items']))); return
+    msg = '; '.join('%s: fast lane %s (%s), the build %s' % (l, v, s_, b) for l, v, s_, b in bad)
+    print('fast lane: DIFFERS from the full build: ' + msg)
+    try: put(dict(v=1, made=doc['made'], items=[], withdrawn=msg[:500]), br)
+    except Exception as e: print('fast lane: the file was not emptied (%s); it expires by itself' % e)
+    if not test:
+        try: subprocess.run(['bash', os.path.join(HERE, 'alert.sh'), 'FAST LANE DIFFERS', 'A provisional figure was not the one the full build made: %s. The fast lane was emptied; the site shows the build.' % msg[:600]], timeout=40)
+        except Exception as e: print('fast lane: the alert was not sent (%s)' % e)
+
+
 def main(a):
     dry, test, clear = '--dry' in a, '--test' in a, '--clear' in a
+    if '--confirm' in a: confirm(test); return
     groups = [g for g in a if g in READERS]
     t0 = time.time(); items = []; now_tiles = {}
     if not clear:
