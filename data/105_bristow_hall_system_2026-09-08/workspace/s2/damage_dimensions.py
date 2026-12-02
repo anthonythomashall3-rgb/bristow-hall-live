@@ -67,6 +67,29 @@ def qstart(t):
 
 def pt_and_cum(seg, not_before=None):
     """peak anywhere in seg, trough after it (and not before `not_before`): the fall per cent and the cumulative shortfall (per cent x periods)"""
+    # 1266 (2 Dec 2026; Anthony: "go", under a minute for the indicator): THE SAME SCAN ON ARRAYS. The scan built two pandas slices for every
+    # point of the segment, 1,168 times a build (8.0 s of the build's profile, run 46912220056). The points and the comparison are the same;
+    # only the minimum of the later points is taken on the array. The shortfall of a new best peak is still summed by pandas on the same
+    # values in the same order (pt_and_cum_1154 below is the scan as it was; the two are compared value for value in the tests of 1266).
+    vals = np.asarray(seg.values, dtype=float); idx = seg.index.values; n = len(vals)
+    if n == 0: return 0.0, 0.0
+    ok = np.ones(n, bool) if not_before is None else (idx >= np.datetime64(pd.Timestamp(not_before)))
+    mono = bool(n < 2 or (idx[1:] > idx[:-1]).all())
+    best = 0.0; cum = 0.0
+    for i in range(n):
+        m = ok[i + 1:] if mono else (ok & (idx > idx[i]))
+        later = vals[i + 1:][m] if mono else vals[m]
+        if later.size:
+            v = vals[i]; good = later[~np.isnan(later)]
+            lo = good.min() if good.size else np.nan
+            f = (v - lo) / v * 100.0
+            if f > best:
+                ls = seg.iloc[i + 1:][m] if mono else seg[m]
+                best = f; cum = float(((v - ls) / v * 100.0).clip(lower=0).sum())
+    return best, cum
+
+def pt_and_cum_1154(seg, not_before=None):
+    """the scan as it was before 1266, kept for the comparison"""
     best = 0.0; cum = 0.0
     for qi, v in seg.items():
         later = seg[seg.index > qi]
