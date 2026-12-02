@@ -74,11 +74,29 @@ def first_prints(V):
         for m, v in s.items():
             if m not in fp: fp[m] = (vd, float(v))
     return dict(sorted(fp.items()))
+# 1266 (2 Dec 2026; Anthony: "go", under a minute for the indicator): THE SIX FRED FILES ARE READ SIDE BY SIDE. The starter read ICNSA,
+# CCNSA, BAA, FEDFUNDS, GS10 and GS1 one after another, 4.4 s of waiting on the network (cProfile, run 46910494105). They are asked for
+# together when the starter begins; fred_monthly() takes each answer when it reaches that series, and reads it itself, as before, if the
+# answer is not there. The same address, the same file, the same handling.
+_PRE = {}
+def prefetch(series=('ICNSA', 'CCNSA', 'BAA', 'FEDFUNDS', 'GS10', 'GS1')):
+    import concurrent.futures as cf
+    def one(sid):
+        try: return sid, urllib.request.urlopen('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + sid + '&bhs_t=%d' % __import__('time').time(), timeout=20).read().decode()
+        except Exception: return sid, None
+    try:
+        with cf.ThreadPoolExecutor(len(series)) as ex:
+            for sid, txt in ex.map(one, series):
+                if txt: _PRE[sid] = txt
+    except Exception: pass
+
+
 def fred_monthly(series):
     """FRED's current monthly series (fredgraph csv, no key), cached in cache/c1021/<series>.csv; the cache stands if FRED is unreachable"""
     f = os.path.join(CACHE, series + '.csv')
     try:
-        txt = urllib.request.urlopen('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + series + '&bhs_t=%d' % __import__('time').time(), timeout=60).read().decode()   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
+        txt = _PRE.pop(series, None)     # 1266: read beside the others at the start (prefetch); absent or failed, read here as before
+        if txt is None: txt = urllib.request.urlopen('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + series + '&bhs_t=%d' % __import__('time').time(), timeout=60).read().decode()   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
         df = pd.read_csv(io.StringIO(txt)); df.columns = ['date', 'v']; df['v'] = pd.to_numeric(df.v, errors='coerce'); df = df.dropna()
         if len(df) > 100: df.to_csv(f, index=False)
     except Exception as e:
@@ -302,6 +320,7 @@ def onsets(on, VPA, prev):
         was = bool(on[i])
     return out
 def main():
+    prefetch()
     P, VAL, SRC, D = build(); cl, fs_days, jl_days, D = build2(P, VAL, SRC, D)
     route = np.ones(N, bool)
     for k in ROUTE_KEYS: route &= P[k]

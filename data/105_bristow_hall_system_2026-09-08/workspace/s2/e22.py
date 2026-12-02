@@ -218,10 +218,22 @@ def witness(known):
         i = np.searchsorted(K, np.datetime64(pd.Timestamp(day)), side='right') - 1
         return bool(E[i]) if i >= 0 else False
     return ok
+# 1266 (2 Dec 2026; Anthony: "go", under a minute for the indicator): THE PATHS' DAYS AND VALUES AS ARRAYS, MADE ONCE. ender() turned the
+# same lists of (day, value) into numpy arrays on every call, and one of them inside its daily loop: 784 conversions, 8.0 of the ender's
+# 11.8 s (cProfile, run 46910494105). The lists are built once by paths() and never changed, so the arrays are kept by list (and made
+# again if a list's length ever differs). Read only; the same arrays as before, so every output is the same.
+_PK = {}
+def _pk(lst):
+    r = _PK.get(id(lst))
+    if r is None or r[0] is not lst or r[1] != len(lst):
+        r = (lst, len(lst), np.array([k for k, _ in lst], dtype='datetime64[ns]'), np.array([x for _, x in lst])); _PK[id(lst)] = r
+    return r[2], r[3]
+
+
 def ender(P, SP, witness_ok, s0, cap=None, cov_end=None):
     """E22 for one episode opened on s0; returns (close day or None, detail dict)"""
     s0 = pd.Timestamp(s0)
-    ks = np.array([k for k, _ in P['IUy4']], dtype='datetime64[ns]'); a = np.datetime64(s0)
+    ks = _pk(P['IUy4'])[0]; a = np.datetime64(s0)
     b = np.datetime64(cov_end if cov_end is not None else min(TODAY, s0 + pd.Timedelta(days=COV_DAYS)))
     weeks = max((b - a).astype('timedelta64[D]').astype(int) / 7, 1); two = ((ks > a) & (ks <= b)).sum() / weeks >= COV
     sa = hold_sig(P['IU4'], s0, cap, H_SIG, K_SIG)[0]; yy = hold_sig(P['IUy4'], s0, cap, H_SIG, K_SIG)[0]
@@ -250,7 +262,7 @@ def ender(P, SP, witness_ok, s0, cap=None, cov_end=None):
     # ends the episode (no-ease worlds: MAD 210.6 -> 55.2 held flat, 353.7 -> 71.2 rising, never-ends 1 -> 0).
     legQ = None
     if stt:
-        ks0 = np.array([k for k, _ in P['IU4']], dtype='datetime64[ns]'); xs0 = np.array([x for _, x in P['IU4']])
+        ks0, xs0 = _pk(P['IU4'])
         for d in seg[seg >= lo * BULL].index:
             i = np.searchsorted(kk, np.datetime64(d), side='right') - 1; j = np.searchsorted(ks0, np.datetime64(d), side='right') - 1
             if i >= 0 and vs[i] and j >= 13 and xs0[j] < xs0[j - 13]: legQ = d; break
@@ -260,8 +272,8 @@ def ender(P, SP, witness_ok, s0, cap=None, cov_end=None):
     # Record, revisions, noise, severity, arming: identical to legs A/S/Q; no-ease worlds 55.2 -> 34.6 (flat), 71.2 -> 45.4 (rising).
     legG = None
     if stt and 'IC4' in P:
-        ks0 = np.array([k for k, _ in P['IU4']], dtype='datetime64[ns]'); xs0 = np.array([x for _, x in P['IU4']])
-        kc = np.array([k for k, _ in P['IC4']], dtype='datetime64[ns]'); xc = np.array([x for _, x in P['IC4']])
+        ks0, xs0 = _pk(P['IU4'])
+        kc, xc = _pk(P['IC4'])
         j0 = int(np.searchsorted(ks0, np.datetime64(s0), side='right')) - 1; base = xs0[j0] if j0 >= 0 else xs0[0]
         for d in seg[seg >= lo * BULL].index:
             i = np.searchsorted(kk, np.datetime64(d), side='right') - 1
@@ -287,7 +299,7 @@ def ender(P, SP, witness_ok, s0, cap=None, cov_end=None):
         if kk2 is not None and len(kk2):
             i = np.searchsorted(kk2, np.datetime64(d), side='right') - 1; nh = bool(i >= 0 and vs2[i])
         s_ = (int(bull) + int(nh) + int(m_)) / 3.0
-        jq = int(np.searchsorted(np.array([k for k, _ in P['IU4']], dtype='datetime64[ns]'), np.datetime64(d), side='right')) - 1
+        jq = int(np.searchsorted(_pk(P['IU4'])[0], np.datetime64(d), side='right')) - 1
         qq = bool(jq >= 13 and P['IU4'][jq][1] < P['IU4'][jq - 13][1])
         q_ = (int(bull) + int(nh) + int(qq)) / 3.0
         rd.append((pd.Timestamp(d), round(max(a_, s_, q_), 3)))
