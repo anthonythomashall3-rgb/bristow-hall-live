@@ -80,7 +80,8 @@ jobs:
         run: |
           LINE="$(head -1 ops/out/drill_check.txt 2>/dev/null)"; [ -n "$LINE" ] || LINE="Revision drill: the builds themselves failed (see the run)"
           if [ "$VERDICT" = "PASS" ]; then T="Revision drill: pass"; P=2; else T="CHECK (item 13): the revision drill failed"; P=4; fi
-          [ -n "$TOPIC" ] && curl -s -m 20 -H "Title: $T" -H "Priority: $P" -H "Click: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$LINE" "https://ntfy.sh/$TOPIC" >/dev/null || true
+          # 1261 (1 Dec 2026, Anthony): the phone hears only when something is wrong
+          [ -n "$TOPIC" ] && [ "$VERDICT" != "PASS" ] && curl -s -m 20 -H "Title: $T" -H "Priority: $P" -H "Click: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$LINE" "https://ntfy.sh/$TOPIC" >/dev/null || true
           echo "$LINE"
       - name: the verdict is the job's
         if: steps.cmp.outputs.verdict != 'PASS'

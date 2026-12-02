@@ -605,10 +605,31 @@ def main():
     if status in ('OK', 'OK_FALLBACK') and not test and (new or {}).get('built_at') and not live_check(new['built_at']):
         lines.append('WARNING: the live site does not show this build yet (Cloudflare); the next update republishes it.')
         prio = max(prio, 4)
+    # 1261 (1 Dec 2026, Anthony 20:38 PT: "only have the ntfy notifications sent to me if something went wrong with the data auto update
+    # or if a tool has changed its reading"; this replaces his 22 Sep rule of one message for every update). A run's message goes to
+    # the phone only when (1) the run failed, was held or fell back to the last good code, or anything in it raised the priority (a
+    # check, a warning, a key, a pending dating), or a release is late; or (2) a tool's reading changed: the indicator, the standing
+    # (a recession called or closed), or the forecaster's status. Otherwise the message is written to the run's log and
+    # ops/out/notify.json as before and nothing is sent.
+    def _fc(doc): return (doc or {}).get('status')
+    fc_rel = os.path.join(TOOL['site_public'], 'forecaster', 'state.json')
+    fc_new, fc_old = _fc(jload(os.path.join(ROOT, fc_rel))), _fc(git_json(sha, fc_rel))
+    fc_changed = bool(fc_new and fc_old and fc_new != fc_old)
+    if fc_changed: lines.insert(0, 'Recession forecaster: %s → %s' % (fc_old, fc_new))
+    reading_changed = bool((lv is not None and olv is not None and abs(lv - olv) >= 0.0005) or standing_changed or fc_changed)
+    late = any(str(x).startswith('Not posted yet') for x in lines)
+    wrong = status != 'OK' or prio > 3 or late or not title.startswith('Updated · ')
+    quiet = not wrong and not reading_changed
     if test:
         title = '[TEST] ' + title
     body = '\n'.join(lines)
     topic = E('NTFY_TOPIC', '')
+    if quiet and not DRY:
+        print('notification not sent (nothing went wrong and no tool changed its reading; 1261): %s' % title); print(body)
+        if not test: gh_issue('OK', title, 'Recovered: %s published the build of %s (%s).' % (run_url(), (new or {}).get('built_at'), ver), close_on_ok=True)
+        os.makedirs(os.path.join(OPS, 'out'), exist_ok=True)
+        json.dump({'status': status, 'title': title, 'body': body, 'sent': False, 'quiet': True}, open(os.path.join(OPS, 'out', 'notify.json'), 'w'), indent=1)
+        return
     ok = send(topic, 'Bristow-Hall: ' + title, body, prio, tags, site) if (topic or DRY) else False
     print('notification %s: %s' % ('sent' if ok else 'NOT SENT (no topic)' if not topic else 'NOT SENT', title))
     print(body)
