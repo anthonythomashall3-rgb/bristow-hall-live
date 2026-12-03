@@ -1201,7 +1201,10 @@ class Gate:
             if s is None: self.unverified('detector', 'feed ' + sid, f.get('value'), f.get('date'), sid, 'first print', 'the source could not be read'); continue
             self.fresh('detector', 'feed ' + sid, s, f.get('date'), 'weekly', f.get('value'), 'first print')
             rel = f.get('released') or bd
-            exp = s.on(rel).get(f.get('date'))
+            # 1269 (3 Dec 2026): the Department's own release where FRED has not posted the week yet (value_on). On 3 December the 8:30
+            # claims were read from the Department at 8:30:03; FRED had not posted them at 8:31, and this check and the forecaster's
+            # insured unemployment rate, asking FRED only, held the indicator, the data page, the forecaster and the front page.
+            exp = self.value_on(s, rel, f.get('date'))
             self.compare('detector', 'feed ' + sid, f.get('value'), exp, 0.5, sid, f.get('date'), 'first print (the vintage of %s)' % rel)
             self.remember('detector', 'feed ' + sid, sid, f.get('value'), f.get('date'))
         # the dates the detector says it is current through
@@ -1419,7 +1422,7 @@ class Gate:
             s = self.S('IURSA')
             self.fresh('forecaster', 'insured unemployment rate', s, iu.get('week'), 'weekly', iu.get('rate'), 'first print')
             if s:
-                exp = s.on(iu.get('released') or bd).get(iu.get('week'))
+                exp = self.value_on(s, iu.get('released') or bd, iu.get('week'))   # 1269
                 self.compare('forecaster', 'insured unemployment rate', iu.get('rate'), exp, 0.05 + 1e-9, 'IURSA', iu.get('week'),
                              'first print (the vintage of %s)' % iu.get('released'))
             self.remember('forecaster', 'insured unemployment rate', 'IURSA', iu.get('rate'), iu.get('week'))
