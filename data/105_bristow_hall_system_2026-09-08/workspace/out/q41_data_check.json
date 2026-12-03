@@ -736,8 +736,8 @@
 },
 {
 "name": "366: the WEI shadow reading is the 13-week mean of the cached FRED series",
-"got": "(3.13, 0.0, True)",
-"want": "(3.13, 0.0, True)",
+"got": "(3.2, 0.0, True)",
+"want": "(3.2, 0.0, True)",
 "status": "PASS",
 "gate": null
 },
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-03 10:09', '2026-12-03 10:09')",
-"want": "('2026-12-03 10:09', '2026-12-03 10:09')",
+"got": "('2026-12-03 11:41', '2026-12-03 11:41')",
+"want": "('2026-12-03 11:41', '2026-12-03 11:41')",
 "status": "PASS",
 "gate": "hard"
 },
