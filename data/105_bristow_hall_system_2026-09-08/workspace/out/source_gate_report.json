@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-03",
- "checked_at": "2026-12-03 14:17 UTC",
- "seconds": 4.0,
- "source_calls": 4,
+ "checked_at": "2026-12-03 15:10 UTC",
+ "seconds": 13.5,
+ "source_calls": 19,
  "source_errors": {},
  "counts": {
   "home": {
@@ -177,7 +177,7 @@
    "series": "ICSA",
    "transform": "level",
    "expected": "2026-11-28",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "home",
@@ -213,7 +213,7 @@
    "series": "IURSA",
    "transform": "level",
    "expected": "2026-11-21",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "home",
@@ -573,7 +573,7 @@
    "series": "ICSA",
    "transform": "level",
    "expected": "2026-11-28",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -597,7 +597,7 @@
    "series": "CCSA",
    "transform": "level",
    "expected": "2026-11-21",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -621,7 +621,7 @@
    "series": "ICNSA",
    "transform": "level",
    "expected": "2026-11-28",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -640,11 +640,11 @@
    "label": "initial claims and continued claims, seasonally adjusted and not: CCNSA",
    "check": "freshness",
    "status": "PASS",
-   "value": "1,562,814",
-   "period": "2026-11-14",
+   "value": "1,505,466",
+   "period": "2026-11-21",
    "series": "CCNSA",
    "transform": "level",
-   "expected": "2026-11-14",
+   "expected": "2026-11-21",
    "detail": ""
   },
   {
@@ -652,11 +652,11 @@
    "label": "initial claims and continued claims, seasonally adjusted and not: CCNSA",
    "check": "value",
    "status": "PASS",
-   "value": 1562810.0,
-   "period": "2026-11-14",
+   "value": 1505470.0,
+   "period": "2026-11-21",
    "series": "CCNSA",
    "transform": "level",
-   "expected": 1562810.0,
+   "expected": 1505470.0,
    "detail": ""
   },
   {
@@ -681,7 +681,7 @@
    "series": "IURSA",
    "transform": "level",
    "expected": "2026-11-21",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -703,6 +703,42 @@
    "value": "2026-12-10",
    "period": null,
    "series": "IURSA",
+   "transform": null,
+   "expected": "2026-12-10",
+   "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
+  },
+  {
+   "page": "data/detector",
+   "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
+   "check": "value",
+   "status": "WARN",
+   "value": "-0.119",
+   "period": "2026-11-21",
+   "series": "ccnsa / covemp",
+   "transform": "derived",
+   "expected": null,
+   "detail": "a derived value with no recipe here: not recomputed (listed as remaining risk)"
+  },
+  {
+   "page": "data/detector",
+   "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "-0.119",
+   "period": "2026-11-21",
+   "series": "CCNSA",
+   "transform": "file",
+   "expected": "2026-11-21",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-10",
+   "period": null,
+   "series": "CCNSA",
    "transform": null,
    "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
@@ -754,42 +790,6 @@
    "transform": null,
    "expected": "2026-12-10",
    "detail": "FRED release 465 (Weekly Economic Index (Lewis-Mertens-Stock))"
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
-   "check": "value",
-   "status": "WARN",
-   "value": "-0.117",
-   "period": "2026-11-14",
-   "series": "ccnsa / covemp",
-   "transform": "derived",
-   "expected": null,
-   "detail": "a derived value with no recipe here: not recomputed (listed as remaining risk)"
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "-0.117",
-   "period": "2026-11-14",
-   "series": "CCNSA",
-   "transform": "file",
-   "expected": "2026-11-14",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-10",
-   "period": null,
-   "series": "CCNSA",
-   "transform": null,
-   "expected": "2026-12-10",
-   "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
    "page": "data/detector",
@@ -2649,7 +2649,7 @@
    "series": "IURSA",
    "transform": "level",
    "expected": "2026-11-21",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "data/forecaster",
@@ -2752,11 +2752,11 @@
    "label": "route: insured unemployment (not seasonally adjusted",
    "check": "freshness",
    "status": "PASS",
-   "value": -13.06,
-   "period": "2026-11-14",
+   "value": -12.68,
+   "period": "2026-11-21",
    "series": "CCNSA",
    "transform": "reading",
-   "expected": "2026-11-14",
+   "expected": "2026-11-21",
    "detail": ""
   },
   {
@@ -2764,8 +2764,8 @@
    "label": "route: insured unemployment (not seasonally adjusted",
    "check": "value",
    "status": "WARN",
-   "value": -13.06,
-   "period": "2026-11-14",
+   "value": -12.68,
+   "period": "2026-11-21",
    "series": "CCNSA",
    "transform": "derived",
    "expected": null,
@@ -2997,7 +2997,7 @@
    "series": "ICSA",
    "transform": "reading",
    "expected": "2026-11-28",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "detector",
@@ -3141,7 +3141,7 @@
    "series": "CCSA",
    "transform": "reading",
    "expected": "2026-11-21",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "detector",
@@ -3225,7 +3225,7 @@
    "series": "ICNSA",
    "transform": "first print",
    "expected": "2026-11-28",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "detector",
@@ -3244,11 +3244,11 @@
    "label": "feed CCNSA",
    "check": "freshness",
    "status": "PASS",
-   "value": 1562814.0,
-   "period": "2026-11-14",
+   "value": 1505466.0,
+   "period": "2026-11-21",
    "series": "CCNSA",
    "transform": "first print",
-   "expected": "2026-11-14",
+   "expected": "2026-11-21",
    "detail": ""
   },
   {
@@ -3256,11 +3256,11 @@
    "label": "feed CCNSA",
    "check": "value",
    "status": "PASS",
-   "value": 1562810.0,
-   "period": "2026-11-14",
+   "value": 1505470.0,
+   "period": "2026-11-21",
    "series": "CCNSA",
-   "transform": "first print (the vintage of 2026-11-25)",
-   "expected": 1562810.0,
+   "transform": "first print (the vintage of 2026-12-03)",
+   "expected": 1505470.0,
    "detail": ""
   },
   {
@@ -3273,18 +3273,18 @@
    "series": "ICSA",
    "transform": "through",
    "expected": "2026-11-28",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "detector",
    "label": "current through: insured_rate",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-11-14",
-   "period": "2026-11-14",
+   "value": "2026-11-21",
+   "period": "2026-11-21",
    "series": "IURSA",
    "transform": "through",
-   "expected": "2026-11-14",
+   "expected": "2026-11-21",
    "detail": ""
   },
   {
@@ -4857,7 +4857,7 @@
    "series": "IURSA",
    "transform": "first print",
    "expected": "2026-11-21",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "detail": ""
   },
   {
    "page": "forecaster",
