@@ -1,11 +1,11 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-03",
- "checked_at": "2026-12-03 13:37 UTC",
- "seconds": 2.4,
+ "checked_at": "2026-12-03 13:44 UTC",
+ "seconds": 4.3,
  "source_calls": 4,
  "source_errors": {},
  "counts": {
@@ -34,9 +34,8 @@
    "PASS": 13
   },
   "detector": {
-   "PASS": 54,
-   "WARN": 6,
-   "FAIL": 1
+   "PASS": 55,
+   "WARN": 6
   },
   "state-onset": {
    "PASS": 100
@@ -45,45 +44,19 @@
    "PASS": 10
   },
   "forecaster": {
-   "PASS": 5,
-   "FAIL": 1,
+   "PASS": 6,
    "WARN": 1
   }
  },
  "totals": {
   "checks": 402,
   "figures": 270,
-  "fail": 2,
+  "fail": 0,
   "warn": 47,
   "unverified": 0,
-  "passed": 347
+  "passed": 349
  },
- "failures": [
-  {
-   "page": "detector",
-   "label": "feed ICNSA",
-   "check": "value",
-   "status": "FAIL",
-   "value": 182427.0,
-   "period": "2026-11-28",
-   "series": "ICNSA",
-   "transform": "first print (the vintage of 2026-12-03)",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "forecaster",
-   "label": "insured unemployment rate",
-   "check": "value",
-   "status": "FAIL",
-   "value": 1.1,
-   "period": "2026-11-21",
-   "series": "IURSA",
-   "transform": "first print (the vintage of 2026-12-03)",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "rows": [
   {
@@ -3258,13 +3231,13 @@
    "page": "detector",
    "label": "feed ICNSA",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 182427.0,
    "period": "2026-11-28",
    "series": "ICNSA",
    "transform": "first print (the vintage of 2026-12-03)",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 182427.0,
+   "detail": ""
   },
   {
    "page": "detector",
@@ -4890,13 +4863,13 @@
    "page": "forecaster",
    "label": "insured unemployment rate",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-11-21",
    "series": "IURSA",
    "transform": "first print (the vintage of 2026-12-03)",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 1.1,
+   "detail": ""
   },
   {
    "page": "forecaster",
