@@ -4,6 +4,14 @@
   "alphci ... wyphci": {
    "at": "2026-12-01 11:38",
    "through": "2026-10-31"
+  },
+  "icsa, ccsa, icnsa, ccnsa": {
+   "at": "2026-12-03 08:31",
+   "through": "2026-11-28"
+  },
+  "iursa": {
+   "at": "2026-12-03 08:31",
+   "through": "2026-11-21"
   }
  },
  "expired": [
@@ -28,7 +36,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-03 08:06",
+ "last_check_ny": "2026-12-03 08:26",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }

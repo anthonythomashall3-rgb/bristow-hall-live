@@ -1,11 +1,11 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "PASS",
+ "decision": "HOLD",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-03",
- "checked_at": "2026-12-03 13:11 UTC",
- "seconds": 2.9,
+ "checked_at": "2026-12-03 13:31 UTC",
+ "seconds": 2.4,
  "source_calls": 4,
  "source_errors": {},
  "counts": {
@@ -34,8 +34,9 @@
    "PASS": 13
   },
   "detector": {
-   "PASS": 55,
-   "WARN": 6
+   "PASS": 54,
+   "WARN": 6,
+   "FAIL": 1
   },
   "state-onset": {
    "PASS": 100
@@ -44,19 +45,45 @@
    "PASS": 10
   },
   "forecaster": {
-   "PASS": 6,
+   "PASS": 5,
+   "FAIL": 1,
    "WARN": 1
   }
  },
  "totals": {
   "checks": 402,
   "figures": 270,
-  "fail": 0,
+  "fail": 2,
   "warn": 47,
   "unverified": 0,
-  "passed": 349
+  "passed": 347
  },
- "failures": [],
+ "failures": [
+  {
+   "page": "detector",
+   "label": "feed ICNSA",
+   "check": "value",
+   "status": "FAIL",
+   "value": 182427.0,
+   "period": "2026-11-28",
+   "series": "ICNSA",
+   "transform": "first print (the vintage of 2026-12-03)",
+   "expected": null,
+   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+  },
+  {
+   "page": "forecaster",
+   "label": "insured unemployment rate",
+   "check": "value",
+   "status": "FAIL",
+   "value": 1.1,
+   "period": "2026-11-21",
+   "series": "IURSA",
+   "transform": "first print (the vintage of 2026-12-03)",
+   "expected": null,
+   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+  }
+ ],
  "calendar_failures": [],
  "rows": [
   {
@@ -172,23 +199,23 @@
    "label": "Initial claims (week)",
    "check": "freshness",
    "status": "PASS",
-   "value": "189,000",
-   "period": "2026-11-21",
+   "value": "181,000",
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "level",
-   "expected": "2026-11-21",
-   "detail": ""
+   "expected": "2026-11-28",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "home",
    "label": "Initial claims (week)",
    "check": "value",
    "status": "PASS",
-   "value": 189000.0,
-   "period": "2026-11-21",
+   "value": 181000.0,
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "level",
-   "expected": 189000.0,
+   "expected": 181000.0,
    "detail": ""
   },
   {
@@ -196,7 +223,7 @@
    "label": "Initial claims (week)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "ICSA",
    "transform": null,
@@ -209,11 +236,11 @@
    "check": "freshness",
    "status": "PASS",
    "value": "1.1%",
-   "period": "2026-11-14",
+   "period": "2026-11-21",
    "series": "IURSA",
    "transform": "level",
-   "expected": "2026-11-14",
-   "detail": ""
+   "expected": "2026-11-21",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "home",
@@ -221,7 +248,7 @@
    "check": "value",
    "status": "PASS",
    "value": 1.1,
-   "period": "2026-11-14",
+   "period": "2026-11-21",
    "series": "IURSA",
    "transform": "level",
    "expected": 1.1,
@@ -232,7 +259,7 @@
    "label": "Insured unemployment rate",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "IURSA",
    "transform": null,
@@ -616,23 +643,23 @@
    "label": "initial claims and continued claims, seasonally adjusted and not: ICNSA",
    "check": "freshness",
    "status": "PASS",
-   "value": "212,945",
-   "period": "2026-11-21",
+   "value": "182,427",
+   "period": "2026-11-28",
    "series": "ICNSA",
    "transform": "level",
-   "expected": "2026-11-21",
-   "detail": ""
+   "expected": "2026-11-28",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: ICNSA",
    "check": "value",
    "status": "PASS",
-   "value": 212945.0,
-   "period": "2026-11-21",
+   "value": 182427.0,
+   "period": "2026-11-28",
    "series": "ICNSA",
    "transform": "level",
-   "expected": 212945.0,
+   "expected": 182427.0,
    "detail": ""
   },
   {
@@ -664,9 +691,45 @@
    "label": "initial claims and continued claims, seasonally adjusted and not",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "ICSA",
+   "transform": null,
+   "expected": "2026-12-10",
+   "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
+  },
+  {
+   "page": "data/detector",
+   "label": "insured unemployment rate",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "1.1%",
+   "period": "2026-11-21",
+   "series": "IURSA",
+   "transform": "level",
+   "expected": "2026-11-21",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
+  },
+  {
+   "page": "data/detector",
+   "label": "insured unemployment rate",
+   "check": "value",
+   "status": "PASS",
+   "value": 1.1,
+   "period": "2026-11-21",
+   "series": "IURSA",
+   "transform": "level",
+   "expected": 1.1,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "insured unemployment rate",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-10",
+   "period": null,
+   "series": "IURSA",
    "transform": null,
    "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
@@ -721,42 +784,6 @@
   },
   {
    "page": "data/detector",
-   "label": "insured unemployment rate",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "1.1%",
-   "period": "2026-11-14",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": "2026-11-14",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate",
-   "check": "value",
-   "status": "PASS",
-   "value": 1.1,
-   "period": "2026-11-14",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": 1.1,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-03",
-   "period": null,
-   "series": "IURSA",
-   "transform": null,
-   "expected": "2026-12-10",
-   "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
-  },
-  {
-   "page": "data/detector",
    "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
    "check": "value",
    "status": "WARN",
@@ -784,7 +811,7 @@
    "label": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "CCNSA",
    "transform": null,
@@ -820,7 +847,7 @@
    "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "ALINSUREDUR",
    "transform": null,
@@ -2645,11 +2672,11 @@
    "check": "freshness",
    "status": "PASS",
    "value": "1.1",
-   "period": "2026-11-14",
+   "period": "2026-11-21",
    "series": "IURSA",
    "transform": "level",
-   "expected": "2026-11-14",
-   "detail": ""
+   "expected": "2026-11-21",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/forecaster",
@@ -2657,7 +2684,7 @@
    "check": "value",
    "status": "PASS",
    "value": 1.1,
-   "period": "2026-11-14",
+   "period": "2026-11-21",
    "series": "IURSA",
    "transform": "level",
    "expected": 1.1,
@@ -2668,7 +2695,7 @@
    "label": "insured unemployment rate, first print",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "IURSA",
    "transform": null,
@@ -2992,20 +3019,20 @@
    "label": "count door: initial or insured claims",
    "check": "freshness",
    "status": "PASS",
-   "value": 0.8809,
-   "period": "2026-11-21",
+   "value": 0.8845,
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "reading",
-   "expected": "2026-11-21",
-   "detail": ""
+   "expected": "2026-11-28",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
    "label": "count door: initial or insured claims",
    "check": "value",
    "status": "WARN",
-   "value": 0.8809,
-   "period": "2026-11-21",
+   "value": 0.8845,
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "derived",
    "expected": null,
@@ -3016,7 +3043,7 @@
    "label": "count door: initial or insured claims (next)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "ICSA",
    "transform": null,
@@ -3136,20 +3163,20 @@
    "label": "E22 leg A: insured unemployment",
    "check": "freshness",
    "status": "PASS",
-   "value": 1718.75,
-   "period": "2026-11-14",
+   "value": 1721.75,
+   "period": "2026-11-21",
    "series": "CCSA",
    "transform": "reading",
-   "expected": "2026-11-14",
-   "detail": ""
+   "expected": "2026-11-21",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
    "label": "E22 leg A: insured unemployment",
    "check": "value",
    "status": "WARN",
-   "value": 1718.75,
-   "period": "2026-11-14",
+   "value": 1721.75,
+   "period": "2026-11-21",
    "series": "CCSA",
    "transform": "derived",
    "expected": null,
@@ -3220,24 +3247,24 @@
    "label": "feed ICNSA",
    "check": "freshness",
    "status": "PASS",
-   "value": 212945.0,
-   "period": "2026-11-21",
+   "value": 182427.0,
+   "period": "2026-11-28",
    "series": "ICNSA",
    "transform": "first print",
-   "expected": "2026-11-21",
-   "detail": ""
+   "expected": "2026-11-28",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
    "label": "feed ICNSA",
    "check": "value",
-   "status": "PASS",
-   "value": 212945.0,
-   "period": "2026-11-21",
+   "status": "FAIL",
+   "value": 182427.0,
+   "period": "2026-11-28",
    "series": "ICNSA",
-   "transform": "first print (the vintage of 2026-11-25)",
-   "expected": 212945.0,
-   "detail": ""
+   "transform": "first print (the vintage of 2026-12-03)",
+   "expected": null,
+   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
   },
   {
    "page": "detector",
@@ -3268,12 +3295,12 @@
    "label": "current through: claims",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "through",
-   "expected": "2026-11-21",
-   "detail": ""
+   "expected": "2026-11-28",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
@@ -3364,7 +3391,7 @@
    "label": "feed: Initial claims and continued claims, seasonally adjusted and (next)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "ICSA",
    "transform": null,
@@ -4853,23 +4880,23 @@
    "check": "freshness",
    "status": "PASS",
    "value": 1.1,
-   "period": "2026-11-14",
+   "period": "2026-11-21",
    "series": "IURSA",
    "transform": "first print",
-   "expected": "2026-11-14",
-   "detail": ""
+   "expected": "2026-11-21",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "forecaster",
    "label": "insured unemployment rate",
    "check": "value",
-   "status": "PASS",
+   "status": "FAIL",
    "value": 1.1,
-   "period": "2026-11-14",
+   "period": "2026-11-21",
    "series": "IURSA",
-   "transform": "first print (the vintage of 2026-11-25)",
-   "expected": 1.1,
-   "detail": ""
+   "transform": "first print (the vintage of 2026-12-03)",
+   "expected": null,
+   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
   },
   {
    "page": "forecaster",
