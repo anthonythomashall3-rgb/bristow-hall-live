@@ -337,7 +337,7 @@ def main_v4(a, data, ser):
     hours = None
     try:   # factory hours (AWHMAN), newest vintage, from the file the recession tool keeps current; without it the hours route is off and route 1 still runs
         hv = pd.read_csv(os.path.join(HERE, '..', '..', '..', '..', 'onset-detector-new-2026-08-23', '27_realtime_vintages', 'alfred_all_vintages', 'AWHMAN_all_vintages.csv'), index_col=0, parse_dates=True)
-        hours = pd.to_numeric(hv[hv.columns[-1]], errors='coerce').dropna(); hours = hours[hours.index <= dev.index[-1]]
+        hours = pd.to_numeric(hv[hv.columns[-1]], errors='coerce').dropna()   # 1273: through the latest month in print, as the replay that made the record read them (cut at the index's month, the open episode's start falls on 3 May 2024, not 5 Jul 2024)
     except Exception as e_: print('indicator: factory hours not read (%s); the hours route is off' % e_)
     fc_cut = None
     try:   # Survey of Professional Forecasters, median real GDP growth forecasts (Philadelphia Fed; quarterly, never revised). The held file is used when the download fails.
@@ -390,16 +390,14 @@ def main_v4(a, data, ser):
         o = irec[irec.end_confirmed == '']
         st = dict(on=True, start_confirmed=o.iloc[-1].start_confirmed, high_month=ind['high_month'], end_confirmed=None) if len(o) else dict(on=False, start_confirmed=None, high_month=None, end_confirmed=irec.iloc[-1].end_confirmed)
     today_ = dt.date.today().isoformat(); last_ = dev.index[-1]
-    if st.get('on'):
-        hm = pd.Timestamp((st.get('high_month') or '1900-01') + '-01')
-        done = [t for p_, t in counted if t > hm and v4.mdiff(last_, t) >= v4.WAIT]
-        if done: st = dict(on=False, start_confirmed=st.get('start_confirmed'), high_month=st.get('high_month'), end_confirmed=today_, trough=max(done).strftime('%Y-%m'))
-    elif ind['met_today'] and not [t for p_, t in counted if ind['high_month'] and t > pd.Timestamp(ind['high_month'] + '-01') and v4.mdiff(last_, t) >= v4.WAIT]:   # no start for an episode already confirmed closed
-        ps = st.get('pending_since') or today_
-        if (dt.date.fromisoformat(today_) - dt.date.fromisoformat(ps)).days >= v4.IND_HOLD_DAYS: st = dict(on=True, start_confirmed=today_, high_month=ind['high_month'], end_confirmed=None)
-        else: st = dict(st, pending_since=ps)
-    elif st.get('pending_since'):
-        st = {k_: v_ for k_, v_ in st.items() if k_ != 'pending_since'}
+    # 1273: the state step is chronology_v4.indicator_step (the hold now waits for a release; the trough guard). The day the printings of the
+    # four components last changed is kept with a fingerprint of them in chronology.json.
+    stamp = v4.data_stamp(ser); pd_ = None
+    try: pd_ = (json.load(open(pj)).get('indicator') or {}).get('data') if os.path.exists(pj) else None
+    except Exception: pd_ = None
+    rel_ = pd_['release_day'] if (pd_ and pd_.get('stamp') == stamp and pd_.get('release_day')) else today_
+    st = v4.indicator_step(st, ind, counted, last_, today_, rel_)
+    ind['data'] = dict(stamp=stamp, release_day=rel_)
     ind['state'] = st; ind['record'] = irec.to_dict('records')
     UR, IP, G = ser['UNRATE'], ser['INDPRO'], ser['GDPC1']; SA = sahm(UR); last = dev.index[-1]
     cr = os.path.join(HERE, 'v4', 'confirmation_record_1960_2026.csv')
