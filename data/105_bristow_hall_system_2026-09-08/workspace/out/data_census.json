@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03 08:31",
+ "built_at": "2026-12-03 08:36",
  "version": "C1019+E22",
  "census_date": "2026-12-03",
  "feeds": [
@@ -204,13 +204,13 @@
  "tiles": {
   "routes": {
    "UNRATE": "FRED API",
-   "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
+   "PAYEMS": "FRED API",
+   "UNEMPLOY": "FRED API",
    "CPIAUCSL": "FRED API",
    "JTSQUR": "FRED API",
    "ICSA": "FRED API + Department of Labor release (newer week)",
-   "IURSA": "FRED API + Department of Labor release (newer week)",
-   "UNEMPLOY": "FRED API"
+   "IURSA": "FRED API + Department of Labor release (newer week)"
   },
   "compared_with_bls": [
    "UNRATE",
