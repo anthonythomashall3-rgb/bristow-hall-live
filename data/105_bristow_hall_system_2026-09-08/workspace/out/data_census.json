@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03 15:53",
+ "built_at": "2026-12-03 16:06",
  "version": "C1019+E22",
  "census_date": "2026-12-03",
  "feeds": [
@@ -86,10 +86,10 @@
    "series": "SP500",
    "source": "Yahoo Finance close at the 5:05 PM ET run, corrected to the official close on FRED (SP500), which FRED posts the same evening, about 8 PM ET",
    "every": "Every trading day - read at the 5:05 PM ET run",
-   "through": "2026-12-02",
-   "next": "2026-12-03",
+   "through": "2026-12-03",
+   "next": "2026-12-04",
    "link": "https://finance.yahoo.com/quote/%5EGSPC/",
-   "value": "7,401.26",
+   "value": "7,405.98",
    "backup": "the official FRED SP500 close when the chart feed fails (two independent quotes)",
    "format_check": "q41: reading matches the readings table; two sources compared",
    "auto": "yes"
@@ -194,7 +194,7 @@
   {
    "channel": "S&P 500 close",
    "status": "current",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "limit_days": 5,
    "substitute": null
   }
@@ -204,10 +204,10 @@
  "tiles": {
   "routes": {
    "UNRATE": "FRED API",
-   "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
-   "UNEMPLOY": "FRED API",
+   "PAYEMS": "FRED API",
    "CPIAUCSL": "FRED API",
+   "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",
    "ICSA": "FRED API",
    "IURSA": "FRED API"
