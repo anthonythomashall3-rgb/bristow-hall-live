@@ -633,6 +633,16 @@ def main():
     if tr_lines and title.startswith('Updated · '): title = 'Reading changed · ' + tr_lines[0][:70]
     reading_changed = bool((lv is not None and olv is not None and abs(lv - olv) >= 0.0005) or standing_changed or fc_changed or tr_lines)
     late = any(str(x).startswith('Not posted yet') for x in lines)
+    # 1271 (3 Dec 2026): A LATE RELEASE IS TOLD ONCE, NOT AT EVERY RUN. On 3 December the State insured rates (the Department posts
+    # them later in the day) and FRED's late post of the claims kept a "Not posted yet" line in every run's message, and each run
+    # sent it to the phone (5:46, 6:19, 7:11 AM Pacific). What has been told is kept (ops/state/late_seen.json, committed with the
+    # other seen-files); a line already told does not send the message again. It is still in the log and in a message sent for another reason.
+    late_keys = []
+    try:
+        late_keys = ['%s|%s' % (p_.get('ids'), p_.get('due_ny')) for p_ in pend[:3]]
+        late_seen = set((jload(os.path.join(OPS, 'state', 'late_seen.json'), {}) or {}).get('keys') or [])
+        if late and late_keys and all(k in late_seen for k in late_keys): late = False
+    except Exception: late_seen = set()
     wrong = status != 'OK' or prio > 3 or late or not title.startswith(('Updated · ', 'Reading changed · '))
     quiet = not wrong and not reading_changed
     if test:
@@ -647,6 +657,9 @@ def main():
         return
     ok = send(topic, 'Bristow-Hall: ' + title, body, prio, tags, site) if (topic or DRY) else False
     print('notification %s: %s' % ('sent' if ok else 'NOT SENT (no topic)' if not topic else 'NOT SENT', title))
+    if ok and not test and not DRY and late_keys:
+        try: json.dump({'keys': sorted(set(list(late_seen) + late_keys))[-60:]}, open(os.path.join(OPS, 'state', 'late_seen.json'), 'w'))
+        except Exception: pass
     print(body)
     if status in ('FAILED', 'HELD') and not retrying:       # a failure that is retried by itself is not an email
         gh_issue(status, title, body + '\n\n' + run_url())
