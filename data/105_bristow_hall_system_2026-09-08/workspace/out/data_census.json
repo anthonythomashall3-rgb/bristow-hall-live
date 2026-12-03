@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-02 21:59",
+ "built_at": "2026-12-03 05:43",
  "version": "C1019+E22",
- "census_date": "2026-12-02",
+ "census_date": "2026-12-03",
  "feeds": [
   {
    "feed": "Initial claims and continued claims, seasonally adjusted and not (the route's insured-unemployment pillar, the count door's claims condition, the closer)",
@@ -203,8 +203,8 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "PAYEMS": "FRED API",
    "UNRATE": "FRED API",
+   "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
    "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",

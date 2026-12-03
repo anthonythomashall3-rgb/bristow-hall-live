@@ -3,10 +3,10 @@
  "mode": "hold",
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
- "build_day": "2026-12-02",
- "checked_at": "2026-12-03 03:00 UTC",
- "seconds": 5.6,
- "source_calls": 4,
+ "build_day": "2026-12-03",
+ "checked_at": "2026-12-03 10:44 UTC",
+ "seconds": 31.2,
+ "source_calls": 56,
  "source_errors": {},
  "counts": {
   "home": {
@@ -200,7 +200,7 @@
    "period": null,
    "series": "ICSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -236,7 +236,7 @@
    "period": null,
    "series": "IURSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -353,7 +353,7 @@
    "check": "matches the detector",
    "status": "PASS",
    "value": 0.333,
-   "period": "2026-12-02",
+   "period": "2026-12-03",
    "series": "BHRREALTIME",
    "transform": "the detector reading",
    "expected": 0.333,
@@ -392,7 +392,7 @@
    "period": null,
    "series": "SP500",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": "the next NYSE trading day"
   },
   {
@@ -668,7 +668,7 @@
    "period": null,
    "series": "ICSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -716,7 +716,7 @@
    "period": null,
    "series": "WEI",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 465 (Weekly Economic Index (Lewis-Mertens-Stock))"
   },
   {
@@ -752,7 +752,7 @@
    "period": null,
    "series": "IURSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -788,7 +788,7 @@
    "period": null,
    "series": "CCNSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -824,7 +824,7 @@
    "period": null,
    "series": "ALINSUREDUR",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1041,7 +1041,7 @@
    "series": "JTSJOL",
    "transform": null,
    "expected": null,
-   "detail": "FRED lists no release day after 2026-12-02 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
+   "detail": "FRED lists no release day after 2026-12-03 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",
@@ -1077,7 +1077,7 @@
    "series": "JTSQUR",
    "transform": null,
    "expected": null,
-   "detail": "FRED lists no release day after 2026-12-02 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
+   "detail": "FRED lists no release day after 2026-12-03 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",
@@ -1460,7 +1460,7 @@
    "period": null,
    "series": "ALICLAIMS",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1484,7 +1484,7 @@
    "period": null,
    "series": "ALICLAIMS",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1557,7 +1557,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1617,7 +1617,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1641,7 +1641,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1772,7 +1772,7 @@
    "period": null,
    "series": "ALINSUREDUR",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1797,7 +1797,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1941,7 +1941,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -1953,7 +1953,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -1977,7 +1977,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2037,7 +2037,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2672,7 +2672,7 @@
    "period": null,
    "series": "IURSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -2780,7 +2780,7 @@
    "period": null,
    "series": "CCNSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -2788,7 +2788,7 @@
    "label": "route: S&P 500 against its close 365 days earlier",
    "check": "freshness",
    "status": "PASS",
-   "value": 8.37,
+   "value": 8.05,
    "period": "2026-12-02",
    "series": "SP500",
    "transform": "sp_yoy",
@@ -2800,11 +2800,11 @@
    "label": "route: S&P 500 against its close 365 days earlier",
    "check": "value",
    "status": "PASS",
-   "value": 8.37,
+   "value": 8.05,
    "period": "2026-12-02",
    "series": "SP500",
    "transform": "sp_yoy",
-   "expected": 8.37398,
+   "expected": 8.05201,
    "detail": ""
   },
   {
@@ -3020,7 +3020,7 @@
    "period": null,
    "series": "ICSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -3164,7 +3164,7 @@
    "period": null,
    "series": "CCSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -3329,10 +3329,10 @@
    "check": "phantom",
    "status": "PASS",
    "value": 0.333,
-   "period": "2026-12-02",
+   "period": "2026-12-03",
    "series": "BHRREALTIME",
    "transform": null,
-   "expected": "2026-12-02",
+   "expected": "2026-12-03",
    "detail": ""
   },
   {
@@ -3341,7 +3341,7 @@
    "check": "cadence",
    "status": "PASS",
    "value": 0.333,
-   "period": "2026-12-02",
+   "period": "2026-12-03",
    "series": null,
    "transform": null,
    "expected": null,
@@ -3368,7 +3368,7 @@
    "period": null,
    "series": "ICSA",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-10",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -3440,7 +3440,7 @@
    "period": null,
    "series": "SP500",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": "the next NYSE trading day"
   },
   {
