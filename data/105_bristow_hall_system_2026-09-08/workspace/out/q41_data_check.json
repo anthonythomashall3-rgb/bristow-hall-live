@@ -204,8 +204,8 @@
 },
 {
 "name": "feed reading matches the readings table: Initial claims and continued claims, sea",
-"got": "-13.06",
-"want": "-13.06",
+"got": "-12.68",
+"want": "-12.68",
 "status": "PASS",
 "gate": "soft"
 },
@@ -484,36 +484,36 @@
 },
 {
 "name": "feed value date: CCNSA shown is the newest week in its source",
-"got": "2026-11-14",
-"want": "2026-11-14",
+"got": "2026-11-21",
+"want": "2026-11-21",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "feed value date: CCNSA shown value is that week's first print",
-"got": "1,562,814",
-"want": "1,562,814",
+"got": "1,505,466",
+"want": "1,505,466",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "feed value date: CCNSA newest week within the weekly cadence",
-"got": "19",
+"got": "12",
 "want": "11-21 days",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "feed reading matches its week: route insured unemployment through = the week computed",
-"got": "2026-11-14",
-"want": "2026-11-14",
+"got": "2026-11-21",
+"want": "2026-11-21",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "route insured unemployment: computed for the newest week held",
-"got": "2026-11-14",
-"want": "2026-11-14",
+"got": "2026-11-21",
+"want": "2026-11-21",
 "status": "PASS",
 "gate": null
 },
@@ -812,9 +812,9 @@
 "gate": "hard"
 },
 {
-"name": "378: the Department's latest iusa first print (week 2026-11-21) awaits FRED's posting",
-"got": "2026-11-21",
-"want": "2026-11-21",
+"name": "378: the Department's latest iusa first print agrees with FRED (CCSA, week 2026-11-21)",
+"got": "1730000.0",
+"want": "1730000.0",
 "status": "PASS",
 "gate": "hard"
 },
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-03 09:17', '2026-12-03 09:17')",
-"want": "('2026-12-03 09:17', '2026-12-03 09:17')",
+"got": "('2026-12-03 10:15', '2026-12-03 10:15')",
+"want": "('2026-12-03 10:15', '2026-12-03 10:15')",
 "status": "PASS",
 "gate": "hard"
 },

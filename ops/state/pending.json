@@ -1,5 +1,17 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-03 10:16",
+   "due_ny": "2026-12-03 08:30",
+   "expected_day": false,
+   "ids": "ccnsa / covemp",
+   "short": "weekly claims",
+   "since_ny": "2026-12-03 08:37",
+   "through_before": "2026-11-14",
+   "through_now": "2026-11-21",
+   "value_before": "-0.117"
+  }
+ ],
  "early": {
   "alphci ... wyphci": {
    "at": "2026-12-01 11:38",
@@ -36,17 +48,8 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-03 09:12",
+ "last_check_ny": "2026-12-03 10:11",
  "pending": [
-  {
-   "due_ny": "2026-12-03 08:30",
-   "expected_day": false,
-   "ids": "ccnsa / covemp",
-   "short": "weekly claims",
-   "since_ny": "2026-12-03 08:37",
-   "through_before": "2026-11-14",
-   "value_before": "-0.117"
-  },
   {
    "due_ny": "2026-12-03 08:30",
    "expected_day": false,
