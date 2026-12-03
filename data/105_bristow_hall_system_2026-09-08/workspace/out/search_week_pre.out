@@ -1,4 +1,7 @@
-search week (unemp): pull failed (The request failed: Google returned a response with code 429); history through 2026-12-02
-search week (layoffs): pull failed (The request failed: Google returned a response with code 429); history through 2026-12-02
-search week (laidoff): pull failed (the time budget is spent); history through 2026-12-02
-exit 1
+search week (unemp): nothing new (history through 2026-12-02)
+search week (unemp): Google's 90-day view through 2026-12-02 = 71
+search week (layoffs): nothing new (history through 2026-12-02)
+search week (layoffs): Google's 90-day view through 2026-12-02 = 38
+search week (laidoff): nothing new (history through 2026-12-02)
+search week (laidoff): Google's 90-day view through 2026-12-02 = 67
+exit 0
