@@ -14,7 +14,7 @@ ZO = [('1948-01','1949-10'),('1951-01','1952-07'),('1953-03','1954-08'),('1957-0
       ('1962-04','1964-01'),('1966-03','1967-10'),('1969-08','1970-11'),('1973-11','1975-04'),('1979-03','1980-07'),
       ('1981-07','1982-12'),('1984-09','1987-01'),('1989-01','1991-12'),('1995-01','1996-01')]
 ZO_PEAK_2000 = '2000-06'
-OECD = [('2000-04','2003-02'),('2007-10','2009-05'),('2012-03','2014-02'),('2015-02','2017-03'),('2019-12','2020-05')]
+OECD = [('2000-05','2003-02'),('2007-11','2009-05'),('2012-04','2014-02'),('2015-03','2017-03'),('2020-01','2020-05')]   # 1273: peaks as FRED USARECM, USAREC and USARECP give them (each was one month early)
 M = lambda s: pd.Timestamp(s + '-01')
 def mdiff(a, b): return (a.year - b.year) * 12 + a.month - b.month
 def ov(a, b, c, d): return not ((b if b is not None else M('2100-01')) < c or a > (d if d is not None else M('2100-01')))
@@ -221,3 +221,36 @@ def indicator(ser, dev, hours=None, fc_cut=None, pmi_fall=None, sales_fall=None,
             out.update(forecast_cut=(round(float(fc_cut), 2) if fc_cut is not None else None), pmi_fall=(round(float(pmi_fall), 1) if pmi_fall is not None else None), sales_fall=(round(float(sales_fall), 2) if sales_fall is not None else None), unemployment_rise=(round(float(ur_rise), 2) if ur_rise is not None else None), value=round(max(0.0, r1, r2, r3, r4, r5, r6, r7), 2), index_fall=round(fall, 2), production_fall=round(pf, 2), high_month=pk.strftime('%Y-%m'), low_month=low.strftime('%Y-%m'), months_since_high=len(post),
                        met_today=bool(len(post) >= 3 and ((pf >= IND_PROD and (fall >= IND_FALL or (fall >= IND_FALL2 and hd is not None and hd >= IND_HOURS))) or (fc_cut is not None and fall >= IND_FALL3 and pf >= IND_PROD3 and fc_cut >= IND_FC_CUT) or (pmi_fall is not None and fall >= IND_FALL4 and pmi_fall >= IND_PMI) or (fall >= IND_FALL4 and pf >= IND_PROD5) or (sales_fall is not None and fall >= IND_FALL6 and sales_fall >= IND_SALES) or (ur_rise is not None and pmi_fall is not None and ur_rise >= IND_UR and pmi_fall >= IND_PMI7))))
     return out, closed
+
+
+def indicator_step(st, ind, counted, last, today, release_day):
+    """One run of the indicator's state (1273; main_v4 held this inline before). st: the state carried from the last run. ind: today's reading
+    from indicator(). counted: the day's counted contractions. last: the latest month of the index. today, release_day: ISO dates; release_day
+    is the latest day on which the printings of the four components changed.
+    On: ended when a counted contraction after the high has a trough WAIT months old (unchanged).
+    Off: a start needs the rule met today, no counted contraction after the high already WAIT months past its trough (unchanged), and
+      - the trough guard (1273, PREREG-1274): the high later than the trough of the episode last ended. Without it the state, run in order
+        1962 to 2026, started again after an end six times (1968, 1993, 2015, 2017, twice in 2018) and called 2014 to 2016 on 26 Feb 2016;
+      - the hold the replay tested (1273): still met after a release that came IND_HOLD_DAYS or more after the day it was first met. Before,
+        7 calendar days sufficed whether or not a release had come (264 and 244 of 999 noise draws false, against 16 and 8)."""
+    import datetime as _dt
+    st = dict(st or {})
+    if st.get('on'):
+        hm = M(st.get('high_month') or '1900-01')
+        done = [t for p_, t in counted if t > hm and mdiff(last, t) >= WAIT]
+        if done: st = dict(on=False, start_confirmed=st.get('start_confirmed'), high_month=st.get('high_month'), end_confirmed=today, trough=max(done).strftime('%Y-%m'))
+        return st
+    hm = M(ind['high_month']) if ind.get('high_month') else None
+    ok = bool(ind.get('met_today')) and hm is not None and not [t for p_, t in counted if t > hm and mdiff(last, t) >= WAIT]   # no start for an episode already confirmed closed
+    if ok and st.get('trough') and not hm > M(st['trough']): ok = False
+    if ok:
+        ps = st.get('pending_since') or today
+        if (_dt.date.fromisoformat(release_day) - _dt.date.fromisoformat(ps)).days >= IND_HOLD_DAYS: return dict(on=True, start_confirmed=today, high_month=ind['high_month'], end_confirmed=None)
+        st['pending_since'] = ps; return st
+    st.pop('pending_since', None); return st
+
+
+def data_stamp(ser):
+    """A fingerprint of the four components (latest month and the last 36 values of each): it changes on a new month or a revision."""
+    import hashlib
+    return hashlib.sha1('|'.join('%s:%s:%s' % (n, ser[n].index[-1].strftime('%Y-%m'), ','.join('%.4f' % float(x) for x in ser[n].iloc[-36:])) for n in TCB).encode()).hexdigest()[:12]
