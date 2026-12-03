@@ -1,13 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-03 11:41",
-   "due_ny": "2026-12-03 11:30",
-   "early": true,
-   "ids": "wei",
-   "short": "weekly economic index (lewis, mertens an"
-  }
- ],
+ "came_in": [],
  "early": {
   "alphci ... wyphci": {
    "at": "2026-12-01 11:38",
@@ -44,7 +36,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-03 11:42",
+ "last_check_ny": "2026-12-03 11:45",
  "pending": [
   {
    "due_ny": "2026-12-03 08:30",
