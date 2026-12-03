@@ -303,8 +303,14 @@ jobs:
           if [ "${WAITING:-0}" -gt 0 ]; then
             echo "an update run is waiting in the queue: it starts after our commit and deploys our pages (no dispatch, so it is not replaced)"
           else
-            gh workflow run update.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=site -f origin=hand
-            for i in $(seq 1 60); do
+            # 1268 (2 Dec 2026): THE RUN IS KNOWN BY ITS OWN NUMBER, NOT LOOKED UP IN THE LIST. On 2 December GitHub's list of runs did not
+            # show the site deploy this step had started: 20 minutes were spent looking for it here, and the wait below never saw it finish
+            # (65 minutes and a failure at 12:59 New York; 45 minutes at 13:10), though the pages were live in three. gh prints the new
+            # run's address when it starts one: the number is taken from that, and the wait asks for that run directly. The list is
+            # the fallback, for three minutes, when no number was printed.
+            OUT=$(gh workflow run update.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=site -f origin=hand 2>&1) || true; echo "$OUT"
+            RID=$(printf '%s\n' "$OUT" | sed -n 's#.*actions/runs/\([0-9][0-9]*\).*#\1#p' | tail -1)
+            [ -n "$RID" ] || for i in $(seq 1 9); do
               sleep 20
               RID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow update.yml --event workflow_dispatch -L 5 --json databaseId,createdAt -q "[.[] | select(.createdAt >= \"$T0\")][-1].databaseId")
               [ -n "$RID" ] && break
@@ -324,7 +330,16 @@ jobs:
               try: return json.loads(gh('api', f'repos/{R}/compare/{sha}...{head}')).get('status') in ('identical', 'ahead')
               except Exception: return False
           end = time.time() + 45 * 60; again = False
+          def direct(run_id):
+              # 1268: one run, asked for by its number (not the list, which can be behind)
+              try:
+                  r = json.loads(gh('api', f'repos/{R}/actions/runs/{run_id}'))
+                  return {'databaseId': r['id'], 'status': r['status'], 'conclusion': r.get('conclusion'), 'headSha': r['head_sha'], 'createdAt': r['created_at'], 'startedAt': r.get('run_started_at')}
+              except Exception: return None
           while time.time() < end:
+              d = direct(rid) if rid else None
+              if d and d['status'] == 'completed' and d['conclusion'] == 'success' and (contains(d['headSha']) or (d.get('startedAt') or '') >= tc):
+                  print('deploy ok: update run %s (commit %s) contains %s' % (d['databaseId'], d['headSha'][:8], sha[:8])); sys.exit(0)
               allr = json.loads(gh('run', 'list', '-R', R, '--workflow', 'update.yml', '--branch', 'main', '-L', '20', '--json', 'databaseId,status,conclusion,headSha,createdAt,startedAt') or '[]')
               # a run created before our dispatch counts when it started after our commit was on main (it checked main out then: 1167b)
               runs = [r for r in allr if r['createdAt'] >= t0 or (r.get('startedAt') or '') >= tc]

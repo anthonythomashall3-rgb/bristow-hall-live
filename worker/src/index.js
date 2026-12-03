@@ -37,7 +37,7 @@
 
 // the deployed code's version: every workflow run compares it with the repository's copy of this file, so a starter
 // redeployed from an old clone is caught (22 September 2026, collection 306)
-const VERSION = '2026-12-01 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json)';   // 1022: the starter for the C1021 version of the tool
+const VERSION = '2026-12-02 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json; own start trusted 4 min)';   // 1022: the starter for the C1021 version of the tool
 const REPO = 'anthonythomashall3-rgb/bristow-hall-live';
 const WORKFLOW = 'update.yml';
 const SITE = 'https://bristowhallsystem.pages.dev';   // 1155: the site's address since 18 Nov 2026 (the old one only redirects)
@@ -356,6 +356,15 @@ async function decide(env, now, act) {
     const retryAt = new Date(new Date(since[0].updated_at).getTime() + RETRY_GAP_MS);
     if (now < retryAt) { out.decision = `${behind}; the run for this slot ended ${since[0].conclusion}; the next start is due after ${ny(retryAt)}`; return out; }
   }
+  // 1268 (2 Dec 2026): A START IS NOT REPEATED BECAUSE GITHUB'S LIST HAS NOT CAUGHT UP. On 2 December, 11:45 to 11:50 New York, the list of
+  // runs did not show the run this Worker had just started (the same list hid a finished run from the live tools for 45 minutes), so
+  // the slot looked untried at every one-minute check: five runs were started a minute apart and each new one cancelled the one
+  // waiting. The Worker now remembers its own start for a slot and, for four minutes, trusts that over the list.
+  const mine = await kvGet(env, `slotstart:${s.due}`);
+  if (mine && now - new Date(mine) < 4 * 60000) {
+    out.decision = `${behind}; a run for this slot was started at ${ny(new Date(mine))} - waiting for it to appear in GitHub's list`;
+    return out;
+  }
   const started = parseInt(await kvGet(env, `starts:${day}`) || '0', 10);
   if (started >= MAX_PER_DAY) {
     out.decision = `${behind}; ${started} starts today already - no more until tomorrow (a fault that repeats must not use up the month's minutes)`;
@@ -368,6 +377,7 @@ async function decide(env, now, act) {
     body: JSON.stringify({ ref: 'main', inputs: { mode: 'full', origin: 'slot', slot: s.due } }),
   });
   if (d.status === 204) {
+    await kvPut(env, `slotstart:${s.due}`, now.toISOString(), 3600);     // 1268
     await kvPut(env, `starts:${day}`, String(started + 1), 2 * 86400);
     out.decision = `${behind}; started a run for the ${s.due} slot (start ${since.length + 1} of ${MAX_PER_SLOT})`;
     return out;
