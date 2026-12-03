@@ -1,11 +1,11 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-03",
- "checked_at": "2026-12-03 21:22 UTC",
- "seconds": 3.7,
+ "checked_at": "2026-12-03 21:24 UTC",
+ "seconds": 4.4,
  "source_calls": 4,
  "source_errors": {},
  "counts": {
@@ -23,9 +23,8 @@
    "PASS": 18
   },
   "data/state-onset": {
-   "FAIL": 2,
-   "PASS": 21,
    "WARN": 15,
+   "PASS": 23,
    "INFO": 1
   },
   "data/stress-map": {
@@ -42,12 +41,10 @@
    "WARN": 6
   },
   "state-onset": {
-   "PASS": 50,
-   "FAIL": 50
+   "PASS": 100
   },
   "stress-map": {
-   "PASS": 9,
-   "FAIL": 1
+   "PASS": 10
   },
   "forecaster": {
    "PASS": 6,
@@ -57,649 +54,12 @@
  "totals": {
   "checks": 403,
   "figures": 271,
-  "fail": 53,
+  "fail": 0,
   "warn": 48,
   "unverified": 0,
-  "passed": 296
+  "passed": 349
  },
- "failures": [
-  {
-   "page": "data/state-onset",
-   "label": "state initial claims, weekly, 1945 on",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "",
-   "period": "2026-11-21",
-   "series": "DOL539:US*:ic",
-   "transform": "file",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state weekly claims, eta 539",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "",
-   "period": "2026-11-21",
-   "series": "DOL539:US*:ic",
-   "transform": "file",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "AK claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:AK:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "AL claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:AL:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "AR claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:AR:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "AZ claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:AZ:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "CA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:CA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "CO claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:CO:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "CT claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:CT:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "DE claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:DE:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "FL claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:FL:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "GA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:GA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "HI claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:HI:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "IA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:IA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "ID claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:ID:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "IL claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:IL:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "IN claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:IN:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "KS claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:KS:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "KY claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:KY:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "LA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:LA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MD claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MD:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "ME claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:ME:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MI claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MI:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MN claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MN:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MO claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MO:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MS claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MS:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "MT claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:MT:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NC claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NC:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "ND claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:ND:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NE claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NE:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NH claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NH:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NJ claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NJ:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NM claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NM:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NV claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NV:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "NY claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:NY:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "OH claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:OH:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "OK claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:OK:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "OR claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:OR:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "PA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:PA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "RI claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:RI:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "SC claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:SC:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "SD claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:SD:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "TN claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:TN:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "TX claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:TX:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "UT claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:UT:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "VA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:VA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "VT claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:VT:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "WA claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:WA:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "WI claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:WI:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "WV claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:WV:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "state-onset",
-   "label": "WY claims through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "DOL539:WY:ic",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
-  },
-  {
-   "page": "stress-map",
-   "label": "provisional weeks through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
-   "series": "xxICLAIMS",
-   "transform": "week",
-   "expected": "2026-11-28",
-   "detail": "stale"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "rows": [
   {
@@ -2096,15 +1456,39 @@
   },
   {
    "page": "data/state-onset",
+   "label": "state claims and payments, eta 5159",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-11-30",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state claims and payments, eta 5159",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-04",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/state-onset",
    "label": "state initial claims, weekly, 1945 on",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "",
-   "period": "2026-11-21",
+   "period": "2026-11-28",
    "series": "DOL539:US*:ic",
    "transform": "file",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "data/state-onset",
@@ -2122,13 +1506,13 @@
    "page": "data/state-onset",
    "label": "state weekly claims, eta 539",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "",
-   "period": "2026-11-21",
+   "period": "2026-11-28",
    "series": "DOL539:US*:ic",
    "transform": "file",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "data/state-onset",
@@ -2138,6 +1522,30 @@
    "value": "2026-12-10",
    "period": null,
    "series": "ALICLAIMS",
+   "transform": null,
+   "expected": "2026-12-04",
+   "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state insured unemployment rates, monthly, 1948 on",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11",
+   "series": "ALINSUREDUR",
+   "transform": "monthly from weekly",
+   "expected": "2026-11",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state insured unemployment rates, monthly, 1948 on",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-10",
+   "period": null,
+   "series": "ALINSUREDUR",
    "transform": null,
    "expected": "2026-12-04",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
@@ -2184,30 +1592,6 @@
    "check": "next published",
    "status": "WARN",
    "value": "2026-12-10",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state claims and payments, eta 5159",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-31",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state claims and payments, eta 5159",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-04",
    "period": null,
    "series": null,
    "transform": null,
@@ -2408,30 +1792,6 @@
   },
   {
    "page": "data/state-onset",
-   "label": "state insured unemployment rates, monthly, 1948 on",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "",
-   "period": "2026-10",
-   "series": "ALINSUREDUR",
-   "transform": "monthly from weekly",
-   "expected": "2026-11",
-   "detail": ""
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state insured unemployment rates, monthly, 1948 on",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-10",
-   "period": null,
-   "series": "ALINSUREDUR",
-   "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
-  },
-  {
-   "page": "data/state-onset",
    "label": "state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)",
    "check": "freshness",
    "status": "WARN",
@@ -2600,6 +1960,30 @@
   },
   {
    "page": "data/stress-map",
+   "label": "state claims and payments, eta 5159",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-11-30",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state claims and payments, eta 5159",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-04",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
    "label": "bristow-hall state chronology v4",
    "check": "next published",
    "status": "WARN",
@@ -2669,30 +2053,6 @@
    "transform": null,
    "expected": null,
    "detail": "archival: the frozen v3.2 register (dated through 2024-06)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state claims and payments, eta 5159",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-31",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state claims and payments, eta 5159",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-04",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -4150,13 +3510,13 @@
    "page": "state-onset",
    "label": "AK claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:AK:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4174,13 +3534,13 @@
    "page": "state-onset",
    "label": "AL claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:AL:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4198,13 +3558,13 @@
    "page": "state-onset",
    "label": "AR claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:AR:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4222,13 +3582,13 @@
    "page": "state-onset",
    "label": "AZ claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:AZ:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4246,13 +3606,13 @@
    "page": "state-onset",
    "label": "CA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:CA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4270,13 +3630,13 @@
    "page": "state-onset",
    "label": "CO claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:CO:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4294,13 +3654,13 @@
    "page": "state-onset",
    "label": "CT claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:CT:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4318,13 +3678,13 @@
    "page": "state-onset",
    "label": "DE claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:DE:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4342,13 +3702,13 @@
    "page": "state-onset",
    "label": "FL claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:FL:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4366,13 +3726,13 @@
    "page": "state-onset",
    "label": "GA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:GA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4390,13 +3750,13 @@
    "page": "state-onset",
    "label": "HI claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:HI:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4414,13 +3774,13 @@
    "page": "state-onset",
    "label": "IA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:IA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4438,13 +3798,13 @@
    "page": "state-onset",
    "label": "ID claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:ID:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4462,13 +3822,13 @@
    "page": "state-onset",
    "label": "IL claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:IL:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4486,13 +3846,13 @@
    "page": "state-onset",
    "label": "IN claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:IN:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4510,13 +3870,13 @@
    "page": "state-onset",
    "label": "KS claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:KS:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4534,13 +3894,13 @@
    "page": "state-onset",
    "label": "KY claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:KY:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4558,13 +3918,13 @@
    "page": "state-onset",
    "label": "LA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:LA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4582,13 +3942,13 @@
    "page": "state-onset",
    "label": "MA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4606,13 +3966,13 @@
    "page": "state-onset",
    "label": "MD claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MD:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4630,13 +3990,13 @@
    "page": "state-onset",
    "label": "ME claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:ME:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4654,13 +4014,13 @@
    "page": "state-onset",
    "label": "MI claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MI:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4678,13 +4038,13 @@
    "page": "state-onset",
    "label": "MN claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MN:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4702,13 +4062,13 @@
    "page": "state-onset",
    "label": "MO claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MO:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4726,13 +4086,13 @@
    "page": "state-onset",
    "label": "MS claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MS:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4750,13 +4110,13 @@
    "page": "state-onset",
    "label": "MT claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:MT:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4774,13 +4134,13 @@
    "page": "state-onset",
    "label": "NC claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NC:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4798,13 +4158,13 @@
    "page": "state-onset",
    "label": "ND claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:ND:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4822,13 +4182,13 @@
    "page": "state-onset",
    "label": "NE claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NE:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4846,13 +4206,13 @@
    "page": "state-onset",
    "label": "NH claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NH:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4870,13 +4230,13 @@
    "page": "state-onset",
    "label": "NJ claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NJ:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4894,13 +4254,13 @@
    "page": "state-onset",
    "label": "NM claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NM:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4918,13 +4278,13 @@
    "page": "state-onset",
    "label": "NV claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NV:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4942,13 +4302,13 @@
    "page": "state-onset",
    "label": "NY claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:NY:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4966,13 +4326,13 @@
    "page": "state-onset",
    "label": "OH claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:OH:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4990,13 +4350,13 @@
    "page": "state-onset",
    "label": "OK claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:OK:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5014,13 +4374,13 @@
    "page": "state-onset",
    "label": "OR claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:OR:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5038,13 +4398,13 @@
    "page": "state-onset",
    "label": "PA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:PA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5062,13 +4422,13 @@
    "page": "state-onset",
    "label": "RI claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:RI:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5086,13 +4446,13 @@
    "page": "state-onset",
    "label": "SC claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:SC:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5110,13 +4470,13 @@
    "page": "state-onset",
    "label": "SD claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:SD:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5134,13 +4494,13 @@
    "page": "state-onset",
    "label": "TN claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:TN:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5158,13 +4518,13 @@
    "page": "state-onset",
    "label": "TX claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:TX:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5182,13 +4542,13 @@
    "page": "state-onset",
    "label": "UT claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:UT:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5206,13 +4566,13 @@
    "page": "state-onset",
    "label": "VA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:VA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5230,13 +4590,13 @@
    "page": "state-onset",
    "label": "VT claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:VT:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5254,13 +4614,13 @@
    "page": "state-onset",
    "label": "WA claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:WA:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5278,13 +4638,13 @@
    "page": "state-onset",
    "label": "WI claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:WI:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5302,13 +4662,13 @@
    "page": "state-onset",
    "label": "WV claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:WV:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -5326,13 +4686,13 @@
    "page": "state-onset",
    "label": "WY claims through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "DOL539:WY:ic",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale: shows 2026-11-21 but 2026-11-28 was published before the build"
+   "detail": ""
   },
   {
    "page": "stress-map",
@@ -5374,13 +4734,13 @@
    "page": "stress-map",
    "label": "provisional weeks through",
    "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-11-21",
-   "period": "2026-11-21",
+   "status": "PASS",
+   "value": "2026-11-28",
+   "period": "2026-11-28",
    "series": "xxICLAIMS",
    "transform": "week",
    "expected": "2026-11-28",
-   "detail": "stale"
+   "detail": ""
   },
   {
    "page": "stress-map",

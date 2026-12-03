@@ -1,25 +1,10 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-03 16:22",
-   "due_ny": "2026-12-03 08:30",
-   "expected_day": false,
-   "ids": "alinsuredur ... wyinsuredur",
-   "short": "weekly claims",
-   "since_ny": "2026-12-03 08:37",
-   "through_before": "2026-11-14",
-   "through_now": "2026-11-21",
-   "value_before": "0"
-  },
-  {
-   "came_in": "2026-12-03 16:07",
-   "due_ny": "2026-12-03 16:00",
-   "early": true,
-   "ids": "sp500",
-   "short": "the S&P 500 close"
-  }
- ],
+ "came_in": [],
  "early": {
+  "alinsuredur ... wyinsuredur": {
+   "at": "2026-12-03 16:24",
+   "through": "2026-11-21"
+  },
   "alphci ... wyphci": {
    "at": "2026-12-01 11:38",
    "through": "2026-10-31"
@@ -55,7 +40,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-03 16:17",
+ "last_check_ny": "2026-12-03 16:19",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
