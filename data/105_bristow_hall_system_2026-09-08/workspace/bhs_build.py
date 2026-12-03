@@ -1720,6 +1720,23 @@ _AL0=os.path.join(_ROOT,'onset-detector-new-2026-08-23','27_realtime_vintages','
 _D0=os.path.join(_ROOT,'24_bristow_rule_lab','workspace','lab','data','fred_weekly'); _C25=os.path.join(_ROOT,'25_fred_daily_weekly')
 def _last_num(p_):
     q_=pd.read_csv(p_); v_=pd.to_numeric(q_.iloc[:,1],errors='coerce').dropna(); return float(v_.iloc[-1])
+# 1270 (3 Dec 2026): THE DATA PAGE'S CLAIMS, FROM THE DEPARTMENT'S RELEASE WHERE FRED HAS NOT POSTED THE WEEK. On 3 December the front page
+# showed initial claims 181,000 (week of 28 Nov, the Department's release, read 3 s after 8:30) while this row showed FRED's 189,000 (21 Nov)
+# for as long as FRED had not posted - over half an hour. The same file the front page reads (cache/national_first_prints_1985_live.csv)
+# gives the newer week here; once FRED carries the week, FRED's file is read as before. What is shown only; no rule reads this.
+_DOLF={'ICSA':('ic_week_ended','icsa'),'CCSA':('iu_week_ended','iusa'),'IURSA':('iu_week_ended','iur_sa')}
+def _dol_newer(sid):
+    try:
+        wk_,col_=_DOLF[sid]; n_=pd.read_csv(os.path.join('cache','national_first_prints_1985_live.csv'),dtype=str)
+        x_=pd.DataFrame({'w':pd.to_datetime(n_[wk_],errors='coerce'),'v':pd.to_numeric(n_[col_],errors='coerce')}).dropna().sort_values('w').drop_duplicates('w',keep='last')
+        q_=pd.read_csv(os.path.join(_D0,sid+'.csv')); ok_=pd.to_numeric(q_.iloc[:,1],errors='coerce').notna(); f_=pd.Timestamp(q_[ok_].iloc[-1,0])
+        d_=x_['w'].iloc[-1]
+        if d_>f_ and (d_-f_).days<=21: return d_,float(x_['v'].iloc[-1])
+    except Exception: pass
+    return None
+def _last_num_dol(sid):
+    n_=_dol_newer(sid)
+    return n_[1] if n_ else _last_num(os.path.join(_D0,sid+'.csv'))
 def _last_vint(sid):
     t_=pd.read_csv(os.path.join(_AL0,sid+'_all_vintages.csv'),index_col=0); v_=pd.to_numeric(t_[t_.columns[-1]],errors='coerce').dropna(); return float(v_.iloc[-1])
 # 1052 (15 Nov 2026): THE NSA CLAIMS FEED VALUES, BY WEEK. The feed showed ICNSA 170,626 (week of Aug 29, 2026) and CCNSA 5,780,893
@@ -1741,7 +1758,7 @@ def _nsa_newest(sid):
     assert lag_-1<=age_<=lag_+9, '%s: the newest first print is the week of %s, %d days old - outside the weekly cadence (%d-%d days)'%(sid,w_.date(),age_,lag_-1,lag_+9)
     FEED_VALUE_DATES[sid]=dict(date=str(w_.date()),value=float(q_['v']),source=str(q_['f']),released=str(q_['r'].date()) if pd.notna(q_['r']) else None)
     return float(q_['v'])
-_RAWF={'ICSA':(lambda: _last_num(os.path.join(_D0,'ICSA.csv')),'{:,.0f}'),'CCSA':(lambda: _last_num(os.path.join(_D0,'CCSA.csv')),'{:,.0f}'),'IURSA':(lambda: _last_num(os.path.join(_D0,'IURSA.csv')),'{:.1f}'),
+_RAWF={'ICSA':(lambda: _last_num_dol('ICSA'),'{:,.0f}'),'CCSA':(lambda: _last_num_dol('CCSA'),'{:,.0f}'),'IURSA':(lambda: _last_num_dol('IURSA'),'{:.1f}'),
  'UNRATE':(lambda: _last_vint('UNRATE'),'{:.1f}'),'AWHMAN':(lambda: _last_vint('AWHMAN'),'{:.1f}'),'NDMANEMP':(lambda: _last_vint('NDMANEMP'),'{:,.0f}'),
  'PAYEMS':(lambda: _last_vint('PAYEMS'),'{:,.0f}'),'GDPC1':(lambda: _last_vint('GDPC1'),'{:,.1f}'),'GDPNOW':(lambda: _last_vint('GDPNOW'),'{:.2f}'),   # v3.73
  'UNEMPLOY':(lambda: _last_vint('UNEMPLOY'),'{:,.0f}'),'LNS13023621':(lambda: _last_vint('LNS13023621'),'{:,.0f}'),'ICNSA':(lambda: _nsa_newest('ICNSA'),'{:,.0f}'),
@@ -1761,6 +1778,7 @@ _WKY={'ICSA','CCSA','IURSA'}; _QTR={'GDPC1','GDPNOW'}
 def _series_last_date(x_):
     try:
         if x_ in FEED_VALUE_DATES: return pd.Timestamp(FEED_VALUE_DATES[x_]['date'])   # 1052: the NSA claims, by the week shown
+        if x_ in _DOLF and _dol_newer(x_): return _dol_newer(x_)[0]   # 1270
         if x_ in _WKY:
             q_=pd.read_csv(os.path.join(_D0,x_+'.csv')); ok_=pd.to_numeric(q_.iloc[:,1],errors='coerce').notna(); return pd.Timestamp(q_[ok_].iloc[-1,0])
         if x_ in ('UNRATE','AWHMAN','NDMANEMP','PAYEMS','GDPC1','GDPNOW','JTSJOL','CLF16OV','HOUST','PERMIT','UNEMPLOY','LNS13023621','INDPRO'):
