@@ -37,7 +37,7 @@
 
 // the deployed code's version: every workflow run compares it with the repository's copy of this file, so a starter
 // redeployed from an old clone is caught (22 September 2026, collection 306)
-const VERSION = '2026-12-02 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json; own start trusted 4 min)';   // 1022: the starter for the C1021 version of the tool
+const VERSION = '2026-12-02 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json; own start trusted 4 min; starts the capture)';   // 1022: the starter for the C1021 version of the tool
 const REPO = 'anthonythomashall3-rgb/bristow-hall-live';
 const WORKFLOW = 'update.yml';
 const SITE = 'https://bristowhallsystem.pages.dev';   // 1155: the site's address since 18 Nov 2026 (the old one only redirects)
@@ -157,6 +157,27 @@ async function ntfy(env, title, msg) {
 }
 
 // one alert per key per ttl seconds (the key is remembered in KV); without KV, at most one an hour
+// 1271 (3 Dec 2026): THE RELEASE-SECOND CAPTURE IS STARTED FROM HERE. The private repository bh-rtdb-capture saves the BLS data files
+// at the release second for the RealTime Database (collection 1034). Its own GitHub schedule fired 7 to 9 hours late on every one of
+// its 16 scheduled runs (11 to 16 November), after every release, and the job was switched off. This Worker keeps time: on weekdays at
+// 07:35 and 09:05 New York (an hour before the Bureau's 08:30 and 10:00) it starts capture.yml once; the script waits for a due
+// release and ends at once when none is due. A start GitHub refuses (this Worker's token cannot reach that repository) is alerted once a day.
+const CAPTURE_REPO = 'anthonythomashall3-rgb/bh-rtdb-capture';
+async function startCapture(env, now) {
+  const p = nyParts(now);
+  if (p.wd < 1 || p.wd > 5 || !env.GH_TOKEN) return null;
+  const slot = (p.hm >= '07:35' && p.hm < '07:50') ? '0735' : (p.hm >= '09:05' && p.hm < '09:20') ? '0905' : null;
+  if (!slot) return null;
+  const key = `capture:${p.day}:${slot}`;
+  if (await kvGet(env, key)) return null;
+  const r = await gh(env, `/repos/${CAPTURE_REPO}/actions/workflows/capture.yml/dispatches`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main' }) });
+  if (r.status === 204) { await kvPut(env, key, now.toISOString(), 86400); return { started: slot }; }
+  await alertOnce(env, `capture-refused:${p.day}`, 86400, 'the release-second capture could not be started',
+    `GitHub answered ${r.status} when the starter tried to start capture.yml in ${CAPTURE_REPO}. The starter's token needs access to that repository (Actions: read and write). Until then the BLS first prints are not captured at the release second.`, now);
+  return { refused: r.status };
+}
+
 async function alertOnce(env, key, ttl, title, msg, now) {
   if (env.STATE) {
     if (await kvGet(env, `alert:${key}`)) return false;
@@ -477,6 +498,7 @@ export default {
       })
       .then(async o => {
         const w = await watch; if (w) o.dol_watch = w;   // 1167f: what the Department's files showed, in the heartbeat
+        if (five) { try { const c = await startCapture(env, now); if (c) o.capture = c; } catch (e) { o.capture = { error: String(e).slice(0, 120) }; } }   // 1271
         o.tick_utc = new Date().toISOString();
         console.log(JSON.stringify(o));
         if (five || /started a run|started it again/.test(o.decision || ''))
