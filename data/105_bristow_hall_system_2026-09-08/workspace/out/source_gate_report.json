@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-03",
- "checked_at": "2026-12-03 14:09 UTC",
- "seconds": 3.7,
+ "checked_at": "2026-12-03 14:17 UTC",
+ "seconds": 4.0,
  "source_calls": 4,
  "source_errors": {},
  "counts": {
@@ -568,23 +568,23 @@
    "label": "initial claims and continued claims, seasonally adjusted and not: ICSA",
    "check": "freshness",
    "status": "PASS",
-   "value": "189,000",
-   "period": "2026-11-21",
+   "value": "181,000",
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "level",
-   "expected": "2026-11-21",
-   "detail": ""
+   "expected": "2026-11-28",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: ICSA",
    "check": "value",
    "status": "PASS",
-   "value": 189000.0,
-   "period": "2026-11-21",
+   "value": 181000.0,
+   "period": "2026-11-28",
    "series": "ICSA",
    "transform": "level",
-   "expected": 189000.0,
+   "expected": 181000.0,
    "detail": ""
   },
   {
@@ -592,23 +592,23 @@
    "label": "initial claims and continued claims, seasonally adjusted and not: CCSA",
    "check": "freshness",
    "status": "PASS",
-   "value": "1,697,000",
-   "period": "2026-11-14",
+   "value": "1,730,000",
+   "period": "2026-11-21",
    "series": "CCSA",
    "transform": "level",
-   "expected": "2026-11-14",
-   "detail": ""
+   "expected": "2026-11-21",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: CCSA",
    "check": "value",
    "status": "PASS",
-   "value": 1697000.0,
-   "period": "2026-11-14",
+   "value": 1730000.0,
+   "period": "2026-11-21",
    "series": "CCSA",
    "transform": "level",
-   "expected": 1697000.0,
+   "expected": 1730000.0,
    "detail": ""
   },
   {
