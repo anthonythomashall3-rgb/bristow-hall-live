@@ -85,6 +85,10 @@ _BHS_MEMO_STATS={'hit':0,'miss':0,'passed':0}
 for _f in _gl0.glob(os.path.join(_BHS_MEMO_DIR,'*.pkl.tmp*')):   # 1167: a write a stopped process left half done (no writer runs yet)
     try: os.remove(_f)
     except Exception: pass
+for _f in _gl0.glob(os.path.join(_BHS_MEMO_DIR,'k2_*.md5')):   # 1270: the second key's notes, kept 45 days
+    try:
+        if _tm0.time()-os.path.getmtime(_f)>45*86400: os.remove(_f)
+    except Exception: pass
 for _f in _gl0.glob(os.path.join(_BHS_MEMO_DIR,'*.pkl')):   # results not used for three days (a hit touches its file) go
     try:
         if _tm0.time()-os.path.getmtime(_f)>3*86400: os.remove(_f)
@@ -214,14 +218,26 @@ def _BHS_MEMO(fn):
     def w(*a,**k):
         if any(hasattr(x,'index') and hasattr(x,'values') for x in list(a)+list(k.values())): _BHS_MEMO_STATS['passed']+=1; return fn(*a,**k)
         try:
-            h=_hl0.md5(); _bhs_fn_hash(fn,h,set(),0); h.update(repr((a,sorted(k.items()),_BHS_FP)).encode()); key=h.hexdigest()
+            h=_hl0.md5(); _bhs_fn_hash(fn,h,set(),0); h2=h.copy(); h.update(repr((a,sorted(k.items()),_BHS_FP)).encode()); key=h.hexdigest()
+            # 1270 (3 Dec 2026): THE SECOND KEY, WATCHED ONLY. On the claims release of 3 December all 66 closers the walk recomputed (50 s
+            # of a 98 s build) gave results byte for byte the same as results already in the store: the file fingerprint moved, the
+            # results did not. The key without the file fingerprint (the function's code, its arguments and the content of every object
+            # it reads) is recorded beside each result as the result's md5. On a miss the result is still computed and still used;
+            # it is only compared with what the second key would have returned. The summary line counts it. Nothing is reused by it.
+            h2.update(repr((a,sorted(k.items()))).encode()); k2=os.path.join(_BHS_MEMO_DIR,'k2_'+fn.__name__+'_'+h2.hexdigest()+'.md5')
         except Exception as e_:   # no key could be made (an object of a kind the hash does not cover): computed as before, never cached
             _BHS_MEMO_STATS['unkeyed']=_BHS_MEMO_STATS.get('unkeyed',0)+1; _BHS_MEMO_STATS.setdefault('unkeyed_names',set()).add(fn.__name__+' ('+str(e_)[:70]+')'); return fn(*a,**k)
         if not _BHS_WARM['child']: _BHS_CALLS.append((fn.__name__,a,k))
         p=os.path.join(_BHS_MEMO_DIR,fn.__name__+'_'+key+'.pkl')
         if os.path.exists(p):
             try:
-                r=_pk0.load(_bhs_real_open(p,'rb')); _BHS_MEMO_STATS['hit']+=1; os.utime(p,None); return r
+                r=_pk0.load(_bhs_real_open(p,'rb')); _BHS_MEMO_STATS['hit']+=1; os.utime(p,None)
+                try:
+                    if not _BHS_WARM['child']:
+                        if not os.path.exists(k2): _bhs_real_open(k2,'w').write(_hl0.md5(_bhs_real_open(p,'rb').read()).hexdigest())
+                        else: os.utime(k2,None)
+                except Exception: pass
+                return r
             except Exception: pass
         pw=os.path.join(_BHS_WARM_DIR,os.path.basename(p))
         if not _BHS_WARM['child'] and _BHS_WARM['n'] and os.path.exists(pw):   # 1167: a warmer computed this very key: moved into the store
@@ -239,6 +255,14 @@ def _BHS_MEMO(fn):
         if _BHS_WARM['on'] and not _BHS_WARM['started']: _bhs_warm_start(fn.__name__,a,k)
         r=fn(*a,**k); _BHS_MEMO_STATS['miss']+=1; _BHS_MEMO_STATS.setdefault('missed',[]).append(fn.__name__+repr(a)[:30]+repr(sorted(k.items()))[:40])
         try: _pk0.dump(r,_bhs_real_open(p+'.tmp.%d'%os.getpid(),'wb')); os.replace(p+'.tmp.%d'%os.getpid(),p)   # 1167: a temporary name of its own (a warmer may write the same key)
+        except Exception: pass
+        try:   # 1270: the second key, watched only
+            m2=_hl0.md5(_bhs_real_open(p,'rb').read()).hexdigest()
+            if os.path.exists(k2):
+                if _bhs_real_open(k2).read().strip()==m2: _BHS_MEMO_STATS['k2_same']=_BHS_MEMO_STATS.get('k2_same',0)+1
+                else: _BHS_MEMO_STATS['k2_diff']=_BHS_MEMO_STATS.get('k2_diff',0)+1; _BHS_MEMO_STATS.setdefault('k2_diff_names',[]).append(fn.__name__+repr(a)[:30])
+            else: _BHS_MEMO_STATS['k2_new']=_BHS_MEMO_STATS.get('k2_new',0)+1
+            _bhs_real_open(k2,'w').write(m2)
         except Exception: pass
         return r
     w.__name__=fn.__name__; w.__doc__=fn.__doc__; w._bhs_fn=fn; return w
@@ -398,6 +422,7 @@ finally:
 if _BR_MAP: pd.read_csv=_real_read_csv333
 open=_bhs_real_open
 if CLAIMS_SUB.get('active'): pd.read_csv=_real_read_csv329
+if _BHS_MEMO_STATS['miss']: print('closers memo, second key (watched only, 1270): of %d recomputed, %d would have been returned the same, %d would have been returned DIFFERENT%s, %d not known to it'%(_BHS_MEMO_STATS['miss'],_BHS_MEMO_STATS.get('k2_same',0),_BHS_MEMO_STATS.get('k2_diff',0),(' '+repr(_BHS_MEMO_STATS.get('k2_diff_names'))[:300]) if _BHS_MEMO_STATS.get('k2_diff') else '',_BHS_MEMO_STATS.get('k2_new',0)))
 print('closers memo: %d hit, %d recomputed, %d passed, %d unkeyed (fingerprint %s)%s'%(_BHS_MEMO_STATS['hit'],_BHS_MEMO_STATS['miss'],_BHS_MEMO_STATS['passed'],_BHS_MEMO_STATS.get('unkeyed',0),_BHS_FP[:8],('; %d warmers took %d of the last build\'s calls, %d of them used'%(_BHS_WARM['n'],_BHS_WARM['planned'],_BHS_MEMO_STATS.get('warm',0))) if _BHS_WARM['n'] else '')+('; recomputed: '+'; '.join(_BHS_MEMO_STATS.get('missed',[])[:8]) if _BHS_MEMO_STATS['miss'] else '')+('; UNKEYED: '+'; '.join(sorted(_BHS_MEMO_STATS['unkeyed_names'])) if _BHS_MEMO_STATS.get('unkeyed') else ''))
 _tick('exec walk94 head')
 out.close()
