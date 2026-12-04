@@ -250,6 +250,24 @@ def indicator_step(st, ind, counted, last, today, release_day):
         st['pending_since'] = ps; return st
     st.pop('pending_since', None); return st
 
+def record_step(rec, live, st):
+    """1277: the real-time record the page shows. rec: the rows of the fixed file (v4/indicator_record_1962_2026.csv); live: the episodes
+    carried in chronology.json since that file was made; st: the indicator state after today's step. An episode the file does not hold as
+    closed is carried in live from the day it is first seen; its end day and trough are written the day the indicator turns off. Returns
+    (the rows for the page, live). Pure."""
+    live = [dict(x) for x in (live or [])]; st = st or {}; sc = st.get('start_confirmed')
+    if sc and not [r for r in rec if r.get('start_confirmed') == sc and r.get('end_confirmed')]:
+        x = next((l for l in live if l.get('start_confirmed') == sc), None)
+        if x is None:
+            f = next((r for r in rec if r.get('start_confirmed') == sc), None) or {}
+            hm = st.get('high_month') or ''
+            x = dict(peak=f.get('peak') or hm, trough='', cls='open', start_confirmed=sc, end_confirmed='', high_read=f.get('high_read') or hm)
+            live.append(x)
+        if not st.get('on') and st.get('end_confirmed') and not x.get('end_confirmed'):
+            x.update(trough=st.get('trough') or '', cls='closed', end_confirmed=st['end_confirmed'])
+    keys = set(l.get('start_confirmed') for l in live)
+    return [dict(r) for r in rec if r.get('start_confirmed') not in keys] + live, live
+
 
 def data_stamp(ser):
     """A fingerprint of the four components (latest month and the last 36 values of each): it changes on a new month or a revision."""
