@@ -1,7 +1,7 @@
-FRED change check: 112 series tracked; 40 changed since last pulled (1 updated since 08:47 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 09:06 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
 home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
 home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Nov 28, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-10, IURSA 2026-12-10, PAYEMS 2026-12-04, UNRATE 2026-12-04; saved to collection 109
-bls_fetch: requests this process (production role, run 47360931074-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+bls_fetch: requests this process (production role, run 47363175637-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
 PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
 GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
 GDPNOW         no new vintage since 2026-12-01 (through 2026-10-01)
