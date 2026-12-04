@@ -1,11 +1,11 @@
 {
- "built_at": "2026-12-04 11:46",
+ "built_at": "2026-12-04 16:05",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-04T16:52:55Z",
+ "generated_utc": "2026-12-04T21:05:19Z",
  "rows": [
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
+   "build_next": "2026-12-07",
    "confirmed_through": "2027-03-25",
    "fred_clock": null,
    "freq": "daily",
@@ -13,13 +13,13 @@
    "link": "/detector/",
    "name": "s&p 500 daily close",
    "next_expected": false,
-   "next_ny": "2026-12-04 16:00",
+   "next_ny": "2026-12-07 16:00",
    "read_lag_min": 0,
    "release_id": null,
    "short": "the S&P 500 close",
    "slots": false,
    "source": "rule: nyse_close",
-   "through": "2026-12-03",
+   "through": "2026-12-04",
    "time_known": true,
    "time_note": "the market close",
    "times": [
