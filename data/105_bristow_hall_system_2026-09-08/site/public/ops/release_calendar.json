@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-04 08:11",
+ "built_at": "2026-12-04 08:43",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-04T13:11:55Z",
+ "generated_utc": "2026-12-04T13:43:56Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -485,6 +485,49 @@
      "expected": false,
      "ny": "2026-12-23 12:02",
      "utc": "2026-12-23T17:02:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
+   "fred_clock": "09:30",
+   "freq": "monthly",
+   "ids": "unrate, payems, unemploy, lns13023621",
+   "link": "/detector/",
+   "name": "unemployment rate, payrolls, the unemployed count, job losers",
+   "next_expected": true,
+   "next_ny": "2027-01-08 08:30",
+   "read_lag_min": 61,
+   "release_id": 50,
+   "short": "the jobs report",
+   "slots": true,
+   "source": "FRED release 50 (Employment Situation)",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-04 08:30",
+     "utc": "2026-12-04T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-08 08:30",
+     "utc": "2027-01-08T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-12 08:30",
+     "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1035,49 +1078,6 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
-   "fred_clock": "09:30",
-   "freq": "monthly",
-   "ids": "unrate, payems, unemploy, lns13023621",
-   "link": "/detector/",
-   "name": "unemployment rate, payrolls, the unemployed count, job losers",
-   "next_expected": false,
-   "next_ny": "2026-12-04 08:30",
-   "read_lag_min": 61,
-   "release_id": 50,
-   "short": "the jobs report",
-   "slots": true,
-   "source": "FRED release 50 (Employment Situation)",
-   "through": "2026-10-31",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-04 08:30",
-     "utc": "2026-12-04T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-08 08:30",
-     "utc": "2027-01-08T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-12 08:30",
-     "utc": "2027-02-12T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-05 08:30",
-     "utc": "2027-03-05T13:30:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
    "build_next": "2026-12-16",
    "confirmed_through": "2027-12-16",
    "fred_clock": "09:20",
@@ -1333,15 +1333,15 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
    "fred_clock": "09:30",
    "freq": "monthly",
    "ids": "unrate, jtsjol",
    "link": "/detector/",
    "name": "michaillat and saez's rule: the smaller of the unemployment indicator and the vacancy indicator",
-   "next_expected": false,
-   "next_ny": "2026-12-04 08:30",
+   "next_expected": true,
+   "next_ny": "2027-01-08 08:30",
    "read_lag_min": 61,
    "release_id": 50,
    "short": "the jobs report",
@@ -1457,21 +1457,64 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
    "fred_clock": "09:30",
    "freq": "monthly",
    "ids": "payems",
    "link": "/disturbance/",
    "name": "fred series payems",
-   "next_expected": false,
-   "next_ny": "2026-12-04 08:30",
+   "next_expected": true,
+   "next_ny": "2027-01-08 08:30",
    "read_lag_min": 61,
    "release_id": 50,
    "short": "the jobs report",
    "slots": true,
    "source": "FRED release 50 (Employment Situation)",
-   "through": "2026-10-01",
+   "through": "2026-11-01",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-04 08:30",
+     "utc": "2026-12-04T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-08 08:30",
+     "utc": "2027-01-08T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-12 08:30",
+     "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
+   "fred_clock": "09:30",
+   "freq": "monthly",
+   "ids": "unrate",
+   "link": "/disturbance/",
+   "name": "fred series unrate",
+   "next_expected": true,
+   "next_ny": "2027-01-08 08:30",
+   "read_lag_min": 61,
+   "release_id": 50,
+   "short": "the jobs report",
+   "slots": true,
+   "source": "FRED release 50 (Employment Situation)",
+   "through": "2026-11-01",
    "time_known": true,
    "time_note": null,
    "times": [
@@ -1537,49 +1580,6 @@
      "expected": true,
      "ny": "2027-02-18 08:30",
      "utc": "2027-02-18T13:30:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
-   "fred_clock": "09:30",
-   "freq": "monthly",
-   "ids": "unrate",
-   "link": "/disturbance/",
-   "name": "fred series unrate",
-   "next_expected": false,
-   "next_ny": "2026-12-04 08:30",
-   "read_lag_min": 61,
-   "release_id": 50,
-   "short": "the jobs report",
-   "slots": true,
-   "source": "FRED release 50 (Employment Situation)",
-   "through": "2026-10-01",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-04 08:30",
-     "utc": "2026-12-04T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-08 08:30",
-     "utc": "2027-01-08T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-12 08:30",
-     "utc": "2027-02-12T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-05 08:30",
-     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1973,58 +1973,103 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
-   "fred_clock": "09:30",
+   "build_next": "2026-12-16",
+   "confirmed_through": "2027-12-16",
+   "fred_clock": "09:20",
    "freq": "monthly",
    "ids": "payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1",
    "link": "/stress-map/",
    "name": "national disturbance register v3.2",
    "next_expected": false,
-   "next_ny": "2026-12-04 08:30",
-   "read_lag_min": 61,
-   "release_id": 50,
-   "short": "the jobs report",
+   "next_ny": "2026-12-16 09:15",
+   "read_lag_min": 8,
+   "release_id": 13,
+   "short": "industrial production (G.17)",
    "slots": true,
-   "source": "FRED release 50 (Employment Situation)",
+   "source": "FRED release 13 (G.17 Industrial Production and Capacity Utilization)",
    "through": "2026-10-31",
    "time_known": true,
    "time_note": null,
    "times": [
     {
      "expected": false,
-     "ny": "2026-12-04 08:30",
-     "utc": "2026-12-04T13:30:00Z"
+     "ny": "2026-12-16 09:15",
+     "utc": "2026-12-16T14:15:00Z"
     },
     {
-     "expected": true,
-     "ny": "2027-01-08 08:30",
-     "utc": "2027-01-08T13:30:00Z"
+     "expected": false,
+     "ny": "2027-01-15 09:15",
+     "utc": "2027-01-15T14:15:00Z"
     },
     {
-     "expected": true,
-     "ny": "2027-02-12 08:30",
-     "utc": "2027-02-12T13:30:00Z"
+     "expected": false,
+     "ny": "2027-02-17 09:15",
+     "utc": "2027-02-17T14:15:00Z"
     },
     {
-     "expected": true,
-     "ny": "2027-03-05 08:30",
-     "utc": "2027-03-05T13:30:00Z"
+     "expected": false,
+     "ny": "2027-03-15 09:15",
+     "utc": "2027-03-15T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-15 09:15",
+     "utc": "2027-04-15T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-05-17 09:15",
+     "utc": "2027-05-17T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-06-16 09:15",
+     "utc": "2027-06-16T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-07-16 09:15",
+     "utc": "2027-07-16T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-08-17 09:15",
+     "utc": "2027-08-17T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-09-16 09:15",
+     "utc": "2027-09-16T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-10-18 09:15",
+     "utc": "2027-10-18T13:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-11-17 09:15",
+     "utc": "2027-11-17T14:15:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-12-16 09:15",
+     "utc": "2027-12-16T14:15:00Z"
     }
    ],
    "waiting_since_due": null
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
    "fred_clock": "09:30",
    "freq": "monthly",
    "ids": "payems, usmine, uscons, manemp, ustpu, usinfo, usfire, uspbs, usehs, uslah, usserv, usgovt",
    "link": "/stress-map/",
    "name": "national payrolls by supersector",
-   "next_expected": false,
-   "next_ny": "2026-12-04 08:30",
+   "next_expected": true,
+   "next_ny": "2027-01-08 08:30",
    "read_lag_min": 61,
    "release_id": 50,
    "short": "the jobs report",

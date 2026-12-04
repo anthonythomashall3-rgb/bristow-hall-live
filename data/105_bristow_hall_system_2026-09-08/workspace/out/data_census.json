@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04 08:11",
+ "built_at": "2026-12-04 08:43",
  "version": "C1019+E22",
  "census_date": "2026-12-04",
  "feeds": [
@@ -21,10 +21,10 @@
    "series": "UNRATE, PAYEMS, UNEMPLOY, LNS13023621",
    "source": "Bureau of Labor Statistics, Employment Situation (each month as first printed: ALFRED vintages UNRATE, PAYEMS, UNEMPLOY, LNS13023621)",
    "every": "Monthly - usually the first Friday, 8:30 AM ET",
-   "through": "2026-10",
+   "through": "2026-11",
    "next": "2027-01-08",
    "link": "https://www.bls.gov/news.release/empsit.toc.htm",
-   "value": "4.1; 159,293; 7,068; 3,166",
+   "value": "4.0; 159,209; 6,868; 3,087",
    "backup": "ALFRED's vintage tables appended each release (bhs_update); the last vintage in hand stands until the next; a missing table stops the run (c1021.py); when FRED fails, the BLS API print appended as a vintage (bhs_update, s2/second_source.py; 1043: identical to ALFRED on every month of every table)",
    "format_check": "c1021.py: each vintage read by its dated column; q41 C1021 checks (the thirteen opens, the starter ran today)",
    "auto": "yes"
@@ -173,14 +173,14 @@
   {
    "channel": "the unemployed count and job losers, first prints (the count door, the job-losers door)",
    "status": "current",
-   "last": "2026-10",
+   "last": "2026-11",
    "limit_days": 45,
    "substitute": null
   },
   {
    "channel": "unemployment rate and payrolls, the newest Employment Situation vintage (the household and payroll pillars)",
    "status": "current",
-   "last": "2026-10-01",
+   "last": "2026-11-01",
    "limit_days": 45,
    "substitute": null
   },
@@ -203,11 +203,11 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "PAYEMS": "FRED API",
+   "PAYEMS": "FRED API + BLS API (newer month)",
    "JTSJOL": "FRED API",
-   "UNRATE": "FRED API",
-   "UNEMPLOY": "FRED API",
+   "UNRATE": "FRED API + BLS API (newer month)",
    "JTSQUR": "FRED API",
+   "UNEMPLOY": "FRED API + BLS API (newer month)",
    "CPIAUCSL": "FRED API",
    "ICSA": "FRED API",
    "IURSA": "FRED API"
