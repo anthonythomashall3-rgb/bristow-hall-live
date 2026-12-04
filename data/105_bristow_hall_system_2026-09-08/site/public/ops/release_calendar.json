@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-04 09:13",
+ "built_at": "2026-12-04 09:48",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-04T14:14:08Z",
+ "generated_utc": "2026-12-04T14:48:47Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -814,14 +814,14 @@
   {
    "agrees_with_build": true,
    "build_next": "2026-12-04",
-   "confirmed_through": "2026-12-04",
+   "confirmed_through": null,
    "fred_clock": "09:36",
    "freq": "monthly",
    "ids": "sahmrealtime",
    "link": "/detector/",
    "name": "sahm rule, real time",
-   "next_expected": false,
-   "next_ny": "2026-12-04 09:36",
+   "next_expected": true,
+   "next_ny": "2027-01-08 09:36",
    "read_lag_min": 6,
    "release_id": 456,
    "short": "the Sahm rule (FRED)",
