@@ -99,7 +99,7 @@ ARCHIVAL = {
 # a published estimate is allowed only here (the publisher's own nowcast is not our estimate)
 ALLOWED_ESTIMATES = {'GDPNOW'}
 PUB_ANY = set(DOL_OF) | set(PUB_BEA) | {'INDPRO'}   # 1052: series with a publisher read other than the BLS API
-REV_PUB = {'INDPRO': 0.00005, 'GDPC1': 0.0005}   # 1167: series whose publisher's revision of today the update takes before FRED posts it (Gate.publisher_revision): half FRED's last digit
+REV_PUB = {'INDPRO': 0.00005, 'GDPC1': 0.0005, **{k_: 0.5 for k_ in ('PAYEMS', 'USMINE', 'USCONS', 'MANEMP', 'USTPU', 'USINFO', 'USFIRE', 'USPBS', 'USEHS', 'USLAH', 'USSERV', 'USGOVT')}}   # 1273: the payroll series too (the jobs report revises the two months before)   # 1167: series whose publisher's revision of today the update takes before FRED posts it (Gate.publisher_revision): half FRED's last digit
 
 
 # ------------------------------------------------------------------------------------------------------------------- dates
@@ -519,7 +519,7 @@ class Gate:
             rel = self.src.release_dates(sid, self.today)
             if not rel or self.today not in (rel.get('dates') or []): return rows
             if not rows or rows[0][1] is None: return rows
-            pub = (self.src.g17() if sid == 'INDPRO' else self.src.bea(*PUB_BEA[sid])) or {}
+            pub = (self.src.g17() if sid == 'INDPRO' else self.bls_pub(sid) if sid in PUB_BLS else self.src.bea(*PUB_BEA[sid])) or {}
             if not pub: return rows
             tol = REV_PUB[sid]
             cur = {d: (i, v) for i, (d, rs, re_, v) in enumerate(rows) if re_ == '9999-12-31'}
@@ -537,7 +537,7 @@ class Gate:
             if not changed: return rows
             out.sort(key=lambda r: (r[0], r[1] or ''))
             self.R.add('sources', sid, 'source', 'WARN', detail='the publisher (%s) revised %d period(s) today that FRED has not posted yet (%s): checked against the publisher\'s values as the vintage of %s; FRED cross-checks them on the next run' % (
-                'Federal Reserve G.17' + (' XML package' if self.src.c.get('g17pkg:used') else ' file') if sid == 'INDPRO' else 'BEA API %s line %s' % PUB_BEA[sid][:2], len(changed), ', '.join(changed[-3:]), self.today))
+                'Federal Reserve G.17' + (' XML package' if self.src.c.get('g17pkg:used') else ' file') if sid == 'INDPRO' else 'BLS API %s' % PUB_BLS[sid] if sid in PUB_BLS else 'BEA API %s line %s' % PUB_BEA[sid][:2], len(changed), ', '.join(changed[-3:]), self.today))
             return out
         except Exception:
             return rows
@@ -659,6 +659,7 @@ class Gate:
         """1052 speed: the newest period the PUBLISHER has, for a series read from its publisher before FRED posts it: the BLS API, the
         G.17 file (INDPRO), the BEA API (GDPC1, W875RX1), the Department's weekly release (claims). 'YYYY-MM' (monthly) or 'YYYY-MM-DD'."""
         if sid in BLS_OF: return self.bls_newest(sid)
+        if sid in PUB_BLS: j_ = self.bls_pub(sid); return max(j_) if j_ else None   # 1273: the supersectors
         if sid == 'INDPRO': g = self.src.g17() or {}; return max(g) if g else None
         if sid in PUB_BEA: b = self.src.bea(*PUB_BEA[sid]) or {}; return max(b) if b else None
         if sid in DOL_OF: d = self.src.dol_press() or {}; return d.get(DOL_OF[sid][0])
@@ -666,6 +667,15 @@ class Gate:
         # is posted before FRED has it. On 1 Dec 2026 the file had October, FRED had September, and the data-page row was held as 'carried forward'.
         if len(sid) == 6 and sid.endswith('PHCI'): return self.src.philly_newest()
         return None
+
+    def bls_pub(self, sid):
+        """1273 (4 Dec 2026): the BLS's own months {YYYY-MM: value} of a series the BLS serves (PUB_BLS), in the two bundles the gate reads
+        anyway. On the jobs report of 4 December FRED had not posted 16 minutes after 8:30: the payroll route (the new month against the
+        high of the twelve before, two of them revised) and the eleven supersectors on the stress map were checked against FRED alone and held."""
+        bid = PUB_BLS.get(sid)
+        if not bid: return {}
+        ids = list(BLS_OF.values()) if bid in BLS_OF.values() else sorted(set(PUB_BLS.values()) - set(BLS_OF.values()))
+        return ((self.src.bls(ids, self.now.year - 1) or {}).get(bid)) or {}
 
     def bls_newest(self, sid):
         bid = BLS_OF.get(sid)
@@ -680,6 +690,7 @@ class Gate:
         if v is None and s.sid in BLS_OF and period not in s.cur:
             j = self.src.bls(list(BLS_OF.values()), self.now.year - 1) or {}
             v = (j.get(BLS_OF[s.sid]) or {}).get(period[:7])
+        if v is None and s.sid in PUB_BLS and s.sid not in BLS_OF and period not in s.cur: v = self.bls_pub(s.sid).get(period[:7])   # 1273
         if v is None and s.sid == 'INDPRO' and period not in s.cur:   # 1052 speed: the G.17 print before FRED posts it
             v = (self.src.g17() or {}).get(period[:7])
         if v is None and s.sid in PUB_BEA and period not in s.cur:    # 1052 speed: the BEA print before FRED posts it
