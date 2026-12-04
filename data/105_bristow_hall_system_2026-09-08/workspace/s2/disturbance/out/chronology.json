@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T20:20:43",
+ "built": "2026-12-04T01:14:51",
  "data": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/workspace/s2/disturbance/out/fred_latest",
  "chronology_version": "v4",
  "composite_last_month": "2026-10",
@@ -105,105 +105,120 @@
     "trough": "1964-01",
     "cls": "disturbance",
     "start_confirmed": "1962-12-05",
-    "end_confirmed": "1965-03-16"
+    "end_confirmed": "1965-03-16",
+    "high_read": "1962-07"
    },
    {
     "peak": "1966-07",
     "trough": "1967-07",
     "cls": "disturbance",
     "start_confirmed": "1967-01-09",
-    "end_confirmed": "1968-09-16"
+    "end_confirmed": "1968-09-16",
+    "high_read": "1966-07"
    },
    {
     "peak": "1969-08",
     "trough": "1971-08",
     "cls": "recession",
     "start_confirmed": "1970-01-09",
-    "end_confirmed": "1971-10-18"
+    "end_confirmed": "1971-10-18",
+    "high_read": "1969-08"
    },
    {
     "peak": "1973-11",
     "trough": "1975-06",
     "cls": "recession",
     "start_confirmed": "1974-04-05",
-    "end_confirmed": "1976-05-14"
+    "end_confirmed": "1976-05-14",
+    "high_read": "1973-11"
    },
    {
     "peak": "1979-03",
     "trough": "1980-07",
     "cls": "recession",
     "start_confirmed": "1979-07-06",
-    "end_confirmed": "1981-06-16"
+    "end_confirmed": "1981-06-16",
+    "high_read": "1978-12"
    },
    {
     "peak": "1980-12",
     "trough": "1982-12",
     "cls": "recession",
     "start_confirmed": "1981-11-06",
-    "end_confirmed": "1983-11-15"
+    "end_confirmed": "1983-11-15",
+    "high_read": "1981-01"
    },
    {
     "peak": "1984-11",
     "trough": "1987-01",
     "cls": "disturbance",
     "start_confirmed": "1985-10-04",
-    "end_confirmed": "1987-12-14"
+    "end_confirmed": "1987-12-14",
+    "high_read": "1984-12"
    },
    {
     "peak": "1989-01",
     "trough": "1991-12",
     "cls": "recession",
     "start_confirmed": "1990-01-05",
-    "end_confirmed": "1992-11-16"
+    "end_confirmed": "1992-11-16",
+    "high_read": "1989-01"
    },
    {
     "peak": "1995-01",
     "trough": "1996-01",
     "cls": "disturbance",
     "start_confirmed": "1995-07-07",
-    "end_confirmed": "1996-12-16"
+    "end_confirmed": "1996-12-16",
+    "high_read": "1995-01"
    },
    {
     "peak": "2000-04",
     "trough": "2003-04",
     "cls": "recession",
     "start_confirmed": "2001-01-17",
-    "end_confirmed": "2004-03-15"
+    "end_confirmed": "2004-03-15",
+    "high_read": "2000-06"
    },
    {
     "peak": "2008-01",
     "trough": "2009-06",
     "cls": "recession",
     "start_confirmed": "2008-10-03",
-    "end_confirmed": "2010-05-14"
+    "end_confirmed": "2010-05-14",
+    "high_read": "2007-06"
    },
    {
     "peak": "2012-04",
     "trough": "2013-07",
     "cls": "disturbance",
     "start_confirmed": "2013-01-04",
-    "end_confirmed": "2014-12-23"
+    "end_confirmed": "2014-12-23",
+    "high_read": "2012-04"
    },
    {
     "peak": "2014-12",
     "trough": "2016-05",
     "cls": "disturbance",
     "start_confirmed": "2015-06-15",
-    "end_confirmed": "2017-05-16"
+    "end_confirmed": "2017-05-16",
+    "high_read": "2015-01"
    },
    {
     "peak": "2018-12",
     "trough": "2020-04",
     "cls": "recession",
     "start_confirmed": "2019-12-06",
-    "end_confirmed": "2021-05-28"
+    "end_confirmed": "2021-05-28",
+    "high_read": "2019-01"
    },
    {
     "peak": "2023-01",
     "trough": "",
     "cls": "open",
     "start_confirmed": "2024-07-05",
-    "end_confirmed": ""
+    "end_confirmed": "",
+    "high_read": "2023-02"
    }
   ]
  },

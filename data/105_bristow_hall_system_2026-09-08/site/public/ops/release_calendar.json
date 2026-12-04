@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-03 21:16",
+ "built_at": "2026-12-04 02:14",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-04T02:20:49Z",
+ "generated_utc": "2026-12-04T07:15:02Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1067,6 +1067,11 @@
      "expected": true,
      "ny": "2027-02-12 08:30",
      "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1193,6 +1198,11 @@
      "expected": true,
      "ny": "2027-02-12 09:36",
      "utc": "2027-02-12T14:36:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 09:36",
+     "utc": "2027-03-05T14:36:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1355,6 +1365,11 @@
      "expected": true,
      "ny": "2027-02-12 08:30",
      "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1474,6 +1489,11 @@
      "expected": true,
      "ny": "2027-02-12 08:30",
      "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1555,6 +1575,11 @@
      "expected": true,
      "ny": "2027-02-12 08:30",
      "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1785,6 +1810,11 @@
      "expected": true,
      "ny": "2027-01-08 10:00",
      "utc": "2027-01-08T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-24 10:00",
+     "utc": "2027-02-24T15:00:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1975,6 +2005,11 @@
      "expected": true,
      "ny": "2027-02-12 08:30",
      "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2013,6 +2048,11 @@
      "expected": true,
      "ny": "2027-02-12 08:30",
      "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null

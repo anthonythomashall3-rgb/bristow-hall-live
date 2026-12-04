@@ -1,0 +1,39 @@
+{
+ "jobs_asked": "2026-12-04T07:14:47+00:00",
+ "machines": {
+  "s1": {
+   "on": true,
+   "start_confirmed": "2024-07-05",
+   "high_month": "2023-05",
+   "end_confirmed": null
+  },
+  "s2": {
+   "on": true,
+   "start_confirmed": "2024-07-05",
+   "high_month": "2023-05",
+   "end_confirmed": null
+  },
+  "s3": {
+   "on": true,
+   "start_confirmed": "2024-07-05",
+   "high_month": "2023-05",
+   "end_confirmed": null
+  },
+  "all": {
+   "on": true,
+   "start_confirmed": "2024-07-05",
+   "high_month": "2023-05",
+   "end_confirmed": null
+  }
+ },
+ "end": {
+  "start": "2024-07-05",
+  "pace": 2.4943,
+  "month": "2024-05",
+  "since": null,
+  "would_end": null,
+  "ok": false,
+  "recession_call": false
+ },
+ "last_run": "2026-12-04"
+}
