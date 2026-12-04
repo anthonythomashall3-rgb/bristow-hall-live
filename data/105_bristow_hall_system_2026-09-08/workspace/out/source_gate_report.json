@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-04",
- "checked_at": "2026-12-04 15:07 UTC",
- "seconds": 4.4,
- "source_calls": 6,
+ "checked_at": "2026-12-04 15:14 UTC",
+ "seconds": 18.5,
+ "source_calls": 33,
  "source_errors": {},
  "counts": {
   "home": {
@@ -1608,8 +1608,8 @@
    "period": "2026-10-01",
    "series": "ALPHCI",
    "transform": "file",
-   "expected": "2026-10",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-10-01",
+   "detail": ""
   },
   {
    "page": "data/state-onset",
@@ -2328,8 +2328,8 @@
    "period": "2026-10-01",
    "series": "ALPHCI",
    "transform": "file",
-   "expected": "2026-10",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-10-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
