@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-04 08:11",
+ "built_at": "2026-12-04 08:56",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-04T13:42:25Z",
+ "generated_utc": "2026-12-04T13:57:11Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -485,6 +485,49 @@
      "expected": false,
      "ny": "2026-12-23 12:02",
      "utc": "2026-12-23T17:02:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
+   "fred_clock": "09:30",
+   "freq": "monthly",
+   "ids": "unrate, payems, unemploy, lns13023621",
+   "link": "/detector/",
+   "name": "unemployment rate, payrolls, the unemployed count, job losers",
+   "next_expected": true,
+   "next_ny": "2027-01-08 08:30",
+   "read_lag_min": 61,
+   "release_id": 50,
+   "short": "the jobs report",
+   "slots": true,
+   "source": "FRED release 50 (Employment Situation)",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-04 08:30",
+     "utc": "2026-12-04T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-08 08:30",
+     "utc": "2027-01-08T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-12 08:30",
+     "utc": "2027-02-12T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-05 08:30",
+     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1039,9 +1082,9 @@
    "confirmed_through": null,
    "fred_clock": "09:30",
    "freq": "monthly",
-   "ids": "unrate, payems, unemploy, lns13023621",
+   "ids": "unrate, jtsjol",
    "link": "/detector/",
-   "name": "unemployment rate, payrolls, the unemployed count, job losers",
+   "name": "michaillat and saez's rule: the smaller of the unemployment indicator and the vacancy indicator",
    "next_expected": true,
    "next_ny": "2027-01-08 08:30",
    "read_lag_min": 61,
@@ -1049,7 +1092,7 @@
    "short": "the jobs report",
    "slots": true,
    "source": "FRED release 50 (Employment Situation)",
-   "through": "2026-10-31",
+   "through": "2026-11-01",
    "time_known": true,
    "time_note": null,
    "times": [
@@ -1327,49 +1370,6 @@
      "expected": true,
      "ny": "2027-02-22 08:30",
      "utc": "2027-02-22T13:30:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "2027-01-08",
-   "confirmed_through": null,
-   "fred_clock": "09:30",
-   "freq": "monthly",
-   "ids": "unrate, jtsjol",
-   "link": "/detector/",
-   "name": "michaillat and saez's rule: the smaller of the unemployment indicator and the vacancy indicator",
-   "next_expected": true,
-   "next_ny": "2027-01-08 08:30",
-   "read_lag_min": 61,
-   "release_id": 50,
-   "short": "the jobs report",
-   "slots": true,
-   "source": "FRED release 50 (Employment Situation)",
-   "through": "2026-10-01",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-04 08:30",
-     "utc": "2026-12-04T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-08 08:30",
-     "utc": "2027-01-08T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-12 08:30",
-     "utc": "2027-02-12T13:30:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-05 08:30",
-     "utc": "2027-03-05T13:30:00Z"
     }
    ],
    "waiting_since_due": null
