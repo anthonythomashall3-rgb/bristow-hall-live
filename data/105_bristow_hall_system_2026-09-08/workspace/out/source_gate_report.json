@@ -4,16 +4,13 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-04",
- "checked_at": "2026-12-04 15:39 UTC",
- "seconds": 3.5,
+ "checked_at": "2026-12-04 16:39 UTC",
+ "seconds": 4.2,
  "source_calls": 6,
  "source_errors": {},
  "counts": {
   "home": {
    "PASS": 25
-  },
-  "sources": {
-   "WARN": 1
   },
   "data/detector": {
    "PASS": 64,
@@ -53,10 +50,10 @@
   }
  },
  "totals": {
-  "checks": 403,
-  "figures": 271,
+  "checks": 402,
+  "figures": 270,
   "fail": 0,
-  "warn": 59,
+  "warn": 58,
   "unverified": 0,
   "passed": 338
  },
@@ -362,18 +359,6 @@
    "transform": "the detector reading",
    "expected": 0.5,
    "detail": ""
-  },
-  {
-   "page": "sources",
-   "label": "SP500",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "FRED has not posted the close of 2026-12-03 yet: checked against the chart feed the page names (Yahoo Finance ^GSPC)"
   },
   {
    "page": "data/detector",
