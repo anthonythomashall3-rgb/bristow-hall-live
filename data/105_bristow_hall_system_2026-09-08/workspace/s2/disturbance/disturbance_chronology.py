@@ -354,7 +354,7 @@ def main_v4(a, data, ser):
         sp['g4'] = sp[['DRGDP3', 'DRGDP4', 'DRGDP5', 'DRGDP6']].mean(axis=1); sp['cut8'] = sp.g4.rolling(4, min_periods=4).max() - sp.g4   # 1203: the high of the last 4 surveys (was 8)
         sp = sp[sp.known <= pd.Timestamp(dt.date.today())]; fc_cut = float(sp.cut8.iloc[-1]) if len(sp) and (pd.Timestamp(dt.date.today()) - sp.known.iloc[-1]).days <= 200 else None   # a survey more than 200 days old switches the route off
     except Exception as e_: print('indicator: forecasters route off (%s)' % str(e_)[:80])
-    pmi_fall = None
+    pmi_fall = None; pmi_rise = None
     try:   # purchasing managers' index: the held file (FRED archive to 2015, then mapped), extended by the OECD manufacturing confidence balance on FRED as 50 + balance / 2
         pm = pd.read_csv(os.path.join(HERE, 'v4', 'pmi_spliced_1948_2026.csv'), index_col=0, parse_dates=True).iloc[:, 0].dropna()
         try:
@@ -364,7 +364,7 @@ def main_v4(a, data, ser):
             if len(new_) and new_.between(25, 80).all(): pm = pd.concat([pm, new_])
         except Exception as e_: print('indicator: purchasing managers file not extended (%s); the held file is used' % str(e_)[:80])
         today_ = pd.Timestamp(dt.date.today()); pm = pm[pm.index <= (today_.replace(day=1) - pd.DateOffset(months=1 if today_.day >= 3 else 2))]
-        if len(pm) >= 12 and (today_ - pm.index[-1]).days <= 130: pmi_fall = float(pm.iloc[-12:].max() - pm.iloc[-1])
+        if len(pm) >= 12 and (today_ - pm.index[-1]).days <= 130: pmi_fall = float(pm.iloc[-12:].max() - pm.iloc[-1]); pmi_rise = float(pm.iloc[-1] - pm.iloc[-12:].min())   # 1276: the rise from the 12-month low, for the shadow log only
     except Exception as e_: print('indicator: purchasing managers route off (%s)' % str(e_)[:80])
     sales_fall = None
     try:   # total business sales (manufacturing and trade, Census; FRED TOTBUSSMSA): percent below the 12-month high. The held file is used when the download fails.
@@ -381,7 +381,7 @@ def main_v4(a, data, ser):
     try:
         u3 = pd.to_numeric(ser['UNRATE'], errors='coerce').dropna().rolling(3).mean().dropna(); ur_rise = float(u3.iloc[-1] - u3.iloc[-13:-1].min())
     except Exception as e_: print('indicator: labour route off (%s)' % str(e_)[:80])
-    ind, counted = v4.indicator(ser, dev, hours, fc_cut, pmi_fall, sales_fall, ur_rise)
+    ind, counted = v4.indicator(ser, dev, hours, fc_cut, pmi_fall, sales_fall, ur_rise); raw_ = ind.pop('_raw', None)   # 1276: the unrounded readings go to the shadow log and nowhere else
     irec = pd.read_csv(os.path.join(HERE, 'v4', 'indicator_record_1962_2026.csv'), dtype=str).fillna('')
     pj = os.path.join(a.out, 'chronology.json'); st = None
     try: st = (json.load(open(pj)).get('indicator') or {}).get('state') if os.path.exists(pj) else None
@@ -398,6 +398,10 @@ def main_v4(a, data, ser):
     rel_ = pd_['release_day'] if (pd_ and pd_.get('stamp') == stamp and pd_.get('release_day')) else today_
     st = v4.indicator_step(st, ind, counted, last_, today_, rel_)
     ind['data'] = dict(stamp=stamp, release_day=rel_)
+    # 1276: the shadow log (shadow.py). It makes no call and reaches no page; a failure in it changes nothing above or below.
+    try:
+        import shadow as sh_; sh_.run(v4, HERE, a.out, lvl, dev, ser, ind, raw_, counted, st, NBER, today_, rel_, pmi_fall, pmi_rise, fc_cut, sales_fall, ur_rise)
+    except Exception as e_: print('shadow log: not written (%s)' % str(e_)[:120])
     ind['state'] = st; ind['record'] = irec.to_dict('records')
     UR, IP, G = ser['UNRATE'], ser['INDPRO'], ser['GDPC1']; SA = sahm(UR); last = dev.index[-1]
     cr = os.path.join(HERE, 'v4', 'confirmation_record_1960_2026.csv')

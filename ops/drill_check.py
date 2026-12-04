@@ -23,6 +23,24 @@ def diary(s): return [(e.get('open_pub'), e.get('close_pub'), e.get('open_branch
 def peaks(f): return [x.get('published') for x in f if x.get('kind') == 'peak']
 def troughs(f): return [x.get('published') for x in f if x.get('kind') == 'trough']
 
+def routes_line(days=31):
+    """1276 (RECORD-1274): how close each route of the disturbance indicator came to being met in the last month, from the shadow log
+    (s2/disturbance/out/shadow_log.csv; distances in print sizes, 0 or less is met). Off: a route close to met is close to a start call.
+    On: where the shadow end rule stands. Reported only."""
+    import csv
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', '105_bristow_hall_system_2026-09-08', 'workspace', 's2', 'disturbance', 'out', 'shadow_log.csv')
+    R = list(csv.DictReader(open(p)))[-days:]
+    if not R: return 'disturbance routes | the shadow log is empty'
+    last = R[-1]; near = []
+    for k in ('r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 's1', 's2', 's3'):
+        v = [(float(r[k]), r['date']) for r in R if r.get(k) not in (None, '')]
+        if v: m = min(v); near.append('%s %.1f (%s)' % (k, m[0], m[1]))
+    if last.get('indicator_on') == '1':
+        head = 'indicator on; shadow end rule: 12-month growth %s against %.2f needed, PMI %s above its low against 4, %s' % (last.get('growth_12m'), float(last['pace_at_call']) - 0.75 if last.get('pace_at_call') else float('nan'), last.get('pmi_rise'), ('WOULD HAVE ENDED ' + last['end_would_have_come']) if last.get('end_would_have_come') else 'not met')
+    else:
+        head = 'indicator off; shadow starts: ' + ', '.join('%s %s' % (k, last.get('start_seven_' + k) or 'none') for k in ('s1', 's2', 's3'))
+    return 'disturbance routes | %d days to %s | %s | nearest to met, print sizes: %s' % (len(R), last['date'], head, '; '.join(near) or 'no reading')
+
 def main():
     d = sys.argv[1]; labels = sys.argv[2:] or ['1_typical', '2_typical', '3_typical', '1_all']
     base_s, base_f = load(d, 'base')
@@ -58,6 +76,8 @@ def main():
     moved = ['%s:%d' % (k, len(v.get('troughs_moved') or [])) for k, v in out['draws'].items() if 'checks' in v]
     print('Revision drill: %s (%s; %d of %d draws clean: peaks, diary and standing unmoved; frozen troughs moved %s)' % (out['verdict'], base_s.get('version'), n_draw, len(labels), ' '.join(moved)))
     for r in rows: print('  ' + r)
+    try: print('  ' + routes_line())   # 1276: reported, never part of the verdict
+    except Exception as e: print('  disturbance routes | not read (%r)' % (e,))
     os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'), exist_ok=True)
     json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'drill_check.json'), 'w'), indent=1)
 
