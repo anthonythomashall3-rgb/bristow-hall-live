@@ -402,7 +402,11 @@ def main_v4(a, data, ser):
     try:
         import shadow as sh_; sh_.run(v4, HERE, a.out, lvl, dev, ser, ind, raw_, counted, st, NBER, today_, rel_, pmi_fall, pmi_rise, fc_cut, sales_fall, ur_rise)
     except Exception as e_: print('shadow log: not written (%s)' % str(e_)[:120])
-    ind['state'] = st; ind['record'] = irec.to_dict('records')
+    # 1277: an episode that closes after the fixed record file was made keeps its real-time start, end and peak on the page (carried in chronology.json)
+    lv_ = None
+    try: lv_ = (json.load(open(pj)).get('indicator') or {}).get('live') if os.path.exists(pj) else None
+    except Exception: lv_ = None
+    ind['state'] = st; ind['record'], ind['live'] = v4.record_step(irec.to_dict('records'), lv_, st)
     UR, IP, G = ser['UNRATE'], ser['INDPRO'], ser['GDPC1']; SA = sahm(UR); last = dev.index[-1]
     cr = os.path.join(HERE, 'v4', 'confirmation_record_1960_2026.csv')
     conf_on = {}
