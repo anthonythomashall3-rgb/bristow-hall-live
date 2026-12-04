@@ -220,6 +220,7 @@ def indicator(ser, dev, hours=None, fc_cut=None, pmi_fall=None, sales_fall=None,
             r7 = min(ur_rise / IND_UR, pmi_fall / IND_PMI7) if (ur_rise is not None and pmi_fall is not None) else 0.0
             out.update(forecast_cut=(round(float(fc_cut), 2) if fc_cut is not None else None), pmi_fall=(round(float(pmi_fall), 1) if pmi_fall is not None else None), sales_fall=(round(float(sales_fall), 2) if sales_fall is not None else None), unemployment_rise=(round(float(ur_rise), 2) if ur_rise is not None else None), value=round(max(0.0, r1, r2, r3, r4, r5, r6, r7), 2), index_fall=round(fall, 2), production_fall=round(pf, 2), high_month=pk.strftime('%Y-%m'), low_month=low.strftime('%Y-%m'), months_since_high=len(post),
                        met_today=bool(len(post) >= 3 and ((pf >= IND_PROD and (fall >= IND_FALL or (fall >= IND_FALL2 and hd is not None and hd >= IND_HOURS))) or (fc_cut is not None and fall >= IND_FALL3 and pf >= IND_PROD3 and fc_cut >= IND_FC_CUT) or (pmi_fall is not None and fall >= IND_FALL4 and pmi_fall >= IND_PMI) or (fall >= IND_FALL4 and pf >= IND_PROD5) or (sales_fall is not None and fall >= IND_FALL6 and sales_fall >= IND_SALES) or (ur_rise is not None and pmi_fall is not None and ur_rise >= IND_UR and pmi_fall >= IND_PMI7))))
+            out['_raw'] = dict(fall=fall, prod=pf, hours=hd)   # 1276: unrounded, for the shadow log only; main_v4 takes it off before anything is written
     return out, closed
 
 
