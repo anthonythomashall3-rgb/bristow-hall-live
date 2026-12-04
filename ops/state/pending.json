@@ -1,48 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-04 08:57",
-   "due_ny": "2026-12-04 08:30",
-   "early": true,
-   "ids": "unrate, payems, unemploy, lns13023621",
-   "short": "the jobs report"
-  },
-  {
-   "came_in": "2026-12-04 09:03",
-   "due_ny": "2026-12-04 09:36",
-   "early": true,
-   "ids": "sahmrealtime",
-   "short": "the Sahm rule (FRED)"
-  },
-  {
-   "came_in": "2026-12-04 08:57",
-   "due_ny": "2026-12-04 08:30",
-   "early": true,
-   "ids": "unrate, jtsjol",
-   "short": "the jobs report"
-  },
-  {
-   "came_in": "2026-12-04 08:57",
-   "due_ny": "2026-12-04 08:30",
-   "early": true,
-   "ids": "payems",
-   "short": "the jobs report"
-  },
-  {
-   "came_in": "2026-12-04 08:57",
-   "due_ny": "2026-12-04 08:30",
-   "early": true,
-   "ids": "unrate",
-   "short": "the jobs report"
-  },
-  {
-   "came_in": "2026-12-04 08:57",
-   "due_ny": "2026-12-04 08:30",
-   "early": true,
-   "ids": "payems, usmine, uscons, manemp, ustpu, usinfo, usfire, uspbs, usehs, uslah, usserv, usgovt",
-   "short": "the jobs report"
-  }
- ],
+ "came_in": [],
  "early": {
   "alinsuredur ... wyinsuredur": {
    "at": "2026-12-03 16:24",
@@ -83,7 +40,17 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-04 09:43",
- "pending": [],
+ "last_check_ny": "2026-12-04 10:02",
+ "pending": [
+  {
+   "due_ny": "2026-12-04 10:00",
+   "expected_day": false,
+   "ids": "alphci ... wyphci",
+   "short": "state coincident indexes, 50 states",
+   "since_ny": "2026-12-04 10:07",
+   "through_before": "2026-10-31",
+   "value_before": ""
+  }
+ ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
