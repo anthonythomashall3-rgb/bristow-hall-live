@@ -4,17 +4,40 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-04",
- "checked_at": "2026-12-04 16:47 UTC",
- "seconds": 3.2,
+ "checked_at": "2026-12-04 16:52 UTC",
+ "seconds": 5.0,
  "source_calls": 6,
- "source_errors": {},
+ "source_errors": {
+  "bls_sources": {
+   "CES0000000001": "bls_v2_key2",
+   "CUSR0000SA0": "bls_v2_key2",
+   "JTS000000000000000JOL": "bls_v2_key2",
+   "JTS000000000000000QUR": "bls_v2_key2",
+   "LNS13000000": "bls_v2_key2",
+   "LNS13023621": "bls_v2_key2",
+   "LNS14000000": "bls_v2_key2",
+   "CES1000000001": "bls_v2_key2",
+   "CES2000000001": "bls_v2_key2",
+   "CES3000000001": "bls_v2_key2",
+   "CES4000000001": "bls_v2_key2",
+   "CES5000000001": "bls_v2_key2",
+   "CES5500000001": "bls_v2_key2",
+   "CES6000000001": "bls_v2_key2",
+   "CES6500000001": "bls_v2_key2",
+   "CES7000000001": "bls_v2_key2",
+   "CES8000000001": "bls_v2_key2",
+   "CES9000000001": "bls_v2_key2",
+   "CUUR0000SA0": "bls_v2_key2",
+   "LAUCN060370000000003": "bls_v2_key2"
+  }
+ },
  "counts": {
   "home": {
    "PASS": 25
   },
   "data/detector": {
-   "PASS": 64,
-   "WARN": 8
+   "PASS": 63,
+   "WARN": 9
   },
   "data/disturbance": {
    "PASS": 16,
@@ -53,9 +76,9 @@
   "checks": 402,
   "figures": 270,
   "fail": 0,
-  "warn": 58,
+  "warn": 59,
   "unverified": 0,
-  "passed": 338
+  "passed": 337
  },
  "failures": [],
  "calendar_failures": [],
@@ -700,13 +723,13 @@
    "page": "data/detector",
    "label": "sahm rule, real time",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "SAHMREALTIME",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 456 (Sahm Rule Recession Indicator)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 456; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",

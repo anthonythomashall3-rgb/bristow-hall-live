@@ -1,7 +1,7 @@
 {
  "built_at": "2026-12-04 11:46",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-04T16:47:14Z",
+ "generated_utc": "2026-12-04T16:52:55Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -813,7 +813,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-04",
+   "build_next": "2027-01-08",
    "confirmed_through": null,
    "fred_clock": "09:36",
    "freq": "monthly",
