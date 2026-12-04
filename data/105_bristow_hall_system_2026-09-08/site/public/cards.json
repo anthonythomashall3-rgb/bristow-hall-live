@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T13:46:13Z",
+ "built": "2026-12-04T13:49:42Z",
  "size": [
   1200,
   760
@@ -7,12 +7,12 @@
  "cards": {
   "/detector/": {
    "png": "/detector/card.png",
-   "sha256": "0263efe7def615a2131d109e6b7aa06334648f6fdf6bebb3d129d96487a39d6d",
+   "sha256": "6266492bdd69e0cf4608b6fed220eeba64970bd85eb32f053aed901f22c6dead",
    "on_home": true,
    "w": 2400,
    "h": 1044,
    "colours": 715,
-   "share_not_main": 0.223
+   "share_not_main": 0.2231
   },
   "/disturbance/": {
    "png": "/disturbance/card.png",
@@ -61,12 +61,12 @@
   },
   "/data/": {
    "png": "/data/card.png",
-   "sha256": "5d95dde7d1d4bc07b0bd7a4a4a9a766e32e5ab3406ab5dcea1a81da685b4cad9",
+   "sha256": "76d15e959539d00cdad6bfd42b24949d4bed24551d894138ed29937f98af1e3e",
    "on_home": false,
    "w": 1200,
    "h": 522,
-   "colours": 1457,
-   "share_not_main": 0.1189
+   "colours": 1643,
+   "share_not_main": 0.1228
   }
  }
 }

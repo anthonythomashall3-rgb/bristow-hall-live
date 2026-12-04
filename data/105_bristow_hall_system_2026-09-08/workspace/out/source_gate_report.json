@@ -1,19 +1,19 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-04",
- "checked_at": "2026-12-04 13:46 UTC",
- "seconds": 5.6,
- "source_calls": 9,
+ "checked_at": "2026-12-04 13:49 UTC",
+ "seconds": 18.8,
+ "source_calls": 31,
  "source_errors": {},
  "counts": {
   "home": {
    "PASS": 25
   },
   "sources": {
-   "WARN": 1
+   "WARN": 13
   },
   "data/detector": {
    "PASS": 64,
@@ -30,8 +30,7 @@
   },
   "data/stress-map": {
    "WARN": 15,
-   "PASS": 10,
-   "FAIL": 22,
+   "PASS": 32,
    "INFO": 5
   },
   "data/forecaster": {
@@ -39,9 +38,8 @@
    "PASS": 13
   },
   "detector": {
-   "PASS": 48,
-   "WARN": 12,
-   "FAIL": 1
+   "PASS": 49,
+   "WARN": 12
   },
   "state-onset": {
    "PASS": 100
@@ -55,291 +53,14 @@
   }
  },
  "totals": {
-  "checks": 403,
-  "figures": 271,
-  "fail": 23,
-  "warn": 59,
+  "checks": 415,
+  "figures": 283,
+  "fail": 0,
+  "warn": 71,
   "unverified": 0,
-  "passed": 315
+  "passed": 338
  },
- "failures": [
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USMINE",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "607",
-   "period": "2026-11-01",
-   "series": "USMINE",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USMINE",
-   "check": "value",
-   "status": "FAIL",
-   "value": 607.0,
-   "period": "2026-11-01",
-   "series": "USMINE",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USCONS",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "8,372",
-   "period": "2026-11-01",
-   "series": "USCONS",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USCONS",
-   "check": "value",
-   "status": "FAIL",
-   "value": 8372.0,
-   "period": "2026-11-01",
-   "series": "USCONS",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: MANEMP",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "12,697",
-   "period": "2026-11-01",
-   "series": "MANEMP",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: MANEMP",
-   "check": "value",
-   "status": "FAIL",
-   "value": 12697.0,
-   "period": "2026-11-01",
-   "series": "MANEMP",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USTPU",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "28,769",
-   "period": "2026-11-01",
-   "series": "USTPU",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USTPU",
-   "check": "value",
-   "status": "FAIL",
-   "value": 28769.0,
-   "period": "2026-11-01",
-   "series": "USTPU",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USINFO",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2,739",
-   "period": "2026-11-01",
-   "series": "USINFO",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USINFO",
-   "check": "value",
-   "status": "FAIL",
-   "value": 2739.0,
-   "period": "2026-11-01",
-   "series": "USINFO",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USFIRE",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "9,082",
-   "period": "2026-11-01",
-   "series": "USFIRE",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USFIRE",
-   "check": "value",
-   "status": "FAIL",
-   "value": 9082.0,
-   "period": "2026-11-01",
-   "series": "USFIRE",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USPBS",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "22,588",
-   "period": "2026-11-01",
-   "series": "USPBS",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USPBS",
-   "check": "value",
-   "status": "FAIL",
-   "value": 22588.0,
-   "period": "2026-11-01",
-   "series": "USPBS",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USEHS",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "28,071",
-   "period": "2026-11-01",
-   "series": "USEHS",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USEHS",
-   "check": "value",
-   "status": "FAIL",
-   "value": 28071.0,
-   "period": "2026-11-01",
-   "series": "USEHS",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USLAH",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "16,922",
-   "period": "2026-11-01",
-   "series": "USLAH",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USLAH",
-   "check": "value",
-   "status": "FAIL",
-   "value": 16922.0,
-   "period": "2026-11-01",
-   "series": "USLAH",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USSERV",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "6,045",
-   "period": "2026-11-01",
-   "series": "USSERV",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USSERV",
-   "check": "value",
-   "status": "FAIL",
-   "value": 6045.0,
-   "period": "2026-11-01",
-   "series": "USSERV",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USGOVT",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "23,317",
-   "period": "2026-11-01",
-   "series": "USGOVT",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "national payrolls by supersector: USGOVT",
-   "check": "value",
-   "status": "FAIL",
-   "value": 23317.0,
-   "period": "2026-11-01",
-   "series": "USGOVT",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "detector",
-   "label": "route: payrolls",
-   "check": "value",
-   "status": "FAIL",
-   "value": 6.0,
-   "period": "2026-11-01",
-   "series": "PAYEMS",
-   "transform": "vs_high12",
-   "expected": 84.0,
-   "detail": "published 6.0, the source gives 84.0 (vs_high12)"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "rows": [
   {
@@ -379,6 +100,18 @@
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
+   "page": "sources",
+   "label": "PAYEMS",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "the publisher (BLS API CES0000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
+  },
+  {
    "page": "home",
    "label": "Nonfarm payrolls",
    "check": "freshness",
@@ -387,8 +120,8 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "level",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "home",
@@ -423,8 +156,8 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "avgchg3",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "home",
@@ -759,8 +492,8 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "level",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -807,8 +540,8 @@
    "period": "2026-11-01",
    "series": "LNS13023621",
    "transform": "level",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -1527,8 +1260,8 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "level",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/disturbance",
@@ -2271,8 +2004,8 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "level",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
@@ -2287,268 +2020,400 @@
    "detail": ""
   },
   {
+   "page": "sources",
+   "label": "USMINE",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "the publisher (BLS API CES1000000001) revised 2 period(s) today that FRED has not posted yet (2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
+  },
+  {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USMINE",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "607",
    "period": "2026-11-01",
    "series": "USMINE",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USMINE",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 607.0,
    "period": "2026-11-01",
    "series": "USMINE",
    "transform": "level",
+   "expected": 607.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USCONS",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES2000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USCONS",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "8,372",
    "period": "2026-11-01",
    "series": "USCONS",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USCONS",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 8372.0,
    "period": "2026-11-01",
    "series": "USCONS",
    "transform": "level",
+   "expected": 8372.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "MANEMP",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES3000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: MANEMP",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "12,697",
    "period": "2026-11-01",
    "series": "MANEMP",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: MANEMP",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 12697.0,
    "period": "2026-11-01",
    "series": "MANEMP",
    "transform": "level",
+   "expected": 12697.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USTPU",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES4000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USTPU",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "28,769",
    "period": "2026-11-01",
    "series": "USTPU",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USTPU",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 28769.0,
    "period": "2026-11-01",
    "series": "USTPU",
    "transform": "level",
+   "expected": 28769.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USINFO",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES5000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USINFO",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "2,739",
    "period": "2026-11-01",
    "series": "USINFO",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USINFO",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 2739.0,
    "period": "2026-11-01",
    "series": "USINFO",
    "transform": "level",
+   "expected": 2739.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USFIRE",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES5500000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USFIRE",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "9,082",
    "period": "2026-11-01",
    "series": "USFIRE",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USFIRE",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 9082.0,
    "period": "2026-11-01",
    "series": "USFIRE",
    "transform": "level",
+   "expected": 9082.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USPBS",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES6000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USPBS",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "22,588",
    "period": "2026-11-01",
    "series": "USPBS",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USPBS",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 22588.0,
    "period": "2026-11-01",
    "series": "USPBS",
    "transform": "level",
+   "expected": 22588.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USEHS",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES6500000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USEHS",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "28,071",
    "period": "2026-11-01",
    "series": "USEHS",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USEHS",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 28071.0,
    "period": "2026-11-01",
    "series": "USEHS",
    "transform": "level",
+   "expected": 28071.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USLAH",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES7000000001) revised 3 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USLAH",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "16,922",
    "period": "2026-11-01",
    "series": "USLAH",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USLAH",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 16922.0,
    "period": "2026-11-01",
    "series": "USLAH",
    "transform": "level",
+   "expected": 16922.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USSERV",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES8000000001) revised 2 period(s) today that FRED has not posted yet (2026-09-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USSERV",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "6,045",
    "period": "2026-11-01",
    "series": "USSERV",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USSERV",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 6045.0,
    "period": "2026-11-01",
    "series": "USSERV",
    "transform": "level",
+   "expected": 6045.0,
+   "detail": ""
+  },
+  {
+   "page": "sources",
+   "label": "USGOVT",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
    "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "detail": "the publisher (BLS API CES9000000001) revised 2 period(s) today that FRED has not posted yet (2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-04; FRED cross-checks them on the next run"
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USGOVT",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "23,317",
    "period": "2026-11-01",
    "series": "USGOVT",
    "transform": "level",
-   "expected": "2026-10-01",
-   "detail": "labelled 2026-11-01 but the publisher has nothing after 2026-10-01: carried forward or phantom"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",
    "label": "national payrolls by supersector: USGOVT",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 23317.0,
    "period": "2026-11-01",
    "series": "USGOVT",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 23317.0,
+   "detail": ""
   },
   {
    "page": "data/stress-map",
@@ -3219,20 +3084,20 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "vs_high12",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "detector",
    "label": "route: payrolls",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 6.0,
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "vs_high12",
-   "expected": 84.0,
-   "detail": "published 6.0, the source gives 84.0 (vs_high12)"
+   "expected": 6.0,
+   "detail": ""
   },
   {
    "page": "detector",
@@ -3363,8 +3228,8 @@
    "period": "2026-11-01",
    "series": "LNS13023621",
    "transform": "reading",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "detector",
@@ -5055,8 +4920,8 @@
    "period": "2026-11-01",
    "series": "PAYEMS",
    "transform": "month",
-   "expected": "2026-11",
-   "detail": "newest at the publisher (FRED has not posted it yet)"
+   "expected": "2026-11-01",
+   "detail": ""
   },
   {
    "page": "stress-map",

@@ -168,7 +168,5 @@
    ]
   ]
  },
- "rows_with_new_data_this_run": [
-  "row|rule|UNRATE, PAYEMS, UNEMPLOY, LNS13023621|Unemployment rate, payrolls, the unemployed count, job losers"
- ]
+ "rows_with_new_data_this_run": []
 }
