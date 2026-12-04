@@ -3,10 +3,10 @@
  "mode": "hold",
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
- "build_day": "2026-12-03",
- "checked_at": "2026-12-04 02:20 UTC",
- "seconds": 3.7,
- "source_calls": 4,
+ "build_day": "2026-12-04",
+ "checked_at": "2026-12-04 07:22 UTC",
+ "seconds": 31.6,
+ "source_calls": 56,
  "source_errors": {},
  "counts": {
   "home": {
@@ -37,8 +37,8 @@
    "PASS": 13
   },
   "detector": {
-   "PASS": 55,
-   "WARN": 6
+   "PASS": 49,
+   "WARN": 12
   },
   "state-onset": {
    "PASS": 100
@@ -55,9 +55,9 @@
   "checks": 403,
   "figures": 271,
   "fail": 0,
-  "warn": 48,
+  "warn": 54,
   "unverified": 0,
-  "passed": 349
+  "passed": 343
  },
  "failures": [],
  "calendar_failures": [],
@@ -95,7 +95,7 @@
    "period": null,
    "series": "UNRATE",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -131,7 +131,7 @@
    "period": null,
    "series": "PAYEMS",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -167,7 +167,7 @@
    "period": null,
    "series": "PAYEMS",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -356,7 +356,7 @@
    "check": "matches the detector",
    "status": "PASS",
    "value": 0.333,
-   "period": "2026-12-03",
+   "period": "2026-12-04",
    "series": "BHRREALTIME",
    "transform": "the detector reading",
    "expected": 0.333,
@@ -407,7 +407,7 @@
    "period": null,
    "series": "SP500",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-07",
    "detail": "the next NYSE trading day"
   },
   {
@@ -839,7 +839,7 @@
    "period": null,
    "series": "ALINSUREDUR",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-10",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -947,7 +947,7 @@
    "period": null,
    "series": "UNRATE",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -1019,7 +1019,7 @@
    "period": null,
    "series": "SAHMREALTIME",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 456 (Sahm Rule Recession Indicator)"
   },
   {
@@ -1056,7 +1056,7 @@
    "series": "JTSJOL",
    "transform": null,
    "expected": null,
-   "detail": "FRED lists no release day after 2026-12-03 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
+   "detail": "FRED lists no release day after 2026-12-04 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",
@@ -1092,7 +1092,7 @@
    "series": "JTSQUR",
    "transform": null,
    "expected": null,
-   "detail": "FRED lists no release day after 2026-12-03 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
+   "detail": "FRED lists no release day after 2026-12-04 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",
@@ -1163,7 +1163,7 @@
    "period": null,
    "series": "UNRATE",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -1271,7 +1271,7 @@
    "period": null,
    "series": "PAYEMS",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -1379,7 +1379,7 @@
    "period": null,
    "series": "UNRATE",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -1476,7 +1476,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1499,7 +1499,7 @@
    "period": null,
    "series": "ALICLAIMS",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-10",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1523,7 +1523,7 @@
    "period": null,
    "series": "ALICLAIMS",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-10",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1547,7 +1547,7 @@
    "period": null,
    "series": "ALINSUREDUR",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-10",
    "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
   },
   {
@@ -1619,7 +1619,7 @@
    "period": null,
    "series": "ALPHCI",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-23",
    "detail": "FRED release 109 (State Coincident Indexes)"
   },
   {
@@ -1656,7 +1656,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1680,7 +1680,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1812,7 +1812,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1956,7 +1956,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -1980,7 +1980,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -1992,7 +1992,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2016,7 +2016,7 @@
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2039,7 +2039,7 @@
    "period": null,
    "series": "ALPHCI",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-23",
    "detail": "FRED release 109 (State Coincident Indexes)"
   },
   {
@@ -2363,7 +2363,7 @@
    "period": null,
    "series": "PAYEMS",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "9999",
    "detail": "FRED release 50 (Employment Situation)"
   },
   {
@@ -2791,7 +2791,7 @@
    "label": "route: insured unemployment (not seasonally adjusted (next)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "CCNSA",
    "transform": null,
@@ -2803,7 +2803,7 @@
    "label": "route: S&P 500 against its close 365 days earlier",
    "check": "freshness",
    "status": "PASS",
-   "value": 8.12,
+   "value": 8.0,
    "period": "2026-12-03",
    "series": "SP500",
    "transform": "sp_yoy",
@@ -2815,11 +2815,11 @@
    "label": "route: S&P 500 against its close 365 days earlier",
    "check": "value",
    "status": "PASS",
-   "value": 8.12,
+   "value": 8.0,
    "period": "2026-12-03",
    "series": "SP500",
    "transform": "sp_yoy",
-   "expected": 8.12092,
+   "expected": 8.00424,
    "detail": ""
   },
   {
@@ -2922,13 +2922,13 @@
    "page": "detector",
    "label": "route: unemployment rate (next)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "UNRATE",
    "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 50 (Employment Situation)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "detector",
@@ -2958,13 +2958,13 @@
    "page": "detector",
    "label": "route: payrolls (next)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "PAYEMS",
    "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 50 (Employment Situation)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "detector",
@@ -2994,13 +2994,13 @@
    "page": "detector",
    "label": "count door: the unemployed count's first print against the highest of the prior 12 months' (next)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "UNEMPLOY",
    "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 50 (Employment Situation)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "detector",
@@ -3102,13 +3102,13 @@
    "page": "detector",
    "label": "job-losers door: unemployed job losers (next)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "LNS13023621",
    "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 50 (Employment Situation)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "detector",
@@ -3175,7 +3175,7 @@
    "label": "E22 leg A: insured unemployment (next)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-03",
+   "value": "2026-12-10",
    "period": null,
    "series": "CCSA",
    "transform": null,
@@ -3344,10 +3344,10 @@
    "check": "phantom",
    "status": "PASS",
    "value": 0.333,
-   "period": "2026-12-03",
+   "period": "2026-12-04",
    "series": "BHRREALTIME",
    "transform": null,
-   "expected": "2026-12-03",
+   "expected": "2026-12-04",
    "detail": ""
   },
   {
@@ -3356,7 +3356,7 @@
    "check": "cadence",
    "status": "PASS",
    "value": 0.333,
-   "period": "2026-12-03",
+   "period": "2026-12-04",
    "series": null,
    "transform": null,
    "expected": null,
@@ -3390,13 +3390,13 @@
    "page": "detector",
    "label": "feed: Unemployment rate, payrolls, the unemployed count, job loser (next)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "UNRATE",
    "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 50 (Employment Situation)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "detector",
@@ -3455,7 +3455,7 @@
    "period": null,
    "series": "SP500",
    "transform": null,
-   "expected": "2026-12-04",
+   "expected": "2026-12-07",
    "detail": "the next NYSE trading day"
   },
   {
@@ -3486,13 +3486,13 @@
    "page": "detector",
    "label": "feed: Sahm rule, real time (the comparator on the speed panel) (next)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-04",
+   "status": "WARN",
+   "value": "2027-01-08",
    "period": null,
    "series": "SAHMREALTIME",
    "transform": null,
-   "expected": "2026-12-04",
-   "detail": "FRED release 456 (Sahm Rule Recession Indicator)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-04 for release 456; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "state-onset",

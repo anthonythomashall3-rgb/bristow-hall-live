@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-03 21:16",
+ "built_at": "2026-12-04 02:21",
  "version": "C1019+E22",
- "census_date": "2026-12-03",
+ "census_date": "2026-12-04",
  "feeds": [
   {
    "feed": "Initial claims and continued claims, seasonally adjusted and not (the route's insured-unemployment pillar, the count door's claims condition, the closer)",
@@ -22,7 +22,7 @@
    "source": "Bureau of Labor Statistics, Employment Situation (each month as first printed: ALFRED vintages UNRATE, PAYEMS, UNEMPLOY, LNS13023621)",
    "every": "Monthly - usually the first Friday, 8:30 AM ET",
    "through": "2026-10",
-   "next": "2026-12-04",
+   "next": "2027-01-08",
    "link": "https://www.bls.gov/news.release/empsit.toc.htm",
    "value": "4.1; 159,293; 7,068; 3,166",
    "backup": "ALFRED's vintage tables appended each release (bhs_update); the last vintage in hand stands until the next; a missing table stops the run (c1021.py); when FRED fails, the BLS API print appended as a vintage (bhs_update, s2/second_source.py; 1043: identical to ALFRED on every month of every table)",
@@ -126,7 +126,7 @@
    "source": "FRED SAHMREALTIME",
    "every": "Monthly - FRED posts it on the morning of the employment report, after the Bureau's 8:30 AM ET release",
    "through": "2026-10",
-   "next": "2026-12-04",
+   "next": "2027-01-08",
    "link": "https://fred.stlouisfed.org/series/SAHMREALTIME",
    "value": "0.00",
    "backup": "computed from the unemployment rate first prints if FRED SAHMREALTIME lapses",
@@ -204,11 +204,11 @@
  "tiles": {
   "routes": {
    "UNRATE": "FRED API",
-   "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
-   "JTSQUR": "FRED API",
-   "UNEMPLOY": "FRED API",
+   "PAYEMS": "FRED API",
    "CPIAUCSL": "FRED API",
+   "UNEMPLOY": "FRED API",
+   "JTSQUR": "FRED API",
    "ICSA": "FRED API",
    "IURSA": "FRED API"
   },
