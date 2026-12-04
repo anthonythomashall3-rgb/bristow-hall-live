@@ -136,6 +136,12 @@ def get(sid):
     if b is not None and len(b):
         _new=b[b.index>s.index[-1]]
         if len(_new):
+            # 1273 (4 Dec 2026): THE REVISED MONTHS COME WITH THE NEW MONTH. On the jobs report of 4 December the November figure was
+            # taken from the BLS while September and October stayed FRED's, not yet revised (PAYEMS Sep 159,128 against the BLS's
+            # 159,071): the 3-month payroll growth would have mixed the two, the second-source check saw it and the whole update
+            # was held until FRED posted. While the BLS is a month ahead of FRED, the months they share are the BLS's too.
+            _sh=[d for d in b.index if d in s.index]
+            if _sh: s=s.copy(); s.loc[_sh]=b.loc[_sh].astype(float).values
             s=pd.concat([s,_new]).sort_index()
             _ROUTE[sid]+=' + BLS API (newer month)'
             print(f'home tiles: {sid} {_new.index[-1].strftime("%b %Y")} taken from the BLS API ahead of FRED')
