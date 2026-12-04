@@ -1,7 +1,7 @@
-PASS  tile: unemployment rate  got=4.1%  want=4.1%
-PASS  tile: unemployment rate month  got=Oct 2026  want=Oct 2026
-PASS  tile: payrolls (thousands -> millions)  got=159.3 million  want=159.3 million
-PASS  tile: payroll growth = 3-month average change  got=+137,000 a month  want=+137,000 a month
+PASS  tile: unemployment rate  got=4.0%  want=4.0%
+PASS  tile: unemployment rate month  got=Nov 2026  want=Nov 2026
+PASS  tile: payrolls (thousands -> millions)  got=159.2 million  want=159.2 million
+PASS  tile: payroll growth = 3-month average change  got=+47,000 a month  want=+47,000 a month
 PASS  tile: initial claims (persons, not thousands)  got=181,000  want=181,000
 PASS  tile: claims week  got=week ending Nov 28, 2026  want=week ending Nov 28, 2026
 PASS  tile: insured rate  got=1.1%  want=1.1%
@@ -21,8 +21,8 @@ PASS  tile: Job openings next release is not in the past  got=None  want=>= 2026
 PASS  tile: Unemployed per opening next release is not in the past  got=None  want=>= 2026-12-04
 PASS  tile: Quits rate next release is not in the past  got=None  want=>= 2026-12-04
 PASS  tile: CPI inflation next release is not in the past  got=2026-12-10  want=>= 2026-12-04
-PASS  units: unemployment rate between 1 and 40 per cent  got=4.1  want=1-40
-PASS  units: payrolls between 80 and 300 million  got=159.3  want=80-300
+PASS  units: unemployment rate between 1 and 40 per cent  got=4.0  want=1-40
+PASS  units: payrolls between 80 and 300 million  got=159.2  want=80-300
 PASS  units: job openings between 1 and 25 million  got=7.7  want=1-25
 PASS  units: initial claims between 50,000 and 20,000,000  got=181000  want=5e4-2e7
 PASS  units: insured rate between 0.2 and 30 per cent  got=1.1  want=0.2-30
@@ -32,7 +32,7 @@ PASS  feed line matches the readings table: Initial claims and continued claims,
 PASS  feed is not dated in the future: Initial claims and continued claims, sea  got=2026-11-28  want=<= 2026-12-04
 PASS  feed next release is not in the past: Initial claims and continued claims, sea  got=2026-12-10  want=>= 2026-12-04
 PASS  feed has a source link: Initial claims and continued claims, sea  got=True  want=True
-PASS  feed reading matches the readings table: Unemployment rate, payrolls, the unemplo  got=0.0  want=0.0
+PASS  feed reading matches the readings table: Unemployment rate, payrolls, the unemplo  got=-0.05  want=-0.05
 PASS  feed line matches the readings table: Unemployment rate, payrolls, the unemplo  got=0.3  want=0.3
 PASS  feed next release is not in the past: Unemployment rate, payrolls, the unemplo  got=2027-01-08  want=>= 2026-12-04
 PASS  feed has a source link: Unemployment rate, payrolls, the unemplo  got=True  want=True
@@ -118,7 +118,7 @@ PASS  378: the Department's latest iusa first print agrees with FRED (CCSA, week
 PASS  378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-21)  got=1.1  want=1.1
 PASS  data page: every leg channel has a title  got=[]  want=[]
 PASS  record: every episode carries a damage score  got=[]  want=[]
-PASS  public state copies are this build  got=('2026-12-04 08:11', '2026-12-04 08:11')  want=('2026-12-04 08:11', '2026-12-04 08:11')
+PASS  public state copies are this build  got=('2026-12-04 08:56', '2026-12-04 08:56')  want=('2026-12-04 08:56', '2026-12-04 08:56')
 PASS  front-page tiles fetched today  got=2026-12-04  want=2026-12-04
 PASS  no leg channel stale past its cadence  got=[]  want=[]
 PASS  data page: every leg channel shows where it stands  got=[]  want=[]

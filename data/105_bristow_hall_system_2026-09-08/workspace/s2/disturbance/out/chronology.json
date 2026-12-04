@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T07:42:18",
+ "built": "2026-12-04T07:56:47",
  "data": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/workspace/s2/disturbance/out/fred_latest",
  "chronology_version": "v4",
  "composite_last_month": "2026-10",
@@ -212,6 +212,16 @@
     "end_confirmed": "2021-05-28",
     "high_read": "2019-01"
    },
+   {
+    "peak": "2023-01",
+    "trough": "",
+    "cls": "open",
+    "start_confirmed": "2024-07-05",
+    "end_confirmed": "",
+    "high_read": "2023-02"
+   }
+  ],
+  "live": [
    {
     "peak": "2023-01",
     "trough": "",
