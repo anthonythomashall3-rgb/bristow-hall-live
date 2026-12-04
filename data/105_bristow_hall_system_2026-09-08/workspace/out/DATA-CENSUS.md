@@ -1,4 +1,4 @@
-# The data census - 2026-12-04 (the tool C1019+E22, built 2026-12-04 08:56)
+# The data census - 2026-12-04 (the tool C1019+E22, built 2026-12-04 09:03)
 
 Every input the live tool reads: the publisher and route, the backup or substitute, the schedule, what is in hand, and the guard on its format. Gaps are listed at the end.
 
@@ -13,7 +13,7 @@ Every input the live tool reads: the publisher and route, the backup or substitu
 | S&P 500 daily close (the market pillar: below its close a year earlier | SP500 | Yahoo Finance close at the 5:05 PM ET run, corrected to the official close on FR | Every trading day - read at the 5:05 PM ET run | 2026-12-03 | 2026-12-04 | the official FRED SP500 close when the chart feed fails (two independent quotes) | q41: reading matches the readings table; two sources compared |
 | Real GDP (the damage grade's output dimension) | GDPC1 | Bureau of Economic Analysis, Gross Domestic Product news release (FRED GDPC1, th | Quarterly - the advance estimate about four weeks after the  | 2026-07 | 2026-12-23 | GDPNow for the unprinted quarter; the BEA release text | damage_dimensions.py: the vintage table read by column name; q41 v3.73 checks |
 | GDPNow (the output dimension's bridge for the quarter not yet printed) | GDPNOW | Federal Reserve Bank of Atlanta, GDPNow (FRED GDPNOW, every update as a vintage) | Several times a month, on the days of the releases it reads  | 2026-12-01 | 2026-12-08 | the Atlanta Fed page; the last printed quarter carried | the vintage appender names each vintage by its FRED date |
-| Sahm rule, real time (the comparator on the speed panel) | SAHMREALTIME | FRED SAHMREALTIME | Monthly - FRED posts it on the morning of the employment rep | 2026-10 | 2027-01-08 | computed from the unemployment rate first prints if FRED SAHMREALTIME lapses | q41: the speed panel |
+| Sahm rule, real time (the comparator on the speed panel) | SAHMREALTIME | FRED SAHMREALTIME | Monthly - FRED posts it on the morning of the employment rep | 2026-11 | 2027-01-08 | computed from the unemployment rate first prints if FRED SAHMREALTIME lapses | q41: the speed panel |
 
 ## The channels (E5: current, stale, substitute, dark)
 
