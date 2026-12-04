@@ -1,3 +1,44 @@
 {
- "columns": {}
+ "columns": {
+  "LNS13023621_20261204": {
+   "day": "2026-12-04",
+   "months": 718,
+   "newest": "2026-11-01",
+   "publisher": "bls",
+   "publisher_id": "LNS13023621",
+   "series": "LNS13023621",
+   "status": "provisional",
+   "written_utc": "2026-12-04T13:43:50Z"
+  },
+  "PAYEMS_20261204": {
+   "day": "2026-12-04",
+   "months": 1055,
+   "newest": "2026-11-01",
+   "publisher": "bls",
+   "publisher_id": "CES0000000001",
+   "series": "PAYEMS",
+   "status": "provisional",
+   "written_utc": "2026-12-04T13:43:49Z"
+  },
+  "UNEMPLOY_20261204": {
+   "day": "2026-12-04",
+   "months": 946,
+   "newest": "2026-11-01",
+   "publisher": "bls",
+   "publisher_id": "LNS13000000",
+   "series": "UNEMPLOY",
+   "status": "provisional",
+   "written_utc": "2026-12-04T13:43:50Z"
+  },
+  "UNRATE_20261204": {
+   "day": "2026-12-04",
+   "months": 946,
+   "newest": "2026-11-01",
+   "publisher": "bls",
+   "publisher_id": "LNS14000000",
+   "series": "UNRATE",
+   "status": "provisional",
+   "written_utc": "2026-12-04T13:43:49Z"
+  }
+ }
 }

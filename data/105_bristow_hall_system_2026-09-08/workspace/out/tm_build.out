@@ -1,5 +1,9 @@
-UNRATE      945 periods    2220 values, first vintage 1957-07-11, ALFRED through 2026-11-06, 27 kB
-PAYEMS     1054 periods   13694 values, first vintage 1955-05-06, ALFRED through 2026-11-06, 197 kB
+kept until ALFRED has it: UNRATE 2026-11-01, 4.0 as of 2026-12-04
+UNRATE      946 periods    2221 values, first vintage 1957-07-11, ALFRED through 2026-11-06, 27 kB
+kept until ALFRED has it: PAYEMS 2026-09-01, 159071.0 as of 2026-12-04
+kept until ALFRED has it: PAYEMS 2026-10-01, 159215.0 as of 2026-12-04
+kept until ALFRED has it: PAYEMS 2026-11-01, 159209.0 as of 2026-12-04
+PAYEMS     1055 periods   13697 values, first vintage 1955-05-06, ALFRED through 2026-11-06, 197 kB
 ICSA       3126 periods   10251 values, first vintage 1975-08-18, ALFRED through 2026-12-03, 171 kB
 JTSJOL      311 periods    2366 values, first vintage 2004-04-15, ALFRED through 2026-12-01, 32 kB
 GDPC1       319 periods    4427 values, first vintage 1991-12-04, ALFRED through 2026-11-25, 61 kB

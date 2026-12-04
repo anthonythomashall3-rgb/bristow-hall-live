@@ -5,7 +5,7 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-04 13:11:26Z",
+ "built": "2026-12-04 13:44:07Z",
  "grid": {
   "day0": "2012-01-01",
   "days": 5452
@@ -13,17 +13,17 @@
  "record_cut": "2024-07-01",
  "today": {
   "day": "2026-12-04",
-  "reading": 0.3333,
+  "reading": 0.5,
   "route": {
    "on": false,
-   "share": 0.333,
+   "share": 0.5,
    "pillars": {
     "I4": false,
     "SY": false,
     "IP": true,
     "BAA": true,
     "HH": false,
-    "P": false
+    "P": true
    }
   },
   "count_door": {
@@ -67,25 +67,25 @@
    "pct_below_high": -0.43
   },
   "P": {
-   "vintage": "2026-11-06",
-   "month": "2026-10",
-   "value": 159293.0,
-   "high12": 159128.0,
-   "thousands_below_high": -165.0,
-   "below_last_month": false
+   "vintage": "2026-12-04",
+   "month": "2026-11",
+   "value": 159209.0,
+   "high12": 159215.0,
+   "thousands_below_high": 6.0,
+   "below_last_month": true
   },
   "HH": {
-   "vintage": "2026-11-06",
-   "month": "2026-10",
-   "ur": 4.1,
-   "two_month_rise": 0.0,
+   "vintage": "2026-12-04",
+   "month": "2026-11",
+   "ur": 4.0,
+   "two_month_rise": -0.05,
    "line": 0.3,
    "line_with_payrolls": 0.2
   },
   "CNT": {
-   "month": "2026-10",
-   "first_print": 7068.0,
-   "known": "2026-11-06",
+   "month": "2026-11",
+   "first_print": 6868.0,
+   "known": "2026-12-04",
    "max_prior_12_first_prints": 7831.0
   },
   "I4": {
@@ -119,9 +119,9 @@
    "line": 1.5
   },
   "JL": {
-   "month": "2026-09",
-   "known": "2026-10-02",
-   "yoy_log_pts": -9.67,
+   "month": "2026-11",
+   "known": "2026-12-04",
+   "yoy_log_pts": -14.23,
    "line": 15.0,
    "curve_inverted_in_prior_12_months": false,
    "spread_last": {
@@ -317,7 +317,7 @@
   "IP": "2026-12-04",
   "BAA": "2026-12-04",
   "HH": "2024-10-03",
-  "P": "2026-09-03",
+  "P": "2026-12-04",
   "CNT": "2026-01-08",
   "CHI": "2025-12-10"
  },

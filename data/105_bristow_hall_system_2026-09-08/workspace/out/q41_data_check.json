@@ -1,29 +1,29 @@
 [
 {
 "name": "tile: unemployment rate",
-"got": "4.1%",
-"want": "4.1%",
+"got": "4.0%",
+"want": "4.0%",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: unemployment rate month",
-"got": "Oct 2026",
-"want": "Oct 2026",
+"got": "Nov 2026",
+"want": "Nov 2026",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: payrolls (thousands -> millions)",
-"got": "159.3 million",
-"want": "159.3 million",
+"got": "159.2 million",
+"want": "159.2 million",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: payroll growth = 3-month average change",
-"got": "+137,000 a month",
-"want": "+137,000 a month",
+"got": "+47,000 a month",
+"want": "+47,000 a month",
 "status": "PASS",
 "gate": null
 },
@@ -162,14 +162,14 @@
 },
 {
 "name": "units: unemployment rate between 1 and 40 per cent",
-"got": "4.1",
+"got": "4.0",
 "want": "1-40",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "units: payrolls between 80 and 300 million",
-"got": "159.3",
+"got": "159.2",
 "want": "80-300",
 "status": "PASS",
 "gate": "hard"
@@ -239,8 +239,8 @@
 },
 {
 "name": "feed reading matches the readings table: Unemployment rate, payrolls, the unemplo",
-"got": "0.0",
-"want": "0.0",
+"got": "-0.05",
+"want": "-0.05",
 "status": "PASS",
 "gate": "soft"
 },
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-04 08:11', '2026-12-04 08:11')",
-"want": "('2026-12-04 08:11', '2026-12-04 08:11')",
+"got": "('2026-12-04 08:45', '2026-12-04 08:45')",
+"want": "('2026-12-04 08:45', '2026-12-04 08:45')",
 "status": "PASS",
 "gate": "hard"
 },
