@@ -16,6 +16,18 @@
   "iursa": {
    "at": "2026-12-03 08:44",
    "through": "2026-11-21"
+  },
+  "payems": {
+   "at": "2026-12-04 08:42",
+   "through": "2026-11-01"
+  },
+  "payems, usmine, uscons, manemp, ustpu, usinfo, usfire, uspbs, usehs, uslah, usserv, usgovt": {
+   "at": "2026-12-04 08:42",
+   "through": "2026-11-30"
+  },
+  "unrate": {
+   "at": "2026-12-04 08:42",
+   "through": "2026-11-01"
   }
  },
  "expired": [
@@ -40,7 +52,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-04 08:06",
+ "last_check_ny": "2026-12-04 08:37",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
