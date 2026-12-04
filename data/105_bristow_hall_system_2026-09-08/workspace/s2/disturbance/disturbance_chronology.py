@@ -171,7 +171,7 @@ def has_recession(p, t):
 
 
 ACT_MIN = 1.0     # 1167: a fall of activity counts when it is at least this many percent (the D-D bar)
-ACT_LEAD = 6; ACT_LAG = 6
+ACT_LEAD = 6; ACT_LAG = 6; ACT_SMOOTH = 3
 
 
 def graded_window(idx, p, te, last):
@@ -180,7 +180,12 @@ def graded_window(idx, p, te, last):
     # 1201 (27 Nov 2026): the fall of activity is the LARGEST fall inside the window, from a high in [p - 6 months, te] to the lowest level after it (to te + 6 months). The rule of 1167 took the single highest level of the whole span; where activity ended a long window above where it began, that high lay at the end and the fall read 0 (Arkansas 1980: the index fell 1.17 percent and read 0.0). National register: no class, date or grade changes. States: 9 periods become recessions.
     s = idx[(idx.index >= p - pd.DateOffset(months=ACT_LEAD)) & (idx.index <= min(te + pd.DateOffset(months=ACT_LAG), last))]; dd_ = 1 - s / s.where(s.index <= te).cummax().ffill()
     tl = dd_.idxmax(); pl = s[s.index <= min(tl, te)].idxmax(); fall = float(100 * dd_.max())
-    return (pl, tl, dict(on='activity', fall_pct=round(fall, 2))) if fall >= ACT_MIN else (p, te, dict(on='trend', fall_pct=round(fall, 2)))
+    # 1280 (4 Dec 2026; Anthony: "yes"): the ACT_MIN test is read on the three-month average of the index, so that one odd month cannot pass it
+    # (July 1952, the steel strike: 1.52 monthly, 0.87 on the average; December 2012 to January 2013, the income swing: 1.14 and 0.35). On the
+    # average every recession falls 1.46 or more and every disturbance 0.87 or less. The months graded on, and fall_pct, stay on the monthly index.
+    i3 = idx.rolling(ACT_SMOOTH).mean(); s3 = i3[(i3.index >= p - pd.DateOffset(months=ACT_LEAD)) & (i3.index <= min(te + pd.DateOffset(months=ACT_LAG), last))].dropna()
+    fall3 = float(100 * (1 - s3 / s3.where(s3.index <= te).cummax().ffill()).max()) if len(s3) else fall
+    return (pl, tl, dict(on='activity', fall_pct=round(fall, 2), fall3_pct=round(fall3, 2))) if fall3 >= ACT_MIN else (p, te, dict(on='trend', fall_pct=round(fall, 2), fall3_pct=round(fall3, 2)))
 
 
 def damage_parts(UR, G, IP, gp, gt):
