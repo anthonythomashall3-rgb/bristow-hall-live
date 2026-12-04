@@ -271,39 +271,55 @@ def survey(sid):
 
 
 # ------------------------------------------------------------------------------------------------------------- 1-3 the API
+_API_LOCK = threading.Lock()
 def _api(version, keyname, key, ids, y0, y1, latest=False, fresh=False):
     url = V2 if version == 2 else V1
     per, span = (50, 20) if version == 2 else (25, 10)
     out = {}
     spans = [(None, None)] if latest else [(y, min(y + span - 1, y1)) for y in range(y0, y1 + 1, span)]
+    # 1279 (4 Dec 2026): THE REQUESTS OF ONE HISTORY ARE ASKED TOGETHER. On the jobs report of 4 December the whole history of the four
+    # series (1939 on: five 20-year requests, one after the other, about 13 s each) took 81 s of the release run before the BLS's
+    # vintage could be written. They are the same requests, asked side by side (at most six at once; the BLS allows 50 in 10 s);
+    # the count, the guard and the answers are unchanged, and the answers are joined in the same order.
+    jobs = []
     for i in range(0, len(ids), per):
         for a, b in spans:
             body = {'seriesid': ids[i:i + per]}
             if latest: body['latest'] = True
             else: body.update(startyear=str(a), endyear=str(b))
             if key: body['registrationkey'] = key
-            def one():
-                last = None
-                for t in range(3):
+            jobs.append((body, a, b))
+    def run(job):
+        body, a, b = job
+        def one():
+            last = None
+            for t in range(3):
+                with _API_LOCK:
                     _guard(keyname)     # the run's budget, the shared ceiling, a refusal today: down the chain before the key runs out
-                    try:
-                        _count(keyname)
-                        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'User-Agent': _ua()})
-                        with urllib.request.urlopen(req, timeout=90) as r: J = json.load(r)
-                    except Exception as e:
-                        last = e; time.sleep(5 * (t + 1)); continue
-                    if J.get('status') != 'REQUEST_SUCCEEDED':
-                        msg = ' '.join(str(m) for m in (J.get('message') or [J.get('status')]))
-                        if re.search(r'threshold|key|daily|exceed', msg, re.I): raise Refused(_redact(msg))
-                        last = RuntimeError(_redact(msg)); time.sleep(5 * (t + 1)); continue
-                    got = {s: [] for s in body['seriesid']}
-                    for s in J['Results']['series']:
-                        got[s['seriesID']] = [(int(d['year']), d['period'], str(d['value']).strip(), ','.join(f.get('code', '') for f in d.get('footnotes', []) if f and f.get('code')))
-                                              for d in s.get('data', []) if d['period'][:1] == 'M' and d['period'] != 'M13']
-                    return got
-                raise RuntimeError('BLS API v%d: %s' % (version, _redact(last)))
-            got = _cache('api%d|%s|%s|%s|%s' % (version, ','.join(body['seriesid']), a, b, latest), one, fresh)
-            for s, rows in got.items(): out.setdefault(s, []).extend(rows)
+                    _count(keyname)
+                try:
+                    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'User-Agent': _ua()})
+                    with urllib.request.urlopen(req, timeout=90) as r: J = json.load(r)
+                except Exception as e:
+                    last = e; time.sleep(5 * (t + 1)); continue
+                if J.get('status') != 'REQUEST_SUCCEEDED':
+                    msg = ' '.join(str(m) for m in (J.get('message') or [J.get('status')]))
+                    if re.search(r'threshold|key|daily|exceed', msg, re.I): raise Refused(_redact(msg))
+                    last = RuntimeError(_redact(msg)); time.sleep(5 * (t + 1)); continue
+                got = {s: [] for s in body['seriesid']}
+                for s in J['Results']['series']:
+                    got[s['seriesID']] = [(int(d['year']), d['period'], str(d['value']).strip(), ','.join(f.get('code', '') for f in d.get('footnotes', []) if f and f.get('code')))
+                                          for d in s.get('data', []) if d['period'][:1] == 'M' and d['period'] != 'M13']
+                return got
+            raise RuntimeError('BLS API v%d: %s' % (version, _redact(last)))
+        return _cache('api%d|%s|%s|%s|%s' % (version, ','.join(body['seriesid']), a, b, latest), one, fresh)
+    if len(jobs) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=min(6, len(jobs))) as ex: answers = list(ex.map(run, jobs))
+    else:
+        answers = [run(j_) for j_ in jobs]
+    for got in answers:
+        for s, rows in got.items(): out.setdefault(s, []).extend(rows)
     return out
 
 

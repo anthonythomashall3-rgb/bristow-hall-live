@@ -1249,7 +1249,7 @@ jobs:
         continue-on-error: true
         run: |
           git config user.name  "bristow-hall runner"; git config user.email "noreply@users.noreply.github.com"
-          for f in parity_seen drift_seen nber_seen late_seen; do git add -f ops/state/$f.json 2>/dev/null || true; done   # 1271: one at a time (a file not there yet no longer drops the rest)
+          for f in parity_seen drift_seen nber_seen late_seen held_seen; do git add -f ops/state/$f.json 2>/dev/null || true; done   # 1271: one at a time (a file not there yet no longer drops the rest)
           if git diff --staged --quiet; then echo "nothing new was told"; exit 0; fi
           git commit -q -m "told $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && { echo "kept"; break; } || sleep 10; done
