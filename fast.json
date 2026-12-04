@@ -1,23 +1,30 @@
 {
  "v": 1,
- "made": "2026-12-03T13:30:04Z",
- "expires": "2026-12-03T13:45:04Z",
- "base_built": "2026-12-03 08:11",
- "run": "47115883764",
+ "made": "2026-12-04T13:31:06Z",
+ "expires": "2026-12-04T13:46:06Z",
+ "base_built": "2026-12-04 08:11",
+ "run": "47343943916",
  "items": [
   {
-   "lab": "Initial claims (week)",
-   "val": "181,000",
-   "sub": "week ending Nov 28, 2026",
-   "period": "2026-11-28",
-   "source": "Department of Labor, weekly claims release"
+   "lab": "Unemployment rate",
+   "val": "4.0%",
+   "sub": "Nov 2026",
+   "period": "2026-11-01",
+   "source": "Bureau of Labor Statistics, Employment Situation"
   },
   {
-   "lab": "Insured unemployment rate",
-   "val": "1.1%",
-   "sub": "week ending Nov 21, 2026",
-   "period": "2026-11-21",
-   "source": "Department of Labor, weekly claims release"
+   "lab": "Nonfarm payrolls",
+   "val": "159.2 million",
+   "sub": "Nov 2026",
+   "period": "2026-11-01",
+   "source": "Bureau of Labor Statistics, Employment Situation"
+  },
+  {
+   "lab": "Payroll growth",
+   "val": "+47,000 a month",
+   "sub": "3-month average, Nov 2026",
+   "period": "2026-11-01",
+   "source": "Bureau of Labor Statistics, Employment Situation"
   }
  ]
 }
