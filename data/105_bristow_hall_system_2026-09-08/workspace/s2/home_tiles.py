@@ -136,6 +136,11 @@ def get(sid):
     if b is not None and len(b):
         _new=b[b.index>s.index[-1]]
         if len(_new):
+            # 1277 (4 December 2026): a release that adds a month also revises earlier months. FRED still holds the old
+            # figures then, so the months the BLS carries are taken from the BLS with the new month (one vintage, not two).
+            _rev=[d for d in b.index if d in s.index and abs(float(b.loc[d])-float(s.loc[d]))>1e-6*max(1.0,abs(float(b.loc[d])))]
+            for d in _rev: s.loc[d]=float(b.loc[d])
+            if _rev: print(f'home tiles: {sid} revised months taken from the BLS API with the new month: '+', '.join(d.strftime('%Y-%m') for d in _rev))
             s=pd.concat([s,_new]).sort_index()
             _ROUTE[sid]+=' + BLS API (newer month)'
             print(f'home tiles: {sid} {_new.index[-1].strftime("%b %Y")} taken from the BLS API ahead of FRED')
