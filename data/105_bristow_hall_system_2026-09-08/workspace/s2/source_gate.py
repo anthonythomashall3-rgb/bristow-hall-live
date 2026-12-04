@@ -497,6 +497,7 @@ class Gate:
             rows = self.src.fred(sid, start)
             if rows is None: rows = self.publisher_rows(sid, start)
             elif sid in REV_PUB: rows = self.publisher_revision(sid, rows, start)
+            if rows is not None and sid in PUB_BLS: rows = self.bls_ahead(sid, rows, start)   # 1278
             if sid == 'SP500' and rows is not None:
                 # 1116: closes FRED has not posted yet are read from the chart feed the page names (Sources.spx), so the close-slot
                 # build is checked against a source instead of being held until FRED posts in the evening
@@ -538,6 +539,42 @@ class Gate:
             out.sort(key=lambda r: (r[0], r[1] or ''))
             self.R.add('sources', sid, 'source', 'WARN', detail='the publisher (%s) revised %d period(s) today that FRED has not posted yet (%s): checked against the publisher\'s values as the vintage of %s; FRED cross-checks them on the next run' % (
                 'Federal Reserve G.17' + (' XML package' if self.src.c.get('g17pkg:used') else ' file') if sid == 'INDPRO' else 'BLS API %s' % PUB_BLS[sid] if sid in PUB_BLS else 'BEA API %s line %s' % PUB_BEA[sid][:2], len(changed), ', '.join(changed[-3:]), self.today))
+            return out
+        except Exception:
+            return rows
+
+    def bls_ahead(self, sid, rows, start):
+        """1278 (4 Dec 2026; Anthony: "fix the issue and ensure that this never happens again"): THE BLS A MONTH AHEAD OF FRED, FOR EVERY BLS SERIES
+        (1273 did this for the payroll series on their release day by FRED's calendar; this is the same for the unemployment rate, job
+        openings, quits and the CPI, and for a payroll release FRED's calendar does not list). At 8:30 ET
+        on a release day the update takes the new month from the BLS, and with it the months the release revised (payrolls of September
+        and October on 4 Dec 2026); FRED posts both some minutes later. Until it does, a figure built from the BLS's one vintage was
+        recomputed here from the BLS's new month and FRED's unrevised months (the payroll route: published 6.0, the gate 84.0) and held.
+        When the BLS has a month FRED lacks, the BLS's values that differ from FRED's current ones are taken as the vintage of today, as
+        ALFRED dates them once FRED posts (a WARN says so). Once FRED carries the month the rows are FRED's unchanged."""
+        try:
+            if not rows or rows[0][1] is None: return rows
+            cur = {d: (i, v) for i, (d, rs, re_, v) in enumerate(rows) if re_ == '9999-12-31' and v is not None}
+            if not cur: return rows
+            fn = max(cur)[:7]
+            if fn >= madd(self.today[:7], -1): return rows       # FRED has last month's figure: no release is ahead of it
+            pub = self.bls_pub(sid)
+            if not pub or max(pub) <= fn: return rows
+            yday = (D(self.today) - dt.timedelta(days=1)).isoformat()
+            out = [list(r) for r in rows]; changed = []
+            for m, v in sorted(pub.items()):
+                d = m + '-01'
+                if d < start: continue
+                if d in cur:
+                    i, fv = cur[d]
+                    if abs(fv - v) <= 1e-6 * max(1.0, abs(v)): continue
+                    if out[i][1] is not None and out[i][1] >= self.today: continue    # FRED's own vintage of today stands
+                    out[i][2] = yday
+                out.append([d, self.today, '9999-12-31', v]); changed.append(d)
+            if not changed: return rows
+            out.sort(key=lambda r: (r[0], r[1] or ''))
+            self.R.add('sources', sid, 'source', 'WARN', detail='the BLS (%s) has %s and FRED has not posted it yet: %d period(s) checked against the BLS\'s values as the vintage of %s (%s); FRED cross-checks them on the next run' % (
+                PUB_BLS[sid], max(pub), len(changed), self.today, ', '.join(changed[-3:])))
             return out
         except Exception:
             return rows
