@@ -403,7 +403,7 @@
    "through": "2026-06-30"
   },
   "2 state-onset|qcew release dates|": {
-   "cur": 245,
+   "cur": 153,
    "first": 154,
    "last": "2026-12-05",
    "n": "2027-03-03T15:00",
@@ -411,13 +411,14 @@
    "p": "2026-12-02T15:00",
    "p_expected": false,
    "peaks": [
-    154
+    154,
+    245
    ],
    "since": "2026-11-20",
-   "through": "2026-08-28"
+   "through": "2026-12-02"
   },
   "2 state-onset|qcew state total covered employment|": {
-   "cur": 426,
+   "cur": 336,
    "first": 335,
    "last": "2026-12-05",
    "n": "2027-03-03T15:00",
@@ -425,10 +426,11 @@
    "p": "2026-12-02T15:00",
    "p_expected": false,
    "peaks": [
-    336
+    336,
+    426
    ],
    "since": "2026-11-20",
-   "through": "2026-03-31"
+   "through": "2026-06-30"
   },
   "2 state-onset|state building permits, units|albppriv ... wybppriv": {
    "cur": 83,
@@ -655,7 +657,7 @@
    "through": "2026-07-31"
   },
   "3 stress-map|live recession chronology (the detector)|": {
-   "cur": 1,
+   "cur": 0,
    "first": 1,
    "last": "2026-12-05",
    "n": "2026-12-05T16:45",
@@ -664,14 +666,14 @@
    "p_expected": false,
    "peaks": [
     1,
+    2,
+    2,
     1,
-    2,
-    2,
     1,
     1
    ],
    "since": "2026-11-20",
-   "through": "2026-12-04"
+   "through": "2026-12-05"
   },
   "3 stress-map|national disturbance register v3.2|payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1": {
    "cur": 76,
