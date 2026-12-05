@@ -298,7 +298,7 @@ def check_live(url, built_at, now):
 
 def alert(finds, repo, topic, site):
     """one open issue; the phone once per new set of findings; closed when clear"""
-    mark = lambda keys: '<!-- freshness:%s -->' % ','.join(sorted(keys))
+    mark = lambda keys: '<!-- freshness:%s -->' % json.dumps(sorted(keys))      # a list: a row's key may hold a comma
     try:
         opened = [i for i in gh('repos/%s/issues?state=open&per_page=100' % repo) if i.get('title', '').startswith('[BEHIND SCHEDULE]') and 'pull_request' not in i]
     except Exception as e:
@@ -320,7 +320,8 @@ def alert(finds, repo, topic, site):
         told = set()
         m = re.search(r'<!-- freshness:(.*?) -->', opened[0].get('body') or '')
         if m:
-            told = set(x for x in m.group(1).split(',') if x)
+            try: told = set(json.loads(m.group(1)))
+            except ValueError: told = set(x for x in m.group(1).split(',') if x)
         if keys <= told:
             return False                         # told already: nothing again
         api(['-X', 'PATCH', 'repos/%s/issues/%d' % (repo, opened[0]['number']), '-f', 'title=' + title, '-f', 'body=' + full.replace(mark(keys), mark(keys | told))])
