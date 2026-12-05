@@ -1013,10 +1013,37 @@ def _ep_inside(m):
 # ---- C1021 (1022): THE READING. Each day the strongest door's share of its conditions (route: 7; count door: 3; the fed-shock and job-losers
 # ---- doors by their ratio to the line), 1.00 on a day a door fires; the record to the cut from the harness's arrays (s2/c1021_reading_record.csv),
 # ---- the live grid from s2/c1021.py (cache/c1021/reading_daily.csv). Monthly = the month's highest day. Inside an episode the line is held at
-# ---- least at 1.00 (and carries the damage grade below); outside at most 0.99.
+# ---- least at 1.00 (and carries the damage grade below); outside at most 0.99 (1281: at most 0.86, a rule met with no call allowed).
 _c1r=pd.read_csv('s2/c1021_reading_record.csv',parse_dates=['day']).set_index('day'); _c1l=pd.read_csv('cache/c1021/reading_daily.csv',parse_dates=['day']).set_index('day')
 _c1cut=pd.Timestamp(C1021['record_cut']); _c1l=_c1l[_c1l.index>=_c1cut]
 _c1l['branch']=np.where(_c1l['route_share']>=1,'route',np.where(_c1l['door_share']>=1,'door',np.where(_c1l['jl_ratio']>=1,'JL',np.where(_c1l['fs_ratio']>=1,'FS',np.where(_c1l[['route_share','door_share','fs_ratio','jl_ratio']].idxmax(axis=1)=='route_share','route',np.where(_c1l[['route_share','door_share','fs_ratio','jl_ratio']].idxmax(axis=1)=='door_share','door',np.where(_c1l[['route_share','door_share','fs_ratio','jl_ratio']].idxmax(axis=1)=='fs_ratio','FS','JL')))))))
+# ---- 1281 (5 Dec 2026; Anthony: "can we somehow fix the close calls that are reading .99"): A DAY WHEN A RULE IS MET BUT NO CALL IS ALLOWED.
+# ---- A call needs a rule's own conditions and one more: that a new call is allowed (more than 183 days since the last recession ended and,
+# ---- for the breadth and unemployment rules, payrolls above their high before it). Until now such a day read 1.00 here and was held at 0.99
+# ---- on the page, as if the tool were a hair from a false alarm; on the record these are the weeks after a recession ended (1971, 1975,
+# ---- 1991, 2002, 2009), the Fed shocks of November 1980 to January 1981 and the unemployment rule in May and June 2003 (payrolls 1.6 to
+# ---- 1.9 per cent below their high of before 2001). The reading now counts the unmet condition: breadth 6 of 7, unemployment 3 of 4,
+# ---- Fed shock 1 of 2, or another rule's plain share where that is higher. The retired job-loser rule (1168) no longer gives a reading on
+# ---- the record (1 June 1990, 2 November 2007, 5 January 2024 read 0.99 from it). No call, date or grade moves: inside a recession
+# ---- nothing changes, and the calls come from out/c1021_calls.csv, which does not read this line.
+_c1ep1281=[(pd.Timestamp(e['open_pub']),(pd.Timestamp(e['close_pub']) if e.get('close_pub') else pd.Timestamp('2100-01-01'))) for e in epis if e.get('open_pub')]
+_C1N1281={'route':6,'door':3,'FS':1}
+def _c1blocked1281(df):
+    """the reading and branch of every day outside a recession on which a rule is fully met (reading 1.00), and of every job-loser day"""
+    df=df.copy(); ins=np.zeros(len(df),bool)
+    for a,b in _c1ep1281: ins|=np.asarray((df.index>=a)&(df.index<=b))
+    jl=np.asarray(df['branch']=='JL')&np.asarray(df['reading']>=1.0-1e-9)&~np.asarray((df['route_share']>=1.0-1e-9)|(df['door_share']>=1.0-1e-9))
+    if 'fs_ratio' in df.columns: jl&=~np.asarray(df['fs_ratio']>=1.0-1e-9)
+    n=0
+    for i in np.flatnonzero((~ins&np.asarray(df['reading']>=1.0-1e-9))|jl):
+        rs=float(df['route_share'].iloc[i]); ds=float(df['door_share'].iloc[i]); br=str(df['branch'].iloc[i])
+        fs=float(df['fs_ratio'].iloc[i]) if 'fs_ratio' in df.columns else (1.0 if br=='FS' else 0.0)
+        if jl[i] and ins[i]: c={'route':rs,'door':ds}                      # inside a recession the page holds the line at 1.00 or more; only the retired rule's name goes
+        else: c={k:(v if v<1.0-1e-9 else _C1N1281[k]/(_C1N1281[k]+1.0)) for k,v in (('route',rs),('door',ds),('FS',fs))}
+        k=max(c,key=lambda x:c[x]); df.iloc[i,df.columns.get_loc('reading')]=round(c[k],4); df.iloc[i,df.columns.get_loc('branch')]=k; n+=1
+    return df,n
+_c1r,_n1281a=_c1blocked1281(_c1r); _c1l,_n1281b=_c1blocked1281(_c1l)
+print('1281: days a rule was met and no call allowed, read with the unmet condition counted: %d on the record, %d since the cut'%(_n1281a,_n1281b))
 C1021_DAILY=pd.concat([_c1r[['reading','branch']],_c1l[['reading','branch']]]).sort_index(); C1021_DAILY=C1021_DAILY[~C1021_DAILY.index.duplicated(keep='last')]
 _c1m=C1021_DAILY['reading'].resample('MS').max(); _c1b=C1021_DAILY['branch'].groupby(C1021_DAILY.index.to_period('M')).agg(lambda x: x.iloc[int(np.argmax(C1021_DAILY['reading'].loc[x.index].values))]); _c1b.index=_c1b.index.to_timestamp()
 OPEN=pd.DataFrame({'indicator':_c1m,'branch':_c1b.reindex(_c1m.index).fillna('route')}).dropna(subset=['indicator']); OPEN=OPEN[OPEN.index<=pd.Timestamp(today).replace(day=1)]
