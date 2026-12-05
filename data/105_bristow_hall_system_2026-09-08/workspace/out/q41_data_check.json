@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-05 09:49', '2026-12-05 09:49')",
-"want": "('2026-12-05 09:49', '2026-12-05 09:49')",
+"got": "('2026-12-05 09:53', '2026-12-05 09:53')",
+"want": "('2026-12-05 09:53', '2026-12-05 09:53')",
 "status": "PASS",
 "gate": "hard"
 },
@@ -939,7 +939,7 @@
 },
 {
 "name": "notes: the Notes are a short summary (Anthony, 24 September 2026: as short as the Sahm indicator notes)",
-"got": "121",
+"got": "136",
 "want": "at most 140 words",
 "status": "PASS",
 "gate": null

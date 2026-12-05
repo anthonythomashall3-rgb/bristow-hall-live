@@ -1,8 +1,8 @@
 {
- "at": "2026-12-05T14:50:57Z",
+ "at": "2026-12-05T14:54:32Z",
  "cards": {
   "/detector/": {
-   "img": "/detector/card.png?v=9ecfa31b",
+   "img": "/detector/card.png?v=0f7aabe8",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true

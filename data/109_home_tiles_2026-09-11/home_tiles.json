@@ -149,8 +149,8 @@
    "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
    "UNEMPLOY": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "ICSA": "FRED API"
   },
   "compared": [
    "UNRATE",
