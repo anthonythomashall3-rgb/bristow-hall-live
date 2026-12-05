@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-05 10:52",
+ "built_at": "2026-12-05 11:46",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-05T15:56:26Z",
+ "generated_utc": "2026-12-05T16:46:51Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -917,11 +917,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-11-25 11:30",
-     "utc": "2026-11-25T16:30:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-03 11:30",
