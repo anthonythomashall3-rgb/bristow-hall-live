@@ -1,9 +1,7 @@
-FRED change check: 112 series tracked; 41 changed since last pulled (6 updated since 15:04 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
-bls_fetch: bls_v2_key1 not asked (348 requests today, 450 in the last 24 hours, counted by every job: the ceiling is 450 of the 500 (BLS_DAILY_CEILING)); the next source in the chain serves
-home tiles: BLS API not read (348 requests today, 450 in the last 24 hours, coun); FRED stands alone this run
-home tiles: second source: 2 series compared with the BLS and the Department of Labor, 0 mismatch
+FRED change check: 112 series tracked; 40 changed since last pulled (8 updated since 15:21 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
 home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Nov 28, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-10, IURSA 2026-12-10, PAYEMS 2026-12-04, UNRATE 2026-12-04; saved to collection 109
-DCPN30         2026-12-02 -> 2026-12-03  (7038 obs)
+bls_fetch: requests this process (production role, run 47462309932-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
 PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
 GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
 GDPNOW         no new vintage since 2026-12-01 (through 2026-10-01)
@@ -20,5 +18,4 @@ S&P 500: nothing new (through 2026-12-04)
 Sahm gap: unchanged (through 2026-11-01)
 insured rate base: unchanged (through 2026-11-21)
 ---- the damage index's unemployment rate ----
-left as they stand: 81 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
-FRED stamps: 1 series recorded as pulled
+left as they stand: 82 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)

@@ -4,33 +4,10 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-04",
- "checked_at": "2026-12-04 21:57 UTC",
- "seconds": 4.7,
- "source_calls": 6,
- "source_errors": {
-  "bls_sources": {
-   "CES0000000001": "bls_v2_key2",
-   "CUSR0000SA0": "bls_v2_key2",
-   "JTS000000000000000JOL": "bls_v2_key2",
-   "JTS000000000000000QUR": "bls_v2_key2",
-   "LNS13000000": "bls_v2_key2",
-   "LNS13023621": "bls_v2_key2",
-   "LNS14000000": "bls_v2_key2",
-   "CES1000000001": "bls_v2_key2",
-   "CES2000000001": "bls_v2_key2",
-   "CES3000000001": "bls_v2_key2",
-   "CES4000000001": "bls_v2_key2",
-   "CES5000000001": "bls_v2_key2",
-   "CES5500000001": "bls_v2_key2",
-   "CES6000000001": "bls_v2_key2",
-   "CES6500000001": "bls_v2_key2",
-   "CES7000000001": "bls_v2_key2",
-   "CES8000000001": "bls_v2_key2",
-   "CES9000000001": "bls_v2_key2",
-   "CUUR0000SA0": "bls_v2_key2",
-   "LAUCN060370000000003": "bls_v2_key2"
-  }
- },
+ "checked_at": "2026-12-05 01:37 UTC",
+ "seconds": 28.7,
+ "source_calls": 46,
+ "source_errors": {},
  "counts": {
   "home": {
    "PASS": 25
