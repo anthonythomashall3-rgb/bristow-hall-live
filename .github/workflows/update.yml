@@ -712,6 +712,10 @@ jobs:
           nohup bash -c 'cd "$WS" && python3 s2/card_shots.py; echo $? > "$RUNNER_TEMP/cards.rc.tmp"; mv -f "$RUNNER_TEMP/cards.rc.tmp" "$RUNNER_TEMP/cards.rc"' > "$RUNNER_TEMP/cards.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/cards.pid"; echo "home cards: being made beside the calendar (pid $!)"
           python3 ops/calendar_build.py || echo "the release calendar step failed; the calendar in hand stands"
+          # 1281 (5 Dec 2026): the freshness guard learns each data-page row's usual distance from its period to its next release
+          # (ops/state/freshness.json, committed with the run) and writes what is behind its schedule in the log; it never fails the
+          # run and holds nothing (the standing check, freshness-check.yml, is the alarm)
+          python3 ops/freshness_check.py --learn --out ops/out/freshness.json 2>&1 | tee -a "$GITHUB_WORKSPACE/run.log" || true
           # the yearly drift report (23 September 2026, collection 356; risks register R4): measured every run from a weekly cache,
           # said in January's first message and whenever a registered line is crossed (ops/notify.py); 362: the real-time parity ledger and
           # open misses. Beside the source gate (1167); neither fails the run.

@@ -64,7 +64,18 @@ def main():
     # the base again: the drill leaves nothing behind
     try:
         s2, f2 = load(d, 'base_again')
-        diff = [k for k in set(base_s) | set(s2) if k not in ('built', 'built_at') and json.dumps(base_s.get(k), sort_keys=True, default=str) != json.dumps(s2.get(k), sort_keys=True, default=str)]
+        # 1281 (5 Dec 2026): THE CLOCK IS NOT A DIFFERENCE, AT ANY DEPTH. The ender's block (E22, ported 9 November) carries its own
+        # 'built' time, one level down, so the two bases differed in 'ender' by the minutes between them and the drill of
+        # 1 December failed with every draw clean. 'built' and 'built_at' are left out wherever they are; a failure names the fields.
+        def _nc(x):
+            if isinstance(x, dict): return {k: _nc(v) for k, v in x.items() if k not in ('built', 'built_at')}
+            if isinstance(x, list): return [_nc(v) for v in x]
+            return x
+        def _fields(a, b, pre=''):
+            if isinstance(a, dict) and isinstance(b, dict):
+                return [f for k in sorted(set(a) | set(b)) for f in _fields(a.get(k), b.get(k), pre + '.' + str(k))]
+            return [] if json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str) else [pre.lstrip('.')]
+        diff = [f for k in set(base_s) | set(s2) if k not in ('built', 'built_at') for f in _fields(_nc(base_s.get(k)), _nc(s2.get(k)), k)]
         same_frozen = json.dumps(base_f, sort_keys=True) == json.dumps(f2, sort_keys=True)
         out['base_again'] = {'keys_differing': sorted(diff), 'frozen_identical': same_frozen, 'pass': not diff and same_frozen}
         ok = ok and not diff and same_frozen

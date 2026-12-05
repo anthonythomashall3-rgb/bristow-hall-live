@@ -105,6 +105,17 @@ commits nothing. A hard finding that is not in `ops/series_check_known.json` fai
 correct the cell at its source, or run `python3 ops/series_check.py --accept` and commit the known file. The first run found
 initial claims of 2 for the week of 12 March 2022 (collection 45, read from the release PDF; the first print is 202,894).
 
+## The freshness guard (5 December 2026, collection 1281)
+
+`ops/freshness_check.py` asks of everything the site shows whether it is as new as its own schedule says, from the published
+pages alone: every data-page row carries a next-published time still ahead and is not behind its schedule; every front-page
+reading carries a next release day and shows the same period as its data-page row; every input of the rule carries a
+through-date and a next day; every scheduled workflow has succeeded within its schedule; the live site carries the committed
+build. Each update run learns the rows' usual distances (`--learn`, `ops/state/freshness.json`) and never fails on it.
+`.github/workflows/freshness-check.yml` runs it every three hours and after each update: a finding opens one issue
+"[BEHIND SCHEDULE]", sends one phone message, and fails that run once; the issue closes when everything is current. It holds nothing.
+A new scheduled workflow is added to `PROCESSES` in the script with the hours its last success may be old.
+
 ## The rule's identity in the forward ledger (19 November 2026)
 
 Each ledger line carries `rule_id` and `build_id` (`s2/rule_id.py`) and `tools` (the other live tools' pages on the day).
