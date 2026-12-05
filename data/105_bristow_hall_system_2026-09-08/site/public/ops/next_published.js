@@ -125,8 +125,9 @@
         HT.forEach(function (t, k) {
           var r = byIds[norm(t.sid)];
           var sub = tiles[k + 1].querySelector('.sub');
-          if (!r || !sub || !t.next) return;
-          var pick = choose(r, t.next, now, cal.built_at);
+          // 1281 (5 Dec 2026): a tile the build gave no next day (FRED listed none) takes the calendar's next release
+          if (!r || !sub) return;
+          var pick = choose(r, t.next || null, now, cal.built_at);
           if (!pick) return;
           var lab = label(pick.t, r.time_known, r.time_note), note = pick.note || '';
           sub.textContent = String(t.sub || '') + '; next release ' + lab;
