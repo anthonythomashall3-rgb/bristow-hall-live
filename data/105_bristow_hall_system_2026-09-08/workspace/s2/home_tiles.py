@@ -218,6 +218,26 @@ _ID={"Unemployment rate":"UNRATE","Nonfarm payrolls":"PAYEMS","Payroll growth":"
 _DS={}; _NX={}
 for _s in set(_ID.values()):
     _DS[_s]=release_dates(_s); _NX[_s]=next_release(_DS[_s])
+# 1281 (5 Dec 2026; Anthony: "our job openings is outdated on the current readings page"): A TILE NEVER LOSES ITS NEXT RELEASE DAY.
+# FRED's release calendar listed no JOLTS day after 1 December (the BLS's 2027 days were not in it yet), release_dates() came back
+# empty and the three JOLTS tiles printed "Oct 2026" with no next release, which read as a tile that had stopped updating. The
+# site's own release calendar (ops/calendar_build.py: FRED's days, then the days projected from the publisher's pattern, marked
+# expected) already carried 5 January 2027 for the same series on the data page. Where FRED lists no coming day, the tile takes
+# the calendar's; the page shows it as "(expected)" until FRED lists the publisher's own day.
+def _cal_next(sid):
+    try:
+        _c=json.load(open(os.path.join(MNT,'105_bristow_hall_system_2026-09-08','site','public','ops','release_calendar.json')))
+        _t=datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
+        for _r in _c.get('rows',[]):
+            if str(_r.get('ids','')).strip().lower()==sid.lower():
+                _f=[x['ny'][:10] for x in _r.get('times',[]) if x.get('ny','')>_t]
+                if _f: return _f[0]
+    except Exception as _e: print('home tiles: release calendar not read for %s (%s)'%(sid,type(_e).__name__))
+    return None
+for _s in sorted(_NX):
+    if not _NX[_s]:
+        _NX[_s]=_cal_next(_s)
+        print('home tiles: %s: FRED lists no coming release day; %s'%(_s,('the release calendar gives '+_NX[_s]) if _NX[_s] else 'NO NEXT RELEASE DAY (ops/freshness_check.py reports it)'))
 # 1167 (25 Nov 2026): A CLAIMS TILE THAT ALREADY CARRIES TODAY'S RELEASE says the next one, not today. At 9:08 ET the tiles showed the week
 # of 21 Nov (released at 8:30) with "next 2026-11-25" until 10:30. The tile carries the release of its first date when its newest week
 # is at most 6 days before it (initial claims) or 13 (the insured rate, a week behind).
