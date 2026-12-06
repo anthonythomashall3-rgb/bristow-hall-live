@@ -42,6 +42,8 @@ case "${OPS_SIMULATE:-}" in
   memo_cold_warm) export BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=1 ;;
   serial_build)   export BHS_SERIAL_BUILD=1 BHS_MEMO_WARM=0 ;;
   tm_late)        export BHS_RELEASE_RUN=1 ;;   # 1266: a hand run takes the release run's path, and the time machine's pull is held back 45 s so that path is the late one
+  k2_reuse)       export BHS_FP_SALT="test-${GITHUB_RUN_ID:-local}" ;;   # 1283: the file fingerprint moved and nothing else: every closer is returned by the second key and checked beside the build
+  k2_wrong)       export BHS_FP_SALT="test-${GITHUB_RUN_ID:-local}" BHS_K2_TEST_WRONG=hours_asof ;;   # 1283: the same, with one check counted as different (the switch-off path; nothing is told from a branch)
   profile_build)  export BHS_PROFILE=1 BHS_MEMO_DIR="cache/closers_cold_${GITHUB_RUN_ID:-local}" BHS_MEMO_WARM=0 ;;   # bhs_build.py under cProfile from an empty store (out/bhs_build.prof)
 esac
 # THE RELEASE CALENDAR, ONCE A MONTH (21 September 2026, collection 278). bhs_calendar_fetch.py reads FRED's calendars for
