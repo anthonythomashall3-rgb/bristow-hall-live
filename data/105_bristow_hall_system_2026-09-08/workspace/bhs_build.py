@@ -232,7 +232,7 @@ def _bhs_k2_index():
         ix={}
         for f in _gl0.glob(os.path.join(_BHS_MEMO_DIR,'*.pkl')):
             try:
-                with _bhs_real_open(f,'rb') as fh: ix.setdefault(_hl0.md5(fh.read()).hexdigest(),f)
+                with _bhs_real_open(f,'rb') as fh: ix.setdefault(_hl0.md5(fh.read()).hexdigest(),[]).append(f)   # two functions can hold the same bytes: every file is kept
             except Exception: pass
         _BHS_K2['idx']=ix
     return _BHS_K2['idx']
@@ -240,9 +240,9 @@ def _bhs_k2_reuse(fn,a,k,p,k2):
     try:
         if not os.path.exists(k2): return _BHS_K2_NONE
         with _bhs_real_open(k2) as fh: m2=fh.read().strip()
-        src_=_bhs_k2_index().get(m2)
         import re as _re0
-        if not src_ or not _re0.fullmatch(_re0.escape(fn.__name__)+r'_[0-9a-f]{32}\.pkl',os.path.basename(src_)): return _BHS_K2_NONE
+        src_=next((f_ for f_ in _bhs_k2_index().get(m2,[]) if _re0.fullmatch(_re0.escape(fn.__name__)+r'_[0-9a-f]{32}\.pkl',os.path.basename(f_))),None)   # a result of this very function
+        if not src_: return _BHS_K2_NONE
         with _bhs_real_open(src_,'rb') as fh: b=fh.read()
         if _hl0.md5(b).hexdigest()!=m2: return _BHS_K2_NONE
         r=_pk0.loads(b)
