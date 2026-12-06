@@ -1,49 +1,11 @@
 {
- "built_at": "2026-12-06 08:34",
+ "built_at": "2026-12-06 11:46",
  "fallback": "weekdays 08:35, 09:35, 10:20 and 16:35 (New York time; the Cloudflare Worker's own times), used only if this list cannot be read",
- "generated_utc": "2026-12-06T13:34:49Z",
+ "generated_utc": "2026-12-06T16:47:02Z",
  "made_by": "ops/calendar_build.py (22 September 2026; faster from 25 September 2026, collection 411; 1167, 24 November 2026): a run 3 minutes BEFORE each release read from its publisher or polled on FRED, set up and waiting at the release minute (release_ny) and asking the publisher every 5 seconds from then; a run 5 minutes after each other release the site shows (FRED-read releases: FRED's measured post plus 5 minutes), the S&P 500 close and its official close at FRED's evening post on NYSE trading days, a look-again only for a release that is due and not posted (10, 30 and 90 minutes); nothing else",
  "refresh_incomplete": null,
  "rule": "a run is started when a slot has passed since built_at and no run is under way, at most three times for one slot, eight minutes apart; the Cloudflare Worker checks every five minutes and GitHub's own schedule is the second line; nothing depends on the Mac",
  "slots": [
-  {
-   "ny": "2026-12-03 08:35",
-   "utc": "2026-12-03T13:35:00Z",
-   "why": [
-    "weekly claims (8:30 AM ET)"
-   ]
-  },
-  {
-   "ny": "2026-12-03 11:27",
-   "release_ny": "2026-12-03 11:30",
-   "utc": "2026-12-03T16:27:00Z",
-   "wait": [
-    "fred:WEI:202612031130"
-   ],
-   "why": [
-    "weekly economic index (lewis, mertens an (11:30 AM ET; FRED by about 11:40 AM); polled on FRED"
-   ]
-  },
-  {
-   "live_tools": true,
-   "ny": "2026-12-03 11:45",
-   "utc": "2026-12-03T16:45:00Z",
-   "why": [
-    "the live tools' routine refresh (16:45 UTC; was live-tools.yml's GitHub cron only)"
-   ]
-  },
-  {
-   "live_tools": true,
-   "ny": "2026-12-03 15:52",
-   "release_ny": "2026-12-03 15:55",
-   "utc": "2026-12-03T20:52:00Z",
-   "wait": [
-    "dol_539"
-   ],
-   "why": [
-    "the Department's ETA 539 State file (3:55 PM ET; read from the Department)"
-   ]
-  },
   {
    "ny": "2026-12-03 15:57",
    "release_ny": "2026-12-03 16:00",
@@ -56,43 +18,10 @@
    ]
   },
   {
-   "live_tools": true,
-   "ny": "2026-12-03 16:16",
-   "utc": "2026-12-03T21:16:00Z",
-   "wait": [
-    "dol_539"
-   ],
-   "why": [
-    "look again: the Department's ETA 539 State file (due 3:55 PM ET)"
-   ]
-  },
-  {
    "ny": "2026-12-03 16:20",
    "utc": "2026-12-03T21:20:00Z",
    "why": [
     "the S&P 500 close (the chart feed, settled by 4:15 PM) and the day's H.15 post (FRED 4:16 PM)"
-   ]
-  },
-  {
-   "live_tools": true,
-   "ny": "2026-12-03 16:36",
-   "utc": "2026-12-03T21:36:00Z",
-   "wait": [
-    "dol_539"
-   ],
-   "why": [
-    "look again: the Department's ETA 539 State file (due 3:55 PM ET)"
-   ]
-  },
-  {
-   "live_tools": true,
-   "ny": "2026-12-03 16:56",
-   "utc": "2026-12-03T21:56:00Z",
-   "wait": [
-    "dol_539"
-   ],
-   "why": [
-    "look again: the Department's ETA 539 State file (due 3:55 PM ET)"
    ]
   },
   {
@@ -1324,6 +1253,14 @@
    "utc": "2026-12-27T02:15:00Z",
    "why": [
     "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+   ]
+  },
+  {
+   "live_tools": true,
+   "ny": "2026-12-27 11:45",
+   "utc": "2026-12-27T16:45:00Z",
+   "why": [
+    "the live tools' routine refresh (16:45 UTC; was live-tools.yml's GitHub cron only)"
    ]
   }
  ],
