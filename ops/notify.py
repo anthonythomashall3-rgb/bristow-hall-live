@@ -649,6 +649,19 @@ def main():
         title = '[TEST] ' + title
     body = '\n'.join(lines)
     topic = E('NTFY_TOPIC', '')
+    # 1279 (4 Dec 2026): THE SAME HOLD IS TOLD ONCE. The starter now tries a held slot again 10 and 25 minutes on; a retry held by the same
+    # check within two hours does not message the phone again (ops/state/held_seen.json, committed with the other seen-files).
+    held_key = None
+    if status == 'HELD' and not retrying:
+        try:
+            held_key = (gate_line() or '')[:220]
+            hs = jload(os.path.join(OPS, 'state', 'held_seen.json'), {}) or {}
+            if held_key and hs.get('line') == held_key and time.time() - float(hs.get('t') or 0) < 7200 and not DRY and not test:
+                print('notification not sent (the same hold was told %d minutes ago; 1279): %s' % ((time.time() - float(hs['t'])) / 60, title)); print(body)
+                os.makedirs(os.path.join(OPS, 'out'), exist_ok=True)
+                json.dump({'status': status, 'title': title, 'body': body, 'sent': False, 'quiet': True}, open(os.path.join(OPS, 'out', 'notify.json'), 'w'), indent=1)
+                return
+        except Exception: held_key = None
     if quiet and not DRY:
         print('notification not sent (nothing went wrong and no tool changed its reading; 1261): %s' % title); print(body)
         if not test: gh_issue('OK', title, 'Recovered: %s published the build of %s (%s).' % (run_url(), (new or {}).get('built_at'), ver), close_on_ok=True)
@@ -657,6 +670,9 @@ def main():
         return
     ok = send(topic, 'Bristow-Hall: ' + title, body, prio, tags, site) if (topic or DRY) else False
     print('notification %s: %s' % ('sent' if ok else 'NOT SENT (no topic)' if not topic else 'NOT SENT', title))
+    if ok and not test and not DRY and held_key:
+        try: json.dump({'line': held_key, 't': time.time()}, open(os.path.join(OPS, 'state', 'held_seen.json'), 'w'))
+        except Exception: pass
     if ok and not test and not DRY and late_keys:
         try: json.dump({'keys': sorted(set(list(late_seen) + late_keys))[-60:]}, open(os.path.join(OPS, 'state', 'late_seen.json'), 'w'))
         except Exception: pass

@@ -37,7 +37,7 @@
 
 // the deployed code's version: every workflow run compares it with the repository's copy of this file, so a starter
 // redeployed from an old clone is caught (22 September 2026, collection 306)
-const VERSION = '2026-12-02 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json; own start trusted 4 min; starts the capture)';   // 1022: the starter for the C1021 version of the tool
+const VERSION = '2026-12-02 (bristow-hall-live; C1021 starter; queue-stall recovery; ghost runs passed; day cap 40; DOL State files watched by size; /fast.json; own start trusted 4 min; starts the capture; a held slot retried twice)';   // 1022: the starter for the C1021 version of the tool
 const REPO = 'anthonythomashall3-rgb/bristow-hall-live';
 const WORKFLOW = 'update.yml';
 const SITE = 'https://bristowhallsystem.pages.dev';   // 1155: the site's address since 18 Nov 2026 (the old one only redirects)
@@ -360,12 +360,27 @@ async function decide(env, now, act) {
   }
   // the runs that tried this slot, newest first; a GitHub firing that found nothing to do is not a try (it ends "success"
   // at once, and a run that did the work and succeeded would have brought the site past the slot)
-  const since = runs.filter(x => ny(new Date(x.created_at)) >= s.due && !(x.event === 'schedule' && x.conclusion === 'success'));
+  // 1279 (4 Dec 2026): a run that ended "success" and left the site behind the slot is a re-render (the live tools' site-mode run), not a
+  // try at the slot. On 4 December such a run (08:41) stood in front of the held run of 08:34: the hold was no longer seen, and the
+  // retry clock started again from it.
+  const since = runs.filter(x => ny(new Date(x.created_at)) >= s.due && x.conclusion !== 'success');
   // a run the checks HELD is not started again for the same slot: the same data would be held again (the run sent its own
   // message); the next slot, or a fix, moves it on
   if (since.length && since[0].conclusion !== 'success') {
     const info = await runInfo(env, since[0]);
-    if (info.held) { out.decision = `${behind}; the checks held the run for this slot - waiting for the next slot (${s.next})`; return out; }
+    if (info.held) {
+      // 1279 (4 Dec 2026): A HELD SLOT IS TRIED AGAIN TWICE, 10 AND 25 MINUTES ON. On the jobs report of 4 December the checks held the 08:27
+      // slot at 08:34 because FRED had not posted; FRED posted at about 08:50 and nothing started a run until one was started by hand at
+      // 08:52. A hold is most often a source that is late, and it clears by itself. The first retry starts 10 minutes after the held run
+      // ended, the second 15 minutes after the first; then the next slot, as before. The phone is told of the same hold once (ops/notify.py).
+      const heldN = since.filter(x => x.conclusion !== 'success').length;
+      const waitMin = heldN === 1 ? 10 : heldN === 2 ? 15 : null;
+      const ended = new Date(since[0].updated_at);
+      if (waitMin === null || now - ended < waitMin * 60000) {
+        out.decision = `${behind}; the checks held the run for this slot - ` + (waitMin === null ? `waiting for the next slot (${s.next})` : `retry ${heldN} of 2 after ${ny(new Date(ended.getTime() + waitMin * 60000))}`);
+        return out;
+      }
+    }
   }
   if (since.length >= MAX_PER_SLOT) {
     out.decision = `${behind}; ${since.length} runs since the slot have not brought the site past it - waiting for the next slot (${s.next})`;
