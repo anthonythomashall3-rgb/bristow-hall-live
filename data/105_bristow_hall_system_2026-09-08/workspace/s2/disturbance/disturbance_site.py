@@ -107,6 +107,16 @@ def build():
     if n_dist < 5 or len(J['deviation']['date']) < 900: raise RuntimeError('chronology output fails its sanity check')
     try: as_published(J)
     except Exception as e: print('disturbance chronology: first-published columns not added (%s)' % e)
+    # 1282 (6 Dec 2026): the daily log of the real-time caller (shadow.py, collection 1276) on the page: its rows to the page's data and the
+    # whole file beside the page. A reading only; a failure here leaves the page as it was without the section.
+    try:
+        import csv
+        lp = os.path.join(OUT, 'shadow_log.csv')
+        with open(lp, newline='') as fh: rows = list(csv.DictReader(fh))
+        if rows:
+            J['daily_log'] = rows[-60:]
+            os.makedirs(os.path.dirname(PAGE), exist_ok=True); shutil.copyfile(lp, os.path.join(os.path.dirname(PAGE), 'daily_log.csv'))
+    except Exception as e: print('disturbance chronology: daily log not added (%s)' % e)
     t = open(os.path.join(H, 'page_template.html'), encoding='utf-8').read()
     home = os.path.join(SITE, 'index.html')
     if os.path.exists(home):            # one masthead and footer across the site
