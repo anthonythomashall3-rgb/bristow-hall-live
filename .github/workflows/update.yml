@@ -978,6 +978,10 @@ jobs:
         run: |
           # every page names the BH icon (16 November 2026); never holds the publish
           python3 "$GITHUB_WORKSPACE/ops/favicon_link.py" "$SITE_SUB" || true
+          # 1283 (6 Dec 2026): the stress map opens light. The published copy of the site carries each State's county block as a file beside
+          # the page (ops/stress_map_split.py; the same bytes, read when a State is first opened): 5.4 MB on the wire becomes about 0.3 MB.
+          # The site folder itself is not touched. If the step cannot do it or its own check fails, the folder is published as built.
+          if python3 "$GITHUB_WORKSPACE/ops/stress_map_split.py" "$SITE_SUB" "$RUNNER_TEMP/site_split"; then SITE_SUB="$RUNNER_TEMP/site_split"; fi
           # the version that deployed on 21 September 2026 first, then the latest 4.x, then the latest again after a pause:
           # a bad release of the tool or a moment's trouble at Cloudflare must not keep the site from updating
           # the site moved to bristowhallsystem.pages.dev on 18 November 2026: make the Pages project if it is not there yet (a no-op after the first run)
