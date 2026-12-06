@@ -351,10 +351,10 @@
    "through": "2026-10-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
-   "cur": 67,
+   "cur": 68,
    "first": 82,
    "last": "2026-12-06",
-   "n": "2026-12-07T02:15",
+   "n": "2026-12-08T02:15",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -365,10 +365,10 @@
    "through": "2026-10-31"
   },
   "2 state-onset|bristow-hall state damage line v4|": {
-   "cur": 67,
+   "cur": 68,
    "first": 52,
    "last": "2026-12-06",
-   "n": "2026-12-07T02:15",
+   "n": "2026-12-08T02:15",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -447,12 +447,12 @@
    "through": "2026-10-31"
   },
   "2 state-onset|state claims and payments, eta 5159|": {
-   "cur": 35,
+   "cur": 36,
    "first": 51,
    "last": "2026-12-06",
-   "n": "2026-12-06T20:55",
+   "n": "2026-12-07T20:55",
    "n_expected": false,
-   "p": "2026-12-05T20:55",
+   "p": "2026-12-06T20:55",
    "p_expected": false,
    "peaks": [
     64
@@ -566,10 +566,10 @@
    "through": "2026-06-30"
   },
   "2 state-onset|state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)|": {
-   "cur": 67,
+   "cur": 68,
    "first": 58,
    "last": "2026-12-06",
-   "n": "2026-12-07T02:15",
+   "n": "2026-12-08T02:15",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -603,10 +603,10 @@
    "through": "2026-11-28"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
-   "cur": 67,
+   "cur": 68,
    "first": 82,
    "last": "2026-12-06",
-   "n": "2026-12-07T02:15",
+   "n": "2026-12-08T02:15",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -617,10 +617,10 @@
    "through": "2026-10-31"
   },
   "3 stress-map|bristow-hall state damage line v4|": {
-   "cur": 67,
+   "cur": 68,
    "first": 52,
    "last": "2026-12-06",
-   "n": "2026-12-07T02:15",
+   "n": "2026-12-08T02:15",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -730,12 +730,12 @@
    "through": "2026-06-30"
   },
   "3 stress-map|state claims and payments, eta 5159|": {
-   "cur": 35,
+   "cur": 36,
    "first": 58,
    "last": "2026-12-06",
-   "n": "2026-12-06T20:55",
+   "n": "2026-12-07T20:55",
    "n_expected": false,
-   "p": "2026-12-05T20:55",
+   "p": "2026-12-06T20:55",
    "p_expected": false,
    "peaks": [
     64
