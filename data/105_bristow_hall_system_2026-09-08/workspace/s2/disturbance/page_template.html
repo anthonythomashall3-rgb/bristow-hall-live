@@ -128,6 +128,13 @@ tr.open td{background:#fbf8ee}
 <h2 id="openh">The open episode</h2><div class="rule"></div>
 <div class="prose" id="openprose"></div>
 
+<div id="dlog" style="display:none">
+<h2>The real-time caller, day by day</h2><div class="rule"></div>
+<div class="prose"><p id="dlogp"></p></div>
+<div class="tw"><table id="dlogt"><thead><tr><th>Day</th><th>Data through</th><th>Caller</th><th>Its seven start routes: nearest to met</th><th>Start routes under test: nearest to met</th><th>End rule under test</th><th>Would have ended</th></tr></thead><tbody></tbody></table></div>
+<p class="note">One row each day the site updates, newest first; the last 30 days are shown and <a href="daily_log.csv">the whole log</a> can be downloaded. Distances are in print sizes (the change one new print makes to a reading); 0 or less is met. The calls on this page are made by the seven routes and the chronology's end rule only. The three start routes and the end rule under test make no call: on the record of 1962 to 2026 they were faster with no false call, but the same search failed on data it had not seen, so they are logged here on new data before anything is decided.</p>
+</div>
+
 </div>
 
 <div class="foot"><div class="inner">
@@ -192,6 +199,19 @@ if(O.length){var o=O[0];
  else if(o.status.indexOf('disturbance')===0) op.innerHTML=head+' It contains no recession month and, on the data so far, passes every test: it is shown as a provisional disturbance. Its dates can move as months are added and revised, and its grade so far is '+f2(o.grade)+'.</p>'+close;
  else op.innerHTML='<p>The index has fallen '+f2(o.dev_fall_pp)+' points against its trend since '+ymL(o.peak)+' but has not gone below it, so this is not a disturbance. It becomes one if the index falls below its trend.</p>';
 } else op.innerHTML='<p>No window is open.</p>';
+// 1282: the daily log of the real-time caller (shadow.py's rows, put on the page by disturbance_site.py); nothing here makes a call
+(function(){try{var R=J.daily_log;if(!R||!R.length)return;var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dl(x){if(!x)return '–';var p=String(x).split('-');return (p[2]?(+p[2])+' ':'')+MN[+p[1]-1]+' '+p[0];}
+function nm(x){return (x===''||x==null||isNaN(+x))?null:+x;}
+var N7={r1:'index and production',r2:'factory hours',r3:'forecasters',r4:'purchasing managers',r5:'production',r6:'sales',r7:'unemployment'},NS={s1:'purchasing managers and factory jobs',s2:'production',s3:'payrolls and housing starts'};
+function near(r,N){var b=null,k;for(k in N){var v=nm(r[k]);if(v!==null&&(b===null||v<b[1]))b=[k,v];}if(!b)return '–';return b[1]<=0?'<b>'+N[b[0]]+': met</b>':N[b[0]]+', '+b[1].toFixed(2)+' away';}
+var I=(J.indicator||{}).state||{},h='';
+R.slice().reverse().slice(0,30).forEach(function(r){var on=r.indicator_on==='1',g=nm(r.growth_12m),pc=nm(r.pace_at_call),pr=nm(r.pmi_rise),e='–';
+ if(on&&g!==null&&pc!==null&&pr!==null)e=(r.recession_call==='1'?'Set aside (recession called)':(r.end_ok==='1'?'<b>Met</b> since '+dl(r.end_ok_since):'Not met')+': growth '+g.toFixed(2)+' (needs '+(pc-0.75).toFixed(2)+'), purchasing managers up '+pr.toFixed(1)+' (needs 4.0)');
+ h+='<tr><td style="white-space:nowrap">'+dl(r.date)+'</td><td style="white-space:nowrap">'+dl(r.data_through)+'</td><td>'+(on?'On':'Off')+'</td><td>'+near(r,N7)+'</td><td>'+near(r,NS)+'</td><td>'+e+'</td><td style="white-space:nowrap">'+(on?dl(r.end_would_have_come):'–')+'</td></tr>';});
+document.querySelector('#dlogt tbody').innerHTML=h;
+document.getElementById('dlogp').innerHTML='The caller is <b>'+(I.on?'on':'off')+'</b>'+(I.on&&I.start_confirmed?': it called the start of the open episode on '+dl(I.start_confirmed)+' and has not called its end':'')+'. The log began on '+dl(R[0].date)+'.';
+document.getElementById('dlog').style.display='';}catch(e){}})();
 // chart
 var svg=document.getElementById('chart'),W=1200,H=380,L=44,Rm=12,T=26,B=30;
 var dv=J.deviation, n=dv.date.length;
