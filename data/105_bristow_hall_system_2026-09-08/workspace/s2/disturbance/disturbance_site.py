@@ -117,6 +117,17 @@ def build():
             J['daily_log'] = rows[-60:]
             os.makedirs(os.path.dirname(PAGE), exist_ok=True); shutil.copyfile(lp, os.path.join(os.path.dirname(PAGE), 'daily_log.csv'))
     except Exception as e: print('disturbance chronology: daily log not added (%s)' % e)
+    # 1283 (6 Dec 2026; Anthony: "do all"): the caller's standing beside the page (/disturbance/state.json), read by the front page's tile.
+    # A reading only; a failure here leaves the front page's tile with its link and nothing else.
+    try:
+        ist = (J.get('indicator') or {}).get('state') or {}
+        op = next((e for e in J['episodes'] if e.get('open')), None)
+        os.makedirs(os.path.dirname(PAGE), exist_ok=True)
+        json.dump(dict(built=J.get('built'), data_through=J.get('composite_last_month'), on=bool(ist.get('on')),
+                       start_confirmed=ist.get('start_confirmed'), end_confirmed=ist.get('end_confirmed'),
+                       open_peak=op and op.get('peak'), open_grade=op and op.get('grade')),
+                  open(os.path.join(os.path.dirname(PAGE), 'state.json'), 'w'), indent=1)
+    except Exception as e: print('disturbance chronology: state.json not written (%s)' % e)
     t = open(os.path.join(H, 'page_template.html'), encoding='utf-8').read()
     home = os.path.join(SITE, 'index.html')
     if os.path.exists(home):            # one masthead and footer across the site

@@ -295,7 +295,7 @@ page = f'''<!doctype html>
 <tr><td>Defense surge over inflation</td><td>{'' if rd['war_surge']['value'] is None else f"{rd['war_surge']['value']:+.1f} pts"}</td><td>{'veto on' if rd['war_surge']['veto_on'] else 'no veto'}</td></tr></table>
 <h2 style="font-size:20px;margin:22px 0 4px">Record</h2>
 <table><tr><th>Recession</th><th>Peak month</th><th>Warning</th><th>Lead</th></tr>{''.join(rows)}</table>
-<p class="muted">Every recession from 1957 to 2024 warned early; no false alarm since 1953. The record covers the whole history the rule was built from; it is not a blind test. Built {state['built']}.</p>
+<p class="muted">Every recession from 1957 to {record[-1]['peak'][:4]} warned early; no false alarm since 1953. The record covers the whole history the rule was built from; it is not a blind test. Built {state['built']}.</p>
 <p class="back"><a href="/">&larr; Back to the program</a></p>
 </div></div>
 {nav_fix(footer)}
