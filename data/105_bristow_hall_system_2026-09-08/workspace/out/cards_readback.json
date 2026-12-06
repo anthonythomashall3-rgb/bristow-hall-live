@@ -1,8 +1,8 @@
 {
- "at": "2026-12-06T02:23:11Z",
+ "at": "2026-12-06T13:36:10Z",
  "cards": {
   "/detector/": {
-   "img": "/detector/card.png?v=0f7aabe8",
+   "img": "/detector/card.png?v=fec39ded",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
@@ -32,7 +32,7 @@
    "ok": true
   },
   "/time-machine/": {
-   "img": "/time-machine/card.png?v=d9ac2bdd",
+   "img": "/time-machine/card.png?v=6700a974",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
