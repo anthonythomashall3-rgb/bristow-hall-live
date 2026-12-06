@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-05 11:46",
+ "built_at": "2026-12-05 21:16",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-05T16:51:43Z",
+ "generated_utc": "2026-12-06T02:16:43Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -446,11 +446,6 @@
    "time_known": true,
    "time_note": "FRED's posting clock, the median of its last nine posts (the Atlanta Fed publishes no hour)",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-11-25 12:02",
-     "utc": "2026-11-25T17:02:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-01 12:02",
@@ -1604,11 +1599,6 @@
    "times": [
     {
      "expected": false,
-     "ny": "2026-11-25 15:55",
-     "utc": "2026-11-25T20:55:00Z"
-    },
-    {
-     "expected": false,
      "ny": "2026-12-03 15:55",
      "utc": "2026-12-03T20:55:00Z"
     },
@@ -1655,11 +1645,6 @@
    "time_known": true,
    "time_note": "the Department's ETA 539 State file, posted on the national claims day at about 3:55 PM ET (measured; the Department publishes no hour)",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-11-25 15:55",
-     "utc": "2026-11-25T20:55:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-03 15:55",
