@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06",
+ "built": "2026-12-07",
  "tiles": [
   {
    "lab": "Unemployment rate",
@@ -146,11 +146,11 @@
    "UNRATE": "FRED API",
    "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
-   "UNEMPLOY": "FRED API",
+   "UNEMPLOY": "FRED keyless file",
    "CPIAUCSL": "FRED API",
    "JTSQUR": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "ICSA": "FRED API"
   },
   "compared": [
    "UNRATE",
