@@ -118,7 +118,7 @@
     (cal.rows || []).forEach(function (r) { byIds[norm(r.ids)] = r; });
     // the front page's readings: the first tile is the indicator, the rest follow H.tiles in order
     try {
-      var tiles = document.querySelectorAll('#tiles .tile');
+      var tiles = document.querySelectorAll('#tiles .tile:not([data-tool])');   // 1283: the tool tiles (disturbance, forecaster) are not figures
       /* global H */
       var HT = (typeof H !== 'undefined' && H && H.tiles) ? H.tiles : null;
       if (HT && tiles.length === HT.length + 1) {
