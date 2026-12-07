@@ -4,6 +4,10 @@
   "alinsuredur ... wyinsuredur": {
    "at": "2026-12-03 16:24",
    "through": "2026-11-21"
+  },
+  "sp500": {
+   "at": "2026-12-07 16:05",
+   "through": "2026-12-07"
   }
  },
  "expired": [
@@ -28,7 +32,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-07 11:46",
+ "last_check_ny": "2026-12-07 16:00",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
