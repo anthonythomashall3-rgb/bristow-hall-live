@@ -4,14 +4,6 @@
   "alinsuredur ... wyinsuredur": {
    "at": "2026-12-03 16:24",
    "through": "2026-11-21"
-  },
-  "icsa, ccsa, icnsa, ccnsa": {
-   "at": "2026-12-03 08:44",
-   "through": "2026-11-28"
-  },
-  "iursa": {
-   "at": "2026-12-03 08:44",
-   "through": "2026-11-21"
   }
  },
  "expired": [
@@ -36,7 +28,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-07 08:03",
+ "last_check_ny": "2026-12-07 08:59",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
