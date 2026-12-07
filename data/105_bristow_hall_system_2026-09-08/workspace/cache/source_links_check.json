@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-07T13:02:36Z",
+ "checked_utc": "2026-12-07T13:07:13Z",
  "release": {},
  "row_tokens": {
   "feed|BAA": "2026-10|6.59",
@@ -428,8 +428,7 @@
    "code": null,
    "day": "2026-12-07",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/SAHMREALTIME": {
