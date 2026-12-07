@@ -50,7 +50,7 @@ def main():
             if age > lim: problems.append(('e22:' + k, 'ENDER INPUT STALE', 'E22 input %s reads through %s, %d days old (limit %d)' % (k, thr, age, lim)))
         except Exception: pass
     # each pillar's newest datum and how old it may be (days from the week-ending day, the trading day or the month's end)
-    _key = {'SY': ('sp_last_day', 6), 'I4': ('week', 20), 'HW': ('week', 13), 'CHI': ('ic_week', 13), 'IP': ('month', 50), 'BAA': ('month', 40),
+    _key = {'SY': ('sp_last_day', 6), 'I4': ('week', 20), 'CHI': ('ic_week', 13), 'IP': ('month', 50), 'BAA': ('month', 40),
             'HH': ('month', 40), 'P': ('month', 40), 'CNT': ('month', 40), 'FS': ('month', 35), 'JL': ('month', 75)}
     for k, (f, lim) in _key.items():
         v = (c1.get('values') or {}).get(k) or {}

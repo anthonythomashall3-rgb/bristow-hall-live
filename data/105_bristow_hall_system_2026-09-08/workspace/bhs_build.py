@@ -1592,8 +1592,8 @@ _c1row('route: payrolls, the newest print, below their high of the prior 12 mont
 _c1row("count door: the unemployed count's first print against the highest of the prior 12 months' first prints, thousands (on at 0 or above)",(None if _CV['CNT'].get('max_prior_12_first_prints') is None else _CV['CNT']['first_print']-_CV['CNT']['max_prior_12_first_prints']),0,_CV['CNT'].get('month'),_nxj,'jobs')
 _c1row('count door: initial or insured claims, seasonally adjusted in real time, 4-week mean against its highest print of the prior 365 days, ratio (on at 1)',_CV['CHI'].get('ratio_to_365d_max'),1.0,_CV['CHI'].get('ic_week'),nxt_claims(_CV['CHI'].get('ic_week'),12),'claims')   # 1167 (25 Nov 2026): + 12 as every claims row (+ 5 named the release of the week in hand: 'next 2026-11-25' after it)
 _c1row('fed-shock door: the effective federal funds rate, monthly average, rise over the previous month, points (on at 1.5; known the day after month end)',_CV['FS'].get('rise_pp'),1.5,_CV['FS'].get('month'),_mavg_next(_CV['FS']['month'],1),'month')
-_c1row('job-losers door: unemployed job losers, the first print against a year earlier, log points (on at 15 while the 10-year minus 1-year Treasury spread was negative in any of the prior 12 months)',_CV['JL'].get('yoy_log_pts'),15.0,_CV['JL'].get('month'),_nxj,'jobs')
-_c1row("job-losers door's witness: the 10-year minus 1-year Treasury spread, monthly average, points (the door is armed while negative in any of the prior 12 months)",(_CV['JL'].get('spread_last') or {}).get('gs10_minus_gs1'),0,(_CV['JL'].get('spread_last') or {}).get('month'),_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),'month')
+_c1row('job-losers door: unemployed job losers, the first print against a year earlier, log points (retired 24 Nov 2026, shown for information, never calls; was on at 15 while the 10-year minus 1-year Treasury spread was negative in any of the prior 12 months)',_CV['JL'].get('yoy_log_pts'),15.0,_CV['JL'].get('month'),_nxj,'jobs')
+_c1row("job-losers door's witness: the 10-year minus 1-year Treasury spread, monthly average, points (shown for information; the retired door was armed while negative in any of the prior 12 months)",(_CV['JL'].get('spread_last') or {}).get('gs10_minus_gs1'),0,(_CV['JL'].get('spread_last') or {}).get('month'),_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),'month')
 if False:   # C1021 (1022): v3.76's opener and confirmer rows
     add('open',f"insured rate, rise above its {p['look']}-week low"+(' (co-signed within 0.2 of the line)' if COS else ''),RAW['U']*p['u45'],p['u45'],nxt=nxt_claims(lastv(RAW['U'])[1],19))
     add('open','insured rate, rise above its 52-week low',RAW['L']*p['low'],p['low'],nxt=nxt_claims(lastv(RAW['L'])[1],19))
@@ -1759,7 +1759,7 @@ FEEDS=[
  dict(name='Initial claims, continued claims, insured unemployment rate',source='Department of Labor (the UI claims news release; ALFRED vintages after it; the first prints back to August 1975 from the release archive, the bound news releases and volumes, the captures of the Internet Archive, the closing table of the release and the press: collections 45, 399, 396, 382, 397 and 404)',every='Weekly - Thursday 8:30 AM ET (Wednesday before a Thursday holiday)',through=_fthr(ICfp),next=_nxt('Weekly claims'),url='https://www.dol.gov/ui/data.pdf',value=_fval(ICfp,'{:,.0f}',' initial claims, week ending '+str(_fthr(ICfp))),auto='yes'),
  dict(name='State insured unemployment rates (the breadth object)',source='Department of Labor (page 8 of the weekly release; the advance state table of the release PDF while the archive catches up)',every='Weekly - Thursday 8:30 AM ET, one week behind initial claims',through=_fthr(RAW['B']),next=_nxt('Weekly claims'),url='https://oui.doleta.gov/unemploy/claims.asp',value=None,auto='yes',note=_bnote()),
  dict(name='Unemployment rate, factory hours, nondurable employment',source='Bureau of Labor Statistics, Employment Situation',every='Monthly - usually the first Friday, 8:30 AM ET',through=_fthr(g_asof),next=_nxt('Employment Situation'),url='https://www.bls.gov/news.release/empsit.toc.htm',value=_fval(g_asof,'{:.2f}',' Sahm gap, points (the unemployment rate object the rule reads)'),auto='yes'),
- dict(name='Job openings (the vacancy rate)',source='Bureau of Labor Statistics, JOLTS',every='Monthly - about five weeks after the month, 10:00 AM ET',through=_fthr(G),next=_nxt('JOLTS'),url='https://www.bls.gov/jlt/',value=_fval(G,'{:+.2f}',' points from its four-month high (the confirmer needs the vacancy rate falling)'),auto='yes'),
+ dict(name='Job openings (the vacancy rate)',source='Bureau of Labor Statistics, JOLTS',every='Monthly - about five weeks after the month, 10:00 AM ET',through=_fthr(G),next=_nxt('JOLTS'),url='https://www.bls.gov/jlt/',value=_fval(G,'{:+.2f}',' points from its four-month high (shown as a reading; no start or end rule reads job openings since 30 November 2026)'),auto='yes'),
  dict(name='Housing starts and building permits',source='Census Bureau, New Residential Construction',every='Monthly - about the 17th, 8:30 AM ET',through=_fthr(MX),next=_nxt('Housing starts'),url='https://www.census.gov/construction/nrc/index.html',value=_fval(MX,'{:.1f}',' log points below the 12-month high (the line is 29)'),auto='yes'),
  dict(name='Commercial paper and three-month bill rates (the spread)',source='Federal Reserve, H.15 selected interest rates',every='Daily - the Board posts the H.15 every business day at 4:15 PM ET, carrying the previous business day\'s rates (the bill rate is a weekly series)',through=_h15_through(),next=_h15_next(),   # 358: was the H.15 week (through=_fthr(cS), next=_h15next)
      url='https://www.federalreserve.gov/releases/h15/',value=_fval(cS,'{:.2f}',' points, the wider paper market over the 3-month bill (the line is 0.90)'),auto='yes'),
@@ -1792,7 +1792,7 @@ FEEDS[1:1]=[
  dict(name='Industrial production (the production pillar)',source='Federal Reserve, G.17 Industrial Production and Capacity Utilization (ALFRED INDPRO, each month as first printed)',every='Monthly - about the 16th, 9:15 AM ET',through=_CV['IP'].get('month'),next=_nxg17(),url='https://www.federalreserve.gov/releases/g17/current/',value=None,auto='yes'),
  dict(name="Moody's Baa corporate bond yield, monthly average (the credit pillar)",source='Federal Reserve H.15 via FRED (BAA); read the 7th of the month after',every='Monthly - the month\'s average, posted by FRED on the first business day of the next month; read the 7th',through=_CV['BAA'].get('month'),next=_mavg_next(_CV['BAA']['month'],1),url='https://fred.stlouisfed.org/series/BAA',value=None,auto='yes'),
  dict(name='Effective federal funds rate, monthly average (the fed-shock door)',source='Federal Reserve H.15 via FRED (FEDFUNDS)',every='Monthly - the month\'s average, known the day after month end',through=_CV['FS'].get('month'),next=_mavg_next(_CV['FS']['month'],1),url='https://fred.stlouisfed.org/series/FEDFUNDS',value=None,auto='yes'),
- dict(name="10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)",source='Federal Reserve H.15 via FRED (GS10, GS1)',every='Monthly - the month\'s averages, known the day after month end',through=(_CV['JL'].get('spread_last') or {}).get('month'),next=_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),url='https://fred.stlouisfed.org/series/GS10',value=None,auto='yes')]
+ dict(name="10-year and 1-year Treasury yields, monthly averages (the witness of the retired job-losers door, shown for information)",source='Federal Reserve H.15 via FRED (GS10, GS1)',every='Monthly - the month\'s averages, known the day after month end',through=(_CV['JL'].get('spread_last') or {}).get('month'),next=_mavg_next((_CV['JL'].get('spread_last') or {}).get('month','2026-01'),1),url='https://fred.stlouisfed.org/series/GS10',value=None,auto='yes')]
 _FEED_IDS=[('Initial claims','ICSA, CCSA, ICNSA, CCNSA'),('Unemployment rate, payrolls','UNRATE, PAYEMS, UNEMPLOY, LNS13023621'),('Job openings (the help','JTSJOL'),('Industrial production (the production','INDPRO'),("Moody's Baa",'BAA'),('Effective federal funds','FEDFUNDS'),('10-year and 1-year','GS10, GS1'),('State insured','ETA 539 state insured rates'),('Unemployment rate, factory','UNRATE, AWHMAN, NDMANEMP, PAYEMS'),('Job openings','JTSJOL, CLF16OV'),
            ('Housing starts','HOUST, PERMIT'),('Commercial paper','DCPF1M, DCPN30, WTB3MS'),('S&P 500','SP500'),('Sahm rule','SAHMREALTIME'),('Industrial production','INDPRO'),('Federal funds target','DFEDTARU'),('State continued weeks','ETA 539'),('State unemployment rates','LAUS state rates (51)'),('Real GDP','GDPC1'),('GDPNow','GDPNOW')]   # GDPC1, GDPNOW, PAYEMS: v3.73
 from zoneinfo import ZoneInfo as _ZI0
@@ -1965,7 +1965,7 @@ for r in R:
     elif r['next']==first_fri(today): r['next_kind']='jobs'
     else: r['next_kind']='claims'
 # the data inventory: each feed also carries the rule's own object, at the reading the readings table shows
-_FOBJ=[('Initial claims','route: insured unemployment'),('Unemployment rate, payrolls','route: unemployment rate'),('Job openings (the help','route: job openings'),('Industrial production (the production','route: industrial production'),("Moody's Baa","route: Moody's Baa"),('Effective federal funds','fed-shock door'),('10-year and 1-year',"job-losers door's witness"),('S&P 500 daily close','route: S&P 500')]
+_FOBJ=[('Initial claims','route: insured unemployment'),('Unemployment rate, payrolls','route: unemployment rate'),('Industrial production (the production','route: industrial production'),("Moody's Baa","route: Moody's Baa"),('Effective federal funds','fed-shock door'),('10-year and 1-year',"job-losers door's witness"),('S&P 500 daily close','route: S&P 500')]
 _FOBJ_OLD=[('Initial claims','initial claims, 4-week mean above its base'),
        ('State insured','state breadth, share of states'),
        ('Unemployment rate, factory hours','Sahm gap (three-month average'),
@@ -2145,10 +2145,10 @@ _CH=[('initial and continued claims, insured unemployment rate (DOL weekly)',_th
      ('industrial production, the newest G.17 print (the production pillar)',_CV['IP'].get('vintage'),45,'the FRED current file of INDPRO (flagged: revised values)',False),
      ("Moody's Baa yield, monthly average (the credit pillar)",_CV['BAA'].get('month'),45,'the daily DBAA series on FRED, averaged',True),
      ('the effective federal funds rate, monthly average (the fed-shock door)',_CV['FS'].get('month'),40,'the daily DFF series on FRED, averaged',True),
-     ('the 10-year and 1-year Treasury yields, monthly averages (the job-losers witness)',(_CV['JL'].get('spread_last') or {}).get('month'),40,'the daily DGS10 and DGS1 series on FRED, averaged',True),
-     ('the unemployed count and job losers, first prints (the count door, the job-losers door)',_CV['CNT'].get('month'),45,'the Employment Situation PDF on bls.gov read by hand until ALFRED posts the vintage',True),
+     ('the 10-year and 1-year Treasury yields, monthly averages (the retired job-losers witness, shown for information)',(_CV['JL'].get('spread_last') or {}).get('month'),40,'the daily DGS10 and DGS1 series on FRED, averaged',True),
+     ('the unemployed count and job losers, first prints (the count door; job losers shown for information)',_CV['CNT'].get('month'),45,'the Employment Situation PDF on bls.gov read by hand until ALFRED posts the vintage',True),
      ('unemployment rate and payrolls, the newest Employment Situation vintage (the household and payroll pillars)',_th.get('unemployment_rate'),45,'the Chicago Fed real-time unemployment forecast; ADP private payrolls (LSEG first prints)',True),
-     ('job openings (BLS JOLTS; the help-wanted pillar)',_th.get('vacancy'),80,'the pillar passes while no openings print stands (HWNAN, the record\'s own rule)',True),
+     ('job openings (BLS JOLTS; a reading only, no rule reads it)',_th.get('vacancy'),80,'none needed: no rule reads job openings',True),
      ('S&P 500 close',_th.get('sp500'),5,'the official FRED SP500 close',False),
      ]   # C1021 (1022): the policy-rate, state-breadth and state-rate channels of v3.76's openers are gone
 state['channels']=[]
@@ -2254,14 +2254,15 @@ for _k in ('backstop_opener','activity_opener','concurrence_branch','state_bread
     state.pop(_k,None)   # sahm_other stays: the template hard-reads it (the Sahm comparator)
 state['version']='C1019+E22'   # 1168: the job-losers door retired
 state['ender']=dict(tool='E22',collection='1031',episodes=E22.get('episodes'),values=E22.get('values'),inputs=E22.get('inputs'),built=E22.get('built'))
-state['core']=('C1021: one starter, four ways in, all read on the release day from first prints. The route: six pillars on the same day - insured '
+state['core']=('C1021: one starter, three ways in, all read on the release day from first prints. The route: six pillars on the same day - insured '
                'unemployment (NSA, 4-week sum) above a year earlier; '
                'the S&P 500 below its close a year earlier on any of the last 25 days; industrial production below its 12-month high; the Baa yield above '
                'its 12-month low; the unemployment rate\'s two-month average 0.3 above the two months before (0.2 with payrolls falling); payrolls below '
                'their 12-month high and below last month. The count door: the unemployed count\'s first print at a 12-month high of first prints, claims '
                '(seasonally adjusted in real time) at a 365-day high of prints, the market below a year earlier. The fed-shock door: the funds rate up 1.5 '
-               'points in a month. The job-losers door: job losers up 15 log points on the year, after the 10-year minus 1-year spread was negative in any '
-               'of the prior 12 months. A call opens an episode when none stands and more than 183 days have passed since the last close. The ender is E22 '
+               'points in a month. (The job-losers door was retired on 24 November 2026; its reading is shown for information only.) A call opens an episode '
+               'when none stands and more than 183 days have passed since the last close; a route or count-door call also needs payrolls above their high '
+               'of the 12 months to the previous call\'s month. The ender is E22 '
                '(collection 1031): inside an episode, leg A ends it when insured unemployment (the 4-week mean of the seasonally adjusted first prints), '
                'after 8 straight weekly rises, falls more than 3 times its median weekly move below its high, its 8-week second difference turns negative '
                'and the federal funds rate is below its level a year earlier; leg S ends it when the S&P 500 stands 20 per cent above its lowest close since '
@@ -2273,14 +2274,14 @@ state['core']=('C1021: one starter, four ways in, all read on the release day fr
                'The damage grade is v3.76\'s, unchanged.')
 state['walk']=('C1021 (collections 1016-1022, November 2026): the route and the count door walked blind from 1948 on first prints and release days '
                '(1948-60 on the documented BLS and DOL release days, collections 962 and 1020); the fed-shock door from 1954 and the job-losers door from '
-               '1967 (the series begin there). 13 of 13 recessions since 1948 called (2024 by the job-losers door on 5 January 2024), no false alarm; '
+               '1967 (the series begin there; that door was retired on 24 November 2026). 12 of 12 recessions since 1948 called, no false alarm (2024 is a disturbance, not a recession); '
                'the plateau, noise, quiet-world and 78-world batteries 0 false alarms (RECORD-1021). Record cut 2024-07-01: every call after it is live.')
 state['realtime_note']=('C1021 (8 November 2026, collection 1022): the starter replaces the v3.76 labour core, activity opener, concurrence branch, state '
                         'breadth and backstop on this page; their auto-updates are retired. The record shown is the record the site would have shown on the '
-                        'day, from first prints: 1948 +31, 1953 +74, 1957 -123, 1960 +44, 1969 -86, 1973 -121, 1980 -91, 1981 -60, 1990 -60, 2001 +6, '
-                        '2007 -59, 2020 +34, 2024 -55 days to the end of the peak month; zero false alarms. E22 (9 November 2026, collection 1031) replaces v3.76\'s '
+                        'day, from first prints: 1948 +31, 1953 +74, 1957 -123, 1960 +44, 1969 -86, 1973 -121, 1980 -91, 1981 -60, 1990 +6, 2001 +6, '
+                        '2007 +4, 2020 +34 days to the end of the peak month; 12 of 12, zero false alarms (three start rules since 30 November 2026, RECORD-1244d; 2024 is a disturbance, not a recession). E22 (9 November 2026, collection 1031) replaces v3.76\'s '
                         'closers: its ends, on first prints and release days, are 1949 +2, 1954 -4, 1958 +50, 1961 -4, 1970 -18, 1975 -53, 1980 -9, 1982 +2, '
-                        '1991 -52, 2001 +6, 2009 -5, 2020 +36 days to the end of the trough month (mean absolute miss 20.1 days) and 2024-10-01. The '
+                        '1991 -52, 2001 +6, 2009 -5, 2020 +36 days to the end of the trough month (mean absolute miss 20.1 days). The '
                         'three-dimension damage grade is v3.76\'s (collection 327), read unchanged.')
 state['notes']=dict(vintage=('every monthly pillar - the unemployment rate, payrolls, the unemployed count, job losers, industrial '
                              'production - is read within the vintage that stood on the day (ALFRED); weekly claims from the Department of Labor\'s '
