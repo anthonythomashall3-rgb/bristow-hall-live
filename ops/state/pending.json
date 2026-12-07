@@ -1,19 +1,6 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-07 16:05",
-   "due_ny": "2026-12-07 16:00",
-   "early": true,
-   "ids": "sp500",
-   "short": "the S&P 500 close"
-  }
- ],
- "early": {
-  "alinsuredur ... wyinsuredur": {
-   "at": "2026-12-03 16:24",
-   "through": "2026-11-21"
-  }
- },
+ "came_in": [],
+ "early": {},
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -36,7 +23,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-07 16:16",
+ "last_check_ny": "2026-12-07 16:20",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
