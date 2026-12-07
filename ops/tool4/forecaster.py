@@ -253,6 +253,14 @@ def chart():
     out.append('</svg>'); return '\n'.join(out)
 
 def fmt_day(s): return dt.date.fromisoformat(s).strftime('%b %-d, %Y') if s else ''
+def e_is_2022(e): return e[0].isoformat() == '2022-12-01'
+def fmt_month(d): return d.strftime('%B %Y')
+# the false alarms said plainly (1283): a warning that no recession followed is named on the page, with its dates
+fa_line = ('No false alarm since 1953.' if not fas else
+           ('One warning, ' if len(fas) == 1 else f'{len(fas)} warnings, ') +
+           '; '.join(f'{fmt_month(e[0])} to {fmt_month(e[-1])}' for e in fas) +
+           (', was' if len(fas) == 1 else ', were') +
+           (' followed by a disturbance and not a recession.' if len(fas) == 1 and e_is_2022(fas[0]) else ' followed by no recession.'))
 rows = []
 for r in record:
     y = r['peak'][:4]
@@ -295,7 +303,7 @@ page = f'''<!doctype html>
 <tr><td>Defense surge over inflation</td><td>{'' if rd['war_surge']['value'] is None else f"{rd['war_surge']['value']:+.1f} pts"}</td><td>{'veto on' if rd['war_surge']['veto_on'] else 'no veto'}</td></tr></table>
 <h2 style="font-size:20px;margin:22px 0 4px">Record</h2>
 <table><tr><th>Recession</th><th>Peak month</th><th>Warning</th><th>Lead</th></tr>{''.join(rows)}</table>
-<p class="muted">Every recession from 1957 to 2024 warned early; no false alarm since 1953. The record covers the whole history the rule was built from; it is not a blind test. Built {state['built']}.</p>
+<p class="muted">Every recession from 1957 to {record[-1]['peak'][:4]} warned early. {fa_line} The record covers the whole history the rule was built from; it is not a blind test. Built {state['built']}.</p>
 <p class="back"><a href="/">&larr; Back to the program</a></p>
 </div></div>
 {nav_fix(footer)}
