@@ -80,7 +80,8 @@ def _bhs_fingerprint():
                 try: st_=os.stat(f); h.update(('UNREAD %d %f %s'%(st_.st_size,st_.st_mtime,type(e_).__name__)).encode())
                 except Exception: h.update(('UNREAD ? %s'%type(e_).__name__).encode())   # silently, so two different files can never share a key
     return h.hexdigest()
-_BHS_FP=_bhs_fingerprint(); _BHS_MEMO_DIR=os.environ.get('BHS_MEMO_DIR') or os.path.join('cache','closers'); os.makedirs(_BHS_MEMO_DIR,exist_ok=True)   # 1167: a test may name a fresh store
+_BHS_FP=_bhs_fingerprint()+os.environ.get('BHS_FP_SALT','')   # the salt: a branch test that moves the fingerprint and nothing else (1283)
+_BHS_MEMO_DIR=os.environ.get('BHS_MEMO_DIR') or os.path.join('cache','closers'); os.makedirs(_BHS_MEMO_DIR,exist_ok=True)   # 1167: a test may name a fresh store
 _BHS_MEMO_STATS={'hit':0,'miss':0,'passed':0}
 for _f in _gl0.glob(os.path.join(_BHS_MEMO_DIR,'*.pkl.tmp*')):   # 1167: a write a stopped process left half done (no writer runs yet)
     try: os.remove(_f)
@@ -214,6 +215,75 @@ def _bhs_warm_end():
                 except Exception: pass
             _pk0.dump(keep,_bhs_real_open(_BHS_PLAN_F+'.tmp','wb')); os.replace(_BHS_PLAN_F+'.tmp',_BHS_PLAN_F)
         except Exception: pass
+# ---- 1283 (6 Dec 2026; Anthony: "do all"): THE SECOND KEY RETURNS A RESULT, AND EVERY ONE IT RETURNS IS CHECKED BESIDE THE BUILD.
+# ---- Watched since 3 December (1270): on the five builds that recomputed closers, 205 results would have been returned by the second key
+# ---- (the function's code, its arguments and the content of every object it reads; not the file fingerprint) and 0 would have been
+# ---- different; on two of those builds all 66 closers were recomputed for nothing (50 s of the build). From here a first-key miss whose
+# ---- second key is known takes the stored result, provided a result with the noted md5 is still in the store. The build does not take it
+# ---- on trust: at that same moment a copy of this process (fork: the objects exactly as the call sees them) computes the function the old
+# ---- way, one copy at a time, beside the build, and writes its verdict. A verdict "different" puts the computed result in the store,
+# ---- removes the note, and the workflow (ops/k2_verdict.py) tells the phone, switches reuse off (ops/state/k2_off) and builds again.
+# ---- BHS_K2_REUSE=0 is the build as it was (watched only).
+_BHS_K2={'on':os.environ.get('BHS_K2_REUSE','1')=='1' and hasattr(os,'fork') and not os.path.exists(os.path.join('..','..','..','ops','state','k2_off')),   # the build runs in workspace/; the switch is the repository's ops/state/k2_off
+         'child':False,'idx':None,'n':0,'dir':os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp','bhs_k2_verify')}
+_BHS_K2_NONE=object()
+def _bhs_k2_index():
+    if _BHS_K2['idx'] is None:
+        ix={}
+        for f in _gl0.glob(os.path.join(_BHS_MEMO_DIR,'*.pkl')):
+            try:
+                with _bhs_real_open(f,'rb') as fh: ix.setdefault(_hl0.md5(fh.read()).hexdigest(),[]).append(f)   # two functions can hold the same bytes: every file is kept
+            except Exception: pass
+        _BHS_K2['idx']=ix
+    return _BHS_K2['idx']
+def _bhs_k2_reuse(fn,a,k,p,k2):
+    try:
+        if not os.path.exists(k2): return _BHS_K2_NONE
+        with _bhs_real_open(k2) as fh: m2=fh.read().strip()
+        import re as _re0
+        src_=next((f_ for f_ in _bhs_k2_index().get(m2,[]) if _re0.fullmatch(_re0.escape(fn.__name__)+r'_[0-9a-f]{32}\.pkl',os.path.basename(f_))),None)   # a result of this very function
+        if not src_: return _BHS_K2_NONE
+        with _bhs_real_open(src_,'rb') as fh: b=fh.read()
+        if _hl0.md5(b).hexdigest()!=m2: return _BHS_K2_NONE
+        r=_pk0.loads(b)
+        with _bhs_real_open(p+'.tmp.%d'%os.getpid(),'wb') as fh: fh.write(b)
+        os.replace(p+'.tmp.%d'%os.getpid(),p); os.utime(k2,None)
+    except Exception: return _BHS_K2_NONE
+    _BHS_MEMO_STATS['k2_reused']=_BHS_MEMO_STATS.get('k2_reused',0)+1
+    _bhs_k2_check(fn,a,k,p,k2,m2)
+    return r
+def _bhs_k2_check(fn,a,k,p,k2,m2):
+    if os.environ.get('BHS_K2_VERIFY','1')!='1': return
+    try:
+        os.makedirs(_BHS_K2['dir'],exist_ok=True); pid=os.fork()
+    except Exception: return
+    if pid: _BHS_K2['n']+=1; return
+    v={'fn':fn.__name__,'args':(repr(a)+repr(sorted(k.items())))[:80]}
+    try:   # the copy: its own session (it outlives the build step), one at a time, never longer than 15 minutes
+        import fcntl as _fc0, signal as _sg0, json as _js0
+        _BHS_K2['child']=True; _BHS_WARM['on']=False; _BHS_WARM['pids']=[]
+        try: os.setsid()
+        except Exception: pass
+        _sg0.alarm(900)
+        lk=_bhs_real_open(os.path.join(_BHS_K2['dir'],'slot.lock'),'w'); _fc0.flock(lk,_fc0.LOCK_EX)
+        t0=_tm0.time(); r=fn(*a,**k); tmp=os.path.join(_BHS_K2['dir'],'r_%d.pkl'%os.getpid())
+        with _bhs_real_open(tmp,'wb') as fh: _pk0.dump(r,fh)
+        with _bhs_real_open(tmp,'rb') as fh: m=_hl0.md5(fh.read()).hexdigest()
+        if os.environ.get('BHS_K2_TEST_WRONG')==fn.__name__: m='test: counted as different'
+        v['same']=(m==m2); v['seconds']=round(_tm0.time()-t0,2)
+        if m!=m2:
+            if not m.startswith('test'): os.replace(tmp,p)
+            try: os.remove(k2)
+            except Exception: pass
+        else: os.remove(tmp)
+    except BaseException as e_:
+        v['error']=(type(e_).__name__+': '+str(e_))[:200]
+    try:
+        import json as _js0
+        f_=os.path.join(_BHS_K2['dir'],'v_%d.json'%os.getpid())
+        with _bhs_real_open(f_+'.tmp','w') as fh: _js0.dump(v,fh)
+        os.replace(f_+'.tmp',f_)
+    finally: os._exit(0)
 def _BHS_MEMO(fn):
     def w(*a,**k):
         if any(hasattr(x,'index') and hasattr(x,'values') for x in list(a)+list(k.values())): _BHS_MEMO_STATS['passed']+=1; return fn(*a,**k)
@@ -227,8 +297,14 @@ def _BHS_MEMO(fn):
             h2.update(repr((a,sorted(k.items()))).encode()); k2=os.path.join(_BHS_MEMO_DIR,'k2_'+fn.__name__+'_'+h2.hexdigest()+'.md5')
         except Exception as e_:   # no key could be made (an object of a kind the hash does not cover): computed as before, never cached
             _BHS_MEMO_STATS['unkeyed']=_BHS_MEMO_STATS.get('unkeyed',0)+1; _BHS_MEMO_STATS.setdefault('unkeyed_names',set()).add(fn.__name__+' ('+str(e_)[:70]+')'); return fn(*a,**k)
-        if not _BHS_WARM['child']: _BHS_CALLS.append((fn.__name__,a,k))
         p=os.path.join(_BHS_MEMO_DIR,fn.__name__+'_'+key+'.pkl')
+        if _BHS_K2['child']:   # 1283: inside a checking copy a nested closer is read from the store or computed; nothing is written
+            if os.path.exists(p):
+                try:
+                    with _bhs_real_open(p,'rb') as fh_: return _pk0.load(fh_)
+                except Exception: pass
+            return fn(*a,**k)
+        if not _BHS_WARM['child']: _BHS_CALLS.append((fn.__name__,a,k))
         if os.path.exists(p):
             try:
                 r=_pk0.load(_bhs_real_open(p,'rb')); _BHS_MEMO_STATS['hit']+=1; os.utime(p,None)
@@ -252,6 +328,9 @@ def _BHS_MEMO(fn):
             try: _pk0.dump(r,_bhs_real_open(pw+'.tmp.%d'%os.getpid(),'wb')); os.replace(pw+'.tmp.%d'%os.getpid(),pw)
             except Exception: pass
             return r
+        if _BHS_K2['on']:   # 1283: the second key returns the stored result; a copy of this process checks it beside the build
+            r_=_bhs_k2_reuse(fn,a,k,p,k2)
+            if r_ is not _BHS_K2_NONE: return r_
         if _BHS_WARM['on'] and not _BHS_WARM['started']: _bhs_warm_start(fn.__name__,a,k)
         r=fn(*a,**k); _BHS_MEMO_STATS['miss']+=1; _BHS_MEMO_STATS.setdefault('missed',[]).append(fn.__name__+repr(a)[:30]+repr(sorted(k.items()))[:40])
         try: _pk0.dump(r,_bhs_real_open(p+'.tmp.%d'%os.getpid(),'wb')); os.replace(p+'.tmp.%d'%os.getpid(),p)   # 1167: a temporary name of its own (a warmer may write the same key)
@@ -423,6 +502,12 @@ if _BR_MAP: pd.read_csv=_real_read_csv333
 open=_bhs_real_open
 if CLAIMS_SUB.get('active'): pd.read_csv=_real_read_csv329
 if _BHS_MEMO_STATS['miss']: print('closers memo, second key (watched only, 1270): of %d recomputed, %d would have been returned the same, %d would have been returned DIFFERENT%s, %d not known to it'%(_BHS_MEMO_STATS['miss'],_BHS_MEMO_STATS.get('k2_same',0),_BHS_MEMO_STATS.get('k2_diff',0),(' '+repr(_BHS_MEMO_STATS.get('k2_diff_names'))[:300]) if _BHS_MEMO_STATS.get('k2_diff') else '',_BHS_MEMO_STATS.get('k2_new',0)))
+if _BHS_MEMO_STATS.get('k2_reused'):
+    print('closers memo, second key (1283): %d returned by the second key, %d of them being checked beside the build'%(_BHS_MEMO_STATS['k2_reused'],_BHS_K2['n']))
+    try:
+        import json as _js1; os.makedirs(_BHS_K2['dir'],exist_ok=True)
+        with _bhs_real_open(os.path.join(_BHS_K2['dir'],'expected.json'),'w') as _fh1: _js1.dump({'reused':_BHS_MEMO_STATS['k2_reused'],'checking':_BHS_K2['n']},_fh1)
+    except Exception: pass
 print('closers memo: %d hit, %d recomputed, %d passed, %d unkeyed (fingerprint %s)%s'%(_BHS_MEMO_STATS['hit'],_BHS_MEMO_STATS['miss'],_BHS_MEMO_STATS['passed'],_BHS_MEMO_STATS.get('unkeyed',0),_BHS_FP[:8],('; %d warmers took %d of the last build\'s calls, %d of them used'%(_BHS_WARM['n'],_BHS_WARM['planned'],_BHS_MEMO_STATS.get('warm',0))) if _BHS_WARM['n'] else '')+('; recomputed: '+'; '.join(_BHS_MEMO_STATS.get('missed',[])[:8]) if _BHS_MEMO_STATS['miss'] else '')+('; UNKEYED: '+'; '.join(sorted(_BHS_MEMO_STATS['unkeyed_names'])) if _BHS_MEMO_STATS.get('unkeyed') else ''))
 _tick('exec walk94 head')
 out.close()

@@ -1181,6 +1181,17 @@ jobs:
         continue-on-error: true
         run: python3 ops/tool_readings.py --diff | tee -a run.log
 
+      # 1283 (6 Dec 2026): THE SECOND KEY'S VERDICTS. Every closer result the build took from the store by the second key was computed again
+      # beside the build by a copy of it; this step waits for those verdicts and reads them (ops/k2_verdict.py). One "different" switches
+      # reuse off, tells the phone and starts a build. Before the commit, so the store and the count are committed as the checks left them.
+      - name: the second key's verdicts (every reused closer, computed again beside the build)
+        if: always() && steps.when.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.ref_name == 'main' && github.token || '' }}
+          NTFY_TOPIC: ${{ github.ref_name == 'main' && secrets.NTFY_TOPIC || '' }}
+        run: python3 ops/k2_verdict.py --wait 240 | tee -a run.log
+
       - name: keep the built site in the repository too
         id: commit
         # whenever the site was published and the new code is back in place (22 September 2026: a later step failing must
