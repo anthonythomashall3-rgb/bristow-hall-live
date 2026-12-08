@@ -5,7 +5,7 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-08 13:14:10Z",
+ "built": "2026-12-08 13:18:27Z",
  "grid": {
   "day0": "2012-01-01",
   "days": 5456
@@ -98,13 +98,6 @@
     "iunsa": []
    }
   },
-  "HW": {
-   "jolts_month": "2026-10",
-   "jolts_yoy_pct": 7.94,
-   "claims_4wk_yoy_log_pts": -11.42,
-   "week": "2026-11-28",
-   "fills": []
-  },
   "CHI": {
    "ic_week": "2026-11-28",
    "ic_rtsa_4wk": 204451.0,
@@ -138,7 +131,6 @@
   "HH": "ALFRED UNRATE vintages (Employment Situation)",
   "CNT": "ALFRED UNEMPLOY vintages: each month as first printed",
   "I4": "DOL weekly claims release: insured unemployment NSA as first printed (45 + E66; ALFRED CCNSA initial releases)",
-  "HW": "ALFRED JTSJOL (JOLTS openings) against DOL initial claims NSA first prints",
   "CHI": "DOL weekly claims first prints (NSA), seasonally adjusted in real time (298 rtsa), initial or insured",
   "FS": "FRED FEDFUNDS (H.15 monthly average)",
   "JL": "ALFRED LNS13023621 (job losers, Employment Situation) with FRED GS10 - GS1"

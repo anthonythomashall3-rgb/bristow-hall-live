@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-08T13:14:33Z",
+ "checked_utc": "2026-12-08T13:18:47Z",
  "release": {},
  "row_tokens": {
   "feed|BAA": "2026-10|6.59",
@@ -16,6 +16,7 @@
   "feed|GDPNOW|GDPNow (the output dimension's bridge for the quarter not yet printed)": "2026-12-01|3.10",
   "feed|GS10, GS1": "2026-10|5.13; 4.46",
   "feed|GS10, GS1|10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)": "2026-11|4.97; 4.52",
+  "feed|GS10, GS1|10-year and 1-year Treasury yields, monthly averages (the witness of the retired job-losers door, shown for information)": "2026-11|4.97; 4.52",
   "feed|Google Trends \"laid off\"": "2026-09-24|48",
   "feed|Google Trends \"layoffs\"": "2026-09-24|21",
   "feed|Google Trends \"unemployment\"": "2026-11-07|38",
@@ -121,8 +122,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=CCSA": {
@@ -130,8 +130,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=CLF16OV": {
@@ -147,8 +146,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=HOUST": {
@@ -172,8 +170,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=INDPRO": {
@@ -181,8 +178,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=IURSA": {
@@ -198,8 +194,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=LNS13023621": {
@@ -207,8 +202,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=NDMANEMP": {
@@ -224,8 +218,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=PERMIT": {
@@ -241,8 +234,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://alfred.stlouisfed.org/series?seid=UNRATE": {
@@ -250,8 +242,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://finance.yahoo.com/quote/%5EGSPC/history/": {
@@ -283,8 +274,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/CCNSA": {
@@ -292,8 +282,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/CCSA": {
@@ -310,8 +299,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/COVEMP": {
@@ -319,8 +307,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/CPIAUCSL": {
@@ -360,8 +347,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/GDPC1": {
@@ -369,8 +355,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/GS1": {
@@ -378,8 +363,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/GS10": {
@@ -387,8 +371,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/ICNSA": {
@@ -454,8 +437,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/SP500": {
@@ -487,8 +469,7 @@
    "code": null,
    "day": "2026-12-08",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/WTB3MS": {

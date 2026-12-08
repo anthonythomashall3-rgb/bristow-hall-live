@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08 08:14",
+ "built_at": "2026-12-08 08:18",
  "version": "C1019+E22",
  "census_date": "2026-12-08",
  "feeds": [
@@ -69,7 +69,7 @@
    "auto": "yes"
   },
   {
-   "feed": "10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)",
+   "feed": "10-year and 1-year Treasury yields, monthly averages (the witness of the retired job-losers door, shown for information)",
    "series": "GS10, GS1",
    "source": "Federal Reserve H.15 via FRED (GS10, GS1)",
    "every": "Monthly - the month's averages, known the day after month end",
@@ -164,14 +164,14 @@
    "substitute": null
   },
   {
-   "channel": "the 10-year and 1-year Treasury yields, monthly averages (the job-losers witness)",
+   "channel": "the 10-year and 1-year Treasury yields, monthly averages (the retired job-losers witness, shown for information)",
    "status": "current",
    "last": "2026-11",
    "limit_days": 40,
    "substitute": null
   },
   {
-   "channel": "the unemployed count and job losers, first prints (the count door, the job-losers door)",
+   "channel": "the unemployed count and job losers, first prints (the count door; job losers shown for information)",
    "status": "current",
    "last": "2026-11",
    "limit_days": 45,
@@ -185,7 +185,7 @@
    "substitute": null
   },
   {
-   "channel": "job openings (BLS JOLTS; the help-wanted pillar)",
+   "channel": "job openings (BLS JOLTS; a reading only, no rule reads it)",
    "status": "current",
    "last": "2026-10-01",
    "limit_days": 80,
@@ -203,14 +203,14 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "UNRATE": "FRED API",
    "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
+   "UNRATE": "FRED API",
    "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "ICSA": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",
