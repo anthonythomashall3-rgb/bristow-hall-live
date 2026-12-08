@@ -1,18 +1,11 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-08 13:46",
-   "due_ny": "2026-12-08 12:02",
-   "expected_day": false,
-   "ids": "gdpnow",
-   "short": "GDPNow",
-   "since_ny": "2026-12-08 12:14",
-   "through_before": "2026-12-01",
-   "through_now": "2026-12-08",
-   "value_before": "3.10"
+ "came_in": [],
+ "early": {
+  "sp500": {
+   "at": "2026-12-08 16:06",
+   "through": "2026-12-08"
   }
- ],
- "early": {},
+ },
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -35,7 +28,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-08 13:41",
+ "last_check_ny": "2026-12-08 16:01",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
