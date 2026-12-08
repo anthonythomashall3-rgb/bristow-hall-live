@@ -2230,7 +2230,7 @@ state['walked_record']=_wr
 # ---- closers and the damage grade are v3.76's, untouched. The v3.76 starter's own blocks leave the state; the schema keeps walked_record.
 _C1DOOR={c['day']:c['door'] for c in (C1021.get('calls') or [])}
 _C1NAME={'route':'C1021 route: insured unemployment, market, production, credit, household and payroll pillars all on',
-         'door':'C1021 count door: the unemployed count at a 12-month high of first prints, claims seasonally adjusted in real time at a 365-day high, the market below a year earlier',
+         'door':'C1021 count door: the unemployed count at a 12-month high of first prints, claims seasonally adjusted in real time at a 365-day high, the market below a year earlier, insured unemployment above a year earlier',
          'FS':'C1021 fed-shock door: the federal funds rate up 1.5 points in a month',
          'JL':'C1021 job-losers door: job losers up 15 log points on the year after an inverted curve'}
 def _c1br(day,fallback='C1021 starter'):
@@ -2259,7 +2259,7 @@ state['core']=('C1021: one starter, three ways in, all read on the release day f
                'the S&P 500 below its close a year earlier on any of the last 25 days; industrial production below its 12-month high; the Baa yield above '
                'its 12-month low; the unemployment rate\'s two-month average 0.3 above the two months before (0.2 with payrolls falling); payrolls below '
                'their 12-month high and below last month. The count door: the unemployed count\'s first print at a 12-month high of first prints, claims '
-               '(seasonally adjusted in real time) at a 365-day high of prints, the market below a year earlier. The fed-shock door: the funds rate up 1.5 '
+               '(seasonally adjusted in real time) at a 365-day high of prints, the market below a year earlier, insured unemployment above a year earlier (added 8 December 2026). The fed-shock door: the funds rate up 1.5 '
                'points in a month. (The job-losers door was retired on 24 November 2026; its reading is shown for information only.) A call opens an episode '
                'when none stands and more than 183 days have passed since the last close; a route or count-door call also needs payrolls above their high '
                'of the 12 months to the previous call\'s month. The ender is E22 '
