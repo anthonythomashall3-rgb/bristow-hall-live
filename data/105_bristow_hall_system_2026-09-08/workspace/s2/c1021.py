@@ -4,8 +4,8 @@ noise 0/99, 78 unseen worlds 0 FA). No number in it is fitted: every line is a n
 one month, 15 per cent, 1.5 points). This file computes, from the bundle's own data as the update refreshes it, every pillar as of
 every day since 2012 and the door firings since the record's cut, writes the call pool bhs_build.py opens episodes from, and the
 daily reading the site charts. The record's calls before the cut are frozen (data/c1021_record.json, from the 1021 harness).
-  ROUTE (all six on the same day; 1244, 30 Nov 2026: HW below is no longer a condition): I4 insured unemployment NSA, 4-week sum above the same weeks a year earlier (first prints, known
-  on the release day); HW help-wanted: JOLTS openings' year-on-year growth below initial claims' (NSA 4-week, first prints); SY the
+  ROUTE (all six on the same day; 1244, 30 Nov 2026: the help-wanted condition HW left it, and its computation was removed 7 Dec 2026): I4 insured unemployment NSA, 4-week sum above the same weeks a year earlier (first prints, known
+  on the release day); SY the
   S&P 500 below its close 365 days earlier on any of the last 25 days (a market fall held a month); IP industrial production (the newest G.17 print) below its high
   of the prior 12 months; BAA Moody's Baa yield above its low of the prior 12 months (known the 7th of the next month); HH the
   household survey: the two-month average unemployment rate (first prints, within the newest vintage) at least 0.3 above its level
@@ -246,20 +246,8 @@ def build2(P, VAL, SRC, D):
         _gaps[_nm] = [str(x.date()) for x in pd.date_range(_lt - pd.Timedelta(days=3 * 365), _lt, freq='W-SAT') if x not in _hv]
         if _gaps[_nm]: say('FIRST-PRINT GAP', _nm, 'lacks', len(_gaps[_nm]), 'week(s) inside its last three years:', ', '.join(_gaps[_nm][:8]))
     VAL['I4'] = dict(week=_i4wk, newest_week_held=str(pd.Timestamp(iuw[-1]).date()), yoy_log_pts_4wk=round(float(i4[-1]), 2) if np.isfinite(i4[-1]) else None, fills=FILL.get('iunsa', []), gaps_3y=_gaps); SRC['I4'] = 'DOL weekly claims release: insured unemployment NSA as first printed (45 + E66; ALFRED CCNSA initial releases)'
-    # HW: JOLTS openings yoy (ratio - 1, the newest print of each month, from its release day) below initial claims' 4-week NSA yoy (100 x log / 100)
-    VJ = alfred('JTSJOL'); fpj = first_prints(VJ); pairs = []
-    for m, (vd, v) in fpj.items():
-        if (m - pd.DateOffset(years=1)) in fpj:
-            # the year-earlier month as it stood on that release day (the newest vintage at or before vd)
-            vint = max((k for k in VJ if k <= vd), default=None)
-            if vint is None: continue
-            s = VJ[vint]; ym = m - pd.DateOffset(years=1)
-            if ym in s.index and s[ym] > 0: pairs.append((di(vd), float(v / s[ym] - 1)))
-    hy = paint(sorted(pairs + [(d + 41, np.nan) for (d, _), (d2, _) in zip(pairs, pairs[1:] + [(10**9, None)]) if d2 > d + 41]), default=np.nan)
-    # a reading older than 40 days past the month it belongs to lapses, as the record's monthly_to_days(ffill=40) does - from the release day
-    lapse = paint([(d + 40, np.nan) for d, _ in pairs], default=np.nan)
-    P['HW'] = np.nan_to_num(hy - c4 / 100.0, nan=1) < 0; P['HW'][np.isnan(hy)] = True   # HWNAN: no help-wanted print standing = the pillar passes
-    VAL['HW'] = dict(jolts_month=str(list(fpj)[-1].date())[:7], jolts_yoy_pct=round(100 * pairs[-1][1], 2) if pairs else None, claims_4wk_yoy_log_pts=round(float(c4[-1]), 2) if np.isfinite(c4[-1]) else None, week=str(pd.Timestamp(icw[-1]).date()), fills=FILL.get('icnsa', [])); SRC['HW'] = 'ALFRED JTSJOL (JOLTS openings) against DOL initial claims NSA first prints'
+    # HW (job openings against claims) was computed here until 7 Dec 2026; it left the route on 30 Nov 2026 (RECORD-1244c/d) and
+    # nothing read it, so the computation and its ALFRED JTSJOL read are gone (RECORD-1284)
     # CHI: initial or insured claims, seasonally adjusted as first printed, 4-week mean at a 365-day high (release-day window)
     # the NSA first prints seasonally adjusted in real time by collection 298's routine (factors refit every 1 January from data published
     # before it) - the construction the record's door was scored on (300 weekly_claims_rtsa); the 4-week mean at a 365-day high
@@ -303,7 +291,7 @@ def build2(P, VAL, SRC, D):
     return cl, fs_days, jl_days, D
 
 # ---------------------------------------------------------------- the doors, the calls, the reading
-ROUTE_KEYS = ('I4', 'SY', 'IP', 'BAA', 'HH', 'P'); DOOR_KEYS = ('CNT', 'CHI', 'SY')   # 1244 (30 Nov 2026): the job-openings condition (HW) left the route - identical on every battery (RECORD-1244c); HW is still computed, read by nothing
+ROUTE_KEYS = ('I4', 'SY', 'IP', 'BAA', 'HH', 'P'); DOOR_KEYS = ('CNT', 'CHI', 'SY')   # 1244 (30 Nov 2026): the job-openings condition (HW) left the route - identical on every battery (RECORD-1244c); HW's computation removed 7 Dec 2026 (RECORD-1284)
 def payroll_ok(VPA, t, prev_call):
     """the recovery convention: a new route or door call needs payrolls (the newest print on day t) above their high of the 12 months to the previous call's month"""
     vint = max((k for k in VPA if k <= t), default=None)
