@@ -234,8 +234,8 @@ def c0_county(a):
             m = idx[k]; pre = UF[(UF.index < m) & (UF.index >= m - pd.DateOffset(months=12))]
             if not len(pre): continue
             ex = max(0.0, float(UF[m]) - float(pre.min())); g = round(float(dd.labour_score(ex, ex)), 2)
-            inp = g >= NODMG; s = colour_value(inp, g, 0.0)
-            S[k] = 'U' if inp else 'V'; GR[k] = g; CV[k] = round(s, 3); BD[k] = band_of('disturbance' if inp else 'none', g, s); SG[k] = 1
+            inp = g >= NODMG; s = max(colour_value(inp, g, 0.0), LAB_CAP)   # 1284: no period is dated in these months, so the colour stops short of the 1.00 line
+            S[k] = 'U' if inp else 'V'; GR[k] = g; CV[k] = round(s, 3); BD[k] = band_of('disturbance' if inp else 'none', min(g, CUT - 0.02), s); SG[k] = 1
     return dict(fips=fips, S=S, GR=GR, DV=DV, DS=DS, CV=CV, BD=BD, PK=PK, TR=TR, SG=SG, per=per, segs=[(ym(idx[i]), ym(idx[j - 1]), j - i) for i, j in segs], nrun=nrun)
 
 def c0_county_v3(a):
@@ -277,8 +277,8 @@ def c0_county_v3(a):
             if okE[k] and nrun or not okL[k]: continue
             m = idx[k]; pre = UF[(UF.index < m) & (UF.index >= m - pd.DateOffset(months=12))]
             if not len(pre): continue
-            ex = max(0.0, float(UF[m]) - float(pre.min())); g = round(float(dd.labour_score(ex, ex)), 2); inp = g >= NODMG; s = colour_value(inp, g, 0.0)
-            S[k] = 'U' if inp else 'V'; GR[k] = g; CV[k] = round(s, 3); BD[k] = band_of('disturbance' if inp else 'none', g, s); SG[k] = 1; DIM[k] = 'labour_only'
+            ex = max(0.0, float(UF[m]) - float(pre.min())); g = round(float(dd.labour_score(ex, ex)), 2); inp = g >= NODMG; s = max(colour_value(inp, g, 0.0), LAB_CAP)   # 1284: cap, as above
+            S[k] = 'U' if inp else 'V'; GR[k] = g; CV[k] = round(s, 3); BD[k] = band_of('disturbance' if inp else 'none', min(g, CUT - 0.02), s); SG[k] = 1; DIM[k] = 'labour_only'
     return dict(fips=fips, S=S, GR=GR, DV=DV, DS=DS, CV=CV, BD=BD, PK=PK, TR=TR, SG=SG, DIM=DIM, per=per, segs=[(ym(idx[i]), ym(idx[j - 1]), j - i) for i, j in segs], nrun=nrun)
 
 def load_county_inputs():
@@ -330,6 +330,49 @@ def amend5_fill(Lp, Lf, Qv, mapf_fips):
     log('Amendment 5:', len(FILL), 'cells filled;', '; '.join(notes)[:600], '| missing predecessor series:', missing)
     return FILL, '; '.join(notes) + (('. Not held (no figures to borrow): ' + '; '.join(missing)) if missing else '')
 
+# 1284 (7 Dec 2026; Anthony chose "Recalibrate counties, test first" after the Minnesota counties showed dark red under a light-orange State).
+# A county's QCEW jobs and LAUS rate move far more month to month than its State's (median 3x for jobs, 1.6x for the rate, 1991-2019), and the
+# county layer read them on the State scale, so ordinary county noise showed as damage. Each county's two inputs are now scaled to its State's
+# normal variation before the v4 code runs: k = min(1, robust spread of the State's 12-month change / the county's), both measured over the
+# months 1991-2019 outside the NBER recessions (and the 12 months after each), the State being the sum of its counties' jobs and the
+# labour-force-weighted mean of their rates. Jobs: every log change times kE (exp(kE * log level)); rate: kU times the rate (as the pre-1979
+# State layer scales the insured rate by k). A county never steadier than its State is left as it is (k = 1). Back-test (all 3,143 counties,
+# Feb 1990 to Mar 2026): workforce in counties shown past the 1.00 line while their State is not in a recession 11.9% -> 7.7%; while it is
+# in one 50.6% -> 43.5%; majority agreement with the State 0.762 -> 0.764; past the line in unemployment-only months (Jul 2026): 44 -> 0. Computed only from the county inputs, so the county cache key holds.
+LAB_CAP = -2.95   # colour value one step short of the 1.00 line (colour -3.0)
+NOISE_OUT = [('1990-07', '1992-03'), ('2001-03', '2002-11'), ('2007-12', '2010-06'), ('2020-02', '2021-04')]
+NOISE = {}
+def _rmad(x):
+    x = x[np.isfinite(x)]
+    return 1.4826 * float(np.median(np.abs(x - np.median(x)))) if len(x) > 24 else float('nan')
+def noise_scales(Qv, Lp, Lf, mapf, K):
+    T = len(K); q = np.array([('1991-01' <= k <= '2019-12') and not any(a <= k <= b for a, b in NOISE_OUT) for k in K])
+    def ch12(x): d = np.full(T, np.nan); d[12:] = x[12:] - x[:-12]; return d
+    out = {}
+    for st in sorted({v[0] for v in mapf.values()}):
+        gs = [g for g in sorted(mapf) if mapf[g][0] == st]
+        E = np.array([Qv.loc[g].values.astype(float) if g in Qv.index else np.full(T, np.nan) for g in gs]); E[~(E > 0)] = np.nan
+        U = np.array([Lp.loc[g].values.astype(float) if g in Lp.index else np.full(T, np.nan) for g in gs])
+        W = np.array([Lf.loc[g].values.astype(float) if g in Lf.index else np.full(T, np.nan) for g in gs])
+        both = np.isfinite(E[:, 12:]) & np.isfinite(E[:, :-12]); dE = np.full(T, np.nan)
+        with np.errstate(invalid='ignore', divide='ignore'):
+            dE[12:] = np.log(np.where(both, E[:, 12:], 0).sum(0) / np.where(both, E[:, :-12], 0).sum(0))
+            ok = np.isfinite(U) & np.isfinite(W); ur = np.where(ok, U * W, 0).sum(0) / np.where(ok, W, 0).sum(0)
+        nE, nU = _rmad(dE[q]), _rmad(ch12(ur)[q])
+        for i, g in enumerate(gs):
+            with np.errstate(invalid='ignore', divide='ignore'): a, b = _rmad(ch12(np.log(E[i]))[q]), _rmad(ch12(U[i])[q])
+            kE = min(1.0, nE / a) if a > 0 and np.isfinite(nE) else 1.0
+            kU = min(1.0, nU / b) if b > 0 and np.isfinite(nU) else 1.0
+            out[g] = (round(kE, 4), round(kU, 4))
+    NOISE.clear(); NOISE.update(out)
+    kes = [v[0] for v in out.values()]; kus = [v[1] for v in out.values()]
+    log(f'county noise scales (1284): kE median {np.median(kes):.2f}, kU median {np.median(kus):.2f}; left at 1: jobs {sum(k == 1 for k in kes)}, rate {sum(k == 1 for k in kus)} of {len(out)}')
+    return out
+def scale_inputs(g, e, u):
+    kE, kU = NOISE.get(g, (1.0, 1.0))
+    with np.errstate(invalid='ignore', divide='ignore'): e2 = np.where(np.isfinite(e) & (e > 0), np.exp(kE * np.log(np.where(e > 0, e, 1.0))), e)
+    return e2, u * kU
+
 def step_counties(CSH, procs, L_override=None):
     L, Q, qy = load_county_inputs()
     if L_override is not None: L = L_override
@@ -338,7 +381,8 @@ def step_counties(CSH, procs, L_override=None):
     mapf = {g: (st, v[0]) for st, cs in CSH.items() for g, v in cs.items()}
     Lp = L.pivot(index='fips5', columns='month', values='ur').reindex(columns=K); Lf = L.pivot(index='fips5', columns='month', values='lf').reindex(columns=K); Qv = Q[Q.valid].pivot(index='fips', columns='month', values='e').reindex(columns=K)
     FILL, fillnote = amend5_fill(Lp, Lf, Qv, sorted(mapf))
-    args = [(g, Qv.loc[g].values.astype(float) if g in Qv.index else np.full(T, np.nan), Lp.loc[g].values.astype(float) if g in Lp.index else np.full(T, np.nan), CSTART, LASTC, pd.Timestamp(lastQ + '-01')) for g in sorted(mapf)]
+    noise_scales(Qv, Lp, Lf, mapf, K)   # 1284
+    args = [(g, *scale_inputs(g, Qv.loc[g].values.astype(float) if g in Qv.index else np.full(T, np.nan), Lp.loc[g].values.astype(float) if g in Lp.index else np.full(T, np.nan)), CSTART, LASTC, pd.Timestamp(lastQ + '-01')) for g in sorted(mapf)]
     log(f'county C0: {len(args)} map counties, months {K[0]}..{K[-1]} (LAUS through {lastL}, QCEW through {lastQ}); {procs} processes')
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(procs) as ex: RES = list(ex.map(c0_county_v3 if V3 else c0_county, args, chunksize=16))
@@ -866,14 +910,14 @@ def main():
         "the line under the slider names the period of the month shown. "
         + ' '.join(f"The register's class-2 (jobless-recovery) disturbance, {mlab(b[1])} to {mlab(b[2])}, is drawn dashed like the other disturbances." for b in d2s)
         + ' ' + ' '.join(b[4] + ', drawn to the end of the data.' for b in B if b[2] is None) + " Click a State to open its counties; the Back button above the county map (or Escape) returns to the United States.",
-        f"<b>Click a State</b> to open it: its counties coloured by the same method and scale (county layer C0), the timeline cut to the counties' common range "
+        f"<b>Click a State</b> to open it: its counties coloured by the same method and colour scale (county layer C0), each county's inputs first scaled to its State's normal variation (below), the timeline cut to the counties' common range "
         f"({mlab(info['months'][0])} to {mlab(info['LASTC'])}), and the State's payroll jobs by industry. For each county the State chronology v4 code runs unchanged "
         f"with two county inputs: QCEW total covered employment (monthly levels, seasonally adjusted here exactly as the pre-1979 State layer is) as the index, and the "
         f"county unemployment rate (BLS LAUS, seasonally adjusted the same way) as the labour measure. A county-month missing in either input is grey, never filled; "
         f"the code runs on the months held in both, a missing month simply left out (a county with fewer than {MINSEG} such months is grey throughout). "
         f"County jobs are published through {mlab(info['lastQ'])}; after {mlab(info['lastQ'])} counties are coloured from the rise in their unemployment rate alone, through "
         f"{mlab(info['lastL'])} (Amendment 1): each month fresh, the national labour score of the rise of the county's rate over its lowest rate in the 12 months before that month, "
-        f"on the same colour scale (yellow when under 0.05); no period is dated or carried in those months, and periods resume when QCEW publishes the next quarter. Counties are drawn from the Census cartographic boundary file of 2024. "
+        f"on the same colour scale (yellow when under 0.05), never past the 1.00 line since no period is dated or carried in those months; periods resume when QCEW publishes the next quarter. County inputs scaled to the State's normal variation (1284, 7 Dec 2026): a county's jobs and unemployment rate move more month to month than its State's (median " + (f"{1 / np.median([v[0] for v in NOISE.values()]):.1f}x as much for jobs and {1 / np.median([v[1] for v in NOISE.values()]):.1f}x for the unemployment rate" if NOISE else 'more') + "), so before the code runs each county's 12-month changes are scaled down to its State's typical spread (1991-2019 outside recessions; a county no noisier than its State is left as it is). County and State colours still differ where a county really moves apart from its State, and because a State in no period is coloured from its jobs index against trend while counties after the last county-jobs month are coloured from their unemployment rate. Counties are drawn from the Census cartographic boundary file of 2024. "
         f"Counties grey throughout ({len(cov['allgrey'])}): {', '.join(cov['allgrey']) or 'none'}. "
         + ' '.join(f"{mlab(m)}: {t}. In the data files it stays missing; on the page the share line is joined across it by a straight segment and the county map shows "
                    f"the latest month before it (display only, said in a note above the map)." for m, t in gapm.items()),
