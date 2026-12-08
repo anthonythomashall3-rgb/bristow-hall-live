@@ -5,7 +5,7 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-08 13:18:27Z",
+ "built": "2026-12-08 13:22:24Z",
  "grid": {
   "day0": "2012-01-01",
   "days": 5456
@@ -32,7 +32,8 @@
    "conditions": {
     "CNT": false,
     "CHI": false,
-    "SY": false
+    "SY": false,
+    "I4": false
    }
   },
   "fs_door": {
