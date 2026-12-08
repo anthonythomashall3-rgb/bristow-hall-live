@@ -657,7 +657,7 @@
    "through": "2026-07-31"
   },
   "3 stress-map|live recession chronology (the detector)|": {
-   "cur": 2,
+   "cur": 1,
    "first": 1,
    "last": "2026-12-08",
    "n": "2026-12-09T02:15",
@@ -665,15 +665,15 @@
    "p": "2026-12-08T17:02",
    "p_expected": false,
    "peaks": [
+    1,
+    1,
+    1,
     2,
-    1,
-    1,
-    1,
     2,
     2
    ],
    "since": "2026-11-20",
-   "through": "2026-12-07"
+   "through": "2026-12-08"
   },
   "3 stress-map|national disturbance register v3.2|payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1": {
    "cur": 76,
