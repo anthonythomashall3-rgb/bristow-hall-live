@@ -291,7 +291,7 @@ def build2(P, VAL, SRC, D):
     return cl, fs_days, jl_days, D
 
 # ---------------------------------------------------------------- the doors, the calls, the reading
-ROUTE_KEYS = ('I4', 'SY', 'IP', 'BAA', 'HH', 'P'); DOOR_KEYS = ('CNT', 'CHI', 'SY')   # 1244 (30 Nov 2026): the job-openings condition (HW) left the route - identical on every battery (RECORD-1244c); HW's computation removed 7 Dec 2026 (RECORD-1284)
+ROUTE_KEYS = ('I4', 'SY', 'IP', 'BAA', 'HH', 'P'); DOOR_KEYS = ('CNT', 'CHI', 'SY', 'I4')   # 1284 (8 Dec 2026; Anthony chose it on 8 Dec): the count door also needs insured unemployment above a year earlier (I4) - record opens identical, quiet-world false alarms 6 -> 2, 78 worlds and 99 noise draws unchanged (RECORD-1284). 1244 (30 Nov 2026): the job-openings condition (HW) left the route - identical on every battery (RECORD-1244c); HW's computation removed 7 Dec 2026 (RECORD-1284)
 def payroll_ok(VPA, t, prev_call):
     """the recovery convention: a new route or door call needs payrolls (the newest print on day t) above their high of the 12 months to the previous call's month"""
     vint = max((k for k in VPA if k <= t), default=None)
@@ -312,7 +312,7 @@ def main():
     P, VAL, SRC, D = build(); cl, fs_days, jl_days, D = build2(P, VAL, SRC, D)
     route = np.ones(N, bool)
     for k in ROUTE_KEYS: route &= P[k]
-    door = P['CNT'] & P['CHI'] & P['SY']; P['ROUTE'] = route; P['DOOR'] = door
+    door = P['CNT'] & P['CHI'] & P['SY'] & P['I4']; P['ROUTE'] = route; P['DOOR'] = door
     # the record's last route and door calls before the grid, for the recovery convention
     rec_calls = [(pd.Timestamp(c['day']), c['door']) for c in REC['calls']]
     prev_route = max((d for d, k in rec_calls if k == 'route' and d < D0), default=None); prev_door = max((d for d, k in rec_calls if k == 'door' and d < D0), default=None)
