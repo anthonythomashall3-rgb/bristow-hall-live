@@ -214,7 +214,7 @@
   "release_id": null
  },
  "ICNSA": {
-  "fetched": "2026-11-08",
+  "fetched": "2026-12-08",
   "name": "Unemployment Insurance Weekly Claims Report",
   "release_id": 180
  },
@@ -268,7 +268,7 @@
   "release_id": null
  },
  "LNS13023621": {
-  "fetched": "2026-11-08",
+  "fetched": "2026-12-08",
   "name": "Employment Situation",
   "release_id": 50
  },
@@ -369,7 +369,7 @@
   "release_id": null
  },
  "UNEMPLOY": {
-  "fetched": "2026-11-08",
+  "fetched": "2026-12-08",
   "name": "Employment Situation",
   "release_id": 50
  },
