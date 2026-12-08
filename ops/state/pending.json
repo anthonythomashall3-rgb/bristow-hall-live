@@ -1,5 +1,17 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-08 13:46",
+   "due_ny": "2026-12-08 12:02",
+   "expected_day": false,
+   "ids": "gdpnow",
+   "short": "GDPNow",
+   "since_ny": "2026-12-08 12:14",
+   "through_before": "2026-12-01",
+   "through_now": "2026-12-08",
+   "value_before": "3.10"
+  }
+ ],
  "early": {},
  "expired": [
   {
@@ -23,7 +35,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-08 12:40",
+ "last_check_ny": "2026-12-08 13:41",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
@@ -33,15 +45,6 @@
    "since_ny": "2026-12-04 10:07",
    "through_before": "2026-10-31",
    "value_before": ""
-  },
-  {
-   "due_ny": "2026-12-08 12:02",
-   "expected_day": false,
-   "ids": "gdpnow",
-   "short": "GDPNow",
-   "since_ny": "2026-12-08 12:14",
-   "through_before": "2026-12-01",
-   "value_before": "3.10"
   }
  ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"

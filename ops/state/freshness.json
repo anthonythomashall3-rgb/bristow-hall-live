@@ -62,10 +62,11 @@
    "p_expected": false,
    "peaks": [
     55,
-    61
+    61,
+    69
    ],
    "since": "2026-11-20",
-   "through": "2026-12-01"
+   "through": "2026-12-08"
   },
   "0 detector|industrial production|indpro": {
    "cur": 76,
