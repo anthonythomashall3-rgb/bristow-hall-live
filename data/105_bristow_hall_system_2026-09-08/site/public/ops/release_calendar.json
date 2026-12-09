@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-09 09:41",
+ "built_at": "2026-12-09 12:14",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-09T14:41:34Z",
+ "generated_utc": "2026-12-09T17:14:51Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -433,7 +433,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-09",
+   "build_next": "2026-12-16",
    "confirmed_through": "2026-12-23",
    "fred_clock": "12:02",
    "freq": "weekly",
@@ -441,7 +441,7 @@
    "link": "/detector/",
    "name": "gdpnow",
    "next_expected": false,
-   "next_ny": "2026-12-09 12:02",
+   "next_ny": "2026-12-16 12:02",
    "read_lag_min": 1,
    "release_id": 386,
    "short": "GDPNow",
@@ -482,7 +482,7 @@
      "utc": "2026-12-23T17:02:00Z"
     }
    ],
-   "waiting_since_due": null
+   "waiting_since_due": "2026-12-09 12:02"
   },
   {
    "agrees_with_build": true,
