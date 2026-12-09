@@ -903,6 +903,7 @@ jobs:
           python3 ops/early_site.py make "$RUNNER_TEMP/precard" "$SITE" "$E"
           python3 ops/site_contract.py --site "$E"
           python3 ops/favicon_link.py "$E" || true
+          python3 ops/mobile_layer.py "$E" || true      # the phone layer (9 Dec 2026): see the publish step below
           cd "$RUNNER_TEMP" && timeout 150 npx --yes wrangler@4.136.0 pages deploy "$E" --project-name bristowhallsystem --branch "$PAGES_BRANCH" --commit-dirty=true
           echo "figures first: published at $(date -u +%H:%M:%SZ); the pictures follow"
 
@@ -978,6 +979,10 @@ jobs:
         run: |
           # every page names the BH icon (16 November 2026); never holds the publish
           python3 "$GITHUB_WORKSPACE/ops/favicon_link.py" "$SITE_SUB" || true
+          # THE PHONE LAYER (9 Dec 2026; Anthony: "make sure that our website is 100% phone friendly"): every page links one stylesheet and
+          # one script (ops/site/mobile.css, mobile.js) that apply at 760px and narrower only: a Menu button, tables and charts that fit or
+          # swipe, larger things to press. No figure or word changes; a wider screen sees the pages as before. Never holds the publish.
+          python3 "$GITHUB_WORKSPACE/ops/mobile_layer.py" "$SITE_SUB" || true
           # 1283 (6 Dec 2026): the stress map opens light. The published copy of the site carries each State's county block as a file beside
           # the page (ops/stress_map_split.py; the same bytes, read when a State is first opened): 5.4 MB on the wire becomes about 0.3 MB.
           # The site folder itself is not touched. If the step cannot do it or its own check fails, the folder is published as built.
