@@ -547,6 +547,30 @@ def register_months(B, months):
             if p < m and (t is None or m <= t): out[m].add(k)
     return out
 
+# 1285 (9 Dec 2026; Anthony: "why do the counties differ in color than the states? Can we fix that?", then "Counties follow State periods").
+# A county is drawn as in a period (red for a recession) only in a month its State is in a period too. A county whose own data date a
+# recession or a disturbance while its State is in none is kept, as local weakness: status local_weakness, its own running grade kept, drawn on
+# the orange half alone (colour -1 at no damage to -2, deep orange, at damage 2.00 or more: where the published page places a disturbance),
+# never red. The unemployment-only months (no period dated) are placed on the same orange half. Nothing is dated differently: the county
+# periods file and the county's own grade are as computed; only the status shown and the colour change. Applied after the county tests
+# (Q1 measures the counties' own periods against the State's) and outside the cached county step.
+# Back-test (3,143 counties, Feb 1990 to Mar 2026): majority agreement with the State 0.764 -> 0.808; workforce in red counties while
+# the State is not in a recession 7.7% -> 1.8% (a State in a disturbance with counties in a recession); in a recession 43.5%, unchanged.
+def follow_state(CM):
+    S = pd.read_csv(os.path.join(OUT, STATE_CSV))[['st', 'month', 'period_status']].rename(columns={'period_status': 'state_status'})
+    n0 = len(CM); order = list(CM.columns); CM = CM.merge(S, on=['st', 'month'], how='left'); assert len(CM) == n0
+    g = pd.to_numeric(CM.grade, errors='coerce').fillna(0.0).clip(0, 2.0); orange = (-1.0 - g / 2.0).round(3)
+    loc = CM.period_status.isin(['recession', 'disturbance']) & CM.state_status.notna() & ~CM.state_status.isin(['recession', 'disturbance'])
+    lab = CM.period_status == 'labour_damage'
+    n_rec = int((loc & (CM.period_status == 'recession')).sum()); n_dis = int((loc & (CM.period_status == 'disturbance')).sum())
+    for m_ in (loc, lab):
+        CM.loc[m_, 'colour_value'] = orange[m_]; CM.loc[m_, 'band'] = 'orange'; CM.loc[m_, 'colour_hex'] = [hexof(v) for v in orange[m_]]
+    CM.loc[loc, 'period_status'] = 'local_weakness'
+    CM = CM[order]
+    CM.to_csv(os.path.join(OUT, 'stress_map_' + TAG + '_county_month.csv.gz'), index=False, compression='gzip')
+    log(f'counties follow State periods (1285): {int(loc.sum())} county-months shown as local weakness (own recession {n_rec}, own disturbance {n_dis}) of {n0}; unemployment-only months on the orange half {int(lab.sum())}')
+    return CM, dict(local=int(loc.sum()), local_rec=n_rec, local_dis=n_dis, n=n0)
+
 # ---------------- step 6: tests -------------
 def _q1(CM, a, b, wcol, inset, label):
     S = pd.read_csv(os.path.join(OUT, STATE_CSV)); S = S[(S.month >= a) & (S.month <= b)]
@@ -691,14 +715,14 @@ def step_page(J1, CSH, CM, PER, N, S, B, info, TESTS2, DESC2, gapm):
         x = CM[CM.st == st]; order = sorted(CSH[st], key=lambda g: CSH[st][g][0])
         gb = {g: d for g, d in x.groupby('fips')}
         delta = lambda L_: [L_[0]] + [b - a for a, b in zip(L_, L_[1:])]   # stored as month-to-month differences (undone in the page) so the blob compresses
-        c = {g: delta([cidx(v) for v in gb[g].colour_value.values]) for g in order}; s = {g: ''.join({'recession': 'R', 'disturbance': 'D', 'none': 'N', 'no_data': 'G', 'labour_damage': 'U', 'labour_none': 'V'}[v] for v in gb[g].period_status) for g in order}
+        c = {g: delta([cidx(v) for v in gb[g].colour_value.values]) for g in order}; s = {g: ''.join({'recession': 'R', 'disturbance': 'D', 'none': 'N', 'no_data': 'G', 'labour_damage': 'U', 'labour_none': 'V', 'local_weakness': 'L'}[v] for v in gb[g].period_status) for g in order}
         # v: the running grade x 100 inside a period, the deviation in quiet-record SDs x 100 outside one, 0 when grey
-        vv = {g: delta([int(round(gr_ * 100)) if st_ in ('recession', 'disturbance', 'labour_damage') else (int(round(ds_ * 100)) if st_ == 'none' else 0)
+        vv = {g: delta([int(round(gr_ * 100)) if st_ in ('recession', 'disturbance', 'labour_damage', 'local_weakness') else (int(round(ds_ * 100)) if st_ == 'none' else 0)
                         for st_, gr_, ds_ in zip(gb[g].period_status, gb[g].grade.values, gb[g].deviation_sd.values)]) for g in order}
         bd = {g: ''.join(BCODE[v] for v in gb[g].band) for g in order}
         P = PER[PER.st == st]; per = {g: [[r.peak, r.trough, r.status, r.grade, bool(r.provisional)] for r in d.itertuples()] for g, d in P.groupby('fips')}
         # depth line: labor-force-weighted mean of the counties' running grade (0 outside periods; unemployment-only months: their labor grade); gray counties left out
-        xx = x[(x.band != 'grey') & x.laus_lf.notna()].copy(); xx['gg'] = np.where(xx.period_status.isin(['recession', 'disturbance', 'labour_damage']), xx.grade, 0.0)
+        xx = x[(x.band != 'grey') & x.laus_lf.notna()].copy(); xx['gg'] = np.where(xx.period_status.isin(['recession', 'disturbance', 'labour_damage', 'local_weakness']), xx.grade, 0.0)
         xx['wg'] = xx.gg * xx.laus_lf; agg = xx.groupby('month')[['wg', 'laus_lf']].sum(); red = (agg.wg / agg.laus_lf).reindex(K)
         # the line is computed for every month; a month with no county value anywhere in the State is joined by a straight segment (display only)
         miss = [k for k, v in zip(K, red.values) if not np.isfinite(v)]
@@ -890,6 +914,7 @@ def main():
     v1_same = strip_ts(v1_before) == strip_ts(v1_after)
     CSH = step_county_shapes(); Lnew = step_fetch_laus(); CM, PER, info = step_counties(CSH, a.procs, Lnew); N, S = step_industry(); B = step_bands()
     q1 = test_q1(CM, info['lastQ'], min(J1['last'], info['LASTC'])); q2 = test_q2(CM); q4 = test_q4(N); cov = coverage(CM, info)
+    CM, FOLLOW = follow_state(CM)   # 1285: after the county tests
     REG = pd.read_csv(INPUTS['register']); nat_months = [ym(m) for m in pd.date_range(J1['start'] + '-01', J1['last'] + '-01', freq='MS')]
     NBL = json.load(open(INPUTS['live_chronology']))['nber']
     want = [['recession', r['peak'], r.get('trough') or None] for r in NBL] + [[r.status, r.peak, r.trough if isinstance(r.trough, str) else None] for r in REG.itertuples() if r.status != 'recession']
@@ -917,7 +942,7 @@ def main():
         f"the code runs on the months held in both, a missing month simply left out (a county with fewer than {MINSEG} such months is grey throughout). "
         f"County jobs are published through {mlab(info['lastQ'])}; after {mlab(info['lastQ'])} counties are coloured from the rise in their unemployment rate alone, through "
         f"{mlab(info['lastL'])} (Amendment 1): each month fresh, the national labour score of the rise of the county's rate over its lowest rate in the 12 months before that month, "
-        f"on the same colour scale (yellow when under 0.05), never past the 1.00 line since no period is dated or carried in those months; periods resume when QCEW publishes the next quarter. County inputs scaled to the State's normal variation (1284, 7 Dec 2026): a county's jobs and unemployment rate move more month to month than its State's (median " + (f"{1 / np.median([v[0] for v in NOISE.values()]):.1f}x as much for jobs and {1 / np.median([v[1] for v in NOISE.values()]):.1f}x for the unemployment rate" if NOISE else 'more') + "), so before the code runs each county's 12-month changes are scaled down to its State's typical spread (1991-2019 outside recessions; a county no noisier than its State is left as it is). County and State colours still differ where a county really moves apart from its State, and because a State in no period is coloured from its jobs index against trend while counties after the last county-jobs month are coloured from their unemployment rate. Counties are drawn from the Census cartographic boundary file of 2024. "
+        f"on the same colour scale (yellow when under 0.05), never past the 1.00 line since no period is dated or carried in those months; periods resume when QCEW publishes the next quarter. County inputs scaled to the State's normal variation (1284, 7 Dec 2026): a county's jobs and unemployment rate move more month to month than its State's (median " + (f"{1 / np.median([v[0] for v in NOISE.values()]):.1f}x as much for jobs and {1 / np.median([v[1] for v in NOISE.values()]):.1f}x for the unemployment rate" if NOISE else 'more') + "), so before the code runs each county's 12-month changes are scaled down to its State's typical spread (1991-2019 outside recessions; a county no noisier than its State is left as it is). County and State colours still differ where a county really moves apart from its State, and because a State in no period is coloured from its jobs index against trend while counties after the last county-jobs month are coloured from their unemployment rate. Counties follow their State's periods (1285, 9 Dec 2026): a county is drawn as in a recession or disturbance only in a month its State is in one too. A county whose own jobs and unemployment rate date a period while its State is in none is shown as local weakness: orange, deeper as its own grade rises, never red; its own grade is kept and printed. The unemployment-only months are drawn on the same orange range. Counties are drawn from the Census cartographic boundary file of 2024. "
         f"Counties grey throughout ({len(cov['allgrey'])}): {', '.join(cov['allgrey']) or 'none'}. "
         + ' '.join(f"{mlab(m)}: {t}. In the data files it stays missing; on the page the share line is joined across it by a straight segment and the county map shows "
                    f"the latest month before it (display only, said in a note above the map)." for m, t in gapm.items()),
