@@ -198,20 +198,20 @@
    "cur": 1,
    "first": 3,
    "last": "2026-12-09",
-   "n": "2026-12-09T21:00",
+   "n": "2026-12-10T21:00",
    "n_expected": false,
-   "p": "2026-12-08T21:00",
+   "p": "2026-12-09T21:00",
    "p_expected": false,
    "peaks": [
     1,
     1,
     1,
-    1,
     3,
+    1,
     1
    ],
    "since": "2026-11-20",
-   "through": "2026-12-08"
+   "through": "2026-12-09"
   },
   "0 detector|sahm rule, real time|sahmrealtime": {
    "cur": 68,
@@ -356,7 +356,7 @@
    "cur": 70,
    "first": 82,
    "last": "2026-12-09",
-   "n": "2026-12-10T02:15",
+   "n": "2026-12-10T13:30",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -370,7 +370,7 @@
    "cur": 70,
    "first": 52,
    "last": "2026-12-09",
-   "n": "2026-12-10T02:15",
+   "n": "2026-12-10T13:30",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -449,12 +449,12 @@
    "through": "2026-10-31"
   },
   "2 state-onset|state claims and payments, eta 5159|": {
-   "cur": 38,
+   "cur": 39,
    "first": 51,
    "last": "2026-12-09",
-   "n": "2026-12-09T20:55",
+   "n": "2026-12-10T20:55",
    "n_expected": false,
-   "p": "2026-12-08T20:55",
+   "p": "2026-12-09T20:55",
    "p_expected": false,
    "peaks": [
     64
@@ -571,7 +571,7 @@
    "cur": 70,
    "first": 58,
    "last": "2026-12-09",
-   "n": "2026-12-10T02:15",
+   "n": "2026-12-10T13:30",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -608,7 +608,7 @@
    "cur": 70,
    "first": 82,
    "last": "2026-12-09",
-   "n": "2026-12-10T02:15",
+   "n": "2026-12-10T13:30",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -622,7 +622,7 @@
    "cur": 70,
    "first": 52,
    "last": "2026-12-09",
-   "n": "2026-12-10T02:15",
+   "n": "2026-12-10T13:30",
    "n_expected": false,
    "p": "2026-12-06T02:15",
    "p_expected": false,
@@ -732,12 +732,12 @@
    "through": "2026-06-30"
   },
   "3 stress-map|state claims and payments, eta 5159|": {
-   "cur": 38,
+   "cur": 39,
    "first": 58,
    "last": "2026-12-09",
-   "n": "2026-12-09T20:55",
+   "n": "2026-12-10T20:55",
    "n_expected": false,
-   "p": "2026-12-08T20:55",
+   "p": "2026-12-09T20:55",
    "p_expected": false,
    "peaks": [
     64
