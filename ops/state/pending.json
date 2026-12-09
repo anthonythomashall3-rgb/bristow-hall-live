@@ -1,13 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-09 16:06",
-   "due_ny": "2026-12-09 16:00",
-   "early": true,
-   "ids": "sp500",
-   "short": "the S&P 500 close"
-  }
- ],
+ "came_in": [],
  "early": {},
  "expired": [
   {
@@ -31,7 +23,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-09 16:17",
+ "last_check_ny": "2026-12-09 16:26",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
