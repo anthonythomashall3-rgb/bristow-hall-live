@@ -63,10 +63,11 @@
    "peaks": [
     55,
     61,
-    69
+    69,
+    76
    ],
    "since": "2026-11-20",
-   "through": "2026-12-08"
+   "through": "2026-12-09"
   },
   "0 detector|industrial production|indpro": {
    "cur": 76,
