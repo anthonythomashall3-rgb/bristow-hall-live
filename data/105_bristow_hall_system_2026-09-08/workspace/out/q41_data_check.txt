@@ -27,7 +27,7 @@ PASS  units: job openings between 1 and 25 million  got=7.7  want=1-25
 PASS  units: initial claims between 50,000 and 20,000,000  got=193000  want=5e4-2e7
 PASS  units: insured rate between 0.2 and 30 per cent  got=1.1  want=0.2-30
 PASS  units: quits rate between 0.5 and 6 per cent  got=2.1  want=0.5-6
-PASS  feed reading matches the readings table: Initial claims and continued claims, sea  got=-12.68  want=-12.68
+PASS  feed reading matches the readings table: Initial claims and continued claims, sea  got=-12.06  want=-12.06
 PASS  feed line matches the readings table: Initial claims and continued claims, sea  got=0  want=0
 PASS  feed is not dated in the future: Initial claims and continued claims, sea  got=2026-12-05  want=<= 2026-12-10
 PASS  feed next release is not in the past: Initial claims and continued claims, sea  got=2026-12-17  want=>= 2026-12-10
@@ -67,11 +67,11 @@ PASS  feed has a source link: Sahm rule, real time (the comparator on   got=True
 PASS  feed value date: ICNSA shown is the newest week in its source  got=2026-12-05  want=2026-12-05
 PASS  feed value date: ICNSA shown value is that week's first print  got=264,267  want=264,267
 PASS  feed value date: ICNSA newest week within the weekly cadence  got=5  want=4-14 days
-PASS  feed value date: CCNSA shown is the newest week in its source  got=2026-11-21  want=2026-11-21
-PASS  feed value date: CCNSA shown value is that week's first print  got=1,505,466  want=1,505,466
-PASS  feed value date: CCNSA newest week within the weekly cadence  got=19  want=11-21 days
-PASS  feed reading matches its week: route insured unemployment through = the week computed  got=2026-11-21  want=2026-11-21
-PASS  route insured unemployment: computed for the newest week held  got=2026-11-21  want=2026-11-21
+PASS  feed value date: CCNSA shown is the newest week in its source  got=2026-11-28  want=2026-11-28
+PASS  feed value date: CCNSA shown value is that week's first print  got=1,758,676  want=1,758,676
+PASS  feed value date: CCNSA newest week within the weekly cadence  got=12  want=11-21 days
+PASS  feed reading matches its week: route insured unemployment through = the week computed  got=2026-11-28  want=2026-11-28
+PASS  route insured unemployment: computed for the newest week held  got=2026-11-28  want=2026-11-28
 PASS  state page: no series point past the state's own data month  got=[]  want=[]
 PASS  headline date = last day of the daily series  got=2026-12-10  want=2026-12-10
 PASS  daily series is in date order  got=True  want=True
@@ -114,11 +114,11 @@ PASS  368: the data page has no Margins section (Anthony, 15 Nov 2026: "remove t
 PASS  372: schema version in the state  got=1  want=1
 PASS  372: schema check is clean  got=[]  want=[]
 PASS  378: the Department's latest icsa first print agrees with FRED (ICSA, week 2026-12-05)  got=193000.0  want=193000.0
-PASS  378: the Department's latest iusa first print (week 2026-11-28) awaits FRED's posting  got=2026-11-28  want=2026-11-28
+PASS  378: the Department's latest iusa first print agrees with FRED (CCSA, week 2026-11-28)  got=1661000.0  want=1661000.0
 PASS  378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-28)  got=1.1  want=1.1
 PASS  data page: every leg channel has a title  got=[]  want=[]
 PASS  record: every episode carries a damage score  got=[]  want=[]
-PASS  public state copies are this build  got=('2026-12-10 08:31', '2026-12-10 08:31')  want=('2026-12-10 08:31', '2026-12-10 08:31')
+PASS  public state copies are this build  got=('2026-12-10 08:37', '2026-12-10 08:37')  want=('2026-12-10 08:37', '2026-12-10 08:37')
 PASS  front-page tiles fetched today  got=2026-12-10  want=2026-12-10
 PASS  no leg channel stale past its cadence  got=[]  want=[]
 PASS  data page: every leg channel shows where it stands  got=[]  want=[]
