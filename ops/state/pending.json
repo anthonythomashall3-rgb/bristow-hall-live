@@ -1,5 +1,24 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-10 16:23",
+   "due_ny": "2026-12-10 08:30",
+   "expected_day": false,
+   "ids": "alinsuredur ... wyinsuredur",
+   "short": "weekly claims",
+   "since_ny": "2026-12-10 08:38",
+   "through_before": "2026-11-21",
+   "through_now": "2026-11-28",
+   "value_before": "0"
+  },
+  {
+   "came_in": "2026-12-10 16:09",
+   "due_ny": "2026-12-10 16:00",
+   "early": true,
+   "ids": "sp500",
+   "short": "the S&P 500 close"
+  }
+ ],
  "early": {
   "ccnsa / covemp": {
    "at": "2026-12-10 08:50",
@@ -12,10 +31,6 @@
   "iursa": {
    "at": "2026-12-10 08:50",
    "through": "2026-11-28"
-  },
-  "sp500": {
-   "at": "2026-12-10 16:09",
-   "through": "2026-12-10"
   }
  },
  "expired": [
@@ -40,7 +55,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-10 16:13",
+ "last_check_ny": "2026-12-10 16:18",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
@@ -50,15 +65,6 @@
    "since_ny": "2026-12-04 10:07",
    "through_before": "2026-10-31",
    "value_before": ""
-  },
-  {
-   "due_ny": "2026-12-10 08:30",
-   "expected_day": false,
-   "ids": "alinsuredur ... wyinsuredur",
-   "short": "weekly claims",
-   "since_ny": "2026-12-10 08:38",
-   "through_before": "2026-11-21",
-   "value_before": "0"
   }
  ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
