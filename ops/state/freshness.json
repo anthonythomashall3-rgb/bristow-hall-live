@@ -267,17 +267,18 @@
    "cur": 12,
    "first": 18,
    "last": "2026-12-10",
-   "n": "2026-12-10T16:30",
+   "n": "2026-12-17T16:30",
    "n_expected": false,
-   "p": "2026-12-03T16:30",
+   "p": "2026-12-10T16:30",
    "p_expected": false,
    "peaks": [
     18,
     11,
+    12,
     12
    ],
    "since": "2026-11-20",
-   "through": "2026-11-28"
+   "through": "2026-12-05"
   },
   "1 disturbance|fred series cmrmtspl|cmrmtspl": {
    "cur": 113,
