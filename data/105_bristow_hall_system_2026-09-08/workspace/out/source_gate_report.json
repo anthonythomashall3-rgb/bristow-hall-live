@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-10",
- "checked_at": "2026-12-10 13:50 UTC",
- "seconds": 4.9,
+ "checked_at": "2026-12-10 13:52 UTC",
+ "seconds": 5.3,
  "source_calls": 6,
  "source_errors": {},
  "counts": {
@@ -25,8 +25,8 @@
    "WARN": 2
   },
   "data/state-onset": {
-   "WARN": 17,
-   "PASS": 21,
+   "WARN": 16,
+   "PASS": 22,
    "INFO": 1
   },
   "data/stress-map": {
@@ -57,9 +57,9 @@
   "checks": 408,
   "figures": 273,
   "fail": 0,
-  "warn": 73,
+  "warn": 72,
   "unverified": 0,
-  "passed": 329
+  "passed": 330
  },
  "failures": [],
  "calendar_failures": [],
@@ -1614,6 +1614,42 @@
   },
   {
    "page": "data/state-onset",
+   "label": "consumer price index: CPIAUCSL",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "337.196",
+   "period": "2026-11-01",
+   "series": "CPIAUCSL",
+   "transform": "level",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "consumer price index: CPIAUCSL",
+   "check": "value",
+   "status": "PASS",
+   "value": 337.196,
+   "period": "2026-11-01",
+   "series": "CPIAUCSL",
+   "transform": "level",
+   "expected": 337.196,
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "consumer price index",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-13",
+   "period": null,
+   "series": "CPIAUCSL",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-10 for release 10; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
    "label": "state insured unemployment rates, monthly, 1948 on",
    "check": "freshness",
    "status": "PASS",
@@ -1818,42 +1854,6 @@
   },
   {
    "page": "data/state-onset",
-   "label": "consumer price index: CPIAUCSL",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "337.476",
-   "period": "2026-10-01",
-   "series": "CPIAUCSL",
-   "transform": "level",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-10, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "consumer price index: CPIAUCSL",
-   "check": "value",
-   "status": "PASS",
-   "value": 337.476,
-   "period": "2026-10-01",
-   "series": "CPIAUCSL",
-   "transform": "level",
-   "expected": 337.476,
-   "detail": ""
-  },
-  {
-   "page": "data/state-onset",
-   "label": "consumer price index",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-13",
-   "period": null,
-   "series": "CPIAUCSL",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-10 for release 10; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/state-onset",
    "label": "state payrolls and unemployment rates, not seasonally adjusted",
    "check": "freshness",
    "status": "PASS",
@@ -1978,7 +1978,7 @@
    "check": "value",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-09",
+   "period": "2026-12-10",
    "series": "",
    "transform": "derived",
    "expected": null,
@@ -1990,7 +1990,7 @@
    "check": "freshness",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-09",
+   "period": "2026-12-10",
    "series": null,
    "transform": null,
    "expected": null,
