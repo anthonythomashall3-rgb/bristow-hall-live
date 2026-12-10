@@ -1,25 +1,10 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-10 16:23",
-   "due_ny": "2026-12-10 08:30",
-   "expected_day": false,
-   "ids": "alinsuredur ... wyinsuredur",
-   "short": "weekly claims",
-   "since_ny": "2026-12-10 08:38",
-   "through_before": "2026-11-21",
-   "through_now": "2026-11-28",
-   "value_before": "0"
-  },
-  {
-   "came_in": "2026-12-10 16:09",
-   "due_ny": "2026-12-10 16:00",
-   "early": true,
-   "ids": "sp500",
-   "short": "the S&P 500 close"
-  }
- ],
+ "came_in": [],
  "early": {
+  "alinsuredur ... wyinsuredur": {
+   "at": "2026-12-10 16:31",
+   "through": "2026-11-28"
+  },
   "ccnsa / covemp": {
    "at": "2026-12-10 08:50",
    "through": "2026-11-28"
@@ -55,7 +40,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-10 16:18",
+ "last_check_ny": "2026-12-10 16:26",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
