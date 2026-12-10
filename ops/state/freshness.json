@@ -361,12 +361,12 @@
    "through": "2026-10-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
-   "cur": 70,
+   "cur": 72,
    "first": 82,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-12T02:15",
    "n_expected": false,
-   "p": "2026-12-10T17:10",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     92
@@ -375,12 +375,12 @@
    "through": "2026-10-31"
   },
   "2 state-onset|bristow-hall state damage line v4|": {
-   "cur": 70,
+   "cur": 72,
    "first": 52,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-12T02:15",
    "n_expected": false,
-   "p": "2026-12-10T17:10",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     92
@@ -461,12 +461,12 @@
    "through": "2026-10-31"
   },
   "2 state-onset|state claims and payments, eta 5159|": {
-   "cur": 39,
+   "cur": 40,
    "first": 51,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-11T20:55",
    "n_expected": false,
-   "p": "2026-12-09T20:55",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     64
@@ -503,12 +503,12 @@
    "through": "2026-11-30"
   },
   "2 state-onset|state initial claims, weekly, 1945 on|aliclaims ... wyiclaims": {
-   "cur": 12,
+   "cur": 19,
    "first": 11,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-17T20:55",
    "n_expected": false,
-   "p": "2026-12-03T20:55",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     19,
@@ -518,12 +518,12 @@
    "through": "2026-11-28"
   },
   "2 state-onset|state insured unemployment rates, monthly, 1948 on|alinsuredur ... wyinsuredur": {
-   "cur": 39,
+   "cur": 46,
    "first": 55,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-17T20:55",
    "n_expected": false,
-   "p": "2026-12-03T20:55",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     70
@@ -584,12 +584,12 @@
    "through": "2026-06-30"
   },
   "2 state-onset|state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)|": {
-   "cur": 70,
+   "cur": 72,
    "first": 58,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-12T02:15",
    "n_expected": false,
-   "p": "2026-12-10T17:10",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [],
    "since": "2026-11-27",
@@ -606,12 +606,12 @@
    "through": "2026-10-01"
   },
   "2 state-onset|state weekly claims, eta 539|aliclaims ... wyiclaims, alcclaims ... wycclaims": {
-   "cur": 12,
+   "cur": 19,
    "first": 11,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-17T20:55",
    "n_expected": false,
-   "p": "2026-12-03T20:55",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     19,
@@ -621,12 +621,12 @@
    "through": "2026-11-28"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
-   "cur": 70,
+   "cur": 72,
    "first": 82,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-12T02:15",
    "n_expected": false,
-   "p": "2026-12-10T17:10",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     92
@@ -635,12 +635,12 @@
    "through": "2026-10-31"
   },
   "3 stress-map|bristow-hall state damage line v4|": {
-   "cur": 70,
+   "cur": 72,
    "first": 52,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-12T02:15",
    "n_expected": false,
-   "p": "2026-12-10T17:10",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     92
@@ -678,9 +678,9 @@
    "cur": 0,
    "first": 1,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-10T21:16",
    "n_expected": false,
-   "p": "2026-12-10T17:10",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     1,
@@ -748,12 +748,12 @@
    "through": "2026-06-30"
   },
   "3 stress-map|state claims and payments, eta 5159|": {
-   "cur": 39,
+   "cur": 40,
    "first": 58,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-11T20:55",
    "n_expected": false,
-   "p": "2026-12-09T20:55",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [
     64
@@ -776,12 +776,12 @@
    "through": "2026-10-31"
   },
   "3 stress-map|state initial claims, not seasonally adjusted (history layer before 1979-07)|aliclaims ... wyiclaims": {
-   "cur": 1074,
+   "cur": 1081,
    "first": 1059,
    "last": "2026-12-10",
-   "n": "2026-12-10T20:55",
+   "n": "2026-12-17T20:55",
    "n_expected": false,
-   "p": "2026-12-03T20:55",
+   "p": "2026-12-10T20:55",
    "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
