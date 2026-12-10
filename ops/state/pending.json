@@ -1,6 +1,15 @@
 {
  "came_in": [],
- "early": {},
+ "early": {
+  "icsa, ccsa, icnsa, ccnsa": {
+   "at": "2026-12-10 08:31",
+   "through": "2026-12-05"
+  },
+  "iursa": {
+   "at": "2026-12-10 08:31",
+   "through": "2026-11-28"
+  }
+ },
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -23,7 +32,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-10 08:06",
+ "last_check_ny": "2026-12-10 08:26",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",

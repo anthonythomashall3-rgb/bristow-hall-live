@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-10 08:11",
+ "built_at": "2026-12-10 08:31",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-10T13:11:47Z",
+ "generated_utc": "2026-12-10T13:31:52Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -486,6 +486,54 @@
   },
   {
    "agrees_with_build": true,
+   "build_next": "2026-12-17",
+   "confirmed_through": "2026-12-31",
+   "fred_clock": "08:34",
+   "freq": "weekly",
+   "ids": "icsa, ccsa, icnsa, ccnsa",
+   "link": "/detector/",
+   "name": "initial claims and continued claims, seasonally adjusted and not",
+   "next_expected": false,
+   "next_ny": "2026-12-17 08:30",
+   "read_lag_min": 0,
+   "release_id": 180,
+   "short": "weekly claims",
+   "slots": true,
+   "source": "FRED release 180 (Unemployment Insurance Weekly Claims Report)",
+   "through": "2026-12-05",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-03 08:30",
+     "utc": "2026-12-03T13:30:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2026-12-10 08:30",
+     "utc": "2026-12-10T13:30:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2026-12-17 08:30",
+     "utc": "2026-12-17T13:30:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2026-12-24 08:30",
+     "utc": "2026-12-24T13:30:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2026-12-31 08:30",
+     "utc": "2026-12-31T13:30:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": true,
    "build_next": "2027-01-08",
    "confirmed_through": null,
    "fred_clock": "09:30",
@@ -851,15 +899,15 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-10",
+   "build_next": "2026-12-17",
    "confirmed_through": "2026-12-31",
    "fred_clock": "08:34",
    "freq": "weekly",
-   "ids": "icsa, ccsa, icnsa, ccnsa",
+   "ids": "iursa",
    "link": "/detector/",
-   "name": "initial claims and continued claims, seasonally adjusted and not",
+   "name": "insured unemployment rate",
    "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
+   "next_ny": "2026-12-17 08:30",
    "read_lag_min": 0,
    "release_id": 180,
    "short": "weekly claims",
@@ -947,55 +995,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-10",
-   "confirmed_through": "2026-12-31",
-   "fred_clock": "08:34",
-   "freq": "weekly",
-   "ids": "iursa",
-   "link": "/detector/",
-   "name": "insured unemployment rate",
-   "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
-   "read_lag_min": 0,
-   "release_id": 180,
-   "short": "weekly claims",
-   "slots": true,
-   "source": "FRED release 180 (Unemployment Insurance Weekly Claims Report)",
-   "through": "2026-11-21",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-03 08:30",
-     "utc": "2026-12-03T13:30:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2026-12-10 08:30",
-     "utc": "2026-12-10T13:30:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2026-12-17 08:30",
-     "utc": "2026-12-17T13:30:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2026-12-24 08:30",
-     "utc": "2026-12-24T13:30:00Z"
-    },
-    {
-     "expected": false,
-     "ny": "2026-12-31 08:30",
-     "utc": "2026-12-31T13:30:00Z"
-    }
-   ],
-   "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "2026-12-10",
+   "build_next": "2026-12-17",
    "confirmed_through": "2026-12-31",
    "fred_clock": "08:34",
    "freq": "weekly",
@@ -1003,7 +1003,7 @@
    "link": "/detector/",
    "name": "insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)",
    "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
+   "next_ny": "2026-12-17 08:30",
    "read_lag_min": 0,
    "release_id": 180,
    "short": "weekly claims",
@@ -1043,7 +1043,7 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-10",
+   "build_next": "2026-12-17",
    "confirmed_through": "2026-12-31",
    "fred_clock": "08:34",
    "freq": "weekly",
@@ -1051,7 +1051,7 @@
    "link": "/detector/",
    "name": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
    "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
+   "next_ny": "2026-12-17 08:30",
    "read_lag_min": 0,
    "release_id": 180,
    "short": "weekly claims",
@@ -1346,15 +1346,15 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-10",
-   "confirmed_through": "2026-12-10",
+   "build_next": "2027-01-12",
+   "confirmed_through": null,
    "fred_clock": "09:10",
    "freq": "monthly",
    "ids": "cpiaucsl",
    "link": "/detector/",
    "name": "cpi inflation",
-   "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
+   "next_expected": true,
+   "next_ny": "2027-01-12 08:30",
    "read_lag_min": 50,
    "release_id": 10,
    "short": "CPI",
@@ -2365,16 +2365,16 @@
    "waiting_since_due": null
   },
   {
-   "agrees_with_build": true,
-   "build_next": "2026-12-10",
-   "confirmed_through": "2026-12-10",
+   "agrees_with_build": false,
+   "build_next": "2027-01-13",
+   "confirmed_through": null,
    "fred_clock": "09:10",
    "freq": "monthly",
    "ids": "cpiaucns",
    "link": "/forecaster/",
    "name": "consumer prices, not seasonally adjusted (war-surge veto)",
-   "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
+   "next_expected": true,
+   "next_ny": "2027-01-12 08:30",
    "read_lag_min": 50,
    "release_id": 10,
    "short": "CPI",
@@ -2455,7 +2455,7 @@
    "link": "",
    "name": "Time Machine: ICSA",
    "next_expected": false,
-   "next_ny": "2026-12-10 08:30",
+   "next_ny": "2026-12-17 08:30",
    "read_lag_min": 0,
    "release_id": 180,
    "short": "weekly claims",

@@ -29,15 +29,15 @@
 },
 {
 "name": "tile: initial claims (persons, not thousands)",
-"got": "181,000",
-"want": "181,000",
+"got": "193,000",
+"want": "193,000",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: claims week",
-"got": "week ending Nov 28, 2026",
-"want": "week ending Nov 28, 2026",
+"got": "week ending Dec 5, 2026",
+"want": "week ending Dec 5, 2026",
 "status": "PASS",
 "gate": null
 },
@@ -120,14 +120,14 @@
 },
 {
 "name": "tile: Initial claims (week) next release is not in the past",
-"got": "2026-12-10",
+"got": "2026-12-17",
 "want": ">= 2026-12-10",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Insured unemployment rate next release is not in the past",
-"got": "2026-12-10",
+"got": "2026-12-17",
 "want": ">= 2026-12-10",
 "status": "PASS",
 "gate": null
@@ -183,7 +183,7 @@
 },
 {
 "name": "units: initial claims between 50,000 and 20,000,000",
-"got": "181000",
+"got": "193000",
 "want": "5e4-2e7",
 "status": "PASS",
 "gate": "hard"
@@ -218,14 +218,14 @@
 },
 {
 "name": "feed is not dated in the future: Initial claims and continued claims, sea",
-"got": "2026-11-28",
+"got": "2026-12-05",
 "want": "<= 2026-12-10",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: Initial claims and continued claims, sea",
-"got": "2026-12-10",
+"got": "2026-12-17",
 "want": ">= 2026-12-10",
 "status": "PASS",
 "gate": null
@@ -463,21 +463,21 @@
 },
 {
 "name": "feed value date: ICNSA shown is the newest week in its source",
-"got": "2026-11-28",
-"want": "2026-11-28",
+"got": "2026-12-05",
+"want": "2026-12-05",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "feed value date: ICNSA shown value is that week's first print",
-"got": "182,427",
-"want": "182,427",
+"got": "264,267",
+"want": "264,267",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "feed value date: ICNSA newest week within the weekly cadence",
-"got": "12",
+"got": "5",
 "want": "4-14 days",
 "status": "PASS",
 "gate": "hard"
@@ -805,21 +805,21 @@
 "gate": "hard"
 },
 {
-"name": "378: the Department's latest icsa first print agrees with FRED (ICSA, week 2026-11-28)",
-"got": "181000.0",
-"want": "181000.0",
+"name": "378: the Department's latest icsa first print agrees with FRED (ICSA, week 2026-12-05)",
+"got": "193000.0",
+"want": "193000.0",
 "status": "PASS",
 "gate": "hard"
 },
 {
-"name": "378: the Department's latest iusa first print agrees with FRED (CCSA, week 2026-11-21)",
-"got": "1730000.0",
-"want": "1730000.0",
+"name": "378: the Department's latest iusa first print (week 2026-11-28) awaits FRED's posting",
+"got": "2026-11-28",
+"want": "2026-11-28",
 "status": "PASS",
 "gate": "hard"
 },
 {
-"name": "378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-21)",
+"name": "378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-28)",
 "got": "1.1",
 "want": "1.1",
 "status": "PASS",
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-10 08:11', '2026-12-10 08:11')",
-"want": "('2026-12-10 08:11', '2026-12-10 08:11')",
+"got": "('2026-12-10 08:31', '2026-12-10 08:31')",
+"want": "('2026-12-10 08:31', '2026-12-10 08:31')",
 "status": "PASS",
 "gate": "hard"
 },

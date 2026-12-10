@@ -1,15 +1,19 @@
-FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 04:41 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 07:11 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
 first prints: collection 45 already carries every week ALFRED has (through 2026-11-28, released 2026-12-03)
-DOL release of 2026-12-03: week ending 2026-11-28 already in collection 45
+first prints: 1 release appended to collection 45 from the Department's own release: ('2026-12-10', '2026-12-05', 193000.0, '2026-11-28', 1.1)
+first prints: the merged table (cache/national_first_prints_1985_live.csv) rewritten with this run's weeks, before its readers run
 state 539: the Department's file is unchanged since last read (modified Wed, 09 Dec 2026 20:50:54 GMT); panel stands through 2026-11-21
-state first prints: nothing new (insured unemployment through 2026-11-21; 12 press release(s) on file)
-home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
+state first prints: 1 release(s) parsed from the press PDF, insured unemployment through 2026-11-28 (53 states; release 2026-12-10)
+home tiles: BLS API not read (Expecting value: line 1 column 1 (char 0)); FRED stands alone this run
+home tiles: ICSA week ending 2026-12-05 taken from the Department of Labor release ahead of FRED
+home tiles: IURSA week ending 2026-11-28 taken from the Department of Labor release ahead of FRED
+home tiles: second source: 0 series compared with the BLS and the Department of Labor, 0 mismatch
 home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
 home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
 home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
 home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
-home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Nov 28, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-10, IURSA 2026-12-10, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
-bls_fetch: requests this process (production role, run 48553337403-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+home tiles: CHANGED — Initial claims (week) 181,000 -> 193,000; Insured unemployment rate 1.1% -> 1.1% | 9 readings through Nov 2026 (unemployment rate), Dec 5, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-17, IURSA 2026-12-17, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
+bls_fetch: requests this process (production role, run 48556463953-1): bls_v2_key1 1; this run so far: bls_v2_key1 6
 PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
 GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
 GDPNOW         no new vintage since 2026-12-09 (through 2026-10-01)

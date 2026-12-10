@@ -48,11 +48,11 @@
   },
   {
    "lab": "Initial claims (week)",
-   "val": "181,000",
-   "sub": "week ending Nov 28, 2026",
+   "val": "193,000",
+   "sub": "week ending Dec 5, 2026",
    "src": "https://fred.stlouisfed.org/series/ICSA",
    "sid": "ICSA",
-   "next": "2026-12-10",
+   "next": "2026-12-17",
    "srcs": [
     [
      "FRED ICSA",
@@ -64,10 +64,10 @@
   {
    "lab": "Insured unemployment rate",
    "val": "1.1%",
-   "sub": "week ending Nov 21, 2026",
+   "sub": "week ending Nov 28, 2026",
    "src": "https://fred.stlouisfed.org/series/IURSA",
    "sid": "IURSA",
-   "next": "2026-12-10",
+   "next": "2026-12-17",
    "srcs": [
     [
      "FRED IURSA",
@@ -145,23 +145,14 @@
   "routes": {
    "JTSJOL": "FRED API",
    "UNRATE": "FRED API",
-   "PAYEMS": "FRED API",
+   "JTSQUR": "FRED API",
    "UNEMPLOY": "FRED API",
    "CPIAUCSL": "FRED API",
-   "JTSQUR": "FRED API",
-   "IURSA": "FRED API",
-   "ICSA": "FRED API"
+   "ICSA": "FRED API + Department of Labor release (newer week)",
+   "IURSA": "FRED API + Department of Labor release (newer week)",
+   "PAYEMS": "FRED API"
   },
-  "compared": [
-   "UNRATE",
-   "PAYEMS",
-   "UNEMPLOY",
-   "JTSJOL",
-   "JTSQUR",
-   "CPIAUCSL",
-   "ICSA",
-   "IURSA"
-  ],
+  "compared": [],
   "mismatch": []
  }
 }

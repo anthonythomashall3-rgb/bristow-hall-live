@@ -2,8 +2,8 @@ PASS  tile: unemployment rate  got=4.0%  want=4.0%
 PASS  tile: unemployment rate month  got=Nov 2026  want=Nov 2026
 PASS  tile: payrolls (thousands -> millions)  got=159.2 million  want=159.2 million
 PASS  tile: payroll growth = 3-month average change  got=+47,000 a month  want=+47,000 a month
-PASS  tile: initial claims (persons, not thousands)  got=181,000  want=181,000
-PASS  tile: claims week  got=week ending Nov 28, 2026  want=week ending Nov 28, 2026
+PASS  tile: initial claims (persons, not thousands)  got=193,000  want=193,000
+PASS  tile: claims week  got=week ending Dec 5, 2026  want=week ending Dec 5, 2026
 PASS  tile: insured rate  got=1.1%  want=1.1%
 PASS  tile: job openings (thousands -> millions)  got=7.7 million  want=7.7 million
 PASS  tile: unemployed per opening reads ONE month  got=0.91  want=0.91
@@ -15,8 +15,8 @@ PASS  second source: every tile figure equals the publisher's own (BLS last six 
 PASS  tile: Unemployment rate next release is not in the past  got=2027-01-08  want=>= 2026-12-10
 PASS  tile: Nonfarm payrolls next release is not in the past  got=2027-01-08  want=>= 2026-12-10
 PASS  tile: Payroll growth next release is not in the past  got=2027-01-08  want=>= 2026-12-10
-PASS  tile: Initial claims (week) next release is not in the past  got=2026-12-10  want=>= 2026-12-10
-PASS  tile: Insured unemployment rate next release is not in the past  got=2026-12-10  want=>= 2026-12-10
+PASS  tile: Initial claims (week) next release is not in the past  got=2026-12-17  want=>= 2026-12-10
+PASS  tile: Insured unemployment rate next release is not in the past  got=2026-12-17  want=>= 2026-12-10
 PASS  tile: Job openings next release is not in the past  got=2027-01-05  want=>= 2026-12-10
 PASS  tile: Unemployed per opening next release is not in the past  got=2027-01-05  want=>= 2026-12-10
 PASS  tile: Quits rate next release is not in the past  got=2027-01-05  want=>= 2026-12-10
@@ -24,13 +24,13 @@ PASS  tile: CPI inflation next release is not in the past  got=2026-12-10  want=
 PASS  units: unemployment rate between 1 and 40 per cent  got=4.0  want=1-40
 PASS  units: payrolls between 80 and 300 million  got=159.2  want=80-300
 PASS  units: job openings between 1 and 25 million  got=7.7  want=1-25
-PASS  units: initial claims between 50,000 and 20,000,000  got=181000  want=5e4-2e7
+PASS  units: initial claims between 50,000 and 20,000,000  got=193000  want=5e4-2e7
 PASS  units: insured rate between 0.2 and 30 per cent  got=1.1  want=0.2-30
 PASS  units: quits rate between 0.5 and 6 per cent  got=2.1  want=0.5-6
 PASS  feed reading matches the readings table: Initial claims and continued claims, sea  got=-12.68  want=-12.68
 PASS  feed line matches the readings table: Initial claims and continued claims, sea  got=0  want=0
-PASS  feed is not dated in the future: Initial claims and continued claims, sea  got=2026-11-28  want=<= 2026-12-10
-PASS  feed next release is not in the past: Initial claims and continued claims, sea  got=2026-12-10  want=>= 2026-12-10
+PASS  feed is not dated in the future: Initial claims and continued claims, sea  got=2026-12-05  want=<= 2026-12-10
+PASS  feed next release is not in the past: Initial claims and continued claims, sea  got=2026-12-17  want=>= 2026-12-10
 PASS  feed has a source link: Initial claims and continued claims, sea  got=True  want=True
 PASS  feed reading matches the readings table: Unemployment rate, payrolls, the unemplo  got=-0.05  want=-0.05
 PASS  feed line matches the readings table: Unemployment rate, payrolls, the unemplo  got=0.3  want=0.3
@@ -64,9 +64,9 @@ PASS  feed next release is not in the past: GDPNow (the output dimension's bridg
 PASS  feed has a source link: GDPNow (the output dimension's bridge fo  got=True  want=True
 PASS  feed next release is not in the past: Sahm rule, real time (the comparator on   got=2027-01-08  want=>= 2026-12-10
 PASS  feed has a source link: Sahm rule, real time (the comparator on   got=True  want=True
-PASS  feed value date: ICNSA shown is the newest week in its source  got=2026-11-28  want=2026-11-28
-PASS  feed value date: ICNSA shown value is that week's first print  got=182,427  want=182,427
-PASS  feed value date: ICNSA newest week within the weekly cadence  got=12  want=4-14 days
+PASS  feed value date: ICNSA shown is the newest week in its source  got=2026-12-05  want=2026-12-05
+PASS  feed value date: ICNSA shown value is that week's first print  got=264,267  want=264,267
+PASS  feed value date: ICNSA newest week within the weekly cadence  got=5  want=4-14 days
 PASS  feed value date: CCNSA shown is the newest week in its source  got=2026-11-21  want=2026-11-21
 PASS  feed value date: CCNSA shown value is that week's first print  got=1,505,466  want=1,505,466
 PASS  feed value date: CCNSA newest week within the weekly cadence  got=19  want=11-21 days
@@ -113,12 +113,12 @@ PASS  368: the margins page no longer shows near misses (Anthony, 25 Sep 2026)  
 PASS  368: the data page has no Margins section (Anthony, 15 Nov 2026: "remove the margins section")  got=True  want=True
 PASS  372: schema version in the state  got=1  want=1
 PASS  372: schema check is clean  got=[]  want=[]
-PASS  378: the Department's latest icsa first print agrees with FRED (ICSA, week 2026-11-28)  got=181000.0  want=181000.0
-PASS  378: the Department's latest iusa first print agrees with FRED (CCSA, week 2026-11-21)  got=1730000.0  want=1730000.0
-PASS  378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-21)  got=1.1  want=1.1
+PASS  378: the Department's latest icsa first print agrees with FRED (ICSA, week 2026-12-05)  got=193000.0  want=193000.0
+PASS  378: the Department's latest iusa first print (week 2026-11-28) awaits FRED's posting  got=2026-11-28  want=2026-11-28
+PASS  378: the Department's latest iur_sa first print agrees with FRED (IURSA, week 2026-11-28)  got=1.1  want=1.1
 PASS  data page: every leg channel has a title  got=[]  want=[]
 PASS  record: every episode carries a damage score  got=[]  want=[]
-PASS  public state copies are this build  got=('2026-12-10 08:11', '2026-12-10 08:11')  want=('2026-12-10 08:11', '2026-12-10 08:11')
+PASS  public state copies are this build  got=('2026-12-10 08:31', '2026-12-10 08:31')  want=('2026-12-10 08:31', '2026-12-10 08:31')
 PASS  front-page tiles fetched today  got=2026-12-10  want=2026-12-10
 PASS  no leg channel stale past its cadence  got=[]  want=[]
 PASS  data page: every leg channel shows where it stands  got=[]  want=[]

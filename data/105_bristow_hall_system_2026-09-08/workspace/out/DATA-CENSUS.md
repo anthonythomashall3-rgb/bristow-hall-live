@@ -1,10 +1,10 @@
-# The data census - 2026-12-10 (the tool C1019+E22, built 2026-12-10 08:11)
+# The data census - 2026-12-10 (the tool C1019+E22, built 2026-12-10 08:31)
 
 Every input the live tool reads: the publisher and route, the backup or substitute, the schedule, what is in hand, and the guard on its format. Gaps are listed at the end.
 
 | feed | series | source | every | in hand through | next | backup or substitute | format guard |
 |---|---|---|---|---|---|---|---|
-| Initial claims and continued claims, seasonally adjusted and not (the  | ICSA, CCSA, ICNSA, CCNSA | Department of Labor (the UI claims news release; ALFRED vintages after it; the f | Weekly - Thursday 8:30 AM ET (Wednesday before a Thursday ho | 2026-11-28 | 2026-12-10 | the states' ETA 539 weekly file with the Bureau's seasonal factors (s2/claims_substitute.py, exact where teste | q41 feed checks; the claims loader asserts the release week columns (45) |
+| Initial claims and continued claims, seasonally adjusted and not (the  | ICSA, CCSA, ICNSA, CCNSA | Department of Labor (the UI claims news release; ALFRED vintages after it; the f | Weekly - Thursday 8:30 AM ET (Wednesday before a Thursday ho | 2026-12-05 | 2026-12-17 | the states' ETA 539 weekly file with the Bureau's seasonal factors (s2/claims_substitute.py, exact where teste | q41 feed checks; the claims loader asserts the release week columns (45) |
 | Unemployment rate, payrolls, the unemployed count, job losers (the hou | UNRATE, PAYEMS, UNEMPLOY, LNS13023621 | Bureau of Labor Statistics, Employment Situation (each month as first printed: A | Monthly - usually the first Friday, 8:30 AM ET | 2026-11 | 2027-01-08 | ALFRED's vintage tables appended each release (bhs_update); the last vintage in hand stands until the next; a  | c1021.py: each vintage read by its dated column; q41 C1021 checks (the thirteen opens, the |
 | Industrial production (the production pillar) | INDPRO | Federal Reserve, G.17 Industrial Production and Capacity Utilization (ALFRED IND | Monthly - about the 16th, 9:15 AM ET | 2026-10 | 2026-12-16 | the FRED current file of INDPRO (flagged: revised values), then the G.17 release text | c1021.py: the newest G.17 print within its ALFRED vintage; the vintage history appended an |
 | Moody's Baa corporate bond yield, monthly average (the credit pillar) | BAA | Federal Reserve H.15 via FRED (BAA); read the 7th of the month after | Monthly - the month's average, posted by FRED on the first b | 2026-11 | 2027-01-04 | the FRED monthly series cached (cache/c1021/BAA.csv, private); the cache stands when FRED is unreachable; when | c1021.py: fredgraph csv parsed by header, a bad parse stops the run; q41 feed checks |
@@ -19,7 +19,7 @@ Every input the live tool reads: the publisher and route, the backup or substitu
 
 | channel | status | last | limit (days) | substitute |
 |---|---|---|---|---|
-| initial and continued claims, insured unemployment rate (DOL weekly) | current | 2026-11-28 | 13 |  |
+| initial and continued claims, insured unemployment rate (DOL weekly) | current | 2026-12-05 | 13 |  |
 | industrial production, the newest G.17 print (the production pillar) | current | 2026-11-24 | 45 |  |
 | Moody's Baa yield, monthly average (the credit pillar) | current | 2026-11 | 45 |  |
 | the effective federal funds rate, monthly average (the fed-shock door) | current | 2026-11 | 40 |  |

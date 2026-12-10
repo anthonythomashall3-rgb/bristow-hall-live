@@ -29,11 +29,13 @@
    "through": "2026-10-01"
   },
   "0 detector|cpi inflation|cpiaucsl": {
-   "cur": 100,
+   "cur": 133,
    "first": 100,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
-   "n_expected": false,
+   "n": "2027-01-12T13:30",
+   "n_expected": true,
+   "p": "2026-12-10T13:30",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-09-01"
@@ -85,24 +87,25 @@
    "cur": 12,
    "first": 11,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-17T13:30",
    "n_expected": false,
-   "p": "2026-12-03T13:30",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     11,
+    12,
     12
    ],
    "since": "2026-11-20",
-   "through": "2026-11-28"
+   "through": "2026-12-05"
   },
   "0 detector|insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)|ccnsa / covemp": {
-   "cur": 19,
+   "cur": 26,
    "first": 18,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-17T13:30",
    "n_expected": false,
-   "p": "2026-12-03T13:30",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     18,
@@ -115,16 +118,17 @@
    "cur": 19,
    "first": 18,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-17T13:30",
    "n_expected": false,
-   "p": "2026-12-03T13:30",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     18,
+    19,
     19
    ],
    "since": "2026-11-20",
-   "through": "2026-11-21"
+   "through": "2026-11-28"
   },
   "0 detector|job openings|jtsjol": {
    "cur": 96,
@@ -228,12 +232,12 @@
    "through": "2026-11-30"
   },
   "0 detector|states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)|alinsuredur ... wyinsuredur": {
-   "cur": 19,
+   "cur": 26,
    "first": 18,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-17T13:30",
    "n_expected": false,
-   "p": "2026-12-03T13:30",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     26,
@@ -356,9 +360,9 @@
    "cur": 70,
    "first": 82,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-10T17:10",
    "n_expected": false,
-   "p": "2026-12-06T02:15",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     92
@@ -370,9 +374,9 @@
    "cur": 70,
    "first": 52,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-10T17:10",
    "n_expected": false,
-   "p": "2026-12-06T02:15",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     92
@@ -381,11 +385,13 @@
    "through": "2026-10-31"
   },
   "2 state-onset|consumer price index|cpiaucsl": {
-   "cur": 70,
+   "cur": 104,
    "first": 70,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2027-01-13T13:30",
    "n_expected": false,
+   "p": "2026-12-10T13:30",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-01"
@@ -571,9 +577,9 @@
    "cur": 70,
    "first": 58,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-10T17:10",
    "n_expected": false,
-   "p": "2026-12-06T02:15",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [],
    "since": "2026-11-27",
@@ -608,9 +614,9 @@
    "cur": 70,
    "first": 82,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-10T17:10",
    "n_expected": false,
-   "p": "2026-12-06T02:15",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     92
@@ -622,9 +628,9 @@
    "cur": 70,
    "first": 52,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-10T17:10",
    "n_expected": false,
-   "p": "2026-12-06T02:15",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     92
@@ -662,9 +668,9 @@
    "cur": 1,
    "first": 1,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-10T14:25",
    "n_expected": false,
-   "p": "2026-12-10T10:40",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     1,
@@ -864,11 +870,13 @@
    "through": "2026-11-30"
   },
   "4 forecaster|consumer prices, not seasonally adjusted (war-surge veto)|cpiaucns": {
-   "cur": 70,
+   "cur": 104,
    "first": 70,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2027-01-13T13:30",
    "n_expected": false,
+   "p": "2026-12-10T13:30",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-01"
@@ -889,16 +897,17 @@
    "cur": 19,
    "first": 18,
    "last": "2026-12-10",
-   "n": "2026-12-10T13:30",
+   "n": "2026-12-17T13:30",
    "n_expected": false,
-   "p": "2026-12-03T13:30",
+   "p": "2026-12-10T13:30",
    "p_expected": false,
    "peaks": [
     18,
+    19,
     19
    ],
    "since": "2026-11-20",
-   "through": "2026-11-21"
+   "through": "2026-11-28"
   }
  },
  "what": "each data-page row's highest days from the start of the period it shows to its next listed release, in each of its last six periods, learned at every update run (ops/freshness_check.py); a row is behind its schedule when it exceeds the lowest of them by more than its cadence allows. Seeded 5 December 2026 from the pages published since 20 November (collection 1281)."

@@ -1,15 +1,15 @@
 {
  "since": "2026-12-08",
- "runs": 2,
- "reused": 108,
- "same": 108,
+ "runs": 3,
+ "reused": 130,
+ "same": 130,
  "different": 0,
  "unchecked": 0,
  "last": {
-  "at": "2026-12-09T18:47:31Z",
-  "run": "48377471721",
-  "reused": 54,
-  "same": 54,
+  "at": "2026-12-10T13:33:44Z",
+  "run": "48556463953",
+  "reused": 22,
+  "same": 22,
   "different": [],
   "unchecked": 0,
   "test": false
