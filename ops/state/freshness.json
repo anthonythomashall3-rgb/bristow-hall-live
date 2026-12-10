@@ -489,14 +489,16 @@
    "through": "2026-10-31"
   },
   "2 state-onset|state cps microdata tallies|": {
-   "cur": 70,
+   "cur": 39,
    "first": 70,
    "last": "2026-12-10",
    "n": "2026-12-10T17:05",
    "n_expected": false,
-   "peaks": [],
+   "peaks": [
+    70
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "2 state-onset|state initial claims, weekly, 1945 on|aliclaims ... wyiclaims": {
    "cur": 12,
