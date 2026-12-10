@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T13:50:26Z",
+ "generated_at": "2026-12-10T16:51:04Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-10T13:47Z",
+     "refreshed": "2026-12-10T16:48Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-10T13:47Z",
+     "refreshed": "2026-12-10T16:48Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1853,8 +1853,8 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-12-10 08:37",
-     "refreshed": "2026-12-10T13:47Z",
+     "through": "2026-12-10 11:46",
+     "refreshed": "2026-12-10T16:48Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -3421,50 +3421,50 @@
      "url": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html",
      "freq": "monthly",
      "release": "census_cps",
-     "through": "2026-10",
-     "refreshed": "2026-11-15T23:11Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-10T16:47Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/cps_state/cps_state_*.csv",
      "held": {
       "vlist": [
        [
         "AL",
-        "3.7%"
+        "3.5%"
        ],
        [
         "AK",
-        "3.8%"
+        "6.9%"
        ],
        [
         "AZ",
-        "6.5%"
+        "4.4%"
        ],
        [
         "AR",
-        "4.3%"
+        "3.3%"
        ],
        [
         "CA",
-        "4.6%"
+        "4.4%"
        ],
        [
         "CO",
-        "6.3%"
+        "3.7%"
        ],
        [
         "CT",
-        "5.1%"
+        "5.5%"
        ],
        [
         "DE",
-        "4.2%"
+        "5.0%"
        ],
        [
         "DC",
-        "3.9%"
+        "4.1%"
        ],
        [
         "FL",
-        "3.5%"
+        "2.9%"
        ],
        [
         "GA",
@@ -3472,15 +3472,15 @@
        ],
        [
         "HI",
-        "2.3%"
+        "1.5%"
        ],
        [
         "ID",
-        "3.2%"
+        "4.0%"
        ],
        [
         "IL",
-        "3.6%"
+        "3.8%"
        ],
        [
         "IN",
@@ -3492,63 +3492,63 @@
        ],
        [
         "KS",
-        "4.4%"
+        "2.7%"
        ],
        [
         "KY",
-        "3.4%"
+        "1.6%"
        ],
        [
         "LA",
-        "4.2%"
-       ],
-       [
-        "ME",
-        "3.4%"
-       ],
-       [
-        "MD",
-        "3.9%"
-       ],
-       [
-        "MA",
-        "3.4%"
-       ],
-       [
-        "MI",
-        "4.0%"
-       ],
-       [
-        "MN",
-        "3.5%"
-       ],
-       [
-        "MS",
-        "4.6%"
-       ],
-       [
-        "MO",
-        "3.2%"
-       ],
-       [
-        "MT",
-        "2.1%"
-       ],
-       [
-        "NE",
         "2.9%"
        ],
        [
+        "ME",
+        "3.6%"
+       ],
+       [
+        "MD",
+        "4.8%"
+       ],
+       [
+        "MA",
+        "3.6%"
+       ],
+       [
+        "MI",
+        "4.2%"
+       ],
+       [
+        "MN",
+        "3.6%"
+       ],
+       [
+        "MS",
+        "3.8%"
+       ],
+       [
+        "MO",
+        "3.0%"
+       ],
+       [
+        "MT",
+        "2.5%"
+       ],
+       [
+        "NE",
+        "2.4%"
+       ],
+       [
         "NV",
-        "4.3%"
+        "4.8%"
        ],
        [
         "NH",
-        "1.9%"
+        "1.6%"
        ],
        [
         "NJ",
-        "4.1%"
+        "2.9%"
        ],
        [
         "NM",
@@ -3560,79 +3560,79 @@
        ],
        [
         "NC",
-        "3.6%"
+        "3.5%"
        ],
        [
         "ND",
-        "3.0%"
-       ],
-       [
-        "OH",
-        "3.2%"
-       ],
-       [
-        "OK",
-        "3.4%"
-       ],
-       [
-        "OR",
-        "5.0%"
-       ],
-       [
-        "PA",
-        "3.2%"
-       ],
-       [
-        "RI",
-        "2.5%"
-       ],
-       [
-        "SC",
-        "3.6%"
-       ],
-       [
-        "SD",
-        "2.2%"
-       ],
-       [
-        "TN",
-        "4.4%"
-       ],
-       [
-        "TX",
-        "4.3%"
-       ],
-       [
-        "UT",
-        "4.5%"
-       ],
-       [
-        "VT",
-        "2.5%"
-       ],
-       [
-        "VA",
-        "4.4%"
-       ],
-       [
-        "WA",
-        "4.1%"
-       ],
-       [
-        "WV",
-        "3.6%"
-       ],
-       [
-        "WI",
         "2.9%"
        ],
        [
+        "OH",
+        "3.4%"
+       ],
+       [
+        "OK",
+        "4.3%"
+       ],
+       [
+        "OR",
+        "3.9%"
+       ],
+       [
+        "PA",
+        "3.4%"
+       ],
+       [
+        "RI",
+        "3.2%"
+       ],
+       [
+        "SC",
+        "3.1%"
+       ],
+       [
+        "SD",
+        "2.3%"
+       ],
+       [
+        "TN",
+        "4.5%"
+       ],
+       [
+        "TX",
+        "4.1%"
+       ],
+       [
+        "UT",
+        "2.9%"
+       ],
+       [
+        "VT",
+        "2.6%"
+       ],
+       [
+        "VA",
+        "5.6%"
+       ],
+       [
+        "WA",
+        "5.9%"
+       ],
+       [
+        "WV",
+        "3.7%"
+       ],
+       [
+        "WI",
+        "4.0%"
+       ],
+       [
         "WY",
-        "2.8%"
+        "4.9%"
        ]
       ],
       "units": "unemployment rate from the tallies: unemployed / (employed + unemployed), weighted, not seasonally adjusted",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "manual: Mac rebuild of the tool"
     },
@@ -5045,7 +5045,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10-01",
-     "refreshed": "2026-12-10T13:46Z",
+     "refreshed": "2026-12-10T16:48Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/spi/spi_state_monthly_benchmarked_1167.csv",
      "held": {
       "vlist": [
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-10T13:47Z",
+     "refreshed": "2026-12-10T16:48Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-10T13:47Z",
+     "refreshed": "2026-12-10T16:48Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
