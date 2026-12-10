@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-10",
- "checked_at": "2026-12-10 13:52 UTC",
- "seconds": 5.3,
- "source_calls": 6,
+ "checked_at": "2026-12-10 14:10 UTC",
+ "seconds": 152.3,
+ "source_calls": 256,
  "source_errors": {},
  "counts": {
   "home": {
@@ -14,7 +14,7 @@
    "WARN": 6
   },
   "sources": {
-   "WARN": 3
+   "WARN": 1
   },
   "data/detector": {
    "PASS": 62,
@@ -35,8 +35,8 @@
    "INFO": 5
   },
   "data/forecaster": {
-   "WARN": 7,
-   "PASS": 11
+   "WARN": 6,
+   "PASS": 12
   },
   "detector": {
    "PASS": 49,
@@ -54,12 +54,12 @@
   }
  },
  "totals": {
-  "checks": 408,
-  "figures": 273,
+  "checks": 406,
+  "figures": 271,
   "fail": 0,
-  "warn": 72,
+  "warn": 69,
   "unverified": 0,
-  "passed": 330
+  "passed": 331
  },
  "failures": [],
  "calendar_failures": [],
@@ -351,18 +351,6 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-10 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "sources",
-   "label": "CPIAUCSL",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "the BLS (CUSR0000SA0) has 2026-11 and FRED has not posted it yet: 1 period(s) checked against the BLS's values as the vintage of 2026-12-10 (2026-11-01); FRED cross-checks them on the next run"
   },
   {
    "page": "home",
@@ -2745,36 +2733,24 @@
    "label": "consumer prices, not seasonally adjusted (war-surge veto)",
    "check": "value",
    "status": "WARN",
-   "value": "337.511",
-   "period": "2026-10-01",
+   "value": "336.04",
+   "period": "2026-11-01",
    "series": "cpiaucns",
    "transform": "derived",
    "expected": null,
    "detail": "a derived value with no recipe here: not recomputed (listed as remaining risk)"
   },
   {
-   "page": "sources",
-   "label": "CPIAUCNS",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "the BLS (CUUR0000SA0) has 2026-11 and FRED has not posted it yet: 1 period(s) checked against the BLS's values as the vintage of 2026-12-10 (2026-11-01); FRED cross-checks them on the next run"
-  },
-  {
    "page": "data/forecaster",
    "label": "consumer prices, not seasonally adjusted (war-surge veto)",
    "check": "freshness",
-   "status": "WARN",
-   "value": "337.511",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "336.04",
+   "period": "2026-11-01",
    "series": "CPIAUCNS",
    "transform": "file",
    "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-10, on or after the build day: the next run takes it"
+   "detail": ""
   },
   {
    "page": "data/forecaster",

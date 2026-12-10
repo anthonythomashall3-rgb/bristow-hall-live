@@ -143,14 +143,14 @@
  ],
  "source_check": {
   "routes": {
-   "PAYEMS": "FRED API",
    "UNRATE": "FRED API",
+   "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
    "JTSQUR": "FRED API",
+   "CPIAUCSL": "FRED API",
    "UNEMPLOY": "FRED API",
-   "CPIAUCSL": "FRED API + BLS API (newer month)",
-   "IURSA": "FRED API",
-   "ICSA": "FRED API"
+   "ICSA": "FRED API",
+   "IURSA": "FRED API"
   },
   "compared": [
    "UNRATE",

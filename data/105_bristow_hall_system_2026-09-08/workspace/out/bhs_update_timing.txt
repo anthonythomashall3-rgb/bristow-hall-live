@@ -1,29 +1,28 @@
-    4.2s  FRED change check: 112 series tracked; 40 changed since last pulled (every release asked (the list since the last check ran long)): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
-    5.0s  first prints: collection 45 already carries every week ALFRED has (through 2026-12-05, released 2026-12-10)
-    5.3s  DOL release of 2026-12-10: week ending 2026-12-05 already in collection 45
-    5.9s  state 539: the Department's file is unchanged since last read (modified Wed, 09 Dec 2026 20:50:54 GMT); panel stands through 2026-11-21
-    6.6s  state first prints: nothing new (insured unemployment through 2026-11-28; 13 press release(s) on file)
-    9.2s  home tiles: CPIAUCSL Nov 2026 taken from the BLS API ahead of FRED
-    9.2s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
-    9.2s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
-    9.2s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
-    9.2s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
-    9.2s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
-    9.2s  home tiles: CHANGED — CPI inflation 3.7% -> 3.7% | 9 readings through Nov 2026 (unemployment rate), Dec 5, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-17, IURSA 2026-12-17, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
-    9.2s  bls_fetch: requests this process (production role, run 48560374966-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
-    9.6s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
-    9.8s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
-   10.0s  GDPNOW         no new vintage since 2026-12-09 (through 2026-10-01)
-   10.3s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
-   10.6s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
-   11.1s  c1021 claims NSA first prints: unchanged
-   11.3s  indeed postings  4956 rows, last 2026-11-13
-   11.4s  relcal_HOUST: unchanged (through 2026-10)
-   11.4s  relcal_UNRATE: unchanged (through 2026-11)
-   11.4s  relcal_JTSJOL: unchanged (through 2026-10)
-   11.4s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
-   11.7s  S&P 500: nothing new (through 2026-12-09)
-   12.3s  Sahm gap: unchanged (through 2026-11-01)
-   12.3s  insured rate base: unchanged (through 2026-11-28)
-   12.3s  ---- the damage index's unemployment rate ----
-   12.3s  left as they stand: 78 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+    6.7s  FRED change check: 112 series tracked; 40 changed since last pulled (every release asked (the list since the last check ran long)): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+    7.9s  first prints: collection 45 already carries every week ALFRED has (through 2026-12-05, released 2026-12-10)
+    8.2s  DOL release of 2026-12-10: week ending 2026-12-05 already in collection 45
+    8.7s  state 539: the Department's file is unchanged since last read (modified Wed, 09 Dec 2026 20:50:54 GMT); panel stands through 2026-11-21
+    9.4s  state first prints: nothing new (insured unemployment through 2026-11-28; 13 press release(s) on file)
+   12.4s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
+   12.4s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
+   12.4s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
+   12.4s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
+   12.4s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
+   12.4s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 5, 2026 (claims); next releases CPIAUCSL 2026-12-10, ICSA 2026-12-17, IURSA 2026-12-17, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
+   12.4s  bls_fetch: requests this process (production role, run 48564218013-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+   12.7s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
+   13.0s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
+   13.3s  GDPNOW         no new vintage since 2026-12-09 (through 2026-10-01)
+   13.6s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
+   13.9s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
+   14.5s  c1021 claims NSA first prints: unchanged
+   14.7s  indeed postings  4956 rows, last 2026-11-13
+   14.7s  relcal_HOUST: unchanged (through 2026-10)
+   14.8s  relcal_UNRATE: unchanged (through 2026-11)
+   14.8s  relcal_JTSJOL: unchanged (through 2026-10)
+   14.8s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
+   15.2s  S&P 500: nothing new (through 2026-12-09)
+   15.9s  Sahm gap: unchanged (through 2026-11-01)
+   15.9s  insured rate base: unchanged (through 2026-11-28)
+   15.9s  ---- the damage index's unemployment rate ----
+   15.9s  left as they stand: 78 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)

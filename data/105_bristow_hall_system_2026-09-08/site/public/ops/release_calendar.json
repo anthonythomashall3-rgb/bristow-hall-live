@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-10 08:49",
+ "built_at": "2026-12-10 09:09",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-10T13:52:53Z",
+ "generated_utc": "2026-12-10T14:10:16Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -2380,7 +2380,7 @@
    "short": "CPI",
    "slots": true,
    "source": "FRED release 10 (Consumer Price Index)",
-   "through": "2026-10-01",
+   "through": "2026-11-01",
    "time_known": true,
    "time_note": null,
    "times": [
