@@ -1,31 +1,20 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-10 08:38",
-   "due_ny": "2026-12-10 08:30",
-   "ids": "icsa, ccsa, icnsa, ccnsa",
-   "short": "weekly claims"
-  },
-  {
-   "came_in": "2026-12-10 08:38",
-   "due_ny": "2026-12-10 08:30",
-   "ids": "iursa",
-   "short": "weekly claims"
-  },
-  {
-   "came_in": "2026-12-10 08:38",
-   "due_ny": "2026-12-10 08:30",
-   "ids": "ccnsa / covemp",
-   "short": "weekly claims"
-  }
- ],
+ "came_in": [],
  "early": {
+  "ccnsa / covemp": {
+   "at": "2026-12-10 08:50",
+   "through": "2026-11-28"
+  },
+  "cpiaucsl": {
+   "at": "2026-12-10 08:50",
+   "through": "2026-11-01"
+  },
   "icsa, ccsa, icnsa, ccnsa": {
-   "at": "2026-12-10 08:31",
+   "at": "2026-12-10 08:50",
    "through": "2026-12-05"
   },
   "iursa": {
-   "at": "2026-12-10 08:31",
+   "at": "2026-12-10 08:50",
    "through": "2026-11-28"
   }
  },
@@ -51,7 +40,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-10 08:33",
+ "last_check_ny": "2026-12-10 08:45",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",

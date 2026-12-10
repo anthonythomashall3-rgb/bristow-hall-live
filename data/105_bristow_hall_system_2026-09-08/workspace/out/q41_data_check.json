@@ -85,8 +85,8 @@
 },
 {
 "name": "tile: CPI labels the month it reads",
-"got": "year over year, Sep 2026",
-"want": "year over year, Sep 2026",
+"got": "year over year, Nov 2026",
+"want": "year over year, Nov 2026",
 "status": "PASS",
 "gate": null
 },
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-10 08:37', '2026-12-10 08:37')",
-"want": "('2026-12-10 08:37', '2026-12-10 08:37')",
+"got": "('2026-12-10 08:49', '2026-12-10 08:49')",
+"want": "('2026-12-10 08:49', '2026-12-10 08:49')",
 "status": "PASS",
 "gate": "hard"
 },

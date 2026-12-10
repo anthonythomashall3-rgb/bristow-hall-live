@@ -1,6 +1,6 @@
 UNRATE      946 periods    2221 values, first vintage 1957-07-11, ALFRED through 2026-12-04, 27 kB
 PAYEMS     1055 periods   13697 values, first vintage 1955-05-06, ALFRED through 2026-12-04, 197 kB
-ICSA       3127 periods   10252 values, first vintage 1975-08-18, ALFRED through 2026-12-10, 171 kB CHANGED
+ICSA       3127 periods   10252 values, first vintage 1975-08-18, ALFRED through 2026-12-10, 171 kB
 JTSJOL      311 periods    2366 values, first vintage 2004-04-15, ALFRED through 2026-12-01, 32 kB
 GDPC1       319 periods    4427 values, first vintage 1991-12-04, ALFRED through 2026-11-25, 61 kB
 GNPC96      319 periods    5976 values, first vintage 1958-12-21, ALFRED through 2026-11-25, 78 kB
@@ -9,5 +9,5 @@ HOUST       814 periods    4608 values, first vintage 1960-07-21, ALFRED through
 kept until ALFRED has it: CPIAUCNS 2026-11-01, 336.04 as of 2026-12-10
 CPIAUCNS   1366 periods    2527 values, first vintage 1949-03-24, ALFRED through 2026-11-10, 37 kB
 CPIAUCSL    957 periods    3363 values, first vintage 1972-07-21, ALFRED through 2026-11-10, 47 kB
-time machine data: CHANGED ICSA tm.json
+time machine data: unchanged
 time machine pull: exit 0

@@ -1,26 +1,24 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-10",
- "checked_at": "2026-12-10 13:38 UTC",
- "seconds": 15.4,
- "source_calls": 21,
+ "checked_at": "2026-12-10 13:50 UTC",
+ "seconds": 4.9,
+ "source_calls": 6,
  "source_errors": {},
  "counts": {
   "home": {
-   "PASS": 21,
-   "WARN": 6,
-   "FAIL": 1
+   "PASS": 22,
+   "WARN": 6
   },
   "sources": {
    "WARN": 3
   },
   "data/detector": {
-   "PASS": 61,
-   "WARN": 10,
-   "FAIL": 1
+   "PASS": 62,
+   "WARN": 10
   },
   "data/disturbance": {
    "PASS": 16,
@@ -58,37 +56,12 @@
  "totals": {
   "checks": 408,
   "figures": 273,
-  "fail": 2,
+  "fail": 0,
   "warn": 73,
   "unverified": 0,
-  "passed": 327
+  "passed": 329
  },
- "failures": [
-  {
-   "page": "home",
-   "label": "CPI inflation",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "3.7%",
-   "period": "2026-09-01",
-   "series": "CPIAUCSL",
-   "transform": "yoy",
-   "expected": "2026-11-01",
-   "detail": "stale: shows 2026-09-01 but 2026-11-01 was published 2026-11-10"
-  },
-  {
-   "page": "data/detector",
-   "label": "cpi inflation",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "3.7%",
-   "period": "2026-09-01",
-   "series": "CPIAUCSL",
-   "transform": "yoy",
-   "expected": "2026-11-01",
-   "detail": "stale: shows 2026-09-01 but 2026-11-01 was published 2026-11-10"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "rows": [
   {
@@ -395,13 +368,13 @@
    "page": "home",
    "label": "CPI inflation",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "3.7%",
-   "period": "2026-09-01",
+   "period": "2026-11-01",
    "series": "CPIAUCSL",
    "transform": "yoy",
    "expected": "2026-11-01",
-   "detail": "stale: shows 2026-09-01 but 2026-11-01 was published 2026-11-10"
+   "detail": ""
   },
   {
    "page": "home",
@@ -409,10 +382,10 @@
    "check": "value",
    "status": "PASS",
    "value": 3.7,
-   "period": "2026-09-01",
+   "period": "2026-11-01",
    "series": "CPIAUCSL",
    "transform": "yoy",
-   "expected": 3.71725,
+   "expected": 3.73251,
    "detail": ""
   },
   {
@@ -1065,6 +1038,42 @@
   },
   {
    "page": "data/detector",
+   "label": "cpi inflation",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "3.7%",
+   "period": "2026-11-01",
+   "series": "CPIAUCSL",
+   "transform": "yoy",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "cpi inflation",
+   "check": "value",
+   "status": "PASS",
+   "value": 3.7,
+   "period": "2026-11-01",
+   "series": "CPIAUCSL",
+   "transform": "yoy",
+   "expected": 3.73251,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "cpi inflation",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-12",
+   "period": null,
+   "series": "CPIAUCSL",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-10 for release 10; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/detector",
    "label": "michaillat and saez's rule: the smaller of the unemployment indicator and the vacancy indicator",
    "check": "value",
    "status": "WARN",
@@ -1242,42 +1251,6 @@
    "transform": null,
    "expected": "2026-12-21",
    "detail": "FRED release 219 (Chicago Fed National Activity Index)"
-  },
-  {
-   "page": "data/detector",
-   "label": "cpi inflation",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "3.7%",
-   "period": "2026-09-01",
-   "series": "CPIAUCSL",
-   "transform": "yoy",
-   "expected": "2026-11-01",
-   "detail": "stale: shows 2026-09-01 but 2026-11-01 was published 2026-11-10"
-  },
-  {
-   "page": "data/detector",
-   "label": "cpi inflation",
-   "check": "value",
-   "status": "PASS",
-   "value": 3.7,
-   "period": "2026-09-01",
-   "series": "CPIAUCSL",
-   "transform": "yoy",
-   "expected": 3.71725,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "cpi inflation",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-12",
-   "period": null,
-   "series": "CPIAUCSL",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-10 for release 10; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",

@@ -29,16 +29,18 @@
    "through": "2026-10-01"
   },
   "0 detector|cpi inflation|cpiaucsl": {
-   "cur": 133,
+   "cur": 72,
    "first": 100,
    "last": "2026-12-10",
    "n": "2027-01-12T13:30",
    "n_expected": true,
    "p": "2026-12-10T13:30",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    133
+   ],
    "since": "2026-11-20",
-   "through": "2026-09-01"
+   "through": "2026-11-01"
   },
   "0 detector|effective federal funds rate, monthly average|fedfunds": {
    "cur": 64,

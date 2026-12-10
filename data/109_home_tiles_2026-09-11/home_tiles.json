@@ -128,7 +128,7 @@
   {
    "lab": "CPI inflation",
    "val": "3.7%",
-   "sub": "year over year, Sep 2026",
+   "sub": "year over year, Nov 2026",
    "src": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "sid": "CPIAUCSL",
    "next": "2026-12-10",
@@ -143,16 +143,22 @@
  ],
  "source_check": {
   "routes": {
+   "PAYEMS": "FRED API",
    "UNRATE": "FRED API",
    "JTSJOL": "FRED API",
-   "PAYEMS": "FRED API",
-   "UNEMPLOY": "FRED API",
-   "CPIAUCSL": "FRED API",
    "JTSQUR": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "UNEMPLOY": "FRED API",
+   "CPIAUCSL": "FRED API + BLS API (newer month)",
+   "IURSA": "FRED API",
+   "ICSA": "FRED API"
   },
   "compared": [
+   "UNRATE",
+   "PAYEMS",
+   "UNEMPLOY",
+   "JTSJOL",
+   "JTSQUR",
+   "CPIAUCSL",
    "ICSA",
    "IURSA"
   ],
