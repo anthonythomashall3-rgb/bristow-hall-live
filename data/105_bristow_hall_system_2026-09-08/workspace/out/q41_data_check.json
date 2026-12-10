@@ -379,8 +379,8 @@
 },
 {
 "name": "feed reading matches the readings table: S&P 500 daily close (the market pillar: ",
-"got": "5.39",
-"want": "5.39",
+"got": "2.32",
+"want": "2.32",
 "status": "PASS",
 "gate": "soft"
 },
@@ -393,14 +393,14 @@
 },
 {
 "name": "feed is not dated in the future: S&P 500 daily close (the market pillar: ",
-"got": "2026-12-09",
+"got": "2026-12-10",
 "want": "<= 2026-12-10",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: S&P 500 daily close (the market pillar: ",
-"got": "2026-12-10",
+"got": "2026-12-11",
 "want": ">= 2026-12-10",
 "status": "PASS",
 "gate": null
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-10 15:55', '2026-12-10 15:55')",
-"want": "('2026-12-10 15:55', '2026-12-10 15:55')",
+"got": "('2026-12-10 16:08', '2026-12-10 16:08')",
+"want": "('2026-12-10 16:08', '2026-12-10 16:08')",
 "status": "PASS",
 "gate": "hard"
 },

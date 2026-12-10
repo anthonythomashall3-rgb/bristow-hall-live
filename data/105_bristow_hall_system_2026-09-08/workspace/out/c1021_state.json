@@ -5,7 +5,7 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-10 20:54:53Z",
+ "built": "2026-12-10 21:07:56Z",
  "grid": {
   "day0": "2012-01-01",
   "days": 5458
@@ -48,9 +48,9 @@
  },
  "values": {
   "SY": {
-   "sp_last": 7258.06982421875,
-   "sp_last_day": "2026-12-09",
-   "yoy_pct": 5.39,
+   "sp_last": 7046.56982421875,
+   "sp_last_day": "2026-12-10",
+   "yoy_pct": 2.32,
    "last_day_below_year_ago": "2025-04-08",
    "days_since": 611
   },
