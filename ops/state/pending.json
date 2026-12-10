@@ -1,20 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-10 08:50",
-   "due_ny": "2026-12-10 08:30",
-   "early": true,
-   "ids": "cpiaucsl",
-   "short": "CPI"
-  },
-  {
-   "came_in": "2026-12-10 09:10",
-   "due_ny": "2026-12-10 08:30",
-   "early": true,
-   "ids": "cpiaucns",
-   "short": "CPI"
-  }
- ],
+ "came_in": [],
  "early": {
   "ccnsa / covemp": {
    "at": "2026-12-10 08:50",
@@ -51,7 +36,7 @@
    "value_before": "0.03"
   }
  ],
- "last_check_ny": "2026-12-10 09:21",
+ "last_check_ny": "2026-12-10 10:04",
  "pending": [
   {
    "due_ny": "2026-12-04 10:00",
