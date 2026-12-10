@@ -1219,6 +1219,15 @@ jobs:
           # carried. On the Mac those files persisted on disk, which is what "as it stood on the day" depends on: a
           # first print that is re-derived next week from a revised file is not a first print. A single file over 50 MB
           # is left out rather than pushed into the history.
+          # 1287 (10 Dec 2026): PAGES HELD IN PART ARE NOT COMMITTED. A partial hold puts the State chronology and the stress map back as
+          # the live site serves them (ops/partial_hold.py); committing those copies changed files that only the live tools write, and on
+          # 10 December that commit stopped the live tools' own commit of the new State claims (a conflict in stress-map/index.html),
+          # which kept the three pages held for 42 minutes. The repository keeps its own copy of a held State page.
+          case " ${{ steps.srcgate.outputs.partial }} " in *" state "*|*" stress "*)
+            HP=data/105_bristow_hall_system_2026-09-08/site/public
+            git checkout -q HEAD -- "$HP/state-onset" "$HP/stress-map" 2>/dev/null || true; git clean -fdq -- "$HP/state-onset" "$HP/stress-map" 2>/dev/null || true
+            echo "held in part: the State chronology and the stress map are left to the live tools, not committed by this run";;
+          esac
           git add -A data 2>/dev/null || true
           # ops' own state: the last good commit and the release-calendar cache (22 September 2026, collection 306)
           git add -A ops/state ops/cache 2>/dev/null || true

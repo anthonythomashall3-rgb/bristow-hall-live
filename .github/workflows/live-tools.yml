@@ -278,9 +278,9 @@ jobs:
           if git diff --cached --quiet && [ "$AHEAD" = "0" ]; then echo "nothing changed"; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git diff --cached --quiet || git commit -q -m "Live tools rebuilt on GitHub (1052 live-tools.yml): $(git diff --cached --name-only | sed -E 's#.*/(state_onset|stress_map|state-onset|stress-map|shadow)/.*#\1#;s#.*/tool_inputs_mac.json#data-page rows#' | sort -u | tr '\n' ' ')"
           git checkout -q -- . 2>/dev/null || true; git clean -fdq -- data 2>/dev/null || true
-          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break || sleep 20; done
-          git fetch -q origin main; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "not pushed"; exit 1; }
-          echo "pushed=true" >> "$GITHUB_OUTPUT"; echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; git log -1 --stat | head -20
+          # 1287 (10 Dec 2026): a conflict with an update run's commit no longer stops the push or is read as pushed (ops/push_own_files.sh)
+          bash ops/push_own_files.sh main | tee "$RUNNER_TEMP/lt_push.log"; [ "${PIPESTATUS[0]}" = "0" ] || { echo "not pushed"; exit 1; }
+          echo "pushed=true" >> "$GITHUB_OUTPUT"; grep -m1 '^sha=' "$RUNNER_TEMP/lt_push.log" >> "$GITHUB_OUTPUT"; git log -1 --stat | head -20
 
       - name: deploy the site (update.yml, mode site) and wait for it
         id: deploy
