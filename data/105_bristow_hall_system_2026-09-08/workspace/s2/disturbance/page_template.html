@@ -131,8 +131,8 @@ tr.open td{background:#fbf8ee}
 <div id="dlog" style="display:none">
 <h2>The real-time caller, day by day</h2><div class="rule"></div>
 <div class="prose"><p id="dlogp"></p></div>
-<div class="tw"><table id="dlogt"><thead><tr><th>Day</th><th>Data through</th><th>Caller</th><th>Its seven start routes: nearest to met</th><th>Start routes under test: nearest to met</th><th>End rule under test</th><th>Would have ended</th></tr></thead><tbody></tbody></table></div>
-<p class="note">One row each day the site updates, newest first; the last 30 days are shown and <a href="daily_log.csv">the whole log</a> can be downloaded. Distances are in print sizes (the change one new print makes to a reading); 0 or less is met. The calls on this page are made by the seven routes and the chronology's end rule only. The three start routes and the end rule under test make no call: on the record of 1962 to 2026 they were faster with no false call, but the same search failed on data it had not seen, so they are logged here on new data before anything is decided.</p>
+<div class="tw"><table id="dlogt"><thead><tr><th>Day</th><th>Data through</th><th>Caller</th><th>Its six start routes: nearest to met</th><th>Start routes under test: nearest to met</th><th>End rule under test</th><th>Would have ended</th></tr></thead><tbody></tbody></table></div>
+<p class="note">One row each day the site updates, newest first; the last 30 days are shown and <a href="daily_log.csv">the whole log</a> can be downloaded. Distances are in print sizes (the change one new print makes to a reading); 0 or less is met. The calls on this page are made by the six routes and the chronology's end rule only. The three start routes and the end rule under test make no call: on the record of 1962 to 2026 they were faster with no false call, but the same search failed on data it had not seen, so they are logged here on new data before anything is decided.</p>
 </div>
 
 </div>
@@ -211,7 +211,7 @@ if(O.length){var o=O[0];
 (function(){try{var R=J.daily_log;if(!R||!R.length)return;var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function dl(x){if(!x)return '–';var p=String(x).split('-');return (p[2]?(+p[2])+' ':'')+MN[+p[1]-1]+' '+p[0];}
 function nm(x){return (x===''||x==null||isNaN(+x))?null:+x;}
-var N7={r1:'index and production',r2:'factory hours',r3:'forecasters',r4:'purchasing managers',r5:'production',r6:'sales',r7:'unemployment'},NS={s1:'purchasing managers and factory jobs',s2:'production',s3:'payrolls and housing starts'};
+var N7={r1:'index and production',r2:'factory hours',r3:'forecasters',r4:'purchasing managers',r6:'sales',r7:'unemployment'},NS={s1:'purchasing managers and factory jobs',s2:'production',s3:'payrolls and housing starts'};
 function near(r,N){var b=null,k;for(k in N){var v=nm(r[k]);if(v!==null&&(b===null||v<b[1]))b=[k,v];}if(!b)return '–';return b[1]<=0?'<b>'+N[b[0]]+': met</b>':N[b[0]]+', '+b[1].toFixed(2)+' away';}
 var I=(J.indicator||{}).state||{},h='';
 R.slice().reverse().slice(0,30).forEach(function(r){var on=r.indicator_on==='1',g=nm(r.growth_12m),pc=nm(r.pace_at_call),pr=nm(r.pmi_rise),e='–';

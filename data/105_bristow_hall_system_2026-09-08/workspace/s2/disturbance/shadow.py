@@ -1,7 +1,7 @@
 """The shadow log of the disturbance indicator (collection 1276; RECORDS 1273, 1274, 1276). NOTHING HERE MAKES A CALL OR REACHES A PAGE.
 
 Each run it reads, on the day's data:
-  (a) the seven routes of the indicator: how far each is from being met, in print sizes (the size of the change a new print makes to a reading);
+  (a) the routes of the indicator (six since 10 Dec 2026, RECORD-1286; column r5, the removed route, is left empty): how far each is from being met, in print sizes (the size of the change a new print makes to a reading);
   (b) the three start routes the search of PREREG-1274 picked;
   (c) the end rule of PREREG-1273.
 (b) and (c) had no false call on the record, 1962 to 2026, and were NOT adopted: the same selections run on part of the record failed on the
@@ -86,7 +86,7 @@ def readings(v4, lvl, dev, ser, ind, raw, nber, pmi_fall, pmi_rise, fc_cut, sale
     o['r2'] = dist((fall, v4.IND_FALL2, SD['fall']), (prod, v4.IND_PROD, SD['prod']), (hours, v4.IND_HOURS, SD['hours'])) if rd3 else None
     o['r3'] = dist((fall, v4.IND_FALL3, SD['fall']), (fc_cut, v4.IND_FC_CUT, 0), (prod, v4.IND_PROD3, SD['prod'])) if rd3 else None
     o['r4'] = dist((fall, v4.IND_FALL4, SD['fall']), (pmi_fall, v4.IND_PMI, SD['pmi'])) if rd3 else None
-    o['r5'] = dist((prod, v4.IND_PROD5, SD['prod']), (fall, v4.IND_FALL4, SD['fall'])) if rd3 else None
+    o['r5'] = None   # 1286: route 5 removed from the indicator; the column stays so earlier rows keep their meaning
     o['r6'] = dist((sales_fall, v4.IND_SALES, SD['sales']), (fall, v4.IND_FALL6, SD['fall'])) if rd3 else None
     o['r7'] = dist((ur_rise, v4.IND_UR, SD['ur']), (pmi_fall, v4.IND_PMI7, SD['pmi'])) if rd3 else None
     ip = np.log(pd.to_numeric(ser['INDPRO'], errors='coerce').dropna()); ip = ip[ip.index <= L]; prod12 = float(100 * (ip.iloc[-12:].max() - ip.iloc[-1]))
