@@ -155,9 +155,9 @@
 },
 {
 "name": "tile: CPI inflation next release is not in the past",
-"got": "2026-12-10",
+"got": "2027-01-12",
 "want": ">= 2026-12-11",
-"status": "FAIL",
+"status": "PASS",
 "gate": null
 },
 {
@@ -841,16 +841,16 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-11 09:02', '2026-12-11 09:02')",
-"want": "('2026-12-11 09:02', '2026-12-11 09:02')",
+"got": "('2026-12-11 09:10', '2026-12-11 09:10')",
+"want": "('2026-12-11 09:10', '2026-12-11 09:10')",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "front-page tiles fetched today",
-"got": "2026-12-10",
+"got": "2026-12-11",
 "want": "2026-12-11",
-"status": "FAIL",
+"status": "PASS",
 "gate": null
 },
 {

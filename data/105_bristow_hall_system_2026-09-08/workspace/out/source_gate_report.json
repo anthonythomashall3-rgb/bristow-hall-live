@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-11",
- "checked_at": "2026-12-11 14:04 UTC",
- "seconds": 22.6,
- "source_calls": 39,
+ "checked_at": "2026-12-11 14:11 UTC",
+ "seconds": 4.7,
+ "source_calls": 5,
  "source_errors": {},
  "counts": {
   "home": {
@@ -62,20 +62,7 @@
   "passed": 332
  },
  "failures": [],
- "calendar_failures": [
-  {
-   "page": "home",
-   "label": "CPI inflation",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-10",
-   "period": null,
-   "series": "CPIAUCSL",
-   "transform": null,
-   "expected": null,
-   "detail": "NEXT DAY DIFFERS (published, not held): next published 2026-12-10 is not after the build day 2026-12-11"
-  }
- ],
+ "calendar_failures": [],
  "rows": [
   {
    "page": "home",
@@ -394,12 +381,12 @@
    "label": "CPI inflation",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-10",
+   "value": "2027-01-12",
    "period": null,
    "series": "CPIAUCSL",
    "transform": null,
    "expected": null,
-   "detail": "NEXT DAY DIFFERS (published, not held): next published 2026-12-10 is not after the build day 2026-12-11"
+   "detail": "FRED lists no release day after 2026-12-11 for release 10; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "home",
