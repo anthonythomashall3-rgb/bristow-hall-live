@@ -6,10 +6,10 @@ every day since 2012 and the door firings since the record's cut, writes the cal
 daily reading the site charts. The record's calls before the cut are frozen (data/c1021_record.json, from the 1021 harness).
   ROUTE (all six on the same day; 1244, 30 Nov 2026: the help-wanted condition HW left it, and its computation was removed 7 Dec 2026): I4 insured unemployment NSA, 4-week sum above the same weeks a year earlier (first prints, known
   on the release day); SY the
-  S&P 500 below its close 365 days earlier on any of the last 25 days (a market fall held a month); IP industrial production (the newest G.17 print) below its high
+  S&P 500 below its close 365 days earlier (1288, 11 Dec 2026: the 25-day hold is gone); IP industrial production (the newest G.17 print) below its high
   of the prior 12 months; BAA Moody's Baa yield above its low of the prior 12 months (known the 7th of the next month); HH the
-  household survey: the two-month average unemployment rate (first prints, within the newest vintage) at least 0.3 above its level
-  three months earlier, or payrolls P and at least 0.2; P payrolls (newest print) below their 12-month high and below last month.
+  household survey: the two-month average unemployment rate (first prints, within the newest vintage) at least 0.2 above its level
+  three months earlier (1288: one line; it was 0.3, or 0.2 with payrolls P); P payrolls (newest print) below their 12-month high and below last month.
   COUNT DOOR: the unemployed count's first print at or above every one of the prior 12 months' first prints (9 or more present),
   and the 4-week mean of initial or insured claims (seasonally adjusted, as first printed) at a 365-day high, and SY.
   FS DOOR: the effective federal funds rate's monthly average up 1.5 points or more on the previous month (known the day after
@@ -32,7 +32,7 @@ D0 = pd.Timestamp('2012-01-01'); N = int((TODAY - D0).days) + 1
 def di(t): return int((pd.Timestamp(t) - D0).days)
 def day(i): return (D0 + pd.Timedelta(days=int(i)))
 AL = os.environ.get('BHS_C1021_ALFRED') or os.path.join(ROOT, 'onset-detector-new-2026-08-23', '27_realtime_vintages', 'alfred_all_vintages')
-LINE_UR, LINE_UR2, JL_LINE, FS_LINE, SY_HOLD, CHI_WIN = 0.3, 0.2, 15.0, 1.5, 25, 365
+LINE_UR, JL_LINE, FS_LINE, SY_HOLD, CHI_WIN = 0.2, 15.0, 1.5, 1, 365   # 1288 (11 Dec 2026): one household line of 0.2 (was 0.3, or 0.2 with payrolls falling: the same days on the route, which requires payrolls falling) and no stock hold (SY_HOLD 1 = the day itself; was 25) - RECORD-1288
 REC = json.load(open(os.path.join(W, 's2', 'c1021_record.json'))) if os.path.exists(os.path.join(W, 's2', 'c1021_record.json')) else json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'c1021_record.json')))
 RECORD_CUT = pd.Timestamp(REC['record_cut'])
 LOG = []
@@ -192,7 +192,7 @@ def build():
     sp = pd.read_csv(spf, index_col=0, parse_dates=True).iloc[:, 0].astype(float).dropna(); sp = sp[~sp.index.duplicated()].sort_index()
     spd = sp.reindex(pd.date_range(sp.index[0], max(sp.index[-1], TODAY))).ffill(); y1 = (spd / spd.shift(365) - 1)
     below = paint([(di(t), bool(v < 0)) for t, v in y1.dropna().items() if di(t) >= -1])
-    cs = np.r_[0, np.cumsum(below.astype(int))]; ii = np.arange(N); lo = np.maximum(0, ii - SY_HOLD + 1); held = (cs[ii + 1] - cs[lo]) > 0   # 920 held(): below a year earlier on any of the last 25 days
+    cs = np.r_[0, np.cumsum(below.astype(int))]; ii = np.arange(N); lo = np.maximum(0, ii - SY_HOLD + 1); held = (cs[ii + 1] - cs[lo]) > 0   # 920 held(): below a year earlier on any of the last SY_HOLD days (1288: SY_HOLD 1, the day itself)
     since = int(np.flatnonzero(below)[-1]) if below.any() else None
     P['SY'] = held; VAL['SY'] = dict(sp_last=float(sp.iloc[-1]), sp_last_day=str(sp.index[-1].date()), yoy_pct=round(100 * float(y1.dropna().iloc[-1]), 2), last_day_below_year_ago=(str(day(since).date()) if since is not None else None), days_since=(N - 1 - since) if since is not None else None); SRC['SY'] = spf
     # BAA: Moody's Baa monthly average above its low of the prior 12 months, known the 7th of the next month (the record's leg moody_baa_m [m1])
@@ -208,16 +208,16 @@ def build():
     VPA = alfred('PAYEMS'); P['P'] = within(VPA, lambda s, last, prior: s.loc[last] < prior.max() and s.loc[last] < s.iloc[-2])
     s = VPA[max(VPA)]; last = s.index.max(); pr = s[(s.index < last) & (s.index >= last - pd.DateOffset(months=12))]
     VAL['P'] = dict(vintage=str(max(VPA).date()), month=str(last.date())[:7], value=float(s.loc[last]), high12=float(pr.max()), thousands_below_high=round(float(pr.max() - s.loc[last]), 0), below_last_month=bool(s.loc[last] < s.iloc[-2])); SRC['P'] = 'ALFRED PAYEMS vintages (Employment Situation)'
-    # HH: the household survey's unemployment rate within the newest vintage: (this month + last month)/2 - (3 and 4 months earlier)/2 >= 0.3 (urd3s), or P and >= 0.2 (urd3s2)
+    # HH: the household survey's unemployment rate within the newest vintage: (this month + last month)/2 - (3 and 4 months earlier)/2 >= 0.2 (1288: one line)
     VUR = alfred('UNRATE')
     def urtest(line):
         def f(s, last, prior):
             q = [s.get(last - pd.DateOffset(months=k)) for k in (1, 3, 4)]
             return None not in q and (s.loc[last] + q[0]) / 2 - (q[1] + q[2]) / 2 >= line - 1e-9
         return f
-    urd3s = within(VUR, urtest(LINE_UR)); urd3s2 = within(VUR, urtest(LINE_UR2)); P['HH'] = urd3s | (P['P'] & urd3s2)
+    P['HH'] = within(VUR, urtest(LINE_UR))
     s = VUR[max(VUR)]; last = s.index.max(); q = [s.get(last - pd.DateOffset(months=k)) for k in (1, 3, 4)]
-    VAL['HH'] = dict(vintage=str(max(VUR).date()), month=str(last.date())[:7], ur=float(s.loc[last]), two_month_rise=round((s.loc[last] + q[0]) / 2 - (q[1] + q[2]) / 2, 3) if None not in q else None, line=LINE_UR, line_with_payrolls=LINE_UR2); SRC['HH'] = 'ALFRED UNRATE vintages (Employment Situation)'
+    VAL['HH'] = dict(vintage=str(max(VUR).date()), month=str(last.date())[:7], ur=float(s.loc[last]), two_month_rise=round((s.loc[last] + q[0]) / 2 - (q[1] + q[2]) / 2, 3) if None not in q else None, line=LINE_UR); SRC['HH'] = 'ALFRED UNRATE vintages (Employment Situation)'
     # COUNT: the unemployed count's first print at or above every one of the prior 12 months' first prints (9 or more present) - the record's cnt_high
     VCN = alfred('UNEMPLOY'); fp = first_prints(VCN); pairs = []; months = list(fp)
     for j, m in enumerate(months):

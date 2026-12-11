@@ -1584,10 +1584,10 @@ def _c1row(name,val,line,through,nxt,kind):
         import calendar as _cal1; through='%s-%02d'%(through,_cal1.monthrange(int(through[:4]),int(through[5:7]))[1])
     R.append(dict(side='open',object=name,reading=(None if val is None else round(float(val),4)),line=line,ratio=(None if (val is None or not line) else round(float(val)/line,3)),through=through,next=nxt,next_kind=kind))
 _c1row('route: insured unemployment (not seasonally adjusted, 4-week sum) above the same weeks a year earlier, log points (on at 0; first prints, known on the release day)',_CV['I4'].get('yoy_log_pts_4wk'),0,_CV['I4'].get('week'),nxt_claims(_CV['I4'].get('week'),12),'claims')
-_c1row('route: S&P 500 against its close 365 days earlier, percent (on when below a year ago on any of the last 25 days)',_CV['SY'].get('yoy_pct'),0,_CV['SY'].get('sp_last_day'),'daily','daily')
+_c1row('route: S&P 500 against its close 365 days earlier, percent (on when below a year ago)',_CV['SY'].get('yoy_pct'),0,_CV['SY'].get('sp_last_day'),'daily','daily')
 _c1row('route: industrial production, the newest G.17 print, against its high of the prior 12 months, percent (on below 0)',_CV['IP'].get('pct_below_high'),0,_CV['IP'].get('month'),_nxg17(),'g17')
 _c1row("route: Moody's Baa yield, monthly average, above its low of the prior 12 months, points (on above 0; known the 7th of the next month)",_CV['BAA'].get('pp_above_low'),0,_CV['BAA'].get('month'),_mavg_next(_CV['BAA']['month'],1),'month')
-_c1row('route: unemployment rate, the two-month average against its level three months earlier, points (on at 0.3; at 0.2 with payrolls below their high; the newest Employment Situation vintage)',_CV['HH'].get('two_month_rise'),0.3,_CV['HH'].get('month'),_nxj,'jobs')
+_c1row('route: unemployment rate, the two-month average against its level three months earlier, points (on at 0.2; the newest Employment Situation vintage)',_CV['HH'].get('two_month_rise'),0.2,_CV['HH'].get('month'),_nxj,'jobs')
 _c1row('route: payrolls, the newest print, below their high of the prior 12 months, thousands (on above 0 with the month down on the last)',_CV['P'].get('thousands_below_high'),0,_CV['P'].get('month'),_nxj,'jobs')
 _c1row("count door: the unemployed count's first print against the highest of the prior 12 months' first prints, thousands (on at 0 or above)",(None if _CV['CNT'].get('max_prior_12_first_prints') is None else _CV['CNT']['first_print']-_CV['CNT']['max_prior_12_first_prints']),0,_CV['CNT'].get('month'),_nxj,'jobs')
 _c1row('count door: initial or insured claims, seasonally adjusted in real time, 4-week mean against its highest print of the prior 365 days, ratio (on at 1)',_CV['CHI'].get('ratio_to_365d_max'),1.0,_CV['CHI'].get('ic_week'),nxt_claims(_CV['CHI'].get('ic_week'),12),'claims')   # 1167 (25 Nov 2026): + 12 as every claims row (+ 5 named the release of the week in hand: 'next 2026-11-25' after it)
@@ -2256,8 +2256,8 @@ state['version']='C1019+E22'   # 1168: the job-losers door retired
 state['ender']=dict(tool='E22',collection='1031',episodes=E22.get('episodes'),values=E22.get('values'),inputs=E22.get('inputs'),built=E22.get('built'))
 state['core']=('C1021: one starter, three ways in, all read on the release day from first prints. The route: six pillars on the same day - insured '
                'unemployment (NSA, 4-week sum) above a year earlier; '
-               'the S&P 500 below its close a year earlier on any of the last 25 days; industrial production below its 12-month high; the Baa yield above '
-               'its 12-month low; the unemployment rate\'s two-month average 0.3 above the two months before (0.2 with payrolls falling); payrolls below '
+               'the S&P 500 below its close a year earlier; industrial production below its 12-month high; the Baa yield above '
+               'its 12-month low; the unemployment rate\'s two-month average 0.2 above the two months before; payrolls below '
                'their 12-month high and below last month. The count door: the unemployed count\'s first print at a 12-month high of first prints, claims '
                '(seasonally adjusted in real time) at a 365-day high of prints, the market below a year earlier, insured unemployment above a year earlier (added 8 December 2026). The fed-shock door: the funds rate up 1.5 '
                'points in a month. (The job-losers door was retired on 24 November 2026; its reading is shown for information only.) A call opens an episode '
@@ -2278,7 +2278,7 @@ state['walk']=('C1021 (collections 1016-1022, November 2026): the route and the 
                'the plateau, noise, quiet-world and 78-world batteries 0 false alarms (RECORD-1021). Record cut 2024-07-01: every call after it is live.')
 state['realtime_note']=('C1021 (8 November 2026, collection 1022): the starter replaces the v3.76 labour core, activity opener, concurrence branch, state '
                         'breadth and backstop on this page; their auto-updates are retired. The record shown is the record the site would have shown on the '
-                        'day, from first prints: 1948 +31, 1953 +74, 1957 -123, 1960 +44, 1969 -86, 1973 -121, 1980 -91, 1981 -60, 1990 +6, 2001 +6, '
+                        'day, from first prints: 1948 +31, 1953 +74, 1957 -123, 1960 +52, 1969 -86, 1973 -121, 1980 -91, 1981 -60, 1990 +6, 2001 +6, '
                         '2007 +4, 2020 +34 days to the end of the peak month; 12 of 12, zero false alarms (three start rules since 30 November 2026, RECORD-1244d; 2024 is a disturbance, not a recession). E22 (9 November 2026, collection 1031) replaces v3.76\'s '
                         'closers: its ends, on first prints and release days, are 1949 +2, 1954 -4, 1958 +50, 1961 -4, 1970 -18, 1975 -53, 1980 -9, 1982 +2, '
                         '1991 -52, 2001 +6, 2009 -5, 2020 +36 days to the end of the trough month (mean absolute miss 20.1 days). The '
