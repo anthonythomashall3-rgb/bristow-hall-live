@@ -25,7 +25,7 @@
    "door": "door"
   },
   {
-   "day": "1960-06-13",
+   "day": "1960-06-21",
    "door": "route"
   },
   {
@@ -71,10 +71,6 @@
   {
    "day": "1979-11-01",
    "door": "FS"
-  },
-  {
-   "day": "1979-11-08",
-   "door": "door"
   },
   {
    "day": "1980-03-07",
@@ -168,5 +164,6 @@
   }
  ],
  "note_1168": "24 Nov 2026: the job-losers door is retired (C1019). Two count-door firings that fell on the same day as a JL call (2001-04-06, 2020-04-03) are added from the 1021 harness rebuilt in collection 1168, so the record without JL is C1019 exactly: 12 of 12, 0 FA, lags 48 +31, 53 +74, 57 -123, 60 +44, 69 -81, 73 -121, 80 -91, 81 -60, 90 +6, 01 +6, 07 +4, 20 +34 (RECORD-1019 PFS).",
- "note_1244": "30 Nov 2026: the job-openings (help-wanted) condition left the route (collection 1244, RECORD-1244c: identical on the 78 worlds, 32 quiet worlds and 99 noise draws). Route calls rebuilt from 1022/data/ref_pillars_1022.npz with six conditions: 1948-12-31, 1953-10-13, 1957-04-30, 1957-07-16, 1960-06-13, 1969-10-06, 1970-03-06, 1974-04-05, 1974-08-02, 1980-04-04, 1990-10-15, 2001-05-07, 2008-02-01, 2020-04-07. Record: 12 of 12, 0 FA, lags 48 +31, 53 +74, 57 -123, 60 +44, 69 -86, 73 -121, 80 -91, 81 -60, 90 +6, 01 +6, 07 +4, 20 +34."
+ "note_1244": "30 Nov 2026: the job-openings (help-wanted) condition left the route (collection 1244, RECORD-1244c: identical on the 78 worlds, 32 quiet worlds and 99 noise draws). Route calls rebuilt from 1022/data/ref_pillars_1022.npz with six conditions: 1948-12-31, 1953-10-13, 1957-04-30, 1957-07-16, 1960-06-13, 1969-10-06, 1970-03-06, 1974-04-05, 1974-08-02, 1980-04-04, 1990-10-15, 2001-05-07, 2008-02-01, 2020-04-07. Record: 12 of 12, 0 FA, lags 48 +31, 53 +74, 57 -123, 60 +44, 69 -86, 73 -121, 80 -91, 81 -60, 90 +6, 01 +6, 07 +4, 20 +34.",
+ "note_1288": "11 Dec 2026: the household condition is one line of 0.2 (the same days as \"0.3, or 0.2 with payrolls falling\" wherever payrolls are falling, which the route requires) and the stock condition has no 25-day hold (collection 1288, RECORD-1288: 78 worlds and 32 quiet worlds identical, noise false alarms 6 to 1). Route calls rebuilt from the harness arrays: 1948-12-31, 1953-10-13, 1957-04-30, 1957-07-16, 1960-06-21, 1969-10-06, 1970-03-06, 1974-04-05, 1974-08-02, 1980-04-04, 1990-10-15, 2001-05-07, 2008-02-01, 2020-04-07. Unemployment-rule firings no longer in the record (each inside a recession already open): 1979-11-08. Record: 12 of 12, 0 FA, lags 48 +31, 53 +74, 57 -123, 60 +52, 69 -86, 73 -121, 80 -91, 81 -60, 90 +6, 01 +6, 07 +4, 20 +34."
 }
