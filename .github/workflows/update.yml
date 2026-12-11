@@ -1241,9 +1241,12 @@ jobs:
           # the push did not land: a run that publishes to Cloudflare but not to the repository leaves the alert's "last
           # published state" (../site/public/bhs_state.json at the next checkout) stale.
           BR="${GITHUB_REF_NAME}"      # main; a test branch keeps its own commits (22 September 2026)
-          for i in 1 2 3; do git pull --rebase --autostash -q origin "$BR" && git push -q origin "HEAD:$BR" && break || sleep 20; done
-          git fetch -q origin "$BR"
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$BR")" ]; then echo "the built site was not pushed to the repository"; git status -sb | head -20; exit 1; fi
+          # 1288 (10 Dec 2026): a conflict used to leave the rebase half done, and the check below then read HEAD = origin as "pushed" (the
+          # fault that held the State pages on 10 December, in the live tools' copy of these lines). ops/push_own_files.sh never leaves a
+          # rebase half done, says pushed only after a push, and keeps main's copy of the files only the live tools write.
+          LT=data/105_bristow_hall_system_2026-09-08
+          if MAIN_WINS="$LT/site/public/state-onset $LT/site/public/stress-map $LT/workspace/s2/state_onset $LT/workspace/s2/stress_map $LT/workspace/s2/tool_inputs_mac.json" bash ops/push_own_files.sh "$BR"; then :
+          else echo "the built site was not pushed to the repository"; git status -sb | head -20; exit 1; fi
 
       # ONE NOTIFICATION FOR EVERY RUN (22 September 2026, collection 306; Anthony: "I want nefy to send me a notification for
       # each update, including successful ones, and what it updated ... the change in the indicator level ... I NEED TO KNOW IF
@@ -1285,7 +1288,7 @@ jobs:
           for f in parity_seen drift_seen nber_seen late_seen held_seen; do git add -f ops/state/$f.json 2>/dev/null || true; done   # 1271: one at a time (a file not there yet no longer drops the rest)
           if git diff --staged --quiet; then echo "nothing new was told"; exit 0; fi
           git commit -q -m "told $(date -u +%FT%TZ)"
-          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && { echo "kept"; break; } || sleep 10; done
+          PUSH_WAIT=10 bash ops/push_own_files.sh main && echo "kept" || echo "what the phone was told was not kept (the next run may tell it again)"     # 1288
 
       - name: the outside dead-man switch (healthchecks.io)
         if: always() && github.ref_name == 'main' && env.OPS_TEST != '1'

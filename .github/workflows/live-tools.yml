@@ -410,3 +410,15 @@ jobs:
       - name: fail the run when the pages were held
         if: env.MODE == 'full' && env.LT_SKIP != '1' && (steps.pages.outputs.pages_ok != 'True' || steps.pages.outputs.shadow_ok != 'True')
         run: cat "$LT_OUT/status.json" "$LT_OUT/publish_pages.json" 2>/dev/null; tail -40 "$LT_OUT/run.log"; exit 1
+
+      # 1288 (10 Dec 2026; Anthony: "ensure that this never happens again or any data issues ever occur again"). A FAILED LIVE-TOOLS RUN
+      # IS TOLD AT ONCE. Until now only a hold by the source gate reached the phone; any other failure (the commit of 10 December, a
+      # deploy or read-back that did not land) was silent until the freshness guard's 30 hours without a success had passed.
+      - name: tell Anthony when the run failed
+        if: failure() && env.MODE == 'full' && github.ref_name == 'main' && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          ALERT_NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          WHERE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[].steps[] | select(.conclusion == "failure") | .name][0]' 2>/dev/null || true)
+          bash data/105_bristow_hall_system_2026-09-08/workspace/s2/alert.sh "LIVE TOOLS FAILED" "The live tools (State chronology, stress map, data page rows) failed at: ${WHERE:-a step}. The State pages keep their last good version; the next live-tools run tries again. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
