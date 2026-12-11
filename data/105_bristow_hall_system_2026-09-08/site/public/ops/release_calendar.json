@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-11 09:10",
+ "built_at": "2026-12-11 11:46",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-11T14:11:52Z",
+ "generated_utc": "2026-12-11T16:48:08Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1284,11 +1284,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-01 10:00",
-     "utc": "2026-12-01T15:00:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-05 10:00",
      "utc": "2027-01-05T15:00:00Z"
@@ -1326,11 +1321,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 10:00",
-     "utc": "2026-12-01T15:00:00Z"
-    },
     {
      "expected": true,
      "ny": "2027-01-05 10:00",

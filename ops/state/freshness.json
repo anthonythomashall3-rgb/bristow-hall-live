@@ -678,12 +678,12 @@
    "through": "2026-07-31"
   },
   "3 stress-map|live recession chronology (the detector)|": {
-   "cur": 1,
+   "cur": 2,
    "first": 1,
    "last": "2026-12-11",
-   "n": "2026-12-11T16:45",
+   "n": "2026-12-12T02:15",
    "n_expected": false,
-   "p": "2026-12-11T02:15",
+   "p": "2026-12-11T16:45",
    "p_expected": false,
    "peaks": [
     1,
