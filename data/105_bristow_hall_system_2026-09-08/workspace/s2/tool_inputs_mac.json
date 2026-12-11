@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T16:51:32Z",
+ "generated_at": "2026-12-11T21:31:09Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-11T16:48Z",
+     "refreshed": "2026-12-11T21:26Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-11T16:48Z",
+     "refreshed": "2026-12-11T21:26Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1631,7 +1631,7 @@
      "freq": "monthly",
      "release": "eta5159",
      "through": "2026-11-30",
-     "refreshed": "2026-12-10T21:20Z",
+     "refreshed": "2026-12-11T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar5159.csv",
      "held": {
       "vlist": [
@@ -1708,8 +1708,8 @@
         "7,655"
        ],
        [
-        "LA (Oct 31, 2026)",
-        "5,035"
+        "LA",
+        "4,719"
        ],
        [
         "ME",
@@ -1720,16 +1720,16 @@
         "9,551"
        ],
        [
-        "MA (Oct 31, 2026)",
-        "18,717"
+        "MA",
+        "22,902"
        ],
        [
-        "MI (Oct 31, 2026)",
-        "25,858"
+        "MI",
+        "29,065"
        ],
        [
-        "MN (Oct 31, 2026)",
-        "14,954"
+        "MN",
+        "29,834"
        ],
        [
         "MS (Oct 31, 2026)",
@@ -1760,8 +1760,8 @@
         "36,224"
        ],
        [
-        "NM (Oct 31, 2026)",
-        "3,714"
+        "NM",
+        "3,688"
        ],
        [
         "NY (Oct 31, 2026)",
@@ -1788,12 +1788,12 @@
         "24,491"
        ],
        [
-        "PA (Oct 31, 2026)",
-        "35,298"
+        "PA",
+        "51,385"
        ],
        [
-        "RI (Oct 31, 2026)",
-        "2,891"
+        "RI",
+        "4,193"
        ],
        [
         "SC (Oct 31, 2026)",
@@ -1853,8 +1853,8 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-12-11 09:10",
-     "refreshed": "2026-12-11T16:49Z",
+     "through": "2026-12-11 16:21",
+     "refreshed": "2026-12-11T21:27Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -3645,7 +3645,7 @@
      "freq": "monthly",
      "release": "eta5159",
      "through": "2026-11-30",
-     "refreshed": "2026-12-10T21:20Z",
+     "refreshed": "2026-12-11T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar5159.csv",
      "held": {
       "vlist": [
@@ -3722,8 +3722,8 @@
         "7,655"
        ],
        [
-        "LA (Oct 31, 2026)",
-        "5,035"
+        "LA",
+        "4,719"
        ],
        [
         "ME",
@@ -3734,16 +3734,16 @@
         "9,551"
        ],
        [
-        "MA (Oct 31, 2026)",
-        "18,717"
+        "MA",
+        "22,902"
        ],
        [
-        "MI (Oct 31, 2026)",
-        "25,858"
+        "MI",
+        "29,065"
        ],
        [
-        "MN (Oct 31, 2026)",
-        "14,954"
+        "MN",
+        "29,834"
        ],
        [
         "MS (Oct 31, 2026)",
@@ -3774,8 +3774,8 @@
         "36,224"
        ],
        [
-        "NM (Oct 31, 2026)",
-        "3,714"
+        "NM",
+        "3,688"
        ],
        [
         "NY (Oct 31, 2026)",
@@ -3802,12 +3802,12 @@
         "24,491"
        ],
        [
-        "PA (Oct 31, 2026)",
-        "35,298"
+        "PA",
+        "51,385"
        ],
        [
-        "RI (Oct 31, 2026)",
-        "2,891"
+        "RI",
+        "4,193"
        ],
        [
         "SC (Oct 31, 2026)",
@@ -3868,7 +3868,7 @@
      "freq": "weekly",
      "release": "eta539",
      "through": "2026-12-05",
-     "refreshed": "2026-12-10T21:20Z",
+     "refreshed": "2026-12-11T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar539.csv",
      "held": {
       "vlist": [
@@ -4013,16 +4013,16 @@
         "947; 2,671"
        ],
        [
-        "OH (Nov 28, 2026)",
-        "6,334; 36,447"
+        "OH",
+        "8,076; 41,658"
        ],
        [
         "OK",
         "1,388; 9,420"
        ],
        [
-        "OR (Nov 28, 2026)",
-        "5,304; 31,551"
+        "OR",
+        "8,245; 36,489"
        ],
        [
         "PA",
@@ -5045,7 +5045,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10-01",
-     "refreshed": "2026-12-11T16:48Z",
+     "refreshed": "2026-12-11T21:26Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/spi/spi_state_monthly_benchmarked_1167.csv",
      "held": {
       "vlist": [
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-11T16:48Z",
+     "refreshed": "2026-12-11T21:26Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10",
-     "refreshed": "2026-12-11T16:48Z",
+     "refreshed": "2026-12-11T21:26Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
