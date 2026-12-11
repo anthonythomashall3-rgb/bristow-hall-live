@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-10",
- "checked_at": "2026-12-10 22:13 UTC",
- "seconds": 3.3,
- "source_calls": 5,
+ "checked_at": "2026-12-11 00:08 UTC",
+ "seconds": 196.8,
+ "source_calls": 278,
  "source_errors": {},
  "counts": {
   "home": {
