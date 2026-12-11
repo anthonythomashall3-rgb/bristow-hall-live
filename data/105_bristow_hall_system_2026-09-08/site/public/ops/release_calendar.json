@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-11 16:05",
+ "built_at": "2026-12-11 16:21",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-11T21:06:47Z",
+ "generated_utc": "2026-12-11T21:23:17Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -728,11 +728,6 @@
    "times": [
     {
      "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
      "ny": "2027-01-04 16:15",
      "utc": "2027-01-04T21:15:00Z"
     },
@@ -819,11 +814,6 @@
    "time_known": true,
    "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
     {
      "expected": false,
      "ny": "2027-01-04 16:15",
@@ -2087,11 +2077,6 @@
    "times": [
     {
      "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
      "ny": "2027-01-04 16:15",
      "utc": "2027-01-04T21:15:00Z"
     },
@@ -2180,11 +2165,6 @@
    "times": [
     {
      "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
-    {
-     "expected": false,
      "ny": "2027-01-04 16:15",
      "utc": "2027-01-04T21:15:00Z"
     },
@@ -2271,11 +2251,6 @@
    "time_known": true,
    "time_note": "the month's average is complete on the first business day after month end (FRED's H.15 monthly post, 4:15 PM ET)",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 16:15",
-     "utc": "2026-12-01T21:15:00Z"
-    },
     {
      "expected": false,
      "ny": "2027-01-04 16:15",
