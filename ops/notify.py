@@ -611,6 +611,7 @@ def main():
     ph = jload(os.path.join(OPS, 'out', 'partial_hold.json'), {}) or {}
     if status in ('OK', 'OK_FALLBACK') and ph.get('held'):
         lines.insert(0, 'HELD: %s (the last good version stays). Updated: %s. Cause: %s' % (', '.join(ph.get('names') or ph['held']), ', '.join(ph.get('published') or []), (ph.get('why') or '?')[:300]))
+        part_other = prio > 3 or not title.startswith('Updated · ')      # 1287: was anything else wrong, before the hold raised the priority
         title = 'Updated in part · ' + ', '.join(ph.get('names') or ph['held'])[:60] + ' held'
         prio = max(prio, 4); tags = ['warning']
     # 1261 (1 Dec 2026, Anthony 20:38 PT: "only have the ntfy notifications sent to me if something went wrong with the data auto update
@@ -658,6 +659,19 @@ def main():
             hs = jload(os.path.join(OPS, 'state', 'held_seen.json'), {}) or {}
             if held_key and hs.get('line') == held_key and time.time() - float(hs.get('t') or 0) < 7200 and not DRY and not test:
                 print('notification not sent (the same hold was told %d minutes ago; 1279): %s' % ((time.time() - float(hs['t'])) / 60, title)); print(body)
+                os.makedirs(os.path.join(OPS, 'out'), exist_ok=True)
+                json.dump({'status': status, 'title': title, 'body': body, 'sent': False, 'quiet': True}, open(os.path.join(OPS, 'out', 'notify.json'), 'w'), indent=1)
+                return
+        except Exception: held_key = None
+    # 1287 (10 Dec 2026): THE SAME HOLD IN PART IS TOLD ONCE. On 10 December four runs in 40 minutes each sent "Updated in part" for
+    # the same three pages and the same cause. The same pages held for the same cause within two hours do not message the phone
+    # again, unless something else went wrong or a reading changed (same file as 1279: ops/state/held_seen.json).
+    if status in ('OK', 'OK_FALLBACK') and ph.get('held') and held_key is None:
+        try:
+            held_key = ('part|%s|%s' % (' '.join(ph['held']), ph.get('why') or ''))[:220]
+            hs = jload(os.path.join(OPS, 'state', 'held_seen.json'), {}) or {}
+            if hs.get('line') == held_key and time.time() - float(hs.get('t') or 0) < 7200 and not DRY and not test and not part_other and not late and not reading_changed:
+                print('notification not sent (the same hold in part was told %d minutes ago; 1287): %s' % ((time.time() - float(hs['t'])) / 60, title)); print(body)
                 os.makedirs(os.path.join(OPS, 'out'), exist_ok=True)
                 json.dump({'status': status, 'title': title, 'body': body, 'sent': False, 'quiet': True}, open(os.path.join(OPS, 'out', 'notify.json'), 'w'), indent=1)
                 return
