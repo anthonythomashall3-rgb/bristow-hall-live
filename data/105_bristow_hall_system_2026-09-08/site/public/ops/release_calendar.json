@@ -1,11 +1,11 @@
 {
- "built_at": "2026-12-11 11:46",
+ "built_at": "2026-12-11 16:05",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-11T16:54:23Z",
+ "generated_utc": "2026-12-11T21:06:47Z",
  "rows": [
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-11",
+   "build_next": "2026-12-14",
    "confirmed_through": "2027-04-02",
    "fred_clock": null,
    "freq": "daily",
@@ -13,13 +13,13 @@
    "link": "/detector/",
    "name": "s&p 500 daily close",
    "next_expected": false,
-   "next_ny": "2026-12-11 16:00",
+   "next_ny": "2026-12-14 16:00",
    "read_lag_min": 0,
    "release_id": null,
    "short": "the S&P 500 close",
    "slots": false,
    "source": "rule: nyse_close",
-   "through": "2026-12-10",
+   "through": "2026-12-11",
    "time_known": true,
    "time_note": "the market close",
    "times": [
@@ -453,11 +453,6 @@
    "times": [
     {
      "expected": false,
-     "ny": "2026-12-01 12:03",
-     "utc": "2026-12-01T17:03:00Z"
-    },
-    {
-     "expected": false,
      "ny": "2026-12-08 12:03",
      "utc": "2026-12-08T17:03:00Z"
     },
@@ -643,11 +638,6 @@
    "time_known": true,
    "time_note": "the rule reads the month's Baa average on the 7th of the next month (the first business day on or after it); FRED posts it earlier",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-01 15:30",
-     "utc": "2026-12-01T20:30:00Z"
-    },
     {
      "expected": false,
      "ny": "2027-01-04 15:30",
