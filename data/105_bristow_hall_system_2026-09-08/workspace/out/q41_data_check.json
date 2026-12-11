@@ -100,64 +100,64 @@
 {
 "name": "tile: Unemployment rate next release is not in the past",
 "got": "2027-01-08",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Nonfarm payrolls next release is not in the past",
 "got": "2027-01-08",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Payroll growth next release is not in the past",
 "got": "2027-01-08",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Initial claims (week) next release is not in the past",
 "got": "2026-12-17",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Insured unemployment rate next release is not in the past",
 "got": "2026-12-17",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Job openings next release is not in the past",
 "got": "2027-01-05",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Unemployed per opening next release is not in the past",
 "got": "2027-01-05",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: Quits rate next release is not in the past",
 "got": "2027-01-05",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
 {
 "name": "tile: CPI inflation next release is not in the past",
 "got": "2026-12-10",
-"want": ">= 2026-12-10",
-"status": "PASS",
+"want": ">= 2026-12-11",
+"status": "FAIL",
 "gate": null
 },
 {
@@ -219,14 +219,14 @@
 {
 "name": "feed is not dated in the future: Initial claims and continued claims, sea",
 "got": "2026-12-05",
-"want": "<= 2026-12-10",
+"want": "<= 2026-12-11",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: Initial claims and continued claims, sea",
 "got": "2026-12-17",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -246,15 +246,15 @@
 },
 {
 "name": "feed line matches the readings table: Unemployment rate, payrolls, the unemplo",
-"got": "0.3",
-"want": "0.3",
+"got": "0.2",
+"want": "0.2",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: Unemployment rate, payrolls, the unemplo",
 "got": "2027-01-08",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -282,7 +282,7 @@
 {
 "name": "feed next release is not in the past: Industrial production (the production pi",
 "got": "2026-12-16",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -310,7 +310,7 @@
 {
 "name": "feed next release is not in the past: Moody's Baa corporate bond yield, monthl",
 "got": "2027-01-04",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -338,7 +338,7 @@
 {
 "name": "feed next release is not in the past: Effective federal funds rate, monthly av",
 "got": "2027-01-04",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -366,7 +366,7 @@
 {
 "name": "feed next release is not in the past: 10-year and 1-year Treasury yields, mont",
 "got": "2027-01-04",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -379,8 +379,8 @@
 },
 {
 "name": "feed reading matches the readings table: S&P 500 daily close (the market pillar: ",
-"got": "2.32",
-"want": "2.32",
+"got": "2.11",
+"want": "2.11",
 "status": "PASS",
 "gate": "soft"
 },
@@ -394,14 +394,14 @@
 {
 "name": "feed is not dated in the future: S&P 500 daily close (the market pillar: ",
 "got": "2026-12-10",
-"want": "<= 2026-12-10",
+"want": "<= 2026-12-11",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: S&P 500 daily close (the market pillar: ",
 "got": "2026-12-11",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -415,7 +415,7 @@
 {
 "name": "feed next release is not in the past: Real GDP (the damage grade's output dime",
 "got": "2026-12-23",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -429,14 +429,14 @@
 {
 "name": "feed is not dated in the future: GDPNow (the output dimension's bridge fo",
 "got": "2026-12-09",
-"want": "<= 2026-12-10",
+"want": "<= 2026-12-11",
 "status": "PASS",
 "gate": "soft"
 },
 {
 "name": "feed next release is not in the past: GDPNow (the output dimension's bridge fo",
 "got": "2026-12-16",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -450,7 +450,7 @@
 {
 "name": "feed next release is not in the past: Sahm rule, real time (the comparator on ",
 "got": "2027-01-08",
-"want": ">= 2026-12-10",
+"want": ">= 2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -477,7 +477,7 @@
 },
 {
 "name": "feed value date: ICNSA newest week within the weekly cadence",
-"got": "5",
+"got": "6",
 "want": "4-14 days",
 "status": "PASS",
 "gate": "hard"
@@ -498,7 +498,7 @@
 },
 {
 "name": "feed value date: CCNSA newest week within the weekly cadence",
-"got": "12",
+"got": "13",
 "want": "11-21 days",
 "status": "PASS",
 "gate": "hard"
@@ -526,8 +526,8 @@
 },
 {
 "name": "headline date = last day of the daily series",
-"got": "2026-12-10",
-"want": "2026-12-10",
+"got": "2026-12-11",
+"want": "2026-12-11",
 "status": "PASS",
 "gate": "soft"
 },
@@ -589,8 +589,8 @@
 },
 {
 "name": "C1019: the twelve opens are the record's without the job-losers door (RECORD-1019, 1168)",
-"got": "['1948-12-31', '1953-10-13', '1957-04-30', '1960-06-13', '1969-10-06', '1973-08-01', '1979-11-01', '1981-06-01', '1990-08-06', '2001-04-06', '2008-01-04', '2020-04-03']",
-"want": "['1948-12-31', '1953-10-13', '1957-04-30', '1960-06-13', '1969-10-06', '1973-08-01', '1979-11-01', '1981-06-01', '1990-08-06', '2001-04-06', '2008-01-04', '2020-04-03']",
+"got": "['1948-12-31', '1953-10-13', '1957-04-30', '1960-06-21', '1969-10-06', '1973-08-01', '1979-11-01', '1981-06-01', '1990-08-06', '2001-04-06', '2008-01-04', '2020-04-03']",
+"want": "['1948-12-31', '1953-10-13', '1957-04-30', '1960-06-21', '1969-10-06', '1973-08-01', '1979-11-01', '1981-06-01', '1990-08-06', '2001-04-06', '2008-01-04', '2020-04-03']",
 "status": "PASS",
 "gate": null
 },
@@ -617,8 +617,8 @@
 },
 {
 "name": "E22: the ender ran today (out/e22_state.json)",
-"got": "2026-12-10",
-"want": "2026-12-10",
+"got": "2026-12-11",
+"want": "2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -631,8 +631,8 @@
 },
 {
 "name": "C1021: the starter ran today (out/c1021_state.json)",
-"got": "2026-12-10",
-"want": "2026-12-10",
+"got": "2026-12-11",
+"want": "2026-12-11",
 "status": "PASS",
 "gate": null
 },
@@ -841,16 +841,16 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-10 21:16', '2026-12-10 21:16')",
-"want": "('2026-12-10 21:16', '2026-12-10 21:16')",
+"got": "('2026-12-11 09:02', '2026-12-11 09:02')",
+"want": "('2026-12-11 09:02', '2026-12-11 09:02')",
 "status": "PASS",
 "gate": "hard"
 },
 {
 "name": "front-page tiles fetched today",
 "got": "2026-12-10",
-"want": "2026-12-10",
-"status": "PASS",
+"want": "2026-12-11",
+"status": "FAIL",
 "gate": null
 },
 {
