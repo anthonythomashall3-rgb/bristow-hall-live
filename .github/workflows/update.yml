@@ -937,13 +937,16 @@ jobs:
       # of its failures is on the State onset page or the stress map, this run starts live-tools.yml itself; live-tools refreshes the
       # State data and, when it has committed, starts the site deploy (update.yml, mode site), which publishes. At most two starts by
       # the workflows in 3 hours (a State figure the refresh cannot bring forward must not start a loop). No AI.
+      # 1289 (12 Dec 2026; Anthony: "make sure that this never happens again"): the gate no longer holds the State pages for a period
+      # the publisher posted minutes ago (its NEW lines, s2/source_gate.py first_seen): the build is published and this step, which
+      # now runs after every gate, starts the live tools for it exactly as it does for a hold.
       - name: a hold on State figures starts the live tools
-        if: always() && (steps.srcgate.outcome == 'failure' || contains(steps.srcgate.outputs.partial, 'state')) && github.ref_name == 'main'
+        if: always() && (steps.srcgate.outcome == 'failure' || steps.srcgate.outcome == 'success') && github.ref_name == 'main'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! grep -qE '^ *FAIL +(data/)?(state-onset|stress-map) ' "$RUNNER_TEMP/source_gate.log" 2>/dev/null; then echo "the hold is not on State figures: nothing to start"; exit 0; fi
+          if ! grep -qE '^ *(FAIL|NEW) +(data/)?(state-onset|stress-map) ' "$RUNNER_TEMP/source_gate.log" 2>/dev/null; then echo "no State figure is held or new at its publisher: nothing to start"; exit 0; fi
           SINCE=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           # 1160 (20 Nov 2026): the guard counted every live-tools run of the last 3 hours, so a run started by hand or by GitHub's
           # schedule used it up and the hold of 15:38Z on the October State release started nothing. Now: nothing is started while a
@@ -954,7 +957,7 @@ jobs:
           if [ "${BUSY:-0}" != "0" ]; then echo "a live-tools.yml run is queued or under way ($BUSY): not started again"; exit 0; fi
           N=$(printf '%s' "$RUNS" | jq --arg s "$SINCE" '[.workflow_runs[] | select(.created_at >= $s and .event == "workflow_dispatch" and .actor.login == "github-actions[bot]")] | length')
           if [ "${N:-0}" -ge 2 ]; then echo "live-tools.yml already started by the workflows twice in the last 3 hours ($N): not started again"; exit 0; fi
-          gh workflow run live-tools.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=full && echo "State figures stale: live-tools.yml started; it deploys the site when it has refreshed them" | tee -a "$GITHUB_WORKSPACE/run.log"
+          gh workflow run live-tools.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=full && echo "State figures new or stale: live-tools.yml started; it deploys the site when it has refreshed them" | tee -a "$GITHUB_WORKSPACE/run.log"
 
       # THE SITE CONTRACT (16 Nov 2026; Anthony: "MAKE SURE NO ISSUES LIKE THIS EVER HAPPEN AGAIN"). The forecaster step died on a page the
       # Time Machine had removed, the step is allowed to fail, and the site went out with the Damage Index in the forecaster's place. Now

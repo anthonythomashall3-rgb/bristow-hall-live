@@ -421,4 +421,13 @@ jobs:
           ALERT_NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           WHERE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[].steps[] | select(.conclusion == "failure") | .name][0]' 2>/dev/null || true)
-          bash data/105_bristow_hall_system_2026-09-08/workspace/s2/alert.sh "LIVE TOOLS FAILED" "The live tools (State chronology, stress map, data page rows) failed at: ${WHERE:-a step}. The State pages keep their last good version; the next live-tools run tries again. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # 1289 (12 Dec 2026; Anthony: "make sure that this never happens again"): A FAILED RUN STARTS ITSELF AGAIN, ONCE. The evening
+          # refresh of 11 December failed on one answer of GitHub's and nothing tried again until the next routine run, 14 hours later.
+          # Now the run is started again at once, unless another full run on main already failed in the last 2 hours (no loop), and the
+          # phone is told only when that second run fails too.
+          SINCE=$(date -u -d '2 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          FAILED=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/live-tools.yml/runs?branch=main&per_page=30" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"pull_request\" and .conclusion == \"failure\" and .created_at >= \"$SINCE\")] | length" 2>/dev/null || echo 1)
+          if [ "${FAILED:-1}" = "0" ] && gh workflow run live-tools.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=full; then
+            echo "the run failed at: ${WHERE:-a step}; no other run failed in the last 2 hours: started again (the phone is told only if that run fails too)"; exit 0
+          fi
+          bash data/105_bristow_hall_system_2026-09-08/workspace/s2/alert.sh "LIVE TOOLS FAILED" "The live tools (State chronology, stress map, data page rows) failed twice, last at: ${WHERE:-a step}. The State pages keep their last good version; the next live-tools run tries again. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
