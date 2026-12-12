@@ -1,19 +1,11 @@
 {
- "built_at": "2026-12-11 20:36",
+ "built_at": "2026-12-11 21:16",
  "fallback": "weekdays 08:35, 09:35, 10:20 and 16:35 (New York time; the Cloudflare Worker's own times), used only if this list cannot be read",
- "generated_utc": "2026-12-12T01:38:18Z",
+ "generated_utc": "2026-12-12T02:18:10Z",
  "made_by": "ops/calendar_build.py (22 September 2026; faster from 25 September 2026, collection 411; 1167, 24 November 2026): a run 3 minutes BEFORE each release read from its publisher or polled on FRED, set up and waiting at the release minute (release_ny) and asking the publisher every 5 seconds from then; a run 5 minutes after each other release the site shows (FRED-read releases: FRED's measured post plus 5 minutes), the S&P 500 close and its official close at FRED's evening post on NYSE trading days, a look-again only for a release that is due and not posted (10, 30 and 90 minutes); nothing else",
  "refresh_incomplete": null,
  "rule": "a run is started when a slot has passed since built_at and no run is under way, at most three times for one slot, eight minutes apart; the Cloudflare Worker checks every five minutes and GitHub's own schedule is the second line; nothing depends on the Mac",
  "slots": [
-  {
-   "live_tools": true,
-   "ny": "2026-12-08 21:15",
-   "utc": "2026-12-09T02:15:00Z",
-   "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
-   ]
-  },
   {
    "live_tools": true,
    "ny": "2026-12-09 12:00",
@@ -45,18 +37,11 @@
    ]
   },
   {
-   "ny": "2026-12-09 20:35",
-   "utc": "2026-12-10T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-09 21:15",
-   "utc": "2026-12-10T02:15:00Z",
+   "ny": "2026-12-09 21:05",
+   "utc": "2026-12-10T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -195,18 +180,11 @@
    ]
   },
   {
-   "ny": "2026-12-10 20:35",
-   "utc": "2026-12-11T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-10 21:15",
-   "utc": "2026-12-11T02:15:00Z",
+   "ny": "2026-12-10 21:05",
+   "utc": "2026-12-11T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -236,18 +214,11 @@
    ]
   },
   {
-   "ny": "2026-12-11 20:35",
-   "utc": "2026-12-12T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-11 21:15",
-   "utc": "2026-12-12T02:15:00Z",
+   "ny": "2026-12-11 21:05",
+   "utc": "2026-12-12T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -309,18 +280,11 @@
    ]
   },
   {
-   "ny": "2026-12-14 20:35",
-   "utc": "2026-12-15T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-14 21:15",
-   "utc": "2026-12-15T02:15:00Z",
+   "ny": "2026-12-14 21:05",
+   "utc": "2026-12-15T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -350,18 +314,11 @@
    ]
   },
   {
-   "ny": "2026-12-15 20:35",
-   "utc": "2026-12-16T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-15 21:15",
-   "utc": "2026-12-16T02:15:00Z",
+   "ny": "2026-12-15 21:05",
+   "utc": "2026-12-16T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -420,18 +377,11 @@
    ]
   },
   {
-   "ny": "2026-12-16 20:35",
-   "utc": "2026-12-17T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-16 21:15",
-   "utc": "2026-12-17T02:15:00Z",
+   "ny": "2026-12-16 21:05",
+   "utc": "2026-12-17T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -555,18 +505,11 @@
    ]
   },
   {
-   "ny": "2026-12-17 20:35",
-   "utc": "2026-12-18T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-17 21:15",
-   "utc": "2026-12-18T02:15:00Z",
+   "ny": "2026-12-17 21:05",
+   "utc": "2026-12-18T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -628,18 +571,11 @@
    ]
   },
   {
-   "ny": "2026-12-18 20:35",
-   "utc": "2026-12-19T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-18 21:15",
-   "utc": "2026-12-19T02:15:00Z",
+   "ny": "2026-12-18 21:05",
+   "utc": "2026-12-19T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -712,18 +648,11 @@
    ]
   },
   {
-   "ny": "2026-12-21 20:35",
-   "utc": "2026-12-22T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-21 21:15",
-   "utc": "2026-12-22T02:15:00Z",
+   "ny": "2026-12-21 21:05",
+   "utc": "2026-12-22T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -753,18 +682,11 @@
    ]
   },
   {
-   "ny": "2026-12-22 20:35",
-   "utc": "2026-12-23T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-22 21:15",
-   "utc": "2026-12-23T02:15:00Z",
+   "ny": "2026-12-22 21:05",
+   "utc": "2026-12-23T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -843,18 +765,11 @@
    ]
   },
   {
-   "ny": "2026-12-23 20:35",
-   "utc": "2026-12-24T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-23 21:15",
-   "utc": "2026-12-24T02:15:00Z",
+   "ny": "2026-12-23 21:05",
+   "utc": "2026-12-24T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -980,18 +895,11 @@
    ]
   },
   {
-   "ny": "2026-12-24 20:35",
-   "utc": "2026-12-25T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-24 21:15",
-   "utc": "2026-12-25T02:15:00Z",
+   "ny": "2026-12-24 21:05",
+   "utc": "2026-12-25T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -1069,18 +977,11 @@
    ]
   },
   {
-   "ny": "2026-12-28 20:35",
-   "utc": "2026-12-29T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-28 21:15",
-   "utc": "2026-12-29T02:15:00Z",
+   "ny": "2026-12-28 21:05",
+   "utc": "2026-12-29T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -1110,18 +1011,11 @@
    ]
   },
   {
-   "ny": "2026-12-29 20:35",
-   "utc": "2026-12-30T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-29 21:15",
-   "utc": "2026-12-30T02:15:00Z",
+   "ny": "2026-12-29 21:05",
+   "utc": "2026-12-30T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -1159,18 +1053,11 @@
    ]
   },
   {
-   "ny": "2026-12-30 20:35",
-   "utc": "2026-12-31T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-30 21:15",
-   "utc": "2026-12-31T02:15:00Z",
+   "ny": "2026-12-30 21:05",
+   "utc": "2026-12-31T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -1289,18 +1176,11 @@
    ]
   },
   {
-   "ny": "2026-12-31 20:35",
-   "utc": "2027-01-01T01:35:00Z",
-   "why": [
-    "the S&P 500 official close (FRED SP500, posted about 8:03 PM)"
-   ]
-  },
-  {
    "live_tools": true,
-   "ny": "2026-12-31 21:15",
-   "utc": "2027-01-01T02:15:00Z",
+   "ny": "2026-12-31 21:05",
+   "utc": "2027-01-01T02:05:00Z",
    "why": [
-    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
+    "the S&P 500 official close (FRED SP500, posted about 8:11 PM)"
    ]
   },
   {
@@ -1309,6 +1189,14 @@
    "utc": "2027-01-01T16:45:00Z",
    "why": [
     "the live tools' routine refresh (16:45 UTC; was live-tools.yml's GitHub cron only)"
+   ]
+  },
+  {
+   "live_tools": true,
+   "ny": "2027-01-01 21:15",
+   "utc": "2027-01-02T02:15:00Z",
+   "why": [
+    "the live tools' routine refresh (02:15 UTC; was live-tools.yml's GitHub cron only)"
    ]
   }
  ],
