@@ -38,13 +38,11 @@
    "since_ny": "2026-10-26 15:34",
    "through_before": "2026-09-01",
    "value_before": "0.03"
-  }
- ],
- "last_check_ny": "2026-12-12 09:45",
- "pending": [
+  },
   {
    "due_ny": "2026-12-04 10:00",
    "expected_day": false,
+   "expired_ny": "2026-12-12 11:07",
    "ids": "alphci ... wyphci",
    "short": "state coincident indexes, 50 states",
    "since_ny": "2026-12-04 10:07",
@@ -52,5 +50,7 @@
    "value_before": ""
   }
  ],
+ "last_check_ny": "2026-12-12 11:02",
+ "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
