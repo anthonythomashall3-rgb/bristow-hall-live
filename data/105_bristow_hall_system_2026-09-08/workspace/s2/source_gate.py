@@ -480,6 +480,40 @@ class Gate:
         self._s = {}
         self.build_day = self.today
         self.figures = []     # (key, value, period, status) for the verified store
+        self.seen, self.seen_live, self.seen_boot = {}, False, False      # 1289: when this gate first saw each State input's newest period (run())
+
+    # 1289 (12 Dec 2026; Anthony: "data is still being held make sure that this never happens again"). A RELEASE THE LIVE TOOLS ARE
+    # STILL BRINGING IN IS NOT A HOLD. The State chronology and the stress map are rebuilt by the live tools (about 15 minutes from a
+    # release to the page). The Department posts its State claims file with no announced minute, and the gate read "the page shows the
+    # week before" as stale the moment the file changed: on 10 and 11 December the 4:20 PM run met the file minutes after it was posted,
+    # put the two pages back as "held" and told the phone, while the live tools were already rebuilding them. The file carries no
+    # publication time, so the gate now keeps its own: the minute it first saw each State's newest week (ops/state/first_seen.json,
+    # committed with the run). A page behind a period first seen less than NEW_GRACE_MIN minutes ago is NEW (a WARN: the build is
+    # published, the run starts the live tools if none is under way); behind for longer than that, it is stale and held as before.
+    NEW_GRACE_MIN = 45
+
+    def first_seen(self, key, period):
+        """minutes since this gate first saw `period` as the newest of `key`, if that is within the grace; else None. Records a new one."""
+        if not period: return None
+        period = str(period); rec = self.seen.get(key)
+        if rec is None or str(rec.get('period') or '') < period:
+            if not self.seen_live: return None                       # a replay from saved sources: nothing is new
+            rec = {'period': period, 'seen': '' if self.seen_boot else self.now.strftime('%Y-%m-%dT%H:%MZ')}
+            self.seen[key] = rec
+        if str(rec.get('period')) != period or not rec.get('seen'): return None
+        try: age = (self.now - dt.datetime.strptime(rec['seen'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc)).total_seconds() / 60.0
+        except ValueError: return None
+        return age if -5 <= age <= self.NEW_GRACE_MIN else None
+
+    def new_or_stale(self, page, label, check, key, newest, value, period, series, transform, stale_detail):
+        """the page is behind `newest`: NEW (a WARN) while the live tools can still be bringing it in, a FAIL after that"""
+        age = self.first_seen(key, newest)
+        if age is None:
+            self.R.add(page, label, check, 'FAIL', value, period, series, transform, newest, stale_detail); return False
+        self.R.add(page, label, check, 'WARN', value, period, series, transform, newest,
+                   'NEW at the publisher: %s first seen %d minute(s) ago, the live tools are bringing it in (held only if still missing %d minutes after it was first seen)'
+                   % (newest, max(0, int(age)), self.NEW_GRACE_MIN))
+        return True
 
     # ---- helpers
     def later_today(self, cells):
@@ -1322,8 +1356,8 @@ class Gate:
                 elif last == pn:
                     self.R.add('state-onset', lab, 'freshness', 'PASS', last, last, st + 'PHCI', 'month', pn, 'newest in the Philadelphia Fed\'s file (FRED has not posted it yet)')
                 else:
-                    self.R.add('state-onset', lab, 'freshness', 'FAIL', last, last, st + 'PHCI', 'month', pn,
-                               'stale: both v4 inputs have %s (the Philadelphia Fed\'s file)' % pn)
+                    self.new_or_stale('state-onset', lab, 'freshness', 'v4 month', min(newest, pn), last, last, st + 'PHCI', 'month',
+                                      'stale: both v4 inputs have %s (the Philadelphia Fed\'s file)' % pn)
                 for k, v in (('now.last_month', (a.get('now') or {}).get('last_month')), ('dg.rt', (a.get('dg') or {}).get('rt')),
                              ('sahm: last month', ((a.get('sahm') or {}).get('dates') or [None])[-1])):
                     if v and v > newest:
@@ -1334,7 +1368,13 @@ class Gate:
             c = (a.get('through') or {}).get('claims')
             if c:
                 ic = self.dol_series(st, 'ic') or self.S(st + 'ICLAIMS', '2026-01-01')
-                self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
+                # 1289: the Department's file has no publication time: a week this gate first saw minutes ago is new, not stale
+                if ic is not None and ic.dates and c < ic.newest and not any(ic.first_pub.get(d) for d in ic.dates if d > c) \
+                        and self.first_seen('claims week ' + st, ic.newest) is not None:
+                    self.new_or_stale('state-onset', '%s claims through' % st, 'freshness', 'claims week ' + st, ic.newest, c, c, ic.sid, 'week', '')
+                else:
+                    if ic is not None and ic.dates: self.first_seen('claims week ' + st, ic.newest)       # kept for every State, at every run
+                    self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
             # a provisional point must say so
             if ser.get('provisional') is True and not re.search(r'provisional', t[:i] + t[i + 12:], re.I):
                 self.R.add('state-onset', st, 'estimate', 'FAIL', detail='a provisional point the page does not label')
@@ -1366,9 +1406,11 @@ class Gate:
             for k, v in (('thru.state', thru.get('state')), ('last_v4', J.get('last_v4')), ('prov.v4_last', PV.get('v4_last'))):
                 if not v: continue
                 st = 'PASS' if v == nm else 'FAIL'
-                self.R.add('stress-map', k, 'freshness' if v < nm else 'phantom' if v > nm else 'freshness', st, v, v, 'xxUR+xxPHCI', 'month', nm,
-                           ('v4 inputs: ' + why) if st == 'PASS' else ('stale: every v4 input has %s (%s)' % (nm, why) if v < nm
-                                                                     else 'after the newest month every v4 input has, %s (%s)' % (nm, why)))
+                if v < nm:      # 1289: behind a month first seen minutes ago is new, not stale
+                    self.new_or_stale('stress-map', k, 'freshness', 'v4 month', nm, v, v, 'xxUR+xxPHCI', 'month', 'stale: every v4 input has %s (%s)' % (nm, why))
+                else:
+                    self.R.add('stress-map', k, 'freshness' if v < nm else 'phantom' if v > nm else 'freshness', st, v, v, 'xxUR+xxPHCI', 'month', nm,
+                               ('v4 inputs: ' + why) if st == 'PASS' else 'after the newest month every v4 input has, %s (%s)' % (nm, why))
                 self.remember('stress-map', k, 'xxUR', v, v)
         elif um:
             for k in ('thru.state', 'last_v4', 'prov.v4_last'):
@@ -1381,8 +1423,11 @@ class Gate:
             wt = PV.get('weeks_through')
             if wt:
                 st = 'PASS' if wt == nw else 'FAIL'
-                self.R.add('stress-map', 'provisional weeks through', 'freshness', st, wt, wt, 'xxICLAIMS', 'week', nw,
-                           '' if st == 'PASS' else ('stale' if wt < nw else 'after the newest week: phantom'))
+                if wt < nw: self.new_or_stale('stress-map', 'provisional weeks through', 'freshness', 'claims week (newest of any State)', nw, wt, wt, 'xxICLAIMS', 'week', 'stale')
+                else:
+                    self.first_seen('claims week (newest of any State)', nw)
+                    self.R.add('stress-map', 'provisional weeks through', 'freshness', st, wt, wt, 'xxICLAIMS', 'week', nw,
+                               '' if st == 'PASS' else 'after the newest week: phantom')
                 if PV.get('last') and PV['last'] > mkey(wt):
                     self.R.add('stress-map', 'provisional last month', 'phantom', 'FAIL', PV['last'], PV['last'], None, None, mkey(wt),
                                'a provisional month after the newest week')
@@ -1397,8 +1442,9 @@ class Gate:
                 if own is None:
                     self.unverified('stress-map', 'carried ' + st, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', 'the source could not be read')
                 elif c.get('week') != own:
-                    self.R.add('stress-map', 'carried ' + st, 'carried forward', 'FAIL', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own,
-                               'carries the week of %s but the State has published %s' % (c.get('week'), own))
+                    d_ = 'carries the week of %s but the State has published %s' % (c.get('week'), own)
+                    if str(c.get('week') or '') < own: self.new_or_stale('stress-map', 'carried ' + st, 'carried forward', 'claims week ' + st, own, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', d_)
+                    else: self.R.add('stress-map', 'carried ' + st, 'carried forward', 'FAIL', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own, d_)
                 else:
                     self.R.add('stress-map', 'carried ' + st, 'carried forward', 'PASS', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own,
                                'labelled on the page (Amendment 4): the State\'s newest published week')
@@ -1585,6 +1631,10 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
     except Exception: verified = {}
     R = Report()
     g = Gate(site, src, now, verified, R)
+    seen_path = os.path.join(os.path.dirname(os.path.abspath(verified_path)), 'first_seen.json')      # 1289
+    try: g.seen = json.load(open(seen_path)).get('seen') or {}
+    except Exception: g.seen = {}; g.seen_boot = True       # the first run keeps what is there without calling it new
+    g.seen_live = not sources_in
     g.detector_state()     # sets the build day from the built state
     pages = pages or ['home', 'data', 'detector', 'state', 'stress', 'forecaster']
     fns = {'home': g.home, 'data': g.data_page, 'detector': g.detector, 'state': g.state_onset, 'stress': g.stress_map, 'forecaster': g.forecaster}
@@ -1599,6 +1649,14 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         try:
             os.makedirs(os.path.dirname(os.path.abspath(cache_out)), exist_ok=True)
             json.dump(dict({k: v for k, v in src.c.items() if k.startswith('fred:') or k.startswith('rel:')}, **{'_meta:prefetched_ct': t0_ct}), open(cache_out, 'w'))
+        except OSError:
+            pass
+    if not sources_in and write_verified and g.seen:   # 1289: kept at every run, held or not (the grace is counted from the first sight)
+        try:
+            os.makedirs(os.path.dirname(seen_path), exist_ok=True)
+            json.dump(dict(what='when the source gate first saw the newest period of each input of the State pages (s2/source_gate.py first_seen, 1289): '
+                                'a page behind a period first seen less than %d minutes ago is new, not stale' % Gate.NEW_GRACE_MIN, seen=g.seen),
+                      open(seen_path, 'w'), indent=1, sort_keys=True)
         except OSError:
             pass
     if not sources_in and write_verified:   # 1052 speed: the sources this gate read, for the next run's prefetch
@@ -1649,6 +1707,8 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         for r in fails[:60]:
             print('  FAIL %-22s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[:170]))
         if len(fails) > 60: print('  ... and %d more FAILs (out/source_gate_report.json)' % (len(fails) - 60))
+        for r in [r for r in warns if str(r.get('detail') or '').startswith('NEW at the publisher')][:60]:      # 1289: update.yml starts the live tools on these
+            print('  NEW  %-22s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[:170]))
         for r in calf[:30]:
             print('  NEXT DAY %-18s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[:200]))
         if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))

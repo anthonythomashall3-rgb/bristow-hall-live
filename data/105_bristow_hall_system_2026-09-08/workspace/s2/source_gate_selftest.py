@@ -199,13 +199,18 @@ def main():
             print('  %-22s could not be made: %s' % (name, e)); allok = False; out['mutations'].append({'name': name, 'caught': False, 'error': str(e)}); continue
         rep = G.run(d, out=os.path.join(tmp, name + '.json'), **kw)
         new = fails(rep) - B
+        # 1289 (12 Dec 2026): since 1257 (1 Dec) a wrong 'Next published' day is found and reported (calendar_failures) and the build is
+        # published, not held; this test still asked for a hold and has failed on every pull request since. A mutation whose expected
+        # checks are all 'next published' is caught when the gate reports them there.
+        cal_only = all(chk == 'next published' for _, _, chk in must)
+        if cal_only: new = {(r['page'], r['label'], r['check']) for r in rep.get('calendar_failures') or []} - {(r['page'], r['label'], r['check']) for r in base.get('calendar_failures') or []}
         got = []
         for pg, lab, chk in must:
             hit = [x for x in new if x[0].startswith(pg) and lab.lower() in x[1].lower() and (x[2] == chk or chk in x[2])]
             got.append(bool(hit))
-        caught = all(got) and rep['decision'] == 'HOLD'
+        caught = all(got) and (cal_only or rep['decision'] == 'HOLD')
         allok &= caught
-        details = [r for r in rep['rows'] if r['status'] == 'FAIL' and (r['page'], r['label'], r['check']) in new]
+        details = [r for r in rep['rows'] if (r['status'] == 'FAIL' or cal_only) and (r['page'], r['label'], r['check']) in new]
         out['mutations'].append({'name': name, 'what': what, 'caught': caught, 'decision': rep['decision'], 'new_fails': len(new),
                                  'expected': [list(m) for m in must], 'expected_hit': got,
                                  'fails': [{k: x[k] for k in ('page', 'label', 'check', 'value', 'expected', 'detail')} for x in details]})

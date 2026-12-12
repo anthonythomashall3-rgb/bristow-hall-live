@@ -29,7 +29,15 @@ EXCLUDE = [re.compile(x) for x in (r'/__pycache__/', r'\.pyc$', r'\.tmp\d*$', r'
            r'/_shared/[^/]*\.(sqlite|sqlite-wal|sqlite-shm|db|json|lock)$', r'/824_feeds_refresh_ender_plateau_2026-10-23/data/fetch_', r'/824_feeds_refresh_ender_plateau_2026-10-23/out/',
            r'/105_bristow_hall_system_2026-09-08/cloud(/|$)')]
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
-def sh(*a, check=True): r = subprocess.run(list(a), capture_output=True, text=True); (r.returncode and check) and sys.exit(f"{' '.join(a)[:200]}: {r.stderr[-600:]}"); return r.stdout
+def sh(*a, check=True, tries=5):
+    # 1289 (12 Dec 2026): GitHub answered "release not found" once for a release that was there (run 48918124010, 9:16 PM ET on 11 Dec)
+    # and the whole evening refresh stopped on it. A call that fails is made again, up to five times over about two minutes.
+    for i in range(tries):
+        r = subprocess.run(list(a), capture_output=True, text=True)
+        if not r.returncode: return r.stdout
+        if i < tries - 1: log(f"{' '.join(a)[:120]}: failed ({r.stderr.strip()[-200:]}); again in {10 * (i + 1)} s"); time.sleep(10 * (i + 1))
+    if check: sys.exit(f"{' '.join(a)[:200]}: {r.stderr[-600:]}")
+    return r.stdout
 def sha(p):
     h = hashlib.sha256()
     with open(p, 'rb') as f:
@@ -96,7 +104,7 @@ def delta(upload=True):
     else:
         stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime()); tp = pack(f'delta-{stamp}.tar.gz', ch, M)
         log(f'state delta: {len(ch)} files, {os.path.getsize(tp)} bytes'); rep['uploaded'] = os.path.basename(tp)
-        if upload: sh('gh', 'release', 'upload', R['tag'], '-R', REPO, tp, tp + '.sha256')
+        if upload: sh('gh', 'release', 'upload', R['tag'], '-R', REPO, '--clobber', tp, tp + '.sha256')
         if upload and sum(1 for a in assets(R['tag']) if a.startswith('delta-') and a.endswith('.tar.gz')) >= 60: rebase(M)
     json.dump(rep, open(os.path.join(OUT, 'state_delta.json'), 'w'), indent=1)
 
@@ -109,7 +117,7 @@ def rebase(M=None):
     tp = pack(f'base-{stamp}.tar.gz', list(M), M)
     sh('gh', 'release', 'create', tag, '-R', REPO, '--title', 'live tools state ' + stamp, '--notes',
        'Live tools state (1052): every file the State page, the stress map, the data page Mac rows and the shadow tool read, at their Mac paths. '
-       'Add-only: earlier releases are kept. ops/live_tools/state.py.', '--latest=false', tp, tp + '.sha256')
+       'Add-only: earlier releases are kept. ops/live_tools/state.py.', '--latest=false', tp, tp + '.sha256', tries=1)
     log('new base release', tag)
 
 if __name__ == '__main__':
