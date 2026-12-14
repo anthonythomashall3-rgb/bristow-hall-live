@@ -4,18 +4,6 @@
   "alinsuredur ... wyinsuredur": {
    "at": "2026-12-10 17:03",
    "through": "2026-11-28"
-  },
-  "ccnsa / covemp": {
-   "at": "2026-12-10 08:50",
-   "through": "2026-11-28"
-  },
-  "icsa, ccsa, icnsa, ccnsa": {
-   "at": "2026-12-10 08:50",
-   "through": "2026-12-05"
-  },
-  "iursa": {
-   "at": "2026-12-10 08:50",
-   "through": "2026-11-28"
   }
  },
  "expired": [
@@ -50,7 +38,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-13 21:20",
+ "last_check_ny": "2026-12-14 11:45",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
