@@ -1,6 +1,6 @@
 {
  "ALBPPRIV": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Housing Units Authorized By Building Permits",
   "release_id": 148
  },
@@ -15,22 +15,22 @@
   "release_id": 469
  },
  "ALNA": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "ALNAN": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "ALOTOT": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Personal Income by State",
   "release_id": 110
  },
  "ALPHCI": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Coincident Indexes",
   "release_id": 109
  },
@@ -40,17 +40,17 @@
   "release_id": 140
  },
  "ALUR": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "ALURN": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "ALWTOT": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Personal Income by State",
   "release_id": 110
  },
@@ -116,7 +116,7 @@
   "release_id": null
  },
  "CMRMTSPL": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Supplemental Estimates, Underlying Detail Tables, Spliced Series",
   "release_id": 282
  },
@@ -132,7 +132,7 @@
   "release_id": 180
  },
  "CPIAUCNS": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Consumer Price Index",
   "release_id": 10
  },
@@ -166,7 +166,7 @@
   "release_id": null
  },
  "FDEFX": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Gross Domestic Product",
   "release_id": 53
  },
@@ -273,7 +273,7 @@
   "release_id": 50
  },
  "MANEMP": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
@@ -379,52 +379,52 @@
   "release_id": 50
  },
  "USCONS": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USEHS": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USFIRE": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USGOVT": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USINFO": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USLAH": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USMINE": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USPBS": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USSERV": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
  "USTPU": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Employment Situation",
   "release_id": 50
  },
@@ -447,7 +447,7 @@
   "release_id": null
  },
  "W875RX1": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Personal Income and Outlays",
   "release_id": 54
  },
@@ -463,7 +463,7 @@
   "release_id": 465
  },
  "WYBPPRIV": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Housing Units Authorized By Building Permits",
   "release_id": 148
  },
@@ -478,22 +478,22 @@
   "release_id": 469
  },
  "WYNA": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "WYNAN": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "WYOTOT": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Personal Income by State",
   "release_id": 110
  },
  "WYPHCI": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Coincident Indexes",
   "release_id": 109
  },
@@ -503,17 +503,17 @@
   "release_id": 140
  },
  "WYUR": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "WYURN": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "State Employment and Unemployment",
   "release_id": 112
  },
  "WYWTOT": {
-  "fetched": "2026-11-15",
+  "fetched": "2026-12-15",
   "name": "Personal Income by State",
   "release_id": 110
  }
