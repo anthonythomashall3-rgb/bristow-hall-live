@@ -1,11 +1,6 @@
 {
  "came_in": [],
- "early": {
-  "alinsuredur ... wyinsuredur": {
-   "at": "2026-12-10 17:03",
-   "through": "2026-11-28"
-  }
- },
+ "early": {},
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -38,7 +33,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-14 16:28",
+ "last_check_ny": "2026-12-14 21:03",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
