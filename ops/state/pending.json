@@ -1,13 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-15 16:07",
-   "due_ny": "2026-12-15 16:00",
-   "early": true,
-   "ids": "sp500",
-   "short": "the S&P 500 close"
-  }
- ],
+ "came_in": [],
  "early": {},
  "expired": [
   {
@@ -41,7 +33,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-15 16:18",
+ "last_check_ny": "2026-12-15 16:38",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
