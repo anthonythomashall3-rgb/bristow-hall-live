@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16 09:29",
+ "built_at": "2026-12-16 12:04",
  "version": "C1019+E22",
  "census_date": "2026-12-16",
  "feeds": [
@@ -112,10 +112,10 @@
    "series": "GDPNOW",
    "source": "Federal Reserve Bank of Atlanta, GDPNow (FRED GDPNOW, every update as a vintage)",
    "every": "Several times a month, on the days of the releases it reads (FRED carries each update between about 10:30 AM and 1 PM ET); the Atlanta Fed posts its schedule",
-   "through": "2026-12-09",
+   "through": "2026-12-16",
    "next": "2026-12-17",
    "link": "https://www.atlantafed.org/cqer/research/gdpnow",
-   "value": "1.51",
+   "value": "1.66",
    "backup": "the Atlanta Fed page; the last printed quarter carried",
    "format_check": "the vintage appender names each vintage by its FRED date",
    "auto": "yes"
