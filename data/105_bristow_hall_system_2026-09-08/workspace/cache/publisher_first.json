@@ -1,6 +1,7 @@
 {
  "columns": {
   "INDPRO_20261216": {
+   "checked_utc": "2026-12-16T14:29:12Z",
    "day": "2026-12-16",
    "months": 1295,
    "newest": "2026-11-01",
@@ -8,7 +9,7 @@
    "publisher_file": "ip_sa.txt",
    "publisher_id": "B50001",
    "series": "INDPRO",
-   "status": "provisional",
+   "status": "verified",
    "written_utc": "2026-12-16T14:15:41Z"
   }
  }

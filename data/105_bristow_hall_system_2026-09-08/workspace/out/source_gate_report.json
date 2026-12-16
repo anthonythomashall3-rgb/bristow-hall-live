@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-16",
- "checked_at": "2026-12-16 14:17 UTC",
- "seconds": 6.7,
+ "checked_at": "2026-12-16 14:31 UTC",
+ "seconds": 4.6,
  "source_calls": 6,
  "source_errors": {},
  "counts": {
@@ -16,9 +16,6 @@
   "data/detector": {
    "PASS": 61,
    "WARN": 11
-  },
-  "sources": {
-   "WARN": 1
   },
   "data/disturbance": {
    "PASS": 15,
@@ -54,10 +51,10 @@
   }
  },
  "totals": {
-  "checks": 406,
-  "figures": 271,
+  "checks": 405,
+  "figures": 270,
   "fail": 0,
-  "warn": 72,
+  "warn": 71,
   "unverified": 0,
   "passed": 328
  },
@@ -735,18 +732,6 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-16 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "sources",
-   "label": "INDPRO",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "the publisher (Federal Reserve G.17 file) revised 6 period(s) today that FRED has not posted yet (2026-09-01, 2026-10-01, 2026-11-01): checked against the publisher's values as the vintage of 2026-12-16; FRED cross-checks them on the next run"
   },
   {
    "page": "data/detector",
