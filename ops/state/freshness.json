@@ -74,16 +74,18 @@
    "through": "2026-12-09"
   },
   "0 detector|industrial production|indpro": {
-   "cur": 76,
+   "cur": 75,
    "first": 54,
    "last": "2026-12-16",
-   "n": "2026-12-16T14:15",
+   "n": "2027-01-15T14:15",
    "n_expected": false,
-   "p": "2026-11-24T17:00",
+   "p": "2026-12-16T14:15",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    76
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "0 detector|initial claims and continued claims, seasonally adjusted and not|icsa, ccsa, icnsa, ccnsa": {
    "cur": 12,
@@ -308,16 +310,18 @@
    "through": "2026-07-01"
   },
   "1 disturbance|fred series indpro|indpro": {
-   "cur": 76,
+   "cur": 75,
    "first": 54,
    "last": "2026-12-16",
-   "n": "2026-12-16T14:15",
+   "n": "2027-01-15T14:15",
    "n_expected": false,
-   "p": "2026-11-24T17:00",
+   "p": "2026-12-16T14:15",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    76
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-01"
+   "through": "2026-11-01"
   },
   "1 disturbance|fred series payems|payems": {
    "cur": 68,
@@ -697,12 +701,12 @@
    "through": "2026-12-15"
   },
   "3 stress-map|national disturbance register v3.2|payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1": {
-   "cur": 76,
+   "cur": 83,
    "first": 54,
    "last": "2026-12-16",
-   "n": "2026-12-16T14:15",
+   "n": "2026-12-23T13:30",
    "n_expected": false,
-   "p": "2026-12-04T13:30",
+   "p": "2026-12-16T14:15",
    "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",

@@ -267,8 +267,8 @@
 },
 {
 "name": "feed reading matches the readings table: Industrial production (the production pi",
-"got": "-0.43",
-"want": "-0.43",
+"got": "-0.51",
+"want": "-0.51",
 "status": "PASS",
 "gate": "soft"
 },
@@ -841,8 +841,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-16 08:59', '2026-12-16 08:59')",
-"want": "('2026-12-16 08:59', '2026-12-16 08:59')",
+"got": "('2026-12-16 09:16', '2026-12-16 09:16')",
+"want": "('2026-12-16 09:16', '2026-12-16 09:16')",
 "status": "PASS",
 "gate": "hard"
 },

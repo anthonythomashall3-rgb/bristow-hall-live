@@ -1,3 +1,15 @@
 {
- "columns": {}
+ "columns": {
+  "INDPRO_20261216": {
+   "day": "2026-12-16",
+   "months": 1295,
+   "newest": "2026-11-01",
+   "publisher": "g17",
+   "publisher_file": "ip_sa.txt",
+   "publisher_id": "B50001",
+   "series": "INDPRO",
+   "status": "provisional",
+   "written_utc": "2026-12-16T14:15:41Z"
+  }
+ }
 }
