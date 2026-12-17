@@ -1,12 +1,12 @@
 {
- "built_at": "2026-12-16 21:20",
+ "built_at": "2026-12-17 05:43",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-17T02:30:42Z",
+ "generated_utc": "2026-12-17T10:45:12Z",
  "rows": [
   {
    "agrees_with_build": true,
    "build_next": "2026-12-17",
-   "confirmed_through": "2027-04-07",
+   "confirmed_through": "2027-04-08",
    "fred_clock": null,
    "freq": "daily",
    "ids": "sp500",
@@ -23,11 +23,6 @@
    "time_known": true,
    "time_note": "the market close",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-09 16:00",
-     "utc": "2026-12-09T21:00:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-10 16:00",
@@ -427,6 +422,11 @@
      "expected": false,
      "ny": "2027-04-07 16:00",
      "utc": "2027-04-07T20:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-08 16:00",
+     "utc": "2027-04-08T20:00:00Z"
     }
    ],
    "waiting_since_due": null
@@ -480,6 +480,11 @@
      "expected": true,
      "ny": "2026-12-30 12:03",
      "utc": "2026-12-30T17:03:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-06 12:03",
+     "utc": "2027-01-06T17:03:00Z"
     }
    ],
    "waiting_since_due": null
@@ -523,6 +528,11 @@
      "expected": false,
      "ny": "2026-12-31 08:30",
      "utc": "2026-12-31T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-07 08:30",
+     "utc": "2027-01-07T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -566,6 +576,11 @@
      "expected": false,
      "ny": "2026-12-31 11:30",
      "utc": "2026-12-31T16:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-07 11:30",
+     "utc": "2027-01-07T16:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1037,6 +1052,11 @@
      "expected": false,
      "ny": "2026-12-31 08:30",
      "utc": "2026-12-31T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-07 08:30",
+     "utc": "2027-01-07T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1080,6 +1100,11 @@
      "expected": false,
      "ny": "2026-12-31 08:30",
      "utc": "2026-12-31T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-07 08:30",
+     "utc": "2027-01-07T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1123,6 +1148,11 @@
      "expected": false,
      "ny": "2026-12-31 08:30",
      "utc": "2026-12-31T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-07 08:30",
+     "utc": "2027-01-07T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2324,6 +2354,11 @@
      "expected": false,
      "ny": "2026-12-31 08:30",
      "utc": "2026-12-31T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-07 08:30",
+     "utc": "2027-01-07T13:30:00Z"
     }
    ],
    "waiting_since_due": null
@@ -2362,6 +2397,11 @@
      "expected": true,
      "ny": "2027-02-16 08:30",
      "utc": "2027-02-16T13:30:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-09 08:30",
+     "utc": "2027-03-09T13:30:00Z"
     }
    ],
    "waiting_since_due": null
