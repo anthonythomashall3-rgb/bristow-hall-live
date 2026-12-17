@@ -36,8 +36,16 @@ h2{font-size:25px;font-weight:700;color:#111;margin:40px 0 0}
 .tile .sub{color:#666;font-size:12.5px;margin-top:3px}
 .chartbox{border:1px solid #dfe4ea;padding:12px 12px 6px}
 .chartbox svg{display:block;width:100%;height:auto}
-.chartscroll{overflow-x:auto}
-@media (max-width:720px){.chartbox svg{min-width:760px}}
+.chartscroll{overflow:hidden}
+#chart{cursor:crosshair;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#chart.drag{cursor:grabbing}
+.charthead{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:12.5px;color:#555}
+.charthead .zoom{margin-left:auto;display:flex;gap:4px;flex:none}
+.charthead .zoom button{font:inherit;font-size:13px;line-height:1;padding:4px 9px;border:1px solid #cfd6de;background:#fff;color:#990000;border-radius:3px;cursor:pointer}
+.charthead .zoom button:hover{background:#fdf2f2}
+.redline{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:#222}
+.redline i.sw{display:inline-block;width:22px;border-top:3px solid #990000;vertical-align:middle;margin-right:7px}
+@media (max-width:720px){.charthead{flex-wrap:wrap}.charthead .zoom button{font-size:16px;padding:8px 13px}}
 .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:#444;margin:8px 2px 2px}
 .legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
 .note{color:#555;font-size:13px;margin:8px 0 0}
@@ -93,7 +101,9 @@ tr.open td{background:#fbf8ee}
 
 
 <h2>Activity against its trend, 1948 to today</h2><div class="rule"></div>
+<p class="redline"><i class="sw"></i><b>The red line is the economy's activity measured against its own trend.</b> It combines the four series the NBER watches (payroll employment, industrial production, real income less transfers, real manufacturing and trade sales) into one index and shows how far that index sits above or below its smooth trend, in percent. At 0 activity is on trend. When the line falls, activity is growing more slowly than trend or shrinking; when it rises, activity is growing faster than trend.</p>
 <div class="chartbox">
+  <div class="charthead"><span>Move over the chart to read a month. Scroll or pinch to zoom, drag to move.</span><span class="zoom"><button type="button" id="czleft" title="Earlier" aria-label="Move earlier">&#8249;</button><button type="button" id="czright" title="Later" aria-label="Move later">&#8250;</button><button type="button" id="czin" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="czout" title="Zoom out" aria-label="Zoom out">&minus;</button><button type="button" id="czreset" hidden>Reset zoom</button></span></div>
   <div class="chartscroll"><svg id="chart" viewBox="0 0 1200 380" role="img" aria-label="Deviation of the coincident composite from trend, with recessions and disturbances shaded"></svg></div>
   <div class="legend">
     <span><i style="background:#990000"></i>Composite, percent above or below trend</span>
@@ -102,7 +112,7 @@ tr.open td{background:#fbf8ee}
     <span id="lgopen"><i style="background:repeating-linear-gradient(135deg,#9aa3ad 0 3px,#fff 3px 6px)"></i>Open, not a disturbance yet</span>
   </div>
 </div>
-<p class="note">The line is the four NBER coincident series (payroll employment, industrial production, real income less transfers, real manufacturing and trade sales) combined by the Conference Board method and measured against a smooth trend. A disturbance is a stretch in which the line falls (activity grows more slowly than its trend, or shrinks) that stopped short of a recession.</p>
+<p class="note">The four series are combined by the Conference Board method. In the readout, the change from the prior month and the fall or rise since the line last turned (its last high or low, counted once the line has moved 1 point the other way) are in percentage points. A disturbance is a stretch in which the line falls (activity grows more slowly than its trend, or shrinks) that stopped short of a recession.</p>
 
 <h2>The disturbances</h2><div class="rule"></div>
 <div class="tw"><table id="reg"><thead><tr>
@@ -220,24 +230,106 @@ R.slice().reverse().slice(0,30).forEach(function(r){var on=r.indicator_on==='1',
 document.querySelector('#dlogt tbody').innerHTML=h;
 document.getElementById('dlogp').innerHTML='The caller is <b>'+(I.on?'on':'off')+'</b>'+(I.on&&I.start_confirmed?': it called the start of the open episode on '+dl(I.start_confirmed)+' and has not called its end':'')+'. The log began on '+dl(R[0].date)+'.';
 document.getElementById('dlog').style.display='';}catch(e){}})();
-// chart
-var svg=document.getElementById('chart'),W=1200,H=380,L=44,Rm=12,T=26,B=30;
+// chart: hover readout (date, value, change), zoom (wheel, pinch, buttons) and pan (drag), as on the detector's charts.
+// The window is [t0,t1] in decimal years; the chart is drawn at the box's own pixel width so the lettering stays readable on a phone.
+var svg=document.getElementById('chart'),box=svg.parentNode,W=1200,H=380,L=44,Rm=12,T=26,B=30;
 var dv=J.deviation, n=dv.date.length;
 function xi(s){var p=s.split('-');return (+p[0])+(+p[1]-1)/12;}
-var x0=xi(dv.date[0]), x1=xi(dv.date[n-1])+1/12;
-var ymin=Math.floor(Math.min.apply(null,dv.dev)), ymax=Math.ceil(Math.max.apply(null,dv.dev));
-function X(v){return L+(v-x0)/(x1-x0)*(W-L-Rm);} function Y(v){return T+(ymax-v)/(ymax-ymin)*(H-T-B);}
-var g='<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#1f4e79" fill-opacity=".35"/></pattern><pattern id="hatchg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#9aa3ad" fill-opacity=".6"/></pattern></defs>';
-function band(a,b,fill,op,sh){var xa=X(xi(a)+(sh||0)),xb=b?X(xi(b)+1/12):X(x1);return '<rect x="'+xa.toFixed(1)+'" y="'+T+'" width="'+Math.max(1,xb-xa).toFixed(1)+'" height="'+(H-T-B)+'" fill="'+fill+'" fill-opacity="'+op+'"/>';}
-J.recessions.filter(function(r){return r.source==='NBER';}).forEach(function(r){g+=band(r.peak,r.trough,'#d5d9de',1,1/12);});
-D.forEach(function(e){var xa=X(xi(e.peak)+1/12),xb=e.trough?X(xi(e.trough)+1/12):X(x1); g+='<rect x="'+xa.toFixed(1)+'" y="'+(T+0.75)+'" width="'+Math.max(1,xb-xa).toFixed(1)+'" height="'+(H-T-B-1.5)+'" fill="#1f4e79" fill-opacity=".07" stroke="#1f4e79" stroke-width="1.5" stroke-dasharray="5 3"/>';});
-O.forEach(function(e){g+=e.status==='open_unsettled'?band(e.peak,null,'url(#hatchg)',1,1/12):(e.status==='recession'&&e.aftermath_from?band(e.aftermath_from,null,'url(#hatchg)',1):band(e.peak,null,'url(#hatch)',1,1/12));});
-for(var v=ymin;v<=ymax;v+=2){g+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="'+(v===0?'#666':'#e6e9ed')+'" stroke-width="'+(v===0?1:1)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#555" text-anchor="end">'+v+'</text>';}
-for(var yr=1950;yr<=x1;yr+=10){g+='<line x1="'+X(yr).toFixed(1)+'" x2="'+X(yr).toFixed(1)+'" y1="'+(H-B)+'" y2="'+(H-B+4)+'" stroke="#666"/><text x="'+X(yr).toFixed(1)+'" y="'+(H-B+17)+'" font-size="11" fill="#555" text-anchor="middle">'+yr+'</text>';}
-var d='';for(var i=0;i<n;i++){d+=(i?'L':'M')+X(xi(dv.date[i])+0.5/12).toFixed(1)+' '+Y(dv.dev[i]).toFixed(1);}
-g+='<path d="'+d+'" fill="none" stroke="#990000" stroke-width="1.4"/>';
-g+='<text x="'+L+'" y="'+(T-9)+'" font-size="11" fill="#555">percent above or below trend</text>';
-svg.innerHTML=g;
+var x0=xi(dv.date[0]), x1=xi(dv.date[n-1])+1/12, MINSPAN=2;
+var TX=dv.date.map(function(s){return xi(s)+0.5/12;});
+var cur={t0:x0,t1:x1}, ymin=0, ymax=1, HOV=null;
+function X(v){return L+(v-cur.t0)/(cur.t1-cur.t0)*(W-L-Rm);} function Y(v){return T+(ymax-v)/(ymax-ymin)*(H-T-B);}
+// the shaded periods, in the same months as before: [from, to) in decimal years
+var BANDS=[];
+J.recessions.filter(function(r){return r.source==='NBER';}).forEach(function(r){BANDS.push({a:xi(r.peak)+1/12,b:xi(r.trough)+1/12,k:'rec',lab:'In a recession (NBER)'});});
+D.forEach(function(e){BANDS.push({a:xi(e.peak)+1/12,b:e.trough?xi(e.trough)+1/12:x1,k:'dist',lab:e.trough?'In a disturbance':null});});
+O.forEach(function(e){var un=e.status==='open_unsettled',af=e.status==='recession'&&e.aftermath_from;BANDS.push({a:af?xi(e.aftermath_from):xi(e.peak)+1/12,b:x1,k:(un||af)?'openg':'open',lab:'Open: '+openLabel(e)});});
+// turning points of the line (a high or low counts once the line has moved 1 point the other way), for the fall or rise shown in the readout
+var PIV=(function(){var Rv=1,p=[],hi=0,lo=0,dir=0,i,v;for(i=1;i<n;i++){v=dv.dev[i];
+  if(dir===0){if(v>dv.dev[hi])hi=i;if(v<dv.dev[lo])lo=i;if(v<=dv.dev[hi]-Rv){p.push({i:hi,hi:1});dir=-1;lo=i;}else if(v>=dv.dev[lo]+Rv){p.push({i:lo,hi:0});dir=1;hi=i;}}
+  else if(dir===1){if(v>dv.dev[hi])hi=i;else if(v<=dv.dev[hi]-Rv){p.push({i:hi,hi:1});dir=-1;lo=i;}}
+  else{if(v<dv.dev[lo])lo=i;else if(v>=dv.dev[lo]+Rv){p.push({i:lo,hi:0});dir=1;hi=i;}}}
+  if(dir===1)p.push({i:hi,hi:1});else if(dir===-1)p.push({i:lo,hi:0});return p;})();
+function pivBefore(i){var b=null;for(var k=0;k<PIV.length;k++){if(PIV[k].i<i)b=PIV[k];else break;}return b;}
+function sg(x){return (x>=0?'+':'\u2212')+Math.abs(x).toFixed(2);}
+function draw(){
+  W=Math.max(300,Math.round(box.clientWidth||1200)); H=W<560?300:380; svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var i,lo=Infinity,hi=-Infinity;
+  for(i=0;i<n;i++){if(TX[i]>=cur.t0-1/12&&TX[i]<=cur.t1+1/12){if(dv.dev[i]<lo)lo=dv.dev[i];if(dv.dev[i]>hi)hi=dv.dev[i];}}
+  if(!(hi>=lo)){lo=-1;hi=1;} lo=Math.min(lo,0); hi=Math.max(hi,0);
+  var steps=[0.25,0.5,1,2,5,10],st=steps[steps.length-1];for(i=0;i<steps.length;i++){if((hi-lo)/steps[i]<=(H<340?7:9)){st=steps[i];break;}}
+  ymin=Math.floor(lo/st+1e-9)*st; ymax=Math.ceil(hi/st-1e-9)*st; if(ymax-ymin<st){ymax=ymin+st;}
+  var g='<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#1f4e79" fill-opacity=".35"/></pattern><pattern id="hatchg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#9aa3ad" fill-opacity=".6"/></pattern><clipPath id="plotclip"><rect x="'+L+'" y="'+T+'" width="'+(W-L-Rm)+'" height="'+(H-T-B)+'"/></clipPath></defs>';
+  g+='<g clip-path="url(#plotclip)">';
+  BANDS.forEach(function(b){var xa=X(b.a),xb=X(b.b),w=Math.max(1,xb-xa);
+    if(b.k==='dist')g+='<rect x="'+xa.toFixed(1)+'" y="'+(T+0.75)+'" width="'+w.toFixed(1)+'" height="'+(H-T-B-1.5)+'" fill="#1f4e79" fill-opacity=".07" stroke="#1f4e79" stroke-width="1.5" stroke-dasharray="5 3"/>';
+    else g+='<rect x="'+xa.toFixed(1)+'" y="'+T+'" width="'+w.toFixed(1)+'" height="'+(H-T-B)+'" fill="'+(b.k==='rec'?'#d5d9de':b.k==='open'?'url(#hatch)':'url(#hatchg)')+'"/>';});
+  g+='</g>';
+  for(var k=Math.round(ymin/st);k<=Math.round(ymax/st);k++){var v=k*st;g+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="'+(k===0?'#666':'#e6e9ed')+'" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#555" text-anchor="end">'+(st<1?v.toFixed(st<0.5?2:1):v)+'</text>';}
+  // the time axis: the finest step (in months) whose labels still have room
+  var ms=[1,3,6,12,24,60,120,240],mst=240,ppm=(W-L-Rm)/((cur.t1-cur.t0)*12);for(i=0;i<ms.length;i++){if(ms[i]*ppm>=(ms[i]<12?64:44)){mst=ms[i];break;}}
+  var m0=Math.ceil((cur.t0*12-1e-6)/mst)*mst;
+  for(var m=m0;m<=cur.t1*12+1e-6;m+=mst){var xx=X(m/12),yy=Math.floor(m/12+1e-9),mm=Math.round(m-yy*12);if(xx<L+8||xx>W-Rm-8)continue;g+='<line x1="'+xx.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y1="'+(H-B)+'" y2="'+(H-B+4)+'" stroke="#666"/><text x="'+xx.toFixed(1)+'" y="'+(H-B+17)+'" font-size="11" fill="#555" text-anchor="middle">'+(mst<12?MS[mm]+' '+yy:yy)+'</text>';}
+  var d='',first=true;for(i=0;i<n;i++){if(TX[i]<cur.t0-2/12||TX[i]>cur.t1+2/12)continue;d+=(first?'M':'L')+X(TX[i]).toFixed(1)+' '+Y(dv.dev[i]).toFixed(1);first=false;}
+  g+='<path d="'+d+'" fill="none" stroke="#990000" stroke-width="1.4" clip-path="url(#plotclip)"/>';
+  g+='<text x="'+L+'" y="'+(T-9)+'" font-size="11" fill="#555">percent above or below trend</text>';
+  g+='<g id="chartcur" style="pointer-events:none"></g>';
+  svg.innerHTML=g; HOV=null;
+  var zr=document.getElementById('czreset'); if(zr)zr.hidden=(cur.t0<=x0+1e-9&&cur.t1>=x1-1e-9);
+}
+// the readout: the month under the pointer, its value, its change from the month before, and the fall or rise since the line last turned
+function showAt(px){
+  var c=svg.querySelector('#chartcur'); if(!c)return; if(px===null){c.innerHTML='';HOV=null;return;}
+  var t=cur.t0+(px-L)/(W-L-Rm)*(cur.t1-cur.t0),best=-1,bd=Infinity,i;
+  for(i=0;i<n;i++){if(TX[i]<cur.t0||TX[i]>cur.t1)continue;var dd=Math.abs(TX[i]-t);if(dd<bd){bd=dd;best=i;}}
+  if(best<0){c.innerHTML='';HOV=null;return;} HOV=best; i=best;
+  var v=dv.dev[i],x=X(TX[i]),y=Y(v),rows=[],p=pivBefore(i);
+  rows.push({t:ymL(dv.date[i]),b:1,c:'#222'});
+  rows.push({t:Math.abs(v).toFixed(2)+' percent '+(v<0?'below':'above')+' trend',c:'#990000'});
+  if(i>0){var ch=v-dv.dev[i-1];rows.push({t:'Change from prior month: '+(Math.abs(ch)<0.005?'0.00 (flat)':sg(ch)+(ch<0?' (drop)':' (rise)')),c:'#222'});}
+  if(p){var df=v-dv.dev[p.i];rows.push({t:(df<0?'Down ':'Up ')+Math.abs(df).toFixed(2)+' from the '+(p.hi?'high':'low')+' of '+ym(dv.date[p.i]),c:'#222'});}
+  for(var k=0;k<BANDS.length;k++){if(BANDS[k].lab&&TX[i]>=BANDS[k].a&&TX[i]<BANDS[k].b){rows.push({t:BANDS[k].lab,c:'#555'});break;}}
+  var cw=0;rows.forEach(function(r){cw=Math.max(cw,r.t.length*(r.b?6.9:6.2));});cw+=18;var rh=16,chh=rows.length*rh+10;
+  var bx=Math.max(L+2,Math.min(W-Rm-cw-2,x-cw/2)),by=y-chh-14,flip=by<2;if(flip)by=y+14;if(by+chh>H-2)by=Math.max(2,H-2-chh);
+  var h='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#111" stroke-width="1"/>';
+  h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7" fill="#990000" opacity="0.25"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="#fff" stroke="#990000" stroke-width="2"/>';
+  h+='<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+chh+'" rx="2" fill="#fff" fill-opacity=".96" stroke="#b9c2cc" stroke-width="1"/>';
+  rows.forEach(function(r,q){h+='<text x="'+(bx+9).toFixed(1)+'" y="'+(by+17+q*rh).toFixed(1)+'" font-size="12" font-family="Arial,Helvetica,sans-serif" fill="'+r.c+'"'+(r.b?' font-weight="bold"':'')+'>'+esc(r.t)+'</text>';});
+  c.innerHTML=h;
+}
+function setWindow(t0,t1){var span=t1-t0;if(span<MINSPAN){var c=(t0+t1)/2;t0=c-MINSPAN/2;t1=c+MINSPAN/2;span=MINSPAN;}
+  if(span>=x1-x0){t0=x0;t1=x1;}else{if(t0<x0){t0=x0;t1=t0+span;}if(t1>x1){t1=x1;t0=t1-span;}} cur={t0:t0,t1:t1};draw();}
+function zoomAt(f,tAt){if(tAt===undefined)tAt=(cur.t0+cur.t1)/2;setWindow(tAt-(tAt-cur.t0)*f,tAt+(cur.t1-tAt)*f);}
+function panBy(fr){var s=cur.t1-cur.t0;setWindow(cur.t0+fr*s,cur.t1+fr*s);}
+function pxOf(e){var rc=svg.getBoundingClientRect();return (e.clientX-rc.left)*(W/rc.width);}
+function tOf(px){return cur.t0+(px-L)/(W-L-Rm)*(cur.t1-cur.t0);}
+svg.addEventListener('wheel',function(e){e.preventDefault();var px=pxOf(e),k=Math.max(-0.07,Math.min(0.07,e.deltaY/1500))*(e.ctrlKey?1.5:1);zoomAt(Math.exp(k),tOf(px));showAt(px);},{passive:false});
+var PT={},drag=null,pinch=null;
+function npt(){var c=0;for(var k in PT)c++;return c;}
+function two(){var a=[];for(var k in PT)a.push(PT[k]);return a;}
+svg.addEventListener('pointerdown',function(e){
+  PT[e.pointerId]=pxOf(e);
+  if(e.pointerType==='mouse'){if(e.button!==0)return;drag={x:e.clientX,t0:cur.t0,t1:cur.t1};svg.classList.add('drag');try{svg.setPointerCapture(e.pointerId);}catch(_){}showAt(null);e.preventDefault();return;}
+  if(npt()===2){var a=two();pinch={d:Math.max(20,Math.abs(a[0]-a[1])),t:tOf((a[0]+a[1])/2),span:cur.t1-cur.t0};showAt(null);}
+  else if(npt()===1)showAt(PT[e.pointerId]);
+});
+svg.addEventListener('pointermove',function(e){
+  var px=pxOf(e);
+  if(e.pointerType==='mouse'){
+    if(drag){var dt=-(e.clientX-drag.x)*(W/svg.getBoundingClientRect().width)/(W-L-Rm)*(drag.t1-drag.t0),s=drag.t1-drag.t0,a=Math.max(x0,Math.min(x1-s,drag.t0+dt));cur={t0:a,t1:a+s};draw();}
+    else showAt(px);
+    return;}
+  if(!(e.pointerId in PT))return; PT[e.pointerId]=px;
+  if(pinch&&npt()===2){var q=two(),dn=Math.max(20,Math.abs(q[0]-q[1])),sp=Math.max(MINSPAN,Math.min(x1-x0,pinch.span*pinch.d/dn)),fr=((q[0]+q[1])/2-L)/(W-L-Rm);setWindow(pinch.t-fr*sp,pinch.t+(1-fr)*sp);}
+  else if(npt()===1)showAt(px);
+});
+function pend(e){delete PT[e.pointerId];if(e.pointerType==='mouse'){if(drag){drag=null;svg.classList.remove('drag');showAt(pxOf(e));}return;}if(npt()<2)pinch=null;}
+svg.addEventListener('pointerup',pend); svg.addEventListener('pointercancel',pend);
+svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!drag)showAt(null);});
+(function(){function on(id,f){var b=document.getElementById(id);if(b)b.addEventListener('click',f);}
+  on('czin',function(){zoomAt(1/1.5);});on('czout',function(){zoomAt(1.5);});on('czreset',function(){setWindow(x0,x1);});on('czleft',function(){panBy(-0.5);});on('czright',function(){panBy(0.5);});})();
+var rzT=null,lastW=0;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){var w=Math.round(box.clientWidth||0);if(w&&w!==lastW){lastW=w;draw();}},120);});
+draw(); lastW=Math.round(box.clientWidth||0);
 })();
 </script>
 </body>
