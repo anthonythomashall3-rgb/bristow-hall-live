@@ -4,11 +4,11 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-17",
- "checked_at": "2026-12-17 18:22 UTC",
- "seconds": 64.8,
- "source_calls": 12,
+ "checked_at": "2026-12-17 18:36 UTC",
+ "seconds": 63.5,
+ "source_calls": 9,
  "source_errors": {
-  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;1413d517&#46;1797531797&#46;8e94bda4\n<P>https&#58;&#47;"
+  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;89d7c617&#46;1797532620&#46;6ae8689\n<P>https&#58;&#47;&"
  },
  "counts": {
   "home": {
