@@ -4,11 +4,11 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-17",
- "checked_at": "2026-12-17 15:14 UTC",
- "seconds": 63.9,
+ "checked_at": "2026-12-17 16:43 UTC",
+ "seconds": 64.9,
  "source_calls": 9,
  "source_errors": {
-  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;5a680117&#46;1797520492&#46;11b3359\n<P>https&#58;&#47;&"
+  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;92a5dc17&#46;1797525868&#46;10a9cb69\n<P>https&#58;&#47;"
  },
  "counts": {
   "home": {
@@ -401,6 +401,42 @@
   },
   {
    "page": "data/detector",
+   "label": "gdpnow: GDPNOW",
+   "check": "value",
+   "status": "PASS",
+   "value": 1.47,
+   "period": "2026-10-01",
+   "series": "GDPNOW",
+   "transform": "level (newest update)",
+   "expected": 1.4654,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "gdpnow: GDPNOW",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "1.47",
+   "period": "2026-12-17",
+   "series": "GDPNOW",
+   "transform": "update day",
+   "expected": "2026-12-17",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "gdpnow",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-17",
+   "period": null,
+   "series": "GDPNOW",
+   "transform": null,
+   "expected": "2026-12-23",
+   "detail": "FRED release 386 (GDPNow)"
+  },
+  {
+   "page": "data/detector",
    "label": "s&p 500 daily close: SP500",
    "check": "freshness",
    "status": "PASS",
@@ -434,42 +470,6 @@
    "transform": null,
    "expected": "2026-12-18",
    "detail": "the next NYSE trading day"
-  },
-  {
-   "page": "data/detector",
-   "label": "gdpnow: GDPNOW",
-   "check": "value",
-   "status": "PASS",
-   "value": 1.66,
-   "period": "2026-10-01",
-   "series": "GDPNOW",
-   "transform": "level (newest update)",
-   "expected": 1.6601,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "gdpnow: GDPNOW",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "1.66",
-   "period": "2026-12-16",
-   "series": "GDPNOW",
-   "transform": "update day",
-   "expected": "2026-12-16",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "gdpnow",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-17",
-   "period": null,
-   "series": "GDPNOW",
-   "transform": null,
-   "expected": "2026-12-23",
-   "detail": "FRED release 386 (GDPNow)"
   },
   {
    "page": "data/detector",
@@ -692,7 +692,7 @@
    "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-17",
+   "value": "2026-12-24",
    "period": null,
    "series": "WEI",
    "transform": null,

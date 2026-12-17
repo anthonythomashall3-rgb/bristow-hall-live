@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-17T13:40:53Z",
+ "checked_utc": "2026-12-17T16:43:11Z",
  "release": {},
  "row_tokens": {
   "feed|BAA": "2026-10|6.59",
@@ -13,7 +13,7 @@
   "feed|GDPC1": "2026-07|24,611.1",
   "feed|GDPC1|Real GDP (the damage grade's output dimension)": "2026-07|24,665.2",
   "feed|GDPNOW": "2026-10|3.44",
-  "feed|GDPNOW|GDPNow (the output dimension's bridge for the quarter not yet printed)": "2026-12-16|1.66",
+  "feed|GDPNOW|GDPNow (the output dimension's bridge for the quarter not yet printed)": "2026-12-17|1.47",
   "feed|GS10, GS1": "2026-10|5.13; 4.46",
   "feed|GS10, GS1|10-year and 1-year Treasury yields, monthly averages (the job-losers door's witness: the spread negative in any of the prior 12 months)": "2026-11|4.97; 4.52",
   "feed|GS10, GS1|10-year and 1-year Treasury yields, monthly averages (the witness of the retired job-losers door, shown for information)": "2026-11|4.97; 4.52",
@@ -89,7 +89,7 @@
   "row|rule|BAA|Moody's Baa corporate bond yield, monthly average": "2026-11|6.51",
   "row|rule|FEDFUNDS|Effective federal funds rate, monthly average": "2026-11|3.88",
   "row|rule|GDPC1|Real GDP": "2026-07|24,665.2",
-  "row|rule|GDPNOW|GDPNow": "2026-12-16|1.66",
+  "row|rule|GDPNOW|GDPNow": "2026-12-17|1.47",
   "row|rule|GS10, GS1|10-year and 1-year Treasury yields, monthly averages": "2026-11|4.97; 4.52",
   "row|rule|ICSA, CCSA, ICNSA, CCNSA|Initial claims and continued claims, seasonally adjusted and not": "2026-12-12|181,000; 1,683,000; 208,581; 1,658,055",
   "row|rule|INDPRO|Industrial production": "2026-11|102.2902",

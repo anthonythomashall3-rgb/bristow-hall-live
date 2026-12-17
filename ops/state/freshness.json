@@ -69,10 +69,11 @@
     61,
     69,
     76,
-    76
+    76,
+    77
    ],
    "since": "2026-11-20",
-   "through": "2026-12-16"
+   "through": "2026-12-17"
   },
   "0 detector|industrial production|indpro": {
    "cur": 75,
@@ -271,12 +272,12 @@
    "through": "2026-11-30"
   },
   "0 detector|weekly economic index (lewis, mertens and stock), 13-week mean|wei": {
-   "cur": 12,
+   "cur": 19,
    "first": 18,
    "last": "2026-12-17",
-   "n": "2026-12-17T16:30",
+   "n": "2026-12-24T16:30",
    "n_expected": false,
-   "p": "2026-12-10T16:30",
+   "p": "2026-12-17T16:30",
    "p_expected": false,
    "peaks": [
     18,
@@ -689,7 +690,7 @@
    "cur": 1,
    "first": 1,
    "last": "2026-12-17",
-   "n": "2026-12-17T16:50",
+   "n": "2026-12-17T17:03",
    "n_expected": false,
    "p": "2026-12-17T10:40",
    "p_expected": false,
