@@ -1,13 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-17 11:43",
-   "due_ny": "2026-12-17 12:03",
-   "early": true,
-   "ids": "gdpnow",
-   "short": "GDPNow"
-  }
- ],
+ "came_in": [],
  "early": {
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-17 08:32",
@@ -46,7 +38,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-17 12:12",
+ "last_check_ny": "2026-12-17 12:19",
  "pending": [
   {
    "due_ny": "2026-12-17 08:30",
