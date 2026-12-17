@@ -272,7 +272,7 @@
    "through": "2026-11-30"
   },
   "0 detector|weekly economic index (lewis, mertens and stock), 13-week mean|wei": {
-   "cur": 19,
+   "cur": 12,
    "first": 18,
    "last": "2026-12-17",
    "n": "2026-12-24T16:30",
@@ -283,10 +283,11 @@
     18,
     11,
     12,
-    12
+    12,
+    19
    ],
    "since": "2026-11-20",
-   "through": "2026-12-05"
+   "through": "2026-12-12"
   },
   "1 disturbance|fred series cmrmtspl|cmrmtspl": {
    "cur": 113,

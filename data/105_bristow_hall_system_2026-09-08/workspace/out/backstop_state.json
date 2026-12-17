@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-17T17:49:15",
+ "built_at": "2026-12-17T18:21:37",
  "standing": {
   "state": "closed",
   "since": "2020-06-05",
@@ -53,14 +53,14 @@
    "shadow_only": true
   },
   "WEI": {
-   "reading": 3.15,
+   "reading": 3.13,
    "line": 0.0,
    "on": false,
-   "since": "2021-03-11",
-   "data_through": "2026-12-05",
-   "latest_week": 3.13,
+   "since": "2021-02-18",
+   "data_through": "2026-12-12",
+   "latest_week": 2.6,
    "next": "2026-12-24",
-   "unit": "13-week mean of the index (scaled to four-quarter GDP growth, percent), line 0; the latest week 3.13",
+   "unit": "13-week mean of the index (scaled to four-quarter GDP growth, percent), line 0; the latest week 2.60",
    "vintage": "current (the Dallas Fed revises the index weekly; ALFRED vintages held from 16 April 2020)",
    "shadow_only": true
   }

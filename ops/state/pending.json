@@ -1,5 +1,17 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-17 13:22",
+   "due_ny": "2026-12-17 11:30",
+   "expected_day": false,
+   "ids": "wei",
+   "short": "weekly economic index (lewis, mertens an",
+   "since_ny": "2026-12-17 12:17",
+   "through_before": "2026-12-05",
+   "through_now": "2026-12-12",
+   "value_before": "3.15"
+  }
+ ],
  "early": {
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-17 08:32",
@@ -38,7 +50,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-17 12:45",
+ "last_check_ny": "2026-12-17 13:17",
  "pending": [
   {
    "due_ny": "2026-12-17 08:30",
@@ -48,15 +60,6 @@
    "since_ny": "2026-12-17 08:41",
    "through_before": "2026-11-28",
    "value_before": "0"
-  },
-  {
-   "due_ny": "2026-12-17 11:30",
-   "expected_day": false,
-   "ids": "wei",
-   "short": "weekly economic index (lewis, mertens an",
-   "since_ny": "2026-12-17 12:17",
-   "through_before": "2026-12-05",
-   "value_before": "3.15"
   }
  ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
