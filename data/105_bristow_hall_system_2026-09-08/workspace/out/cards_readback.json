@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T21:24:06Z",
+ "at": "2026-12-17T02:11:14Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=28869d93",
@@ -26,7 +26,7 @@
    "ok": true
   },
   "/forecaster/": {
-   "img": "/forecaster/card.png?v=3c70bca1",
+   "img": "/forecaster/card.png?v=86d79551",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true

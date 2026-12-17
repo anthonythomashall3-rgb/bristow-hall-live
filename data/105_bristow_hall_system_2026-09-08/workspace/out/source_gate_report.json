@@ -4,17 +4,16 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-16",
- "checked_at": "2026-12-16 21:23 UTC",
- "seconds": 3.4,
- "source_calls": 6,
- "source_errors": {},
+ "checked_at": "2026-12-17 02:08 UTC",
+ "seconds": 123.1,
+ "source_calls": 113,
+ "source_errors": {
+  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;d1c83017&#46;1797473344&#46;53aeb89c\n<P>https&#58;&#47;"
+ },
  "counts": {
   "home": {
    "PASS": 21,
    "WARN": 7
-  },
-  "sources": {
-   "WARN": 1
   },
   "data/detector": {
    "PASS": 61,
@@ -54,10 +53,10 @@
   }
  },
  "totals": {
-  "checks": 406,
-  "figures": 271,
+  "checks": 405,
+  "figures": 270,
   "fail": 0,
-  "warn": 72,
+  "warn": 71,
   "unverified": 0,
   "passed": 328
  },
@@ -399,18 +398,6 @@
    "transform": "the detector reading",
    "expected": 0.5,
    "detail": ""
-  },
-  {
-   "page": "sources",
-   "label": "SP500",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "FRED has not posted the close of 2026-12-16 yet: checked against the chart feed the page names (Yahoo Finance ^GSPC)"
   },
   {
    "page": "data/detector",
@@ -1043,7 +1030,7 @@
    "status": "PASS",
    "value": "0",
    "period": "2026-11-28",
-   "series": "DOL539:US*:cc",
+   "series": "ALINSUREDUR",
    "transform": "file",
    "expected": "2026-11-28",
    "detail": ""
@@ -1499,7 +1486,7 @@
    "status": "PASS",
    "value": "",
    "period": "2026-12-05",
-   "series": "DOL539:US*:ic",
+   "series": "ALICLAIMS",
    "transform": "file",
    "expected": "2026-12-05",
    "detail": ""
@@ -1523,7 +1510,7 @@
    "status": "PASS",
    "value": "",
    "period": "2026-12-05",
-   "series": "DOL539:US*:ic",
+   "series": "ALICLAIMS",
    "transform": "file",
    "expected": "2026-12-05",
    "detail": ""
@@ -1989,12 +1976,12 @@
    "label": "live recession chronology (the detector)",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-16",
+   "value": "2026-12-17",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -3551,7 +3538,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:AK:ic",
+   "series": "AKICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3575,7 +3562,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:AL:ic",
+   "series": "ALICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3599,7 +3586,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:AR:ic",
+   "series": "ARICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3623,7 +3610,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:AZ:ic",
+   "series": "AZICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3647,7 +3634,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:CA:ic",
+   "series": "CAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3671,7 +3658,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:CO:ic",
+   "series": "COICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3695,7 +3682,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:CT:ic",
+   "series": "CTICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3719,7 +3706,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:DE:ic",
+   "series": "DEICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3743,7 +3730,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:FL:ic",
+   "series": "FLICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3767,7 +3754,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:GA:ic",
+   "series": "GAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3791,7 +3778,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:HI:ic",
+   "series": "HIICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3815,7 +3802,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:IA:ic",
+   "series": "IAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3839,7 +3826,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:ID:ic",
+   "series": "IDICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3863,7 +3850,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:IL:ic",
+   "series": "ILICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3887,7 +3874,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:IN:ic",
+   "series": "INICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3911,7 +3898,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:KS:ic",
+   "series": "KSICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3935,7 +3922,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:KY:ic",
+   "series": "KYICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3959,7 +3946,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:LA:ic",
+   "series": "LAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -3983,7 +3970,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MA:ic",
+   "series": "MAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4007,7 +3994,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MD:ic",
+   "series": "MDICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4031,7 +4018,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:ME:ic",
+   "series": "MEICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4055,7 +4042,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MI:ic",
+   "series": "MIICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4079,7 +4066,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MN:ic",
+   "series": "MNICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4103,7 +4090,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MO:ic",
+   "series": "MOICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4127,7 +4114,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MS:ic",
+   "series": "MSICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4151,7 +4138,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:MT:ic",
+   "series": "MTICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4175,7 +4162,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NC:ic",
+   "series": "NCICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4199,7 +4186,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:ND:ic",
+   "series": "NDICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4223,7 +4210,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NE:ic",
+   "series": "NEICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4247,7 +4234,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NH:ic",
+   "series": "NHICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4271,7 +4258,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NJ:ic",
+   "series": "NJICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4295,7 +4282,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NM:ic",
+   "series": "NMICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4319,7 +4306,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NV:ic",
+   "series": "NVICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4343,7 +4330,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:NY:ic",
+   "series": "NYICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4367,7 +4354,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:OH:ic",
+   "series": "OHICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4391,7 +4378,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:OK:ic",
+   "series": "OKICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4415,7 +4402,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:OR:ic",
+   "series": "ORICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4439,7 +4426,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:PA:ic",
+   "series": "PAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4463,7 +4450,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:RI:ic",
+   "series": "RIICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4487,7 +4474,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:SC:ic",
+   "series": "SCICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4511,7 +4498,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:SD:ic",
+   "series": "SDICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4535,7 +4522,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:TN:ic",
+   "series": "TNICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4559,7 +4546,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:TX:ic",
+   "series": "TXICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4583,7 +4570,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:UT:ic",
+   "series": "UTICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4607,7 +4594,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:VA:ic",
+   "series": "VAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4631,7 +4618,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:VT:ic",
+   "series": "VTICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4655,7 +4642,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:WA:ic",
+   "series": "WAICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4679,7 +4666,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:WI:ic",
+   "series": "WIICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4703,7 +4690,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:WV:ic",
+   "series": "WVICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
@@ -4727,7 +4714,7 @@
    "status": "PASS",
    "value": "2026-12-05",
    "period": "2026-12-05",
-   "series": "DOL539:WY:ic",
+   "series": "WYICLAIMS",
    "transform": "week",
    "expected": "2026-12-05",
    "detail": ""
