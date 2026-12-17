@@ -212,20 +212,20 @@
    "cur": 1,
    "first": 3,
    "last": "2026-12-17",
-   "n": "2026-12-17T21:00",
+   "n": "2026-12-18T21:00",
    "n_expected": false,
-   "p": "2026-12-16T21:00",
+   "p": "2026-12-17T21:00",
    "p_expected": false,
    "peaks": [
     1,
     1,
-    1,
     3,
+    1,
     1,
     1
    ],
    "since": "2026-11-20",
-   "through": "2026-12-16"
+   "through": "2026-12-17"
   },
   "0 detector|sahm rule, real time|sahmrealtime": {
    "cur": 68,
@@ -372,10 +372,10 @@
    "through": "2026-10-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
-   "cur": 77,
+   "cur": 78,
    "first": 82,
    "last": "2026-12-17",
-   "n": "2026-12-17T21:16",
+   "n": "2026-12-18T15:00",
    "n_expected": false,
    "p": "2026-12-17T20:55",
    "p_expected": false,
@@ -386,10 +386,10 @@
    "through": "2026-10-31"
   },
   "2 state-onset|bristow-hall state damage line v4|": {
-   "cur": 77,
+   "cur": 78,
    "first": 52,
    "last": "2026-12-17",
-   "n": "2026-12-17T21:16",
+   "n": "2026-12-18T15:00",
    "n_expected": false,
    "p": "2026-12-17T20:55",
    "p_expected": false,
@@ -596,10 +596,10 @@
    "through": "2026-06-30"
   },
   "2 state-onset|state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)|": {
-   "cur": 77,
+   "cur": 78,
    "first": 58,
    "last": "2026-12-17",
-   "n": "2026-12-17T21:16",
+   "n": "2026-12-18T15:00",
    "n_expected": false,
    "p": "2026-12-17T20:55",
    "p_expected": false,
@@ -634,10 +634,10 @@
    "through": "2026-12-05"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
-   "cur": 77,
+   "cur": 78,
    "first": 82,
    "last": "2026-12-17",
-   "n": "2026-12-17T21:16",
+   "n": "2026-12-18T15:00",
    "n_expected": false,
    "p": "2026-12-17T20:55",
    "p_expected": false,
@@ -648,10 +648,10 @@
    "through": "2026-10-31"
   },
   "3 stress-map|bristow-hall state damage line v4|": {
-   "cur": 77,
+   "cur": 78,
    "first": 52,
    "last": "2026-12-17",
-   "n": "2026-12-17T21:16",
+   "n": "2026-12-18T15:00",
    "n_expected": false,
    "p": "2026-12-17T20:55",
    "p_expected": false,

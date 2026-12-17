@@ -4,16 +4,19 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-17",
- "checked_at": "2026-12-17 20:55 UTC",
- "seconds": 63.8,
+ "checked_at": "2026-12-17 21:07 UTC",
+ "seconds": 63.9,
  "source_calls": 9,
  "source_errors": {
-  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;1413d517&#46;1797540964&#46;90102273\n<P>https&#58;&#47;"
+  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;2d643017&#46;1797541694&#46;368a0933\n<P>https&#58;&#47;"
  },
  "counts": {
   "home": {
    "PASS": 21,
    "WARN": 7
+  },
+  "sources": {
+   "WARN": 1
   },
   "data/detector": {
    "PASS": 61,
@@ -53,10 +56,10 @@
   }
  },
  "totals": {
-  "checks": 405,
-  "figures": 270,
+  "checks": 406,
+  "figures": 271,
   "fail": 0,
-  "warn": 73,
+  "warn": 74,
   "unverified": 0,
   "passed": 326
  },
@@ -400,6 +403,54 @@
    "detail": ""
   },
   {
+   "page": "sources",
+   "label": "SP500",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "FRED has not posted the close of 2026-12-17 yet: checked against the chart feed the page names (Yahoo Finance ^GSPC)"
+  },
+  {
+   "page": "data/detector",
+   "label": "s&p 500 daily close: SP500",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "7,196.60",
+   "period": "2026-12-17",
+   "series": "SP500",
+   "transform": "level",
+   "expected": "2026-12-17",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "s&p 500 daily close: SP500",
+   "check": "value",
+   "status": "PASS",
+   "value": 7196.6,
+   "period": "2026-12-17",
+   "series": "SP500",
+   "transform": "level",
+   "expected": 7196.6,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "s&p 500 daily close",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-18",
+   "period": null,
+   "series": "SP500",
+   "transform": null,
+   "expected": "2026-12-18",
+   "detail": "the next NYSE trading day"
+  },
+  {
    "page": "data/detector",
    "label": "gdpnow: GDPNOW",
    "check": "value",
@@ -434,42 +485,6 @@
    "transform": null,
    "expected": "2026-12-23",
    "detail": "FRED release 386 (GDPNow)"
-  },
-  {
-   "page": "data/detector",
-   "label": "s&p 500 daily close: SP500",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "6,974.08",
-   "period": "2026-12-16",
-   "series": "SP500",
-   "transform": "level",
-   "expected": "2026-12-16",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "s&p 500 daily close: SP500",
-   "check": "value",
-   "status": "PASS",
-   "value": 6974.08,
-   "period": "2026-12-16",
-   "series": "SP500",
-   "transform": "level",
-   "expected": 6974.08,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "s&p 500 daily close",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-17",
-   "period": null,
-   "series": "SP500",
-   "transform": null,
-   "expected": "2026-12-18",
-   "detail": "the next NYSE trading day"
   },
   {
    "page": "data/detector",
@@ -1496,7 +1511,7 @@
    "label": "state initial claims, weekly, 1945 on",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-17",
+   "value": "2026-12-24",
    "period": null,
    "series": "ALICLAIMS",
    "transform": null,
@@ -1520,7 +1535,7 @@
    "label": "state weekly claims, eta 539",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-17",
+   "value": "2026-12-24",
    "period": null,
    "series": "ALICLAIMS",
    "transform": null,
@@ -1604,12 +1619,12 @@
    "label": "state claims and payments, eta 5159",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1664,7 +1679,7 @@
    "label": "state insured unemployment rates, monthly, 1948 on",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-17",
+   "value": "2026-12-24",
    "period": null,
    "series": "ALINSUREDUR",
    "transform": null,
@@ -1748,12 +1763,12 @@
    "label": "bristow-hall state chronology v4",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1772,12 +1787,12 @@
    "label": "bristow-hall state damage line v4",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1868,12 +1883,12 @@
    "label": "state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -2000,12 +2015,12 @@
    "label": "state claims and payments, eta 5159",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2312,12 +2327,12 @@
    "label": "bristow-hall state chronology v4",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2336,12 +2351,12 @@
    "label": "bristow-hall state damage line v4",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2828,11 +2843,11 @@
    "label": "route: S&P 500 against its close 365 days earlier",
    "check": "freshness",
    "status": "PASS",
-   "value": 3.76,
-   "period": "2026-12-16",
+   "value": 7.07,
+   "period": "2026-12-17",
    "series": "SP500",
    "transform": "sp_yoy",
-   "expected": "2026-12-16",
+   "expected": "2026-12-17",
    "detail": ""
   },
   {
@@ -2840,11 +2855,11 @@
    "label": "route: S&P 500 against its close 365 days earlier",
    "check": "value",
    "status": "PASS",
-   "value": 3.76,
-   "period": "2026-12-16",
+   "value": 7.07,
+   "period": "2026-12-17",
    "series": "SP500",
    "transform": "sp_yoy",
-   "expected": 3.75887,
+   "expected": 7.06948,
    "detail": ""
   },
   {
@@ -3249,10 +3264,10 @@
    "check": "freshness",
    "status": "PASS",
    "value": null,
-   "period": "2026-12-16",
+   "period": "2026-12-17",
    "series": "SP500",
    "transform": "reading",
-   "expected": "2026-12-16",
+   "expected": "2026-12-17",
    "detail": ""
   },
   {
@@ -3356,11 +3371,11 @@
    "label": "current through: sp500",
    "check": "freshness",
    "status": "PASS",
-   "value": "2026-12-16",
-   "period": "2026-12-16",
+   "value": "2026-12-17",
+   "period": "2026-12-17",
    "series": "SP500",
    "transform": "through",
-   "expected": "2026-12-16",
+   "expected": "2026-12-17",
    "detail": ""
   },
   {
@@ -3476,7 +3491,7 @@
    "label": "feed: S&P 500 daily close (the market pillar: below its close a ye (next)",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-17",
+   "value": "2026-12-18",
    "period": null,
    "series": "SP500",
    "transform": null,
