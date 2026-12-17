@@ -1,4 +1,4 @@
-FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 14:53 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+FRED change check: 112 series tracked; 42 changed since last pulled (5 updated since 15:05 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
 first prints: collection 45 already carries every week ALFRED has (through 2026-12-12, released 2026-12-17)
 DOL release of 2026-12-17: week ending 2026-12-12 already in collection 45
 state 539: the Department's file is unchanged since last read (modified Wed, 16 Dec 2026 20:51:01 GMT); panel stands through 2026-11-28
@@ -10,7 +10,9 @@ home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives
 home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
 home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
 home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 12, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-24, IURSA 2026-12-24, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
-bls_fetch: requests this process (production role, run 50156098006-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+bls_fetch: requests this process (production role, run 50159610974-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+DCPN30         2026-12-15 -> 2026-12-16  (7043 obs)
+DCPF1M         2026-12-15 -> 2026-12-16  (6079 obs)
 PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
 GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
 GDPNOW         no new vintage since 2026-12-17 (through 2026-10-01)
@@ -22,8 +24,9 @@ relcal_HOUST: unchanged (through 2026-11)
 relcal_UNRATE: unchanged (through 2026-11)
 relcal_JTSJOL: unchanged (through 2026-10)
 vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
-S&P 500: 1 day(s) appended, through 2026-12-17 (0 official, 1 from the feed)
+S&P 500: nothing new (through 2026-12-17)
 Sahm gap: unchanged (through 2026-11-01)
 insured rate base: unchanged (through 2026-12-05)
 ---- the damage index's unemployment rate ----
-left as they stand: 78 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+left as they stand: 76 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+FRED stamps: 2 series recorded as pulled
