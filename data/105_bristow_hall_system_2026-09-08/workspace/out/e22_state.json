@@ -1,7 +1,7 @@
 {
  "tool": "E22",
  "version": "E22 (1031) + leg Q (1032) + leg QG (1034) + depth gate (1041)",
- "built": "2026-12-17 13:11:34Z",
+ "built": "2026-12-17 13:31:17Z",
  "today": "2026-12-17",
  "episodes": [
   {
@@ -151,8 +151,8 @@
  ],
  "standing": "closed since 2020-06-05",
  "inputs": {
-  "iu_newest_week": "2026-11-28",
-  "iu_live_weeks": 11,
+  "iu_newest_week": "2026-12-05",
+  "iu_live_weeks": 12,
   "rate_month": "2026-11",
   "rate": 3.88,
   "rate_below_year_ago": false,
@@ -161,8 +161,8 @@
  },
  "log": [
   "NSA holes filled from first prints (2025 on): 6 weeks",
-  "initial claims: frozen chain to 2026-08-29, 14 live weeks after",
-  "weekly insured unemployment: frozen chain to 2026-09-12, 11 live weeks after (newest week 2026-11-28, released 2026-12-10)",
+  "initial claims: frozen chain to 2026-08-29, 15 live weeks after",
+  "weekly insured unemployment: frozen chain to 2026-09-12, 12 live weeks after (newest week 2026-12-05, released 2026-12-17)",
   "policy rate: to 2026-11-01 (3.88), below a year earlier: False",
   "S&P 500: to 2026-12-16 (6974.08)",
   "industrial production: 1227 ALFRED vintages, newest 2026-12-16",
@@ -182,9 +182,9 @@
  },
  "values": {
   "iu4": {
-   "value": 1712750.0,
-   "release": "2026-12-10",
-   "week": "2026-11-28"
+   "value": 1692750.0,
+   "release": "2026-12-17",
+   "week": "2026-12-05"
   },
   "iu_nsa": {
    "week": "2026-11-28"

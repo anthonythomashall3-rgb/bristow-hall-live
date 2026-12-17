@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-17 08:11",
+ "built_at": "2026-12-17 08:31",
  "version": "C1019+E22",
  "census_date": "2026-12-17",
  "feeds": [
@@ -8,10 +8,10 @@
    "series": "ICSA, CCSA, ICNSA, CCNSA",
    "source": "Department of Labor (the UI claims news release; ALFRED vintages after it; the first prints back to August 1975 from the release archive, the bound news releases and volumes, the captures of the Internet Archive, the closing table of the release and the press: collections 45, 399, 396, 382, 397 and 404)",
    "every": "Weekly - Thursday 8:30 AM ET (Wednesday before a Thursday holiday)",
-   "through": "2026-12-05",
-   "next": "2026-12-17",
+   "through": "2026-12-12",
+   "next": "2026-12-24",
    "link": "https://www.dol.gov/ui/data.pdf",
-   "value": "193,000; 1,661,000; 264,267; 1,758,676",
+   "value": "181,000; 1,683,000; 208,581; 1,758,676",
    "backup": "the states' ETA 539 weekly file with the Bureau's seasonal factors (s2/claims_substitute.py, exact where tested; collection 329)",
    "format_check": "q41 feed checks; the claims loader asserts the release week columns (45)",
    "auto": "yes"
@@ -138,7 +138,7 @@
   {
    "channel": "initial and continued claims, insured unemployment rate (DOL weekly)",
    "status": "current",
-   "last": "2026-12-05",
+   "last": "2026-12-12",
    "limit_days": 13,
    "substitute": null
   },
@@ -205,23 +205,14 @@
   "routes": {
    "PAYEMS": "FRED API",
    "UNRATE": "FRED API",
-   "JTSJOL": "FRED API",
    "UNEMPLOY": "FRED API",
-   "CPIAUCSL": "FRED API",
+   "JTSJOL": "FRED API",
    "JTSQUR": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "ICSA": "FRED API + Department of Labor release (newer week)",
+   "IURSA": "FRED API + Department of Labor release (newer week)",
+   "CPIAUCSL": "FRED API"
   },
-  "compared_with_bls": [
-   "UNRATE",
-   "PAYEMS",
-   "UNEMPLOY",
-   "JTSJOL",
-   "JTSQUR",
-   "CPIAUCSL",
-   "ICSA",
-   "IURSA"
-  ],
+  "compared_with_bls": [],
   "mismatch": [],
   "backups": "FRED API, then the FRED keyless file, then the file on disk; the BLS API read every run for the six monthly series, compared with FRED, and used for any month FRED lacks"
  }
