@@ -106,7 +106,7 @@
    "through": "2026-12-12"
   },
   "0 detector|insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)|ccnsa / covemp": {
-   "cur": 26,
+   "cur": 19,
    "first": 18,
    "last": "2026-12-17",
    "n": "2026-12-24T13:30",
@@ -116,10 +116,11 @@
    "peaks": [
     18,
     26,
+    26,
     26
    ],
    "since": "2026-11-20",
-   "through": "2026-11-28"
+   "through": "2026-12-05"
   },
   "0 detector|insured unemployment rate|iursa": {
    "cur": 19,

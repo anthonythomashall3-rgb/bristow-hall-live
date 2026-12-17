@@ -5,7 +5,7 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-17 13:31:14Z",
+ "built": "2026-12-17 13:39:45Z",
  "grid": {
   "day0": "2012-01-01",
   "days": 5465
@@ -89,9 +89,9 @@
    "max_prior_12_first_prints": 7831.0
   },
   "I4": {
-   "week": "2026-11-28",
-   "newest_week_held": "2026-11-28",
-   "yoy_log_pts_4wk": -12.06,
+   "week": "2026-12-05",
+   "newest_week_held": "2026-12-05",
+   "yoy_log_pts_4wk": -12.39,
    "fills": [],
    "gaps_3y": {
     "icnsa": [],
@@ -101,9 +101,9 @@
   "CHI": {
    "ic_week": "2026-12-12",
    "ic_rtsa_4wk": 189938.0,
-   "iu_week": "2026-11-28",
-   "iu_rtsa_4wk": 1792486.0,
-   "ratio_to_365d_max": 0.8865
+   "iu_week": "2026-12-05",
+   "iu_rtsa_4wk": 1755741.0,
+   "ratio_to_365d_max": 0.8838
   },
   "FS": {
    "month": "2026-11",
