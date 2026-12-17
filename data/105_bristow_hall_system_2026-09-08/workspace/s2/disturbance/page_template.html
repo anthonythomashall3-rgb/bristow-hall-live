@@ -44,6 +44,9 @@ h2{font-size:25px;font-weight:700;color:#111;margin:40px 0 0}
 .charthead .zoom button{font:inherit;font-size:13px;line-height:1;padding:4px 9px;border:1px solid #cfd6de;background:#fff;color:#990000;border-radius:3px;cursor:pointer}
 .charthead .zoom button:hover{background:#fdf2f2}
 .redline{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:#222}
+.gloss{margin:0 0 8px;font-size:14px;line-height:1.5;color:#222}
+.gloss b{color:#990000}
+.gloss.last{margin-bottom:14px}
 .redline i.sw{display:inline-block;width:22px;border-top:3px solid #990000;vertical-align:middle;margin-right:7px}
 @media (max-width:720px){.charthead{flex-wrap:wrap}.charthead .zoom button{font-size:16px;padding:8px 13px}}
 .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:#444;margin:8px 2px 2px}
@@ -101,7 +104,9 @@ tr.open td{background:#fbf8ee}
 
 
 <h2>Activity against its trend, 1948 to today</h2><div class="rule"></div>
-<p class="redline"><i class="sw"></i><b>The red line is the economy's activity measured against its own trend.</b> It combines the four series the NBER watches (payroll employment, industrial production, real income less transfers, real manufacturing and trade sales) into one index and shows how far that index sits above or below its smooth trend, in percent. At 0 activity is on trend. When the line falls, activity is growing more slowly than trend or shrinking; when it rises, activity is growing faster than trend.</p>
+<p class="redline"><i class="sw"></i><b>The red line is activity measured against its trend:</b> how far activity sits above or below its trend, in percent. At 0 activity is on trend. When the line falls, activity is growing more slowly than trend or shrinking; when it rises, activity is growing faster than trend.</p>
+<p class="gloss"><b>Activity.</b> One index of how much the economy is producing each month. It combines the four series the NBER watches (payroll employment, industrial production, real income less transfers, real manufacturing and trade sales) by the Conference Board's method for its Coincident Economic Index.</p>
+<p class="gloss last"><b>Trend.</b> The normal path of that index: its 75-month moving average, centred on each month (about three years either side). For the latest three years the months still to come are filled by a forecast, so the newest readings can move as data arrive. The trend is the 0 line on the chart; it is not the red line.</p>
 <div class="chartbox">
   <div class="charthead"><span>Move over the chart to read a month. Scroll or pinch to zoom, drag to move.</span><span class="zoom"><button type="button" id="czleft" title="Earlier" aria-label="Move earlier">&#8249;</button><button type="button" id="czright" title="Later" aria-label="Move later">&#8250;</button><button type="button" id="czin" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="czout" title="Zoom out" aria-label="Zoom out">&minus;</button><button type="button" id="czreset" hidden>Reset zoom</button></span></div>
   <div class="chartscroll"><svg id="chart" viewBox="0 0 1200 380" role="img" aria-label="Deviation of the coincident composite from trend, with recessions and disturbances shaded"></svg></div>
