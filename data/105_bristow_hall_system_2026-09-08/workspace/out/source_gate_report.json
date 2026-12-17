@@ -4,11 +4,11 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-17",
- "checked_at": "2026-12-17 16:43 UTC",
+ "checked_at": "2026-12-17 17:17 UTC",
  "seconds": 64.9,
  "source_calls": 9,
  "source_errors": {
-  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;92a5dc17&#46;1797525868&#46;10a9cb69\n<P>https&#58;&#47;"
+  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;52951eb8&#46;1797527873&#46;1303bb38\n<P>https&#58;&#47;"
  },
  "counts": {
   "home": {
@@ -428,7 +428,7 @@
    "label": "gdpnow",
    "check": "next published",
    "status": "PASS",
-   "value": "2026-12-17",
+   "value": "2026-12-23",
    "period": null,
    "series": "GDPNOW",
    "transform": null,
