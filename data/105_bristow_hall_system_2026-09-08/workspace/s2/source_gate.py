@@ -98,6 +98,10 @@ ARCHIVAL = {
 }
 # a published estimate is allowed only here (the publisher's own nowcast is not our estimate)
 ALLOWED_ESTIMATES = {'GDPNOW'}
+# 1289c (18 Dec 2026): the State pages' claims weeks are built from the Department's ar539.csv. FRED's State claims are another series,
+# a week ahead of that file: when the file cannot be read, FRED can show that a page is ahead of anything published (a phantom, held),
+# never that it is behind (the live tools could not cure it: they build from the file).
+DOL_UNREAD = 'the Department\'s State claims file could not be read; FRED\'s State series has %s, which the file may not carry yet: not judged, not held'
 PUB_ANY = set(DOL_OF) | set(PUB_BEA) | {'INDPRO'}   # 1052: series with a publisher read other than the BLS API
 REV_PUB = {'INDPRO': 0.00005, 'GDPC1': 0.0005, **{k_: 0.5 for k_ in ('PAYEMS', 'USMINE', 'USCONS', 'MANEMP', 'USTPU', 'USINFO', 'USFIRE', 'USPBS', 'USEHS', 'USLAH', 'USSERV', 'USGOVT')}}   # 1273: the payroll series too (the jobs report revises the two months before)   # 1167: series whose publisher's revision of today the update takes before FRED posts it (Gate.publisher_revision): half FRED's last digit
 
@@ -404,13 +408,37 @@ class Sources:
         if key + ':err' in self.c: return None
         try:
             import csv, io
-            txt = self._get('https://oui.doleta.gov/unemploy/csv/ar539.csv')
+            # 1289c (18 Dec 2026): the file is 13 MB and the Department serves it slowly at times; this read (40 s a socket wait, inside
+            # the gate's time budget) failed in every run of 18 December while s2/state539_live.py, which uses curl with 5 minutes, read
+            # it. The gate then judged the State pages against FRED's State claims, a different series a week ahead of the file, and held
+            # them for a week the Department had not posted. Now: the file's headers first (one small request); when they are the ones of
+            # the file last parsed (ops/state/dol539_weeks.json), that parse is used; otherwise curl, 4 minutes, as the reader does.
+            if self.offline: raise RuntimeError('offline')
+            import subprocess, tempfile
+            url = 'https://oui.doleta.gov/unemploy/csv/ar539.csv'; keep_p = os.path.join(ROOT, 'ops', 'state', 'dol539_weeks.json')
+            sig = ''
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, method='HEAD', headers={'User-Agent': UA}), timeout=20) as r_:
+                    sig = '|'.join(str(r_.headers.get(k) or '') for k in ('ETag', 'Last-Modified', 'Content-Length'))
+            except Exception: sig = ''
+            try: kept = json.load(open(keep_p))
+            except Exception: kept = {}
+            if sig.strip('|') and kept.get('sig') == sig and len(kept.get('weeks') or {}) >= 50:
+                self.c[key] = kept['weeks']; return kept['weeks']
+            tf = tempfile.NamedTemporaryFile(suffix='.csv', delete=False); tf.close()
+            self.calls += 1
+            r_ = subprocess.run(['curl', '-sSL', '--max-time', '240', '--retry', '2', '--retry-delay', '5', '-A', UA, '-o', tf.name, url], capture_output=True, text=True)
+            if r_.returncode or os.path.getsize(tf.name) < 1000000: raise RuntimeError('curl %s %s' % (r_.returncode, (r_.stderr or 'short file').strip()[:120]))
+            txt = open(tf.name, encoding='utf-8', errors='replace').read(); os.unlink(tf.name)
             out = {}
             for r in csv.DictReader(io.StringIO(txt)):
                 st = r.get('st'); o = out.setdefault(st, {'ic': '', 'cc': ''})
                 if (r.get('c3') or '').strip() and r['rptdate'] > o['ic']: o['ic'] = r['rptdate'][:10]
                 if (r.get('c8') or '').strip() and (r.get('c2') or '')[:10] > o['cc']: o['cc'] = r['c2'][:10]
             if len(out) < 50: raise RuntimeError('the ETA 539 file has %d States' % len(out))
+            if sig.strip('|'):
+                try: json.dump(dict(what='each State\'s newest week in the Department\'s ar539.csv, as last parsed by the source gate (1289c), and that file\'s headers', sig=sig, weeks=out), open(keep_p, 'w'), indent=0, sort_keys=True)
+                except OSError: pass
             self.c[key] = out; return out
         except Exception as e:
             self.c[key + ':err'] = str(e); self.errors['ETA539'] = str(e); return None
@@ -1388,12 +1416,15 @@ class Gate:
             c = (a.get('through') or {}).get('claims')
             if c:
                 ic = self.dol_series(st, 'ic') or self.S(st + 'ICLAIMS', '2026-01-01')
+                fred_only = ic is not None and not str(ic.sid).startswith('DOL539')       # 1289c: the Department's file was not read
                 # 1289: the Department's file has no publication time: a week this gate first saw minutes ago is new, not stale
                 if ic is not None and ic.dates and c < ic.newest and not any(ic.first_pub.get(d) for d in ic.dates if d > c):
                     self.new_or_stale('state-onset', '%s claims through' % st, 'freshness', 'claims week ' + st, ic.newest, c, c, ic.sid, 'week',
                                       'stale: shows %s but %s was published before the build' % (c, ic.newest))
+                elif fred_only and ic.dates and c < ic.newest:
+                    self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest, DOL_UNREAD % ic.newest)
                 else:
-                    if ic is not None and ic.dates: self.first_seen('claims week ' + st, ic.newest)       # kept for every State, at every run
+                    if ic is not None and ic.dates and not fred_only: self.first_seen('claims week ' + st, ic.newest)       # kept for every State, at every run
                     self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
             # a provisional point must say so
             if ser.get('provisional') is True and not re.search(r'provisional', t[:i] + t[i + 12:], re.I):
@@ -1411,6 +1442,7 @@ class Gate:
         ics = {st: (self.dol_series(st, 'ic') or self.S(st + 'ICLAIMS', '2026-01-01')) for st in STATES}
         um = [mkey(s.newest) for s in urs.values() if s and s.dates]
         iw = {st: s.newest for st, s in ics.items() if s and s.dates}
+        dol_read = any(s is not None and str(s.sid).startswith('DOL539') for s in ics.values())       # 1289c
         # 1052 (20 Nov 2026): the State chronology v4 month needs BOTH its inputs: the State unemployment rate AND the Philadelphia Fed
         # State coincident index (v4 ends at the index file's last month: 1032 state_chronology_v4_growth_cycle_a198_1032.py 'last =
         # X.index[-1]'; stress_map_v3_1_1052.py asserts it; the provisional months start after it). The BLS State release comes about two
@@ -1443,7 +1475,8 @@ class Gate:
             wt = PV.get('weeks_through')
             if wt:
                 st = 'PASS' if wt == nw else 'FAIL'
-                if wt < nw: self.new_or_stale('stress-map', 'provisional weeks through', 'freshness', 'claims week (newest of any State)', nw, wt, wt, 'xxICLAIMS', 'week', 'stale')
+                if wt < nw and not dol_read: self.R.add('stress-map', 'provisional weeks through', 'freshness', 'WARN', wt, wt, 'xxICLAIMS', 'week', nw, DOL_UNREAD % nw)
+                elif wt < nw: self.new_or_stale('stress-map', 'provisional weeks through', 'freshness', 'claims week (newest of any State)', nw, wt, wt, 'xxICLAIMS', 'week', 'stale')
                 else:
                     self.first_seen('claims week (newest of any State)', nw)
                     self.R.add('stress-map', 'provisional weeks through', 'freshness', st, wt, wt, 'xxICLAIMS', 'week', nw,
@@ -1463,7 +1496,8 @@ class Gate:
                     self.unverified('stress-map', 'carried ' + st, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', 'the source could not be read')
                 elif c.get('week') != own:
                     d_ = 'carries the week of %s but the State has published %s' % (c.get('week'), own)
-                    if str(c.get('week') or '') < own: self.new_or_stale('stress-map', 'carried ' + st, 'carried forward', 'claims week ' + st, own, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', d_)
+                    if str(c.get('week') or '') < own and not dol_read: self.R.add('stress-map', 'carried ' + st, 'carried forward', 'WARN', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own, DOL_UNREAD % own)
+                    elif str(c.get('week') or '') < own: self.new_or_stale('stress-map', 'carried ' + st, 'carried forward', 'claims week ' + st, own, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', d_)
                     else: self.R.add('stress-map', 'carried ' + st, 'carried forward', 'FAIL', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own, d_)
                 else:
                     self.R.add('stress-map', 'carried ' + st, 'carried forward', 'PASS', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own,
@@ -1746,7 +1780,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         for r in calf[:30]:
             print('  NEXT DAY %-18s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[:200]))
         if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))
-        if src.errors: print('  sources not reached: %s' % ', '.join(sorted(src.errors)[:20]))
+        if src.errors: print('  sources not reached: %s' % ', '.join('%s (%s)' % (k, str(src.errors[k])[:90]) if k == 'ETA539' else k for k in sorted(src.errors)[:20]))
         if hold:
             print('HOLD source gate: %d published figure(s) disagree with their source or are stale (first: %s %s - %s). Nothing is '
                   'published; the live site keeps the last good build.' % (len(fails), fails[0]['page'], fails[0]['label'],
