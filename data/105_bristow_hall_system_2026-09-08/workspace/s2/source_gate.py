@@ -524,6 +524,9 @@ class Gate:
     # publication time, so the gate now keeps its own: the minute it first saw each State's newest week (ops/state/first_seen.json,
     # committed with the run). A page behind a period first seen less than NEW_GRACE_MIN minutes ago is NEW (a WARN: the build is
     # published, the run starts the live tools if none is under way); behind for longer than that, it is stale and held as before.
+    # 1289d (18 Dec 2026): the claims weeks are kept under 'file week ...' (were 'claims week ...'): on 18 December the gate could not
+    # read the Department's file, took FRED's State series for it and recorded a first sight of the week of 12 December hours before the
+    # file carried it. Only a week read from the file itself is recorded now.
     NEW_GRACE_MIN = 45
 
     def first_seen(self, key, period):
@@ -1425,12 +1428,12 @@ class Gate:
                 fred_only = ic is not None and not str(ic.sid).startswith('DOL539')       # 1289c: the Department's file was not read
                 # 1289: the Department's file has no publication time: a week this gate first saw minutes ago is new, not stale
                 if ic is not None and ic.dates and c < ic.newest and not any(ic.first_pub.get(d) for d in ic.dates if d > c):
-                    self.new_or_stale('state-onset', '%s claims through' % st, 'freshness', 'claims week ' + st, ic.newest, c, c, ic.sid, 'week',
+                    self.new_or_stale('state-onset', '%s claims through' % st, 'freshness', 'file week ' + st, ic.newest, c, c, ic.sid, 'week',
                                       'stale: shows %s but %s was published before the build' % (c, ic.newest))
                 elif fred_only and ic.dates and c < ic.newest:
                     self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest, DOL_UNREAD % ic.newest)
                 else:
-                    if ic is not None and ic.dates and not fred_only: self.first_seen('claims week ' + st, ic.newest)       # kept for every State, at every run
+                    if ic is not None and ic.dates and not fred_only: self.first_seen('file week ' + st, ic.newest)       # kept for every State, at every run
                     self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
             # a provisional point must say so
             if ser.get('provisional') is True and not re.search(r'provisional', t[:i] + t[i + 12:], re.I):
@@ -1482,9 +1485,9 @@ class Gate:
             if wt:
                 st = 'PASS' if wt == nw else 'FAIL'
                 if wt < nw and not dol_read: self.R.add('stress-map', 'provisional weeks through', 'freshness', 'WARN', wt, wt, 'xxICLAIMS', 'week', nw, DOL_UNREAD % nw)
-                elif wt < nw: self.new_or_stale('stress-map', 'provisional weeks through', 'freshness', 'claims week (newest of any State)', nw, wt, wt, 'xxICLAIMS', 'week', 'stale')
+                elif wt < nw: self.new_or_stale('stress-map', 'provisional weeks through', 'freshness', 'file week (newest of any State)', nw, wt, wt, 'xxICLAIMS', 'week', 'stale')
                 else:
-                    self.first_seen('claims week (newest of any State)', nw)
+                    if dol_read: self.first_seen('file week (newest of any State)', nw)
                     self.R.add('stress-map', 'provisional weeks through', 'freshness', st, wt, wt, 'xxICLAIMS', 'week', nw,
                                '' if st == 'PASS' else 'after the newest week: phantom')
                 if PV.get('last') and PV['last'] > mkey(wt):
@@ -1503,7 +1506,7 @@ class Gate:
                 elif c.get('week') != own:
                     d_ = 'carries the week of %s but the State has published %s' % (c.get('week'), own)
                     if str(c.get('week') or '') < own and not dol_read: self.R.add('stress-map', 'carried ' + st, 'carried forward', 'WARN', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own, DOL_UNREAD % own)
-                    elif str(c.get('week') or '') < own: self.new_or_stale('stress-map', 'carried ' + st, 'carried forward', 'claims week ' + st, own, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', d_)
+                    elif str(c.get('week') or '') < own: self.new_or_stale('stress-map', 'carried ' + st, 'carried forward', 'file week ' + st, own, c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', d_)
                     else: self.R.add('stress-map', 'carried ' + st, 'carried forward', 'FAIL', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own, d_)
                 else:
                     self.R.add('stress-map', 'carried ' + st, 'carried forward', 'PASS', c.get('week'), c.get('week'), st + 'ICLAIMS', 'week', own,
@@ -1711,7 +1714,10 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
     # earlier week; never a phantom or a mismatch) is NEW while its newer period was first seen under NEW_GRACE_MIN minutes ago.
     for r in R.rows:
         d_ = str(r.get('detail') or '')
-        if (r.get('status') == 'FAIL' and not r.get('grace_spent') and r.get('page') in ('state-onset', 'stress-map') and r.get('check') in ('freshness', 'carried forward')
+        # 1289d: and every row checked against the Department's file, on any page (the file carries no publication time: the data page's
+        # State claims rows were 'published before the build' the minute the file changed)
+        if (r.get('status') == 'FAIL' and not r.get('grace_spent') and (r.get('page') in ('state-onset', 'stress-map') or str(r.get('series') or '').startswith('DOL539'))
+                and r.get('check') in ('freshness', 'carried forward')
                 and r.get('expected') and (d_.startswith('stale') or d_.startswith('carries the week'))):
             age = g.first_seen('behind|%s|%s' % (r['page'], r.get('label')), r['expected'])
             if age is not None:
