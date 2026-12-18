@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-18 13:13",
+ "built_at": "2026-12-18 16:06",
  "version": "C1019+E22",
  "census_date": "2026-12-18",
  "feeds": [
@@ -86,10 +86,10 @@
    "series": "SP500",
    "source": "Yahoo Finance close at the 5:05 PM ET run, corrected to the official close on FRED (SP500), which FRED posts the same evening, about 8 PM ET",
    "every": "Every trading day - read at the 5:05 PM ET run",
-   "through": "2026-12-17",
-   "next": "2026-12-18",
+   "through": "2026-12-18",
+   "next": "2026-12-21",
    "link": "https://finance.yahoo.com/quote/%5EGSPC/",
-   "value": "7,196.60",
+   "value": "7,301.33",
    "backup": "the official FRED SP500 close when the chart feed fails (two independent quotes)",
    "format_check": "q41: reading matches the readings table; two sources compared",
    "auto": "yes"
@@ -194,7 +194,7 @@
   {
    "channel": "S&P 500 close",
    "status": "current",
-   "last": "2026-12-17",
+   "last": "2026-12-18",
    "limit_days": 5,
    "substitute": null
   }
@@ -203,14 +203,14 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
+   "UNRATE": "FRED API",
    "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
-   "UNRATE": "FRED API",
-   "JTSQUR": "FRED API",
    "UNEMPLOY": "FRED API",
+   "JTSQUR": "FRED API",
+   "CPIAUCSL": "FRED API",
    "ICSA": "FRED API",
-   "IURSA": "FRED API",
-   "CPIAUCSL": "FRED API"
+   "IURSA": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",
