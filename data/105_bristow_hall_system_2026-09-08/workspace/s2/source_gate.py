@@ -427,8 +427,14 @@ class Sources:
                 self.c[key] = kept['weeks']; return kept['weeks']
             tf = tempfile.NamedTemporaryFile(suffix='.csv', delete=False); tf.close()
             self.calls += 1
-            r_ = subprocess.run(['curl', '-sSL', '--max-time', '240', '--retry', '2', '--retry-delay', '5', '-A', UA, '-o', tf.name, url], capture_output=True, text=True)
-            if r_.returncode or os.path.getsize(tf.name) < 1000000: raise RuntimeError('curl %s %s' % (r_.returncode, (r_.stderr or 'short file').strip()[:120]))
+            # 1289d (18 Dec 2026): with the gate's own User-Agent the Department answered with a short page ("curl 0 short file", runs
+            # 50333727077 and 50333740016) while the reader's plain curl got the file: plain curl first, the gate's name second.
+            for agent in ([], ['-A', UA]):
+                r_ = subprocess.run(['curl', '-sSL', '--max-time', '240', '--retry', '2', '--retry-delay', '5'] + agent + ['-o', tf.name, url], capture_output=True, text=True)
+                if not r_.returncode and os.path.getsize(tf.name) >= 1000000: break
+            else:
+                head_ = open(tf.name, 'rb').read(80).decode('utf-8', 'replace').replace('\n', ' ') if os.path.exists(tf.name) else ''
+                raise RuntimeError('curl %s %s' % (r_.returncode, (r_.stderr or 'short file (%d bytes: %s)' % (os.path.getsize(tf.name), head_)).strip()[:120]))
             txt = open(tf.name, encoding='utf-8', errors='replace').read(); os.unlink(tf.name)
             out = {}
             for r in csv.DictReader(io.StringIO(txt)):
@@ -1780,7 +1786,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         for r in calf[:30]:
             print('  NEXT DAY %-18s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[:200]))
         if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))
-        if src.errors: print('  sources not reached: %s' % ', '.join('%s (%s)' % (k, str(src.errors[k])[:90]) if k == 'ETA539' else k for k in sorted(src.errors)[:20]))
+        if src.errors: print('  sources not reached: %s' % ', '.join('%s (%s)' % (k, str(src.errors[k])[:150]) if k == 'ETA539' else k for k in sorted(src.errors)[:20]))
         if hold:
             print('HOLD source gate: %d published figure(s) disagree with their source or are stale (first: %s %s - %s). Nothing is '
                   'published; the live site keeps the last good build.' % (len(fails), fails[0]['page'], fails[0]['label'],
