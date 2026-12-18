@@ -524,7 +524,9 @@ class Gate:
         """the page is behind `newest`: NEW (a WARN) while the live tools can still be bringing it in, a FAIL after that"""
         age = self.first_seen(key, newest)
         if age is None:
-            self.R.add(page, label, check, 'FAIL', value, period, series, transform, newest, stale_detail); return False
+            self.R.add(page, label, check, 'FAIL', value, period, series, transform, newest, stale_detail)
+            self.R.rows[-1]['grace_spent'] = True      # judged here: the pass at the end of run() gives it no second grace
+            return False
         self.R.add(page, label, check, 'WARN', value, period, series, transform, newest,
                    'NEW at the publisher: %s first seen %d minute(s) ago, the live tools are bringing it in (held only if still missing %d minutes after it was first seen)'
                    % (newest, max(0, int(age)), self.NEW_GRACE_MIN))
@@ -1387,9 +1389,9 @@ class Gate:
             if c:
                 ic = self.dol_series(st, 'ic') or self.S(st + 'ICLAIMS', '2026-01-01')
                 # 1289: the Department's file has no publication time: a week this gate first saw minutes ago is new, not stale
-                if ic is not None and ic.dates and c < ic.newest and not any(ic.first_pub.get(d) for d in ic.dates if d > c) \
-                        and self.first_seen('claims week ' + st, ic.newest) is not None:
-                    self.new_or_stale('state-onset', '%s claims through' % st, 'freshness', 'claims week ' + st, ic.newest, c, c, ic.sid, 'week', '')
+                if ic is not None and ic.dates and c < ic.newest and not any(ic.first_pub.get(d) for d in ic.dates if d > c):
+                    self.new_or_stale('state-onset', '%s claims through' % st, 'freshness', 'claims week ' + st, ic.newest, c, c, ic.sid, 'week',
+                                      'stale: shows %s but %s was published before the build' % (c, ic.newest))
                 else:
                     if ic is not None and ic.dates: self.first_seen('claims week ' + st, ic.newest)       # kept for every State, at every run
                     self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
@@ -1669,7 +1671,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
     # earlier week; never a phantom or a mismatch) is NEW while its newer period was first seen under NEW_GRACE_MIN minutes ago.
     for r in R.rows:
         d_ = str(r.get('detail') or '')
-        if (r.get('status') == 'FAIL' and r.get('page') in ('state-onset', 'stress-map') and r.get('check') in ('freshness', 'carried forward')
+        if (r.get('status') == 'FAIL' and not r.get('grace_spent') and r.get('page') in ('state-onset', 'stress-map') and r.get('check') in ('freshness', 'carried forward')
                 and r.get('expected') and (d_.startswith('stale') or d_.startswith('carries the week'))):
             age = g.first_seen('behind|%s|%s' % (r['page'], r.get('label')), r['expected'])
             if age is not None:
