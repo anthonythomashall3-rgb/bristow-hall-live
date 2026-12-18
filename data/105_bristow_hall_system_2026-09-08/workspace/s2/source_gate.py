@@ -505,6 +505,21 @@ class Gate:
         except ValueError: return None
         return age if -5 <= age <= self.NEW_GRACE_MIN else None
 
+    # 1289b (18 Dec 2026): THE STATE RELEASE AT THE BLS ITSELF. On the State release of 18 December (10:00) the live tools rebuilt the
+    # State pages from the BLS with November; FRED had not posted, the gate knew only FRED for the State rates and State payrolls, called
+    # all 50 States' newest month a phantom, and the live tools published nothing (run 50323151699). The BLS releases every State at
+    # once, so three States (Alabama, California, Wyoming) are asked for the newest month of each kind, in one request, and only when
+    # a page is ahead of FRED.
+    STATE_PROBE = {'ur': ['LASST010000000000003', 'LASST060000000000003', 'LASST560000000000003'],
+                   'na': ['SMS01000000000000001', 'SMS06000000000000001', 'SMS56000000000000001']}
+
+    def state_pub_month(self, kind):
+        """the newest month ('YYYY-MM') the BLS has for the State unemployment rates ('ur') or State payrolls ('na'); None if not read"""
+        try: j = self.src.bls(self.STATE_PROBE['ur'] + self.STATE_PROBE['na'], self.now.year - 1) or {}
+        except Exception: return None
+        ms = [m for sid in self.STATE_PROBE[kind] for m in (j.get(sid) or {}) if m[5:7] <= '12']
+        return max(ms) if ms else None
+
     def new_or_stale(self, page, label, check, key, newest, value, period, series, transform, stale_detail):
         """the page is behind `newest`: NEW (a WARN) while the live tools can still be bringing it in, a FAIL after that"""
         age = self.first_seen(key, newest)
@@ -737,6 +752,7 @@ class Gate:
         # 1253 (1 Dec 2026): a State coincident index (<ST>PHCI) is read from the Philadelphia Fed's own file, which the State chronology uses and which
         # is posted before FRED has it. On 1 Dec 2026 the file had October, FRED had September, and the data-page row was held as 'carried forward'.
         if len(sid) == 6 and sid.endswith('PHCI'): return self.src.philly_newest()
+        if len(sid) == 4 and sid.endswith('NA') and sid[:2] in STATES: return self.state_pub_month('na')       # 1289b: State payrolls (thru.ind_st)
         return None
 
     def bls_pub(self, sid):
@@ -1360,7 +1376,9 @@ class Gate:
                                       'stale: both v4 inputs have %s (the Philadelphia Fed\'s file)' % pn)
                 for k, v in (('now.last_month', (a.get('now') or {}).get('last_month')), ('dg.rt', (a.get('dg') or {}).get('rt')),
                              ('sahm: last month', ((a.get('sahm') or {}).get('dates') or [None])[-1])):
-                    if v and v > newest:
+                    if v and v > newest and (self.state_pub_month('ur') or '') >= v:
+                        self.R.add('state-onset', '%s %s' % (st, k), 'phantom', 'PASS', v, v, st + 'UR', None, v, 'newest at the BLS (FRED has not posted it yet)')
+                    elif v and v > newest:
                         self.R.add('state-onset', '%s %s' % (st, k), 'phantom', 'FAIL', v, v, st + 'UR', None, newest, 'after the newest published month')
                     elif v and last and v != last and k == 'now.last_month':
                         self.R.add('state-onset', '%s %s' % (st, k), 'carried forward', 'FAIL', v, v, None, None, last, 'the label is not the chart\'s last month')
