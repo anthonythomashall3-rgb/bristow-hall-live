@@ -956,7 +956,9 @@ jobs:
           BUSY=$(printf '%s' "$RUNS" | jq '[.workflow_runs[] | select(.event != "pull_request" and (.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested"))] | length')
           if [ "${BUSY:-0}" != "0" ]; then echo "a live-tools.yml run is queued or under way ($BUSY): not started again"; exit 0; fi
           N=$(printf '%s' "$RUNS" | jq --arg s "$SINCE" '[.workflow_runs[] | select(.created_at >= $s and .event == "workflow_dispatch" and .actor.login == "github-actions[bot]")] | length')
-          if [ "${N:-0}" -ge 2 ]; then echo "live-tools.yml already started by the workflows twice in the last 3 hours ($N): not started again"; exit 0; fi
+          # 1289b (18 Dec 2026): four, not two. Two publishers in one morning (the Department's week at 9:45, the BLS counties at 10:00)
+          # and the release slots' own starts used the two up; a NEW line ends by itself 45 minutes after the first sight, so the loop stays closed.
+          if [ "${N:-0}" -ge 4 ]; then echo "live-tools.yml already started by the workflows four times in the last 3 hours ($N): not started again"; exit 0; fi
           gh workflow run live-tools.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=full && echo "State figures new or stale: live-tools.yml started; it deploys the site when it has refreshed them" | tee -a "$GITHUB_WORKSPACE/run.log"
 
       # THE SITE CONTRACT (16 Nov 2026; Anthony: "MAKE SURE NO ISSUES LIKE THIS EVER HAPPEN AGAIN"). The forecaster step died on a page the
