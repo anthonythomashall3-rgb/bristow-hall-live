@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-18 10:44",
+ "built_at": "2026-12-18 11:05",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-18T15:45:35Z",
+ "generated_utc": "2026-12-18T16:07:28Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1708,7 +1708,7 @@
    "agrees_with_build": false,
    "build_next": "2027-01-26",
    "confirmed_through": null,
-   "fred_clock": "10:53",
+   "fred_clock": "10:45",
    "freq": "monthly",
    "ids": "alna ... wyna",
    "link": "/state-onset/",
@@ -1751,7 +1751,7 @@
    "agrees_with_build": false,
    "build_next": "2027-01-26",
    "confirmed_through": null,
-   "fred_clock": "10:53",
+   "fred_clock": "10:45",
    "freq": "monthly",
    "ids": "alur ... wyur",
    "link": "/state-onset/",
@@ -1794,7 +1794,7 @@
    "agrees_with_build": false,
    "build_next": "2027-01-26",
    "confirmed_through": null,
-   "fred_clock": "10:53",
+   "fred_clock": "10:45",
    "freq": "monthly",
    "ids": "alnan ... wynan, alurn ... wyurn",
    "link": "/state-onset/",

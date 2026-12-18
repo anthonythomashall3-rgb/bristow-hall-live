@@ -1,14 +1,14 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-18",
- "checked_at": "2026-12-18 15:45 UTC",
- "seconds": 70.3,
- "source_calls": 21,
+ "checked_at": "2026-12-18 16:07 UTC",
+ "seconds": 3.9,
+ "source_calls": 5,
  "source_errors": {
-  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;b02d3e17&#46;1797608779&#46;14606ce8\n<P>https&#58;&#47;"
+  "ETA539": "curl 0 short file"
  },
  "counts": {
   "home": {
@@ -47,8 +47,7 @@
   },
   "stress-map": {
    "PASS": 7,
-   "FAIL": 1,
-   "WARN": 2
+   "WARN": 3
   },
   "forecaster": {
    "PASS": 6,
@@ -58,26 +57,12 @@
  "totals": {
   "checks": 405,
   "figures": 270,
-  "fail": 1,
-  "warn": 132,
+  "fail": 0,
+  "warn": 133,
   "unverified": 0,
   "passed": 266
  },
- "failures": [
-  {
-   "page": "stress-map",
-   "label": "provisional weeks through",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-12-05",
-   "period": "2026-12-05",
-   "series": "xxICLAIMS",
-   "transform": "week",
-   "expected": "2026-12-12",
-   "detail": "stale",
-   "grace_spent": true
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "rows": [
   {
@@ -1827,7 +1812,7 @@
    "status": "WARN",
    "value": "",
    "period": "2026-10-01",
-   "series": "CAUR",
+   "series": "ALUR",
    "transform": "file",
    "expected": "2026-11-01",
    "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
@@ -2439,7 +2424,7 @@
    "status": "WARN",
    "value": "",
    "period": "2026-10-01",
-   "series": "CAUR",
+   "series": "ALUR",
    "transform": "file",
    "expected": "2026-11-01",
    "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
@@ -3543,7 +3528,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "AKUR",
+   "series": "AKPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3558,7 +3543,7 @@
    "series": "AKICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3567,7 +3552,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "ALUR",
+   "series": "ALPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3582,7 +3567,7 @@
    "series": "ALICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3615,7 +3600,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "AZUR",
+   "series": "AZPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3630,7 +3615,7 @@
    "series": "AZICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3654,7 +3639,7 @@
    "series": "CAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3663,7 +3648,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "COUR",
+   "series": "COPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3678,7 +3663,7 @@
    "series": "COICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3711,7 +3696,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "DEUR",
+   "series": "DEPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3726,7 +3711,7 @@
    "series": "DEICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3735,7 +3720,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "FLUR",
+   "series": "FLPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3750,7 +3735,7 @@
    "series": "FLICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3759,7 +3744,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "GAUR",
+   "series": "GAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3774,7 +3759,7 @@
    "series": "GAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3783,7 +3768,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "HIUR",
+   "series": "HIPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3798,7 +3783,7 @@
    "series": "HIICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3807,7 +3792,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "IAUR",
+   "series": "IAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3822,7 +3807,7 @@
    "series": "IAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3831,7 +3816,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "IDUR",
+   "series": "IDPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3846,7 +3831,7 @@
    "series": "IDICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3855,7 +3840,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "ILUR",
+   "series": "ILPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3870,7 +3855,7 @@
    "series": "ILICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3879,7 +3864,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "INUR",
+   "series": "INPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3894,7 +3879,7 @@
    "series": "INICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3903,7 +3888,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "KSUR",
+   "series": "KSPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3927,7 +3912,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "KYUR",
+   "series": "KYPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3942,7 +3927,7 @@
    "series": "KYICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3951,7 +3936,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "LAUR",
+   "series": "LAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3966,7 +3951,7 @@
    "series": "LAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3975,7 +3960,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MAUR",
+   "series": "MAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -3990,7 +3975,7 @@
    "series": "MAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -3999,7 +3984,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MDUR",
+   "series": "MDPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4014,7 +3999,7 @@
    "series": "MDICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4023,7 +4008,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MEUR",
+   "series": "MEPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4047,7 +4032,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MIUR",
+   "series": "MIPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4062,7 +4047,7 @@
    "series": "MIICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4071,7 +4056,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MNUR",
+   "series": "MNPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4086,7 +4071,7 @@
    "series": "MNICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4095,7 +4080,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MOUR",
+   "series": "MOPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4110,7 +4095,7 @@
    "series": "MOICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4119,7 +4104,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MSUR",
+   "series": "MSPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4143,7 +4128,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "MTUR",
+   "series": "MTPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4158,7 +4143,7 @@
    "series": "MTICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4167,7 +4152,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NCUR",
+   "series": "NCPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4182,7 +4167,7 @@
    "series": "NCICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4191,7 +4176,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NDUR",
+   "series": "NDPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4206,7 +4191,7 @@
    "series": "NDICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4215,7 +4200,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NEUR",
+   "series": "NEPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4230,7 +4215,7 @@
    "series": "NEICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4239,7 +4224,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NHUR",
+   "series": "NHPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4254,7 +4239,7 @@
    "series": "NHICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4263,7 +4248,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NJUR",
+   "series": "NJPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4278,7 +4263,7 @@
    "series": "NJICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4287,7 +4272,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NMUR",
+   "series": "NMPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4302,7 +4287,7 @@
    "series": "NMICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4311,7 +4296,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NVUR",
+   "series": "NVPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4326,7 +4311,7 @@
    "series": "NVICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4335,7 +4320,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "NYUR",
+   "series": "NYPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4350,7 +4335,7 @@
    "series": "NYICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4359,7 +4344,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "OHUR",
+   "series": "OHPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4374,7 +4359,7 @@
    "series": "OHICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4383,7 +4368,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "OKUR",
+   "series": "OKPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4398,7 +4383,7 @@
    "series": "OKICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4407,7 +4392,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "ORUR",
+   "series": "ORPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4422,7 +4407,7 @@
    "series": "ORICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4431,7 +4416,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "PAUR",
+   "series": "PAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4446,7 +4431,7 @@
    "series": "PAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4455,7 +4440,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "RIUR",
+   "series": "RIPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4470,7 +4455,7 @@
    "series": "RIICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4479,7 +4464,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "SCUR",
+   "series": "SCPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4494,7 +4479,7 @@
    "series": "SCICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4503,7 +4488,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "SDUR",
+   "series": "SDPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4518,7 +4503,7 @@
    "series": "SDICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4527,7 +4512,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "TNUR",
+   "series": "TNPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4542,7 +4527,7 @@
    "series": "TNICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4551,7 +4536,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "TXUR",
+   "series": "TXPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4566,7 +4551,7 @@
    "series": "TXICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4575,7 +4560,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "UTUR",
+   "series": "UTPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4590,7 +4575,7 @@
    "series": "UTICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4599,7 +4584,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "VAUR",
+   "series": "VAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4614,7 +4599,7 @@
    "series": "VAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4623,7 +4608,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "VTUR",
+   "series": "VTPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4638,7 +4623,7 @@
    "series": "VTICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4647,7 +4632,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "WAUR",
+   "series": "WAPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4662,7 +4647,7 @@
    "series": "WAICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4671,7 +4656,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "WIUR",
+   "series": "WIPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4686,7 +4671,7 @@
    "series": "WIICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4695,7 +4680,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "WVUR",
+   "series": "WVPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4710,7 +4695,7 @@
    "series": "WVICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "a newer period (2026-12-12) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "state-onset",
@@ -4719,7 +4704,7 @@
    "status": "PASS",
    "value": "2026-10",
    "period": "2026-10-01",
-   "series": "WYUR",
+   "series": "WYPHCI",
    "transform": "month",
    "expected": "2026-10-01",
    "detail": ""
@@ -4776,14 +4761,13 @@
    "page": "stress-map",
    "label": "provisional weeks through",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "WARN",
    "value": "2026-12-05",
    "period": "2026-12-05",
    "series": "xxICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "stale",
-   "grace_spent": true
+   "detail": "the Department's State claims file could not be read; FRED's State series has 2026-12-12, which the file may not carry yet: not judged, not held"
   },
   {
    "page": "stress-map",
@@ -4843,7 +4827,7 @@
    "series": "LAUCN060370000000003",
    "transform": "month",
    "expected": "2026-11",
-   "detail": "NEW at the publisher: 2026-11 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-11 first seen 22 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "stress-map",
