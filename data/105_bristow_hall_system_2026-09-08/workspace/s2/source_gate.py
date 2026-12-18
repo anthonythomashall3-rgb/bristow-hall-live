@@ -1644,6 +1644,20 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         except Exception as e:      # a gate that crashes on a page holds that page: it never passes silently
             import traceback
             R.add(p, 'the gate itself', 'crash', 'FAIL', detail='%s: %s | %s' % (type(e).__name__, e, traceback.format_exc().splitlines()[-3][:200]))
+    # 1289b (18 Dec 2026): EVERY "BEHIND ITS PUBLISHER" ON THE STATE PAGES GETS THE SAME GRACE, not only the claims weeks. On 18 December
+    # the BLS posted the county unemployment rates at 10:00; the 9:57 run's gate read the stress map as stale four minutes later
+    # (thru.county_laus), held the two pages and told the phone, and the live tools' own gate refused to publish the pages they had just
+    # rebuilt with the Department's new week. Any freshness FAIL of these two pages that says the page is behind (stale / carries an
+    # earlier week; never a phantom or a mismatch) is NEW while its newer period was first seen under NEW_GRACE_MIN minutes ago.
+    for r in R.rows:
+        d_ = str(r.get('detail') or '')
+        if (r.get('status') == 'FAIL' and r.get('page') in ('state-onset', 'stress-map') and r.get('check') in ('freshness', 'carried forward')
+                and r.get('expected') and (d_.startswith('stale') or d_.startswith('carries the week'))):
+            age = g.first_seen('behind|%s|%s' % (r['page'], r.get('label')), r['expected'])
+            if age is not None:
+                r['status'] = 'WARN'
+                r['detail'] = ('NEW at the publisher: %s first seen %d minute(s) ago, the live tools are bringing it in (held only if still missing %d minutes after it was first seen)'
+                               % (r['expected'], max(0, int(age)), Gate.NEW_GRACE_MIN))
     if sources_out: src.save(sources_out)
     if cache_out and not sources_in:   # 1052 speed: what this gate read, stamped with its start, for the next run's prefetch (--prev)
         try:
