@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-18 11:46",
+ "built_at": "2026-12-18 13:13",
  "version": "C1019+E22",
  "census_date": "2026-12-18",
  "feeds": [
@@ -203,16 +203,22 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
-   "JTSJOL": "FRED API",
    "PAYEMS": "FRED API",
+   "JTSJOL": "FRED API",
    "UNRATE": "FRED API",
-   "UNEMPLOY": "FRED API",
-   "CPIAUCSL": "FRED API",
    "JTSQUR": "FRED API",
+   "UNEMPLOY": "FRED API",
    "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "CPIAUCSL": "FRED API"
   },
   "compared_with_bls": [
+   "UNRATE",
+   "PAYEMS",
+   "UNEMPLOY",
+   "JTSJOL",
+   "JTSQUR",
+   "CPIAUCSL",
    "ICSA",
    "IURSA"
   ],

@@ -1,18 +1,28 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-18 11:13",
+   "due_ny": "2026-12-18 10:00",
+   "early": true,
+   "ids": "alna ... wyna",
+   "short": "state payrolls by industry, as first pub"
+  },
+  {
+   "came_in": "2026-12-18 11:13",
+   "due_ny": "2026-12-18 10:00",
+   "early": true,
+   "ids": "alur ... wyur",
+   "short": "state unemployment rates, 50 states and "
+  },
+  {
+   "came_in": "2026-12-18 11:13",
+   "due_ny": "2026-12-18 10:00",
+   "early": true,
+   "ids": "alnan ... wynan, alurn ... wyurn",
+   "short": "state payrolls and unemployment rates, n"
+  }
+ ],
  "early": {
-  "alna ... wyna": {
-   "at": "2026-12-18 11:13",
-   "through": "2026-11-30"
-  },
-  "alnan ... wynan, alurn ... wyurn": {
-   "at": "2026-12-18 11:13",
-   "through": "2026-11-01"
-  },
-  "alur ... wyur": {
-   "at": "2026-12-18 11:13",
-   "through": "2026-11-01"
-  },
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-17 08:32",
    "through": "2026-12-12"
@@ -50,7 +60,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-18 11:52",
+ "last_check_ny": "2026-12-18 13:09",
  "pending": [
   {
    "due_ny": "2026-12-17 08:30",

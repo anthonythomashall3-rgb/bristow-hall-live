@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-18 11:46",
+ "built_at": "2026-12-18 13:13",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-18T16:57:20Z",
+ "generated_utc": "2026-12-18T18:14:43Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -451,11 +451,6 @@
    "time_known": true,
    "time_note": "FRED's posting clock, the median of its last nine posts (the Atlanta Fed publishes no hour)",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-08 12:03",
-     "utc": "2026-12-08T17:03:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-09 12:03",

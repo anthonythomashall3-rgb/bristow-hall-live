@@ -4,20 +4,10 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-18",
- "checked_at": "2026-12-18 16:57 UTC",
- "seconds": 2.4,
+ "checked_at": "2026-12-18 18:14 UTC",
+ "seconds": 2.7,
  "source_calls": 5,
  "source_errors": {
-  "bls_sources": {
-   "CES0000000001": "bls_v2_key2",
-   "CUSR0000SA0": "bls_v2_key2",
-   "JTS000000000000000JOL": "bls_v2_key2",
-   "JTS000000000000000QUR": "bls_v2_key2",
-   "LNS13000000": "bls_v2_key2",
-   "LNS13023621": "bls_v2_key2",
-   "LNS14000000": "bls_v2_key2",
-   "LAUCN060370000000003": "bls_v2_key2"
-  },
   "ETA539": "curl 0 short file"
  },
  "counts": {
