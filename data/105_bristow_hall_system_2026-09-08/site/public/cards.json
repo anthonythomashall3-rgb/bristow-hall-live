@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T21:59:12Z",
+ "built": "2026-12-18T01:38:15Z",
  "size": [
   1200,
   760
@@ -43,11 +43,11 @@
   },
   "/forecaster/": {
    "png": "/forecaster/card.png",
-   "sha256": "86d795510598aa1dec1745e56ac5f8c0dd89228228a951f900a89881537085fd",
+   "sha256": "2ac327a5d08a3a1fd190a61a1329d1f4b97cdb80b15900edee1f7e5c8b759306",
    "on_home": true,
    "w": 2400,
    "h": 1044,
-   "colours": 1716,
+   "colours": 1740,
    "share_not_main": 0.2166
   },
   "/time-machine/": {
