@@ -372,12 +372,12 @@
    "through": "2026-10-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
-   "cur": 78,
+   "cur": 79,
    "first": 82,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2026-12-19T02:15",
    "n_expected": false,
-   "p": "2026-12-17T20:55",
+   "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [
     92
@@ -386,12 +386,12 @@
    "through": "2026-10-31"
   },
   "2 state-onset|bristow-hall state damage line v4|": {
-   "cur": 78,
+   "cur": 79,
    "first": 52,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2026-12-19T02:15",
    "n_expected": false,
-   "p": "2026-12-17T20:55",
+   "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [
     92
@@ -544,31 +544,37 @@
    "through": "2026-11-01"
   },
   "2 state-onset|state payroll employment, 50 states and dc|alna ... wyna": {
-   "cur": 78,
+   "cur": 117,
    "first": 78,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-01"
   },
   "2 state-onset|state payrolls and unemployment rates, not seasonally adjusted|alnan ... wynan, alurn ... wyurn": {
-   "cur": 78,
+   "cur": 117,
    "first": 78,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-01"
   },
   "2 state-onset|state payrolls by industry, as first published|alna ... wyna": {
-   "cur": 78,
+   "cur": 117,
    "first": 108,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [
     108
    ],
@@ -576,11 +582,13 @@
    "through": "2026-10-31"
   },
   "2 state-onset|state payrolls, as first published 1994-2007|alna ... wyna": {
-   "cur": 6987,
+   "cur": 7026,
    "first": 6987,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2007-11-30"
@@ -596,23 +604,25 @@
    "through": "2026-06-30"
   },
   "2 state-onset|state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)|": {
-   "cur": 78,
+   "cur": 79,
    "first": 58,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2026-12-19T02:15",
    "n_expected": false,
-   "p": "2026-12-17T20:55",
+   "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [],
    "since": "2026-11-27",
    "through": "2026-10-01"
   },
   "2 state-onset|state unemployment rates, 50 states and dc|alur ... wyur": {
-   "cur": 78,
+   "cur": 117,
    "first": 78,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-01"
@@ -634,12 +644,12 @@
    "through": "2026-12-05"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
-   "cur": 78,
+   "cur": 79,
    "first": 82,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2026-12-19T02:15",
    "n_expected": false,
-   "p": "2026-12-17T20:55",
+   "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [
     92
@@ -648,12 +658,12 @@
    "through": "2026-10-31"
   },
   "3 stress-map|bristow-hall state damage line v4|": {
-   "cur": 78,
+   "cur": 79,
    "first": 52,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2026-12-19T02:15",
    "n_expected": false,
-   "p": "2026-12-17T20:55",
+   "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [
     92
@@ -691,9 +701,9 @@
    "cur": 1,
    "first": 1,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2026-12-18T16:45",
    "n_expected": false,
-   "p": "2026-12-18T02:15",
+   "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [
     2,
@@ -801,21 +811,25 @@
    "through": "2024-01-01"
   },
   "3 stress-map|state payroll employment, not seasonally adjusted (history layer before 1979-07)|alnan ... wynan": {
-   "cur": 108,
+   "cur": 147,
    "first": 108,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-09-01"
   },
   "3 stress-map|state payrolls by supersector|": {
-   "cur": 78,
+   "cur": 117,
    "first": 78,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-31"
@@ -841,11 +855,13 @@
    "through": "2026-06-30"
   },
   "3 stress-map|state unemployment rates, 50 states and dc|alur ... wyur": {
-   "cur": 78,
+   "cur": 117,
    "first": 78,
    "last": "2026-12-18",
-   "n": "2026-12-18T15:00",
+   "n": "2027-01-26T15:00",
    "n_expected": false,
+   "p": "2026-12-18T15:00",
+   "p_expected": false,
    "peaks": [],
    "since": "2026-11-20",
    "through": "2026-10-01"

@@ -1,14 +1,14 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "PASS",
+ "decision": "HOLD",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-18",
- "checked_at": "2026-12-18 14:45 UTC",
- "seconds": 83.1,
- "source_calls": 44,
+ "checked_at": "2026-12-18 15:03 UTC",
+ "seconds": 64.6,
+ "source_calls": 9,
  "source_errors": {
-  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;2d643017&#46;1797605171&#46;40b8e9f6\n<P>https&#58;&#47;"
+  "ETA539": "HTTP 403 <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P>\nReference&#32;&#35;18&#46;ac2d3e17&#46;1797606223&#46;2f888f77\n<P>https&#58;&#47;"
  },
  "counts": {
   "home": {
@@ -27,13 +27,13 @@
    "WARN": 3
   },
   "data/state-onset": {
-   "WARN": 18,
-   "PASS": 20,
+   "WARN": 22,
+   "PASS": 16,
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 15,
-   "PASS": 32,
+   "WARN": 16,
+   "PASS": 31,
    "INFO": 5
   },
   "data/forecaster": {
@@ -49,8 +49,9 @@
    "WARN": 44
   },
   "stress-map": {
-   "PASS": 9,
-   "WARN": 1
+   "PASS": 8,
+   "WARN": 1,
+   "FAIL": 1
   },
   "forecaster": {
    "PASS": 6,
@@ -60,12 +61,25 @@
  "totals": {
   "checks": 406,
   "figures": 271,
-  "fail": 0,
-  "warn": 122,
+  "fail": 1,
+  "warn": 127,
   "unverified": 0,
-  "passed": 278
+  "passed": 272
  },
- "failures": [],
+ "failures": [
+  {
+   "page": "stress-map",
+   "label": "thru.county_laus",
+   "check": "freshness",
+   "status": "FAIL",
+   "value": "2026-10",
+   "period": "2026-10",
+   "series": "LAUCN060370000000003",
+   "transform": "month",
+   "expected": "2026-11",
+   "detail": "stale"
+  }
+ ],
  "calendar_failures": [],
  "rows": [
   {
@@ -1752,13 +1766,13 @@
    "page": "data/state-onset",
    "label": "state payrolls by industry, as first published",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-18",
+   "status": "WARN",
+   "value": "2027-01-26",
    "period": null,
    "series": "ALNA",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 112 (State Employment and Unemployment)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -1812,13 +1826,13 @@
    "page": "data/state-onset",
    "label": "state payroll employment, 50 states and dc",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-18",
+   "status": "WARN",
+   "value": "2027-01-26",
    "period": null,
    "series": "ALNA",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 112 (State Employment and Unemployment)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -1836,13 +1850,13 @@
    "page": "data/state-onset",
    "label": "state unemployment rates, 50 states and dc",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-18",
+   "status": "WARN",
+   "value": "2027-01-26",
    "period": null,
    "series": "ALUR",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 112 (State Employment and Unemployment)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -1860,13 +1874,13 @@
    "page": "data/state-onset",
    "label": "state payrolls and unemployment rates, not seasonally adjusted",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-18",
+   "status": "WARN",
+   "value": "2027-01-26",
    "period": null,
    "series": "ALNAN",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 112 (State Employment and Unemployment)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -2425,12 +2439,12 @@
    "label": "state payrolls by supersector",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-18",
+   "value": "2027-01-26",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2448,13 +2462,13 @@
    "page": "data/stress-map",
    "label": "state unemployment rates, 50 states and dc",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-18",
+   "status": "WARN",
+   "value": "2027-01-26",
    "period": null,
    "series": "ALUR",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 112 (State Employment and Unemployment)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -4782,7 +4796,7 @@
    "series": "xxICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 18 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "stress-map",
@@ -4836,13 +4850,13 @@
    "page": "stress-map",
    "label": "thru.county_laus",
    "check": "freshness",
-   "status": "PASS",
+   "status": "FAIL",
    "value": "2026-10",
    "period": "2026-10",
-   "series": "CALOSA7URN",
+   "series": "LAUCN060370000000003",
    "transform": "month",
-   "expected": "2026-10",
-   "detail": "the BLS API could not be read; FRED carries the same month"
+   "expected": "2026-11",
+   "detail": "stale"
   },
   {
    "page": "stress-map",
