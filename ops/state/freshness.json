@@ -544,31 +544,35 @@
    "through": "2026-11-01"
   },
   "2 state-onset|state payroll employment, 50 states and dc|alna ... wyna": {
-   "cur": 117,
+   "cur": 86,
    "first": 78,
    "last": "2026-12-18",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    117
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-01"
+   "through": "2026-11-01"
   },
   "2 state-onset|state payrolls and unemployment rates, not seasonally adjusted|alnan ... wynan, alurn ... wyurn": {
-   "cur": 117,
+   "cur": 86,
    "first": 78,
    "last": "2026-12-18",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    117
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-01"
+   "through": "2026-11-01"
   },
   "2 state-onset|state payrolls by industry, as first published|alna ... wyna": {
-   "cur": 117,
+   "cur": 86,
    "first": 108,
    "last": "2026-12-18",
    "n": "2027-01-26T15:00",
@@ -576,10 +580,11 @@
    "p": "2026-12-18T15:00",
    "p_expected": false,
    "peaks": [
-    108
+    108,
+    117
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "2 state-onset|state payrolls, as first published 1994-2007|alna ... wyna": {
    "cur": 7026,
@@ -616,16 +621,18 @@
    "through": "2026-10-01"
   },
   "2 state-onset|state unemployment rates, 50 states and dc|alur ... wyur": {
-   "cur": 117,
+   "cur": 86,
    "first": 78,
    "last": "2026-12-18",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    117
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-01"
+   "through": "2026-11-01"
   },
   "2 state-onset|state weekly claims, eta 539|aliclaims ... wyiclaims, alcclaims ... wycclaims": {
    "cur": 19,
@@ -672,7 +679,7 @@
    "through": "2026-10-31"
   },
   "3 stress-map|county unemployment rates and labor force, 3,143 counties (bls flat file)|": {
-   "cur": 90,
+   "cur": 59,
    "first": 92,
    "last": "2026-12-18",
    "n": "2026-12-30T15:00",
@@ -680,10 +687,11 @@
    "p": "2026-12-02T15:00",
    "p_expected": false,
    "peaks": [
-    92
+    92,
+    90
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "3 stress-map|county unemployment rates and labor force, 3,143 counties (held base file; each stress-map run merges the newest bls county file over it)|": {
    "cur": 182,
@@ -698,7 +706,7 @@
    "through": "2026-07-31"
   },
   "3 stress-map|live recession chronology (the detector)|": {
-   "cur": 1,
+   "cur": 0,
    "first": 1,
    "last": "2026-12-18",
    "n": "2026-12-18T16:45",
@@ -710,11 +718,11 @@
     2,
     2,
     2,
-    2,
+    1,
     1
    ],
    "since": "2026-11-20",
-   "through": "2026-12-17"
+   "through": "2026-12-18"
   },
   "3 stress-map|national disturbance register v3.2|payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1": {
    "cur": 83,
@@ -823,16 +831,18 @@
    "through": "2026-09-01"
   },
   "3 stress-map|state payrolls by supersector|": {
-   "cur": 117,
+   "cur": 86,
    "first": 78,
    "last": "2026-12-18",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    117
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "3 stress-map|state personal income, quarterly (sqinc4)|alotot ... wyotot, alwtot ... wywtot": {
    "cur": 266,
@@ -855,16 +865,18 @@
    "through": "2026-06-30"
   },
   "3 stress-map|state unemployment rates, 50 states and dc|alur ... wyur": {
-   "cur": 117,
+   "cur": 86,
    "first": 78,
    "last": "2026-12-18",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    117
+   ],
    "since": "2026-11-20",
-   "through": "2026-10-01"
+   "through": "2026-11-01"
   },
   "4 forecaster|1-year treasury yield, monthly average|gs1": {
    "cur": 64,

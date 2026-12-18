@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-18",
- "checked_at": "2026-12-18 16:07 UTC",
- "seconds": 3.9,
+ "checked_at": "2026-12-18 16:13 UTC",
+ "seconds": 6.5,
  "source_calls": 5,
  "source_errors": {
   "ETA539": "curl 0 short file"
@@ -24,13 +24,13 @@
    "WARN": 3
   },
   "data/state-onset": {
-   "WARN": 26,
-   "PASS": 12,
+   "WARN": 22,
+   "PASS": 16,
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 17,
-   "PASS": 30,
+   "WARN": 16,
+   "PASS": 31,
    "INFO": 5
   },
   "data/forecaster": {
@@ -46,8 +46,8 @@
    "WARN": 44
   },
   "stress-map": {
-   "PASS": 7,
-   "WARN": 3
+   "PASS": 9,
+   "WARN": 1
   },
   "forecaster": {
    "PASS": 6,
@@ -58,9 +58,9 @@
   "checks": 405,
   "figures": 270,
   "fail": 0,
-  "warn": 133,
+  "warn": 126,
   "unverified": 0,
-  "passed": 266
+  "passed": 273
  },
  "failures": [],
  "calendar_failures": [],
@@ -1615,6 +1615,78 @@
   },
   {
    "page": "data/state-onset",
+   "label": "state payrolls by industry, as first published",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALNA",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state payrolls by industry, as first published",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-26",
+   "period": null,
+   "series": "ALNA",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state payroll employment, 50 states and dc",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALNA",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state payroll employment, 50 states and dc",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-26",
+   "period": null,
+   "series": "ALNA",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state unemployment rates, 50 states and dc",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALUR",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state unemployment rates, 50 states and dc",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-26",
+   "period": null,
+   "series": "ALUR",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
    "label": "consumer price index: CPIAUCSL",
    "check": "freshness",
    "status": "PASS",
@@ -1648,6 +1720,30 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-18 for release 10; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state payrolls and unemployment rates, not seasonally adjusted",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALNAN",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state payrolls and unemployment rates, not seasonally adjusted",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-26",
+   "period": null,
+   "series": "ALNAN",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -1723,30 +1819,6 @@
   },
   {
    "page": "data/state-onset",
-   "label": "state payrolls by industry, as first published",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALNA",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state payrolls by industry, as first published",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-26",
-   "period": null,
-   "series": "ALNA",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/state-onset",
    "label": "bristow-hall state chronology v4",
    "check": "next published",
    "status": "WARN",
@@ -1780,78 +1852,6 @@
    "transform": null,
    "expected": null,
    "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state payroll employment, 50 states and dc",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALNA",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state payroll employment, 50 states and dc",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-26",
-   "period": null,
-   "series": "ALNA",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state unemployment rates, 50 states and dc",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALUR",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state unemployment rates, 50 states and dc",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-26",
-   "period": null,
-   "series": "ALUR",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state payrolls and unemployment rates, not seasonally adjusted",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALNAN",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state payrolls and unemployment rates, not seasonally adjusted",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-26",
-   "period": null,
-   "series": "ALNAN",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -1955,7 +1955,7 @@
    "check": "value",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-17",
+   "period": "2026-12-18",
    "series": "",
    "transform": "derived",
    "expected": null,
@@ -1967,7 +1967,7 @@
    "check": "freshness",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-17",
+   "period": "2026-12-18",
    "series": null,
    "transform": null,
    "expected": null,
@@ -2008,6 +2008,18 @@
    "transform": null,
    "expected": null,
    "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "county unemployment rates and labor force, 3,143 counties (bls flat file)",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-30",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2311,6 +2323,54 @@
   },
   {
    "page": "data/stress-map",
+   "label": "state payrolls by supersector",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-11-30",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state payrolls by supersector",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-26",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state unemployment rates, 50 states and dc",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALUR",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state unemployment rates, 50 states and dc",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-26",
+   "period": null,
+   "series": "ALUR",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/stress-map",
    "label": "bristow-hall state chronology v4",
    "check": "next published",
    "status": "WARN",
@@ -2380,66 +2440,6 @@
    "transform": null,
    "expected": null,
    "detail": "archival: the frozen v3.2 register (dated through 2024-06)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "county unemployment rates and labor force, 3,143 counties (bls flat file)",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-30",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state payrolls by supersector",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-31",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state payrolls by supersector",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-26",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state unemployment rates, 50 states and dc",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALUR",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state unemployment rates, 50 states and dc",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-26",
-   "period": null,
-   "series": "ALUR",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-18 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -4809,25 +4809,25 @@
    "page": "stress-map",
    "label": "thru.ind_st",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "ALNA",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-18, on or after the build day: the next run takes it"
+   "detail": ""
   },
   {
    "page": "stress-map",
    "label": "thru.county_laus",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11",
    "series": "LAUCN060370000000003",
    "transform": "month",
    "expected": "2026-11",
-   "detail": "NEW at the publisher: 2026-11 first seen 22 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "stress-map",

@@ -1,6 +1,18 @@
 {
  "came_in": [],
  "early": {
+  "alna ... wyna": {
+   "at": "2026-12-18 11:13",
+   "through": "2026-11-30"
+  },
+  "alnan ... wynan, alurn ... wyurn": {
+   "at": "2026-12-18 11:13",
+   "through": "2026-11-01"
+  },
+  "alur ... wyur": {
+   "at": "2026-12-18 11:13",
+   "through": "2026-11-01"
+  },
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-17 08:32",
    "through": "2026-12-12"
@@ -38,7 +50,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-18 11:02",
+ "last_check_ny": "2026-12-18 11:08",
  "pending": [
   {
    "due_ny": "2026-12-17 08:30",
