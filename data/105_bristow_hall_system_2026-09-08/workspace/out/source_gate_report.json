@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-19",
- "checked_at": "2026-12-19 15:33 UTC",
- "seconds": 20.2,
- "source_calls": 37,
+ "checked_at": "2026-12-19 15:37 UTC",
+ "seconds": 4.0,
+ "source_calls": 5,
  "source_errors": {},
  "counts": {
   "home": {
@@ -1048,7 +1048,7 @@
    "series": "DOL539:US*:cc",
    "transform": "file",
    "expected": "2026-12-05",
-   "detail": "NEW at the publisher: 2026-12-05 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-05 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "data/detector",
@@ -1504,7 +1504,7 @@
    "series": "DOL539:US*:ic",
    "transform": "file",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "data/state-onset",
@@ -1528,7 +1528,7 @@
    "series": "DOL539:US*:ic",
    "transform": "file",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "data/state-onset",
@@ -3556,7 +3556,7 @@
    "series": "DOL539:AK:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3580,7 +3580,7 @@
    "series": "DOL539:AL:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3604,7 +3604,7 @@
    "series": "DOL539:AR:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3628,7 +3628,7 @@
    "series": "DOL539:AZ:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3652,7 +3652,7 @@
    "series": "DOL539:CA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3676,7 +3676,7 @@
    "series": "DOL539:CO:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3700,7 +3700,7 @@
    "series": "DOL539:CT:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3724,7 +3724,7 @@
    "series": "DOL539:DE:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3748,7 +3748,7 @@
    "series": "DOL539:FL:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3772,7 +3772,7 @@
    "series": "DOL539:GA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3796,7 +3796,7 @@
    "series": "DOL539:HI:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3820,7 +3820,7 @@
    "series": "DOL539:IA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3844,7 +3844,7 @@
    "series": "DOL539:ID:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3868,7 +3868,7 @@
    "series": "DOL539:IL:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3892,7 +3892,7 @@
    "series": "DOL539:IN:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3916,7 +3916,7 @@
    "series": "DOL539:KS:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3940,7 +3940,7 @@
    "series": "DOL539:KY:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3964,7 +3964,7 @@
    "series": "DOL539:LA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -3988,7 +3988,7 @@
    "series": "DOL539:MA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4012,7 +4012,7 @@
    "series": "DOL539:MD:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4036,7 +4036,7 @@
    "series": "DOL539:ME:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4060,7 +4060,7 @@
    "series": "DOL539:MI:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4084,7 +4084,7 @@
    "series": "DOL539:MN:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4108,7 +4108,7 @@
    "series": "DOL539:MO:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4132,7 +4132,7 @@
    "series": "DOL539:MS:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4156,7 +4156,7 @@
    "series": "DOL539:MT:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4180,7 +4180,7 @@
    "series": "DOL539:NC:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4204,7 +4204,7 @@
    "series": "DOL539:ND:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4228,7 +4228,7 @@
    "series": "DOL539:NE:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4252,7 +4252,7 @@
    "series": "DOL539:NH:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4276,7 +4276,7 @@
    "series": "DOL539:NJ:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4300,7 +4300,7 @@
    "series": "DOL539:NM:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4324,7 +4324,7 @@
    "series": "DOL539:NV:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4348,7 +4348,7 @@
    "series": "DOL539:NY:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4372,7 +4372,7 @@
    "series": "DOL539:OH:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4396,7 +4396,7 @@
    "series": "DOL539:OK:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4420,7 +4420,7 @@
    "series": "DOL539:OR:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4444,7 +4444,7 @@
    "series": "DOL539:PA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4468,7 +4468,7 @@
    "series": "DOL539:RI:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4492,7 +4492,7 @@
    "series": "DOL539:SC:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4516,7 +4516,7 @@
    "series": "DOL539:SD:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4540,7 +4540,7 @@
    "series": "DOL539:TN:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4564,7 +4564,7 @@
    "series": "DOL539:TX:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4588,7 +4588,7 @@
    "series": "DOL539:UT:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4612,7 +4612,7 @@
    "series": "DOL539:VA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4636,7 +4636,7 @@
    "series": "DOL539:VT:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4660,7 +4660,7 @@
    "series": "DOL539:WA:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4684,7 +4684,7 @@
    "series": "DOL539:WI:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4708,7 +4708,7 @@
    "series": "DOL539:WV:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4732,7 +4732,7 @@
    "series": "DOL539:WY:ic",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "stress-map",
@@ -4780,7 +4780,7 @@
    "series": "xxICLAIMS",
    "transform": "week",
    "expected": "2026-12-12",
-   "detail": "NEW at the publisher: 2026-12-12 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "NEW at the publisher: 2026-12-12 first seen 4 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "stress-map",
