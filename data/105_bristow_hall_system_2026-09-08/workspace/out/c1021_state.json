@@ -5,7 +5,7 @@
   "count door",
   "FS"
  ],
- "built": "2026-12-18 21:21:30Z",
+ "built": "2026-12-19 01:37:20Z",
  "grid": {
   "day0": "2012-01-01",
   "days": 5466
@@ -308,5 +308,12 @@
   "CNT": "2026-01-08",
   "CHI": "2025-12-10"
  },
- "log": []
+ "log": [
+  "FRED BAA not reached; cache stands: <HTTPError 403: 'Forbidden'>",
+  "FRED ICNSA not reached; cache stands: <HTTPError 403: 'Forbidden'>",
+  "FRED CCNSA not reached; cache stands: <HTTPError 403: 'Forbidden'>",
+  "FRED FEDFUNDS not reached; cache stands: <HTTPError 403: 'Forbidden'>",
+  "FRED GS10 not reached; cache stands: <HTTPError 403: 'Forbidden'>",
+  "FRED GS1 not reached; cache stands: <HTTPError 403: 'Forbidden'>"
+ ]
 }
