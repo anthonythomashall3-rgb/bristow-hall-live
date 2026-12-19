@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-18",
- "checked_at": "2026-12-19 02:17 UTC",
- "seconds": 2.0,
+ "checked_at": "2026-12-19 02:21 UTC",
+ "seconds": 2.9,
  "source_calls": 5,
  "source_errors": {
   "ETA539": "curl 0 short file"
