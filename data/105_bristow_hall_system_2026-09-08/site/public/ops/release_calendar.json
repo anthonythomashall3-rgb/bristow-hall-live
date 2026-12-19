@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-18 21:17",
+ "built_at": "2026-12-19 10:33",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-19T02:21:22Z",
+ "generated_utc": "2026-12-19T15:33:32Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -23,11 +23,6 @@
    "time_known": true,
    "time_note": "the market close",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-11 16:00",
-     "utc": "2026-12-11T21:00:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-14 16:00",

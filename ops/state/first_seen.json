@@ -1,5 +1,17 @@
 {
  "seen": {
+  "behind|data/detector|states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)": {
+   "period": "2026-12-05",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "behind|data/state-onset|state initial claims, weekly, 1945 on": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "behind|data/state-onset|state weekly claims, eta 539": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
   "behind|stress-map|thru.county_laus": {
    "period": "2026-11",
    "seen": "2026-12-18T15:45Z"
@@ -207,6 +219,210 @@
   "claims week WY": {
    "period": "2026-12-05",
    "seen": ""
+  },
+  "file week (newest of any State)": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week AK": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week AL": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week AR": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week AZ": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week CA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week CO": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week CT": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week DE": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week FL": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week GA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week HI": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week IA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week ID": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week IL": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week IN": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week KS": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week KY": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week LA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MD": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week ME": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MI": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MN": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MO": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MS": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week MT": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NC": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week ND": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NE": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NH": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NJ": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NM": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NV": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week NY": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week OH": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week OK": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week OR": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week PA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week RI": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week SC": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week SD": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week TN": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week TX": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week UT": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week VA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week VT": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week WA": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week WI": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week WV": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
+  },
+  "file week WY": {
+   "period": "2026-12-12",
+   "seen": "2026-12-19T15:33Z"
   }
  },
  "what": "when the source gate first saw the newest period of each input of the State pages (s2/source_gate.py first_seen, 1289): a page behind a period first seen less than 45 minutes ago is new, not stale"

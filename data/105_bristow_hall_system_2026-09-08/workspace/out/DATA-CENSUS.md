@@ -1,4 +1,4 @@
-# The data census - 2026-12-18 (the tool C1019+E22, built 2026-12-18 21:17)
+# The data census - 2026-12-19 (the tool C1019+E22, built 2026-12-19 10:33)
 
 Every input the live tool reads: the publisher and route, the backup or substitute, the schedule, what is in hand, and the guard on its format. Gaps are listed at the end.
 
