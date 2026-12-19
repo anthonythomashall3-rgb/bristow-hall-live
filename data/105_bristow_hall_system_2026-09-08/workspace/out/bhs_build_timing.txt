@@ -1,11 +1,11 @@
-   11.6s  exec walk94 head
-   14.5s  opening scores
-   15.0s  build_v (pending)
-   15.5s  concurrence branch
-   72.3s  starter and ender in
-   72.3s  build_c1021
-   72.4s  closing series
-   77.7s  daily series
-   78.0s  readings
-   78.1s  feeds
-   78.9s  state written
+    9.8s  exec walk94 head
+   12.4s  opening scores
+   12.8s  build_v (pending)
+   13.3s  concurrence branch
+   73.9s  starter and ender in
+   73.9s  build_c1021
+   74.0s  closing series
+   78.6s  daily series
+   78.9s  readings
+   79.0s  feeds
+   79.6s  state written
