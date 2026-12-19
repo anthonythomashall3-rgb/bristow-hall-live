@@ -640,6 +640,7 @@ jobs:
           BHS_DRILL: ${{ inputs.drill || 'no' }}
           BHS_MODE: ${{ inputs.mode || 'full' }}
           OPS_SIMULATE: ${{ github.ref_name != 'main' && inputs.simulate || '' }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # 1289: s2/fred_csv.py reads FRED's API when the keyless chart download is refused
           BHS_TM_LATE: '1'      # 1266: on a release run the time machine's ALFRED pull is taken before the second publish, not before the checks (run_cloud.sh)
         run: bash ops/run.sh
 
