@@ -42,7 +42,8 @@ if [ "${MODE:-full}" != "parity" ]; then
   # 1281 (5 Dec 2026): the State page's QCEW State totals and release dates were refreshed only by a Mac rebuild and stayed a quarter
   # behind the county files after the release of 2 December; the newest year's quarters from the same BLS open data; never stops the run
   step "QCEW State totals (1281)" $PY "$OPS/qcew_state_refresh_1281.py" || say "QCEW State totals refresh returned non-zero (held files kept)"
-  step "DOL State claims" $PY code/dol_refresh_1052.py || say "DOL refresh returned non-zero (held files kept)"
+  # 1289 (19 Dec 2026): code/dol_refresh_1052.py sent a User-Agent the Department refuses since about 17 December and hid the error; plain curl
+  step "DOL State claims" $PY "$OPS/dol_refresh_1289.py" || say "DOL State claims NOT downloaded (held files kept; see the step's log)"
   step "BEA State GDP" $PY "$OPS/overlay/1052/code/bea_state_refresh_1234.py" || say "BEA State GDP refresh returned non-zero (held file kept)"   # 1234: the stress map's State GDP box
   # 15 Nov 2026: the State page's other inputs (CPI, NSA State series, weekly State claims and monthly insured rate from ETA 539, permits, CPS, SQINC4) and the
   # stress map's disturbance register (from the repo copy the cloud update rebuilds); add-only, see the script's first lines
