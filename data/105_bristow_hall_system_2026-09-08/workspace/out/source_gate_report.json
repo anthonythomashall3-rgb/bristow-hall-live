@@ -1,11 +1,11 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-19",
- "checked_at": "2026-12-19 16:35 UTC",
- "seconds": 5.3,
+ "checked_at": "2026-12-19 16:48 UTC",
+ "seconds": 4.4,
  "source_calls": 5,
  "source_errors": {},
  "counts": {
@@ -17,9 +17,8 @@
    "WARN": 1
   },
   "data/detector": {
-   "PASS": 60,
-   "WARN": 11,
-   "FAIL": 1
+   "PASS": 61,
+   "WARN": 11
   },
   "data/disturbance": {
    "PASS": 15,
@@ -57,25 +56,12 @@
  "totals": {
   "checks": 406,
   "figures": 271,
-  "fail": 1,
+  "fail": 0,
   "warn": 79,
   "unverified": 0,
-  "passed": 320
+  "passed": 321
  },
- "failures": [
-  {
-   "page": "data/detector",
-   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "0",
-   "period": "2026-11-28",
-   "series": "DOL539:US*:cc",
-   "transform": "file",
-   "expected": "2026-12-05",
-   "detail": "stale: shows 2026-11-28 but 2026-12-05 was published before the build"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "rows": [
   {
@@ -728,6 +714,42 @@
   },
   {
    "page": "data/detector",
+   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
+   "check": "value",
+   "status": "WARN",
+   "value": "1",
+   "period": "2026-12-05",
+   "series": "alinsuredur ... wyinsuredur",
+   "transform": "derived",
+   "expected": null,
+   "detail": "a derived value with no recipe here: not recomputed (listed as remaining risk)"
+  },
+  {
+   "page": "data/detector",
+   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "1",
+   "period": "2026-12-05",
+   "series": "DOL539:US*:cc",
+   "transform": "file",
+   "expected": "2026-12-05",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-24",
+   "period": null,
+   "series": "ALINSUREDUR",
+   "transform": null,
+   "expected": "2026-12-24",
+   "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
+  },
+  {
+   "page": "data/detector",
    "label": "unemployment rate, payrolls, the unemployed count, job losers: UNRATE",
    "check": "freshness",
    "status": "PASS",
@@ -1040,42 +1062,6 @@
   },
   {
    "page": "data/detector",
-   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
-   "check": "value",
-   "status": "WARN",
-   "value": "0",
-   "period": "2026-11-28",
-   "series": "alinsuredur ... wyinsuredur",
-   "transform": "derived",
-   "expected": null,
-   "detail": "a derived value with no recipe here: not recomputed (listed as remaining risk)"
-  },
-  {
-   "page": "data/detector",
-   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "0",
-   "period": "2026-11-28",
-   "series": "DOL539:US*:cc",
-   "transform": "file",
-   "expected": "2026-12-05",
-   "detail": "stale: shows 2026-11-28 but 2026-12-05 was published before the build"
-  },
-  {
-   "page": "data/detector",
-   "label": "states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-24",
-   "period": null,
-   "series": "ALINSUREDUR",
-   "transform": null,
-   "expected": "2026-12-24",
-   "detail": "FRED release 469+180 (State Unemployment Insurance Weekly Claims Report / Unemployment Insurance Weekly Claims Report)"
-  },
-  {
-   "page": "data/detector",
    "label": "cpi inflation",
    "check": "freshness",
    "status": "PASS",
@@ -1367,7 +1353,7 @@
    "label": "fred series unrate",
    "check": "freshness",
    "status": "PASS",
-   "value": "4.0",
+   "value": "4",
    "period": "2026-11-01",
    "series": "UNRATE",
    "transform": "level",
@@ -1439,7 +1425,7 @@
    "label": "fred series cmrmtspl",
    "check": "freshness",
    "status": "PASS",
-   "value": "1599738.000",
+   "value": "1599738",
    "period": "2026-09-01",
    "series": "CMRMTSPL",
    "transform": "level",
