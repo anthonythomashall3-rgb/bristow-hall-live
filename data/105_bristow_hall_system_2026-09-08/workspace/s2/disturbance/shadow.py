@@ -71,8 +71,8 @@ def fetch_fred(sid, held, state, key):
     if last and (now - dt.datetime.fromisoformat(last)).total_seconds() < 3 * 3600 and s is not None: return s
     state[key] = now.isoformat(timespec='seconds')   # one attempt in three hours, whether or not it succeeds: a slow FRED costs a build 15 seconds once
     try:
-        rq = urllib.request.Request('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + sid)   # no browser header: FRED stalls requests that carry one
-        nb = pd.read_csv(io.BytesIO(urllib.request.urlopen(rq, timeout=15).read()), index_col=0, parse_dates=True).iloc[:, 0]; nb = pd.to_numeric(nb, errors='coerce').dropna()
+        rq = sid   # no browser header: FRED stalls requests that carry one
+        nb = pd.read_csv(io.BytesIO(__import__('fred_csv').read(rq, timeout=15, fresh=False)), index_col=0, parse_dates=True).iloc[:, 0]; nb = pd.to_numeric(nb, errors='coerce').dropna()
         if len(nb) >= 300 and (nb > 0).all() and (s is None or nb.index[-1] >= s.index[-1]): s = nb; s.rename(sid).to_csv(held)
     except Exception as e_: print('shadow: %s not refreshed (%s); the held file is used' % (sid, str(e_)[:80]))
     return s

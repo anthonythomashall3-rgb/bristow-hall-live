@@ -35,6 +35,8 @@ Outputs: chronology.json (episodes, deviation path, vintage), chronology.csv.
 """
 import argparse, datetime as dt, json, os, sys, urllib.request
 import numpy as np, pandas as pd
+import sys as _sys1289, os as _os1289; _sys1289.path.insert(0, _os1289.path.dirname(_os1289.path.dirname(_os1289.path.abspath(__file__))))
+import fred_csv   # 1289: the chart download, then FRED's API
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAMAGE_CUT = 2.0   # register v3.2: the damage at or above which a window is a recession (Anthony, 14 Nov 2026 05:35 PT: '2.0')
@@ -66,8 +68,8 @@ PROVISIONAL_MONTHS = 24
 def fetch_fred(dest):
     os.makedirs(dest, exist_ok=True)
     for s in SERIES:
-        with urllib.request.urlopen(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&bhs_t=%d' % __import__('time').time(), timeout=60) as r:   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
-            open(os.path.join(dest, f'{s}.csv'), 'wb').write(r.read())
+        if True:   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
+            open(os.path.join(dest, f'{s}.csv'), 'wb').write(fred_csv.read(s, timeout=60))
     return dest
 
 
@@ -358,8 +360,8 @@ def main_v4(a, data, ser):
     try:   # purchasing managers' index: the held file (FRED archive to 2015, then mapped), extended by the OECD manufacturing confidence balance on FRED as 50 + balance / 2
         pm = pd.read_csv(os.path.join(HERE, 'v4', 'pmi_spliced_1948_2026.csv'), index_col=0, parse_dates=True).iloc[:, 0].dropna()
         try:
-            rq = urllib.request.Request('https://fred.stlouisfed.org/graph/fredgraph.csv?id=BSCICP02USM460S')   # no browser header: FRED stalls requests that carry one
-            oe = pd.read_csv(io.BytesIO(urllib.request.urlopen(rq, timeout=45).read()), index_col=0, parse_dates=True).iloc[:, 0]; oe = pd.to_numeric(oe, errors='coerce').dropna()
+            rq = 'BSCICP02USM460S'   # no browser header: FRED stalls requests that carry one
+            oe = pd.read_csv(io.BytesIO(fred_csv.read(rq, timeout=45, fresh=False)), index_col=0, parse_dates=True).iloc[:, 0]; oe = pd.to_numeric(oe, errors='coerce').dropna()
             new_ = 50 + oe[oe.index > pm.index[-1]] / 2
             if len(new_) and new_.between(25, 80).all(): pm = pd.concat([pm, new_])
         except Exception as e_: print('indicator: purchasing managers file not extended (%s); the held file is used' % str(e_)[:80])
@@ -370,8 +372,8 @@ def main_v4(a, data, ser):
     try:   # total business sales (manufacturing and trade, Census; FRED TOTBUSSMSA): percent below the 12-month high. The held file is used when the download fails.
         bs = pd.read_csv(os.path.join(HERE, 'v4', 'total_business_sales.csv'), index_col=0, parse_dates=True).iloc[:, 0].dropna()
         try:
-            rq = urllib.request.Request('https://fred.stlouisfed.org/graph/fredgraph.csv?id=TOTBUSSMSA')
-            nb = pd.read_csv(io.BytesIO(urllib.request.urlopen(rq, timeout=45).read()), index_col=0, parse_dates=True).iloc[:, 0]; nb = pd.to_numeric(nb, errors='coerce').dropna()
+            rq = 'TOTBUSSMSA'
+            nb = pd.read_csv(io.BytesIO(fred_csv.read(rq, timeout=45, fresh=False)), index_col=0, parse_dates=True).iloc[:, 0]; nb = pd.to_numeric(nb, errors='coerce').dropna()
             if len(nb) >= 300 and nb.index[-1] >= bs.index[-1] and (nb > 0).all(): bs = nb; bs.rename('TOTBUSSMSA').to_csv(os.path.join(HERE, 'v4', 'total_business_sales.csv'))
         except Exception as e_: print('indicator: business sales file not refreshed (%s); the held file is used' % str(e_)[:80])
         if len(bs) >= 12 and (pd.Timestamp(dt.date.today()) - bs.index[-1]).days <= 150:

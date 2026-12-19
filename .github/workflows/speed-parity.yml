@@ -58,6 +58,8 @@ jobs:
           cd "$GITHUB_WORKSPACE" && python3 ops/speed/state_first_prints.py --force && head -3 data/state_industry_first_prints/sm_first_prints.csv && wc -l data/state_industry_first_prints/sm_first_prints.csv
       - name: the State inputs from the BLS API against FRED's fredgraph files, series by series
         if: always()
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # 1289: FRED's API when its chart download is refused (s2/fred_csv.py)
         run: python3 ops/live_tools/state_fast_parity.py
       - name: the source gate with its prefetch against the gate as it runs today, check for check
         if: always()

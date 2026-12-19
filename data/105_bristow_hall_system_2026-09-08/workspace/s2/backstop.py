@@ -112,10 +112,19 @@ def ar539():
         if (now - W.index.max().to_pydatetime()).days <= 16:
             _AR539.update(W=W, p=p); return W, p
     try:
-        with urllib.request.urlopen(urllib.request.Request('https://oui.doleta.gov/unemploy/csv/ar539.csv', headers={'User-Agent': 'Mozilla/5.0 (research data collector)'}), timeout=120) as r: raw = r.read()
-        p2 = os.path.join(CACHE, 'ar539.csv'); open(p2, 'wb').write(raw)
+        # 1289 (19 Dec 2026): the Department refuses a browser or custom User-Agent since about 17 December (403), so this read failed
+        # silently and the copy in hand stood a week behind; plain curl, as s2/state539_live.py reads it (its download of this run first)
+        import subprocess
+        p2 = os.path.join(CACHE, 'ar539.csv'); dl = p2 + '.dl'; live = '/tmp/ar539_live.csv'
+        if os.path.exists(live) and os.path.getsize(live) > 1_000_000 and (now - dt.datetime.fromtimestamp(os.path.getmtime(live), dt.timezone.utc).replace(tzinfo=None)).total_seconds() < 6 * 3600:
+            __import__('shutil').copy(live, dl)
+        else:
+            r = subprocess.run(['curl', '-sSL', '--fail', '--max-time', '300', '--retry', '2', '--retry-delay', '5', '-o', dl, 'https://oui.doleta.gov/unemploy/csv/ar539.csv'], capture_output=True, text=True)
+            if r.returncode != 0 or not os.path.exists(dl) or os.path.getsize(dl) < 1_000_000: raise RuntimeError('ar539 not downloaded: curl %s %s' % (r.returncode, (r.stderr or '').strip()[:80]))
+        _ar539_read(dl); os.replace(dl, p2)
         W = _ar539_read(p2); _AR539.update(W=W, p=p2); return W, p2
-    except Exception:
+    except Exception as e:
+        print('backstop: the ETA 539 file was NOT downloaded (%s); the copy in hand stands' % str(e)[:120], flush=True)
         if best is None: raise
         _AR539.update(W=best[0], p=best[1]); return best
 

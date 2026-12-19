@@ -82,7 +82,7 @@ _PRE = {}
 def prefetch(series=('ICNSA', 'CCNSA', 'BAA', 'FEDFUNDS', 'GS10', 'GS1')):
     import concurrent.futures as cf
     def one(sid):
-        try: return sid, urllib.request.urlopen('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + sid + '&bhs_t=%d' % __import__('time').time(), timeout=20).read().decode()
+        try: return sid, __import__('fred_csv').read(sid, timeout=20, say=lambda *a: None).decode()
         except Exception: return sid, None
     try:
         with cf.ThreadPoolExecutor(len(series)) as ex:
@@ -96,7 +96,7 @@ def fred_monthly(series):
     f = os.path.join(CACHE, series + '.csv')
     try:
         txt = _PRE.pop(series, None)     # 1266: read beside the others at the start (prefetch); absent or failed, read here as before
-        if txt is None: txt = urllib.request.urlopen('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + series + '&bhs_t=%d' % __import__('time').time(), timeout=60).read().decode()   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
+        if txt is None: txt = __import__('fred_csv').read(series, timeout=60).decode()   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
         df = pd.read_csv(io.StringIO(txt)); df.columns = ['date', 'v']; df['v'] = pd.to_numeric(df.v, errors='coerce'); df = df.dropna()
         if len(df) > 100: df.to_csv(f, index=False)
     except Exception as e:

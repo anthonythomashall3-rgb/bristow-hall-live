@@ -271,22 +271,27 @@ def read_claims():
     C.index = pd.to_datetime([str(i)[:7] + '-01' for i in C.index]); return C.astype(float)
 
 
+def _curl_headers(text):
+    """the last response's ETag, Last-Modified and Content-Length from curl's header dump (keys as the urllib reads named them)"""
+    h = {}
+    for ln in text.split('\r\n\r\n')[-2 if text.endswith('\r\n\r\n') else -1].splitlines():
+        if ':' in ln: k, v = ln.split(':', 1); h[k.strip().lower()] = v.strip()
+    return {'etag': h.get('etag'), 'last-modified': h.get('last-modified'), 'content-length': h.get('content-length')}
+
+
 def read_ar539(note):
     """The Department's weekly file (13 MB): st, rptdate, c8. Downloaded to a temporary file, never kept in the repository.
     Returns (frame or None, headers)."""
     tmp = os.path.join(tempfile.gettempdir(), 'bhr_ar539.csv'); hd = {}
-    req = urllib.request.Request(AR539_URL, headers={'User-Agent': 'bristow-hall-rule/3.63 (activity opener; oui.doleta.gov ETA 539)'})
-    err = None
+    # 1289 (19 Dec 2026): the Department refuses a custom User-Agent since about 17 December (403); plain curl, the headers kept with -D
+    import subprocess
+    err = None; hf = tmp + '.hdr'
     for k in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=300) as r, open(tmp, 'wb') as f:
-                hd = {'etag': r.headers.get('ETag'), 'last-modified': r.headers.get('Last-Modified'), 'content-length': r.headers.get('Content-Length')}
-                while True:
-                    b = r.read(1 << 20)
-                    if not b: break
-                    f.write(b)
-            if os.path.getsize(tmp) > 1_000_000: break
-            err = 'short file'
+            r = subprocess.run(['curl', '-sSL', '--fail', '--max-time', '300', '-D', hf, '-o', tmp, AR539_URL], capture_output=True, text=True)
+            if r.returncode == 0 and os.path.exists(tmp) and os.path.getsize(tmp) > 1_000_000:
+                hd = _curl_headers(open(hf, errors='replace').read()); break
+            err = 'curl %s %s' % (r.returncode, (r.stderr or 'short file').strip()[:80]); time.sleep(10 * (k + 1))
         except Exception as e:
             err = '%s: %s' % (type(e).__name__, str(e)[:80]); time.sleep(10 * (k + 1))
     else:
@@ -376,8 +381,9 @@ def update_breadth(today, S, note, write=True):
         try: prev = json.load(open(AR539_HDR))
         except Exception: pass
         try:
-            h = urllib.request.urlopen(urllib.request.Request(AR539_URL, method='HEAD', headers={'User-Agent': 'bristow-hall-rule/3.63'}), timeout=30).headers
-            head = {'etag': h.get('ETag'), 'last-modified': h.get('Last-Modified'), 'content-length': h.get('Content-Length')}
+            _r = __import__('subprocess').run(['curl', '-sIL', '--fail', '--max-time', '30', AR539_URL], capture_output=True, text=True)   # 1289: plain curl
+            head = _curl_headers(_r.stdout) if _r.returncode == 0 else {}
+            if not (head.get('etag') or head.get('last-modified')): head = {}
         except Exception:
             head = {}
         if head and prev.get('waiting') and all(prev.get(k) == head.get(k) for k in ('etag', 'last-modified', 'content-length')):

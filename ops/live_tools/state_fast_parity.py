@@ -16,6 +16,12 @@ def parse(b, sid):
     return pd.DataFrame({'date': n.iloc[:, 0].astype(str), sid: pd.to_numeric(n.iloc[:, 1])})
 
 
+def _fred_csv():
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data', '105_bristow_hall_system_2026-09-08', 'workspace', 's2')
+    if d not in sys.path: sys.path.insert(0, d)
+    import fred_csv; return fred_csv
+
+
 def main():
     t = time.time(); b = sf.bundle(); tb = time.time() - t
     if sf.REC['why']: print('BLS API answers missing (those series would go to FRED):', json.dumps(sf.REC['why'])[:800])
@@ -32,7 +38,9 @@ def main():
         url = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + sid
         f = None
         for i in range(4):
-            try: f = urllib.request.urlopen(url, timeout=60).read(); break
+            # 1289 (19 Dec 2026): FRED's chart download answers the runners 403 since the night of 18-19 December and this loop then slept
+            # through the job's 45 minutes; s2/fred_csv.py reads the same series from FRED's API when the download is refused
+            try: f = _fred_csv().read(sid, timeout=60, fresh=False, say=lambda *a: None); break
             except Exception: time.sleep(10 * (i + 1))
         out['series'] += 1
         # production: the held file is FRED's whole series, so the BLS rows are taken from its first month (state_fast: start=held first)
