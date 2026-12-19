@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T16:29:58Z",
+ "built": "2026-12-19T16:35:43Z",
  "size": [
   1200,
   760
@@ -34,11 +34,11 @@
   },
   "/stress-map/": {
    "png": "/stress-map/card.png",
-   "sha256": "31dce7269831823f0e6b467a6479b128835ca5d5449ae0e05040ffbc50c2c392",
+   "sha256": "a041817e6495ac4629b1f241afcc383dd836dd0ded7db2f7172afce060617005",
    "on_home": true,
    "w": 2400,
    "h": 1044,
-   "colours": 774,
+   "colours": 871,
    "share_not_main": 0.3409
   },
   "/forecaster/": {
