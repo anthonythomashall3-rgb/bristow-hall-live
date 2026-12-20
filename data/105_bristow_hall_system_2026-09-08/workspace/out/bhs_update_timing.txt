@@ -1,25 +1,113 @@
-    0.3s  FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 12:14 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
-    3.3s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
-    3.3s  home tiles: CPIAUCSL: FRED lists no coming release day; the release calendar gives 2027-01-12
-    3.3s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
-    3.3s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
-    3.3s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
-    3.3s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
-    3.3s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 12, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-24, IURSA 2026-12-24, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
-    3.3s  bls_fetch: requests this process (production role, run 50569329424-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
-    3.6s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
-    3.9s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
-    4.1s  GDPNOW         no new vintage since 2026-12-17 (through 2026-10-01)
-    4.4s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
-    4.7s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
-    5.2s  c1021 claims NSA first prints: unchanged
-    5.3s  indeed postings  4998 rows, last 2026-12-04
-    5.3s  relcal_HOUST: unchanged (through 2026-11)
-    5.4s  relcal_UNRATE: unchanged (through 2026-11)
-    5.4s  relcal_JTSJOL: unchanged (through 2026-10)
-    5.4s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
-    5.7s  S&P 500: nothing new (through 2026-12-18)
-    6.3s  Sahm gap: unchanged (through 2026-11-01)
-    6.3s  insured rate base: unchanged (through 2026-12-05)
-    6.3s  ---- the damage index's unemployment rate ----
-    6.3s  left as they stand: 82 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+    5.7s  FRED change check: 112 series tracked; 40 changed since last pulled (every release asked)
+    6.0s  ICSA           2026-12-12 -> 2026-12-12  (3128 obs)
+    6.7s  CCSA           2026-12-05 -> 2026-12-05  (3127 obs)
+    7.0s  IURSA          2026-12-05 -> 2026-12-05  (2919 obs)
+    7.4s  AKINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+    7.4s  ALINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    7.4s  ARINSUREDUR    2026-11-28 -> 2026-11-28  (2130 obs)
+    7.6s  AZINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    7.6s  CAINSUREDUR    2026-12-05 -> 2026-12-05  (2127 obs)
+    8.0s  COINSUREDUR    2026-12-05 -> 2026-12-05  (2151 obs)
+    8.0s  CTINSUREDUR    2026-11-28 -> 2026-11-28  (2135 obs)
+    8.1s  DCINSUREDUR    2026-12-05 -> 2026-12-05  (2136 obs)
+    8.2s  DEINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+    8.6s  FLINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    8.6s  GAINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    9.0s  HIINSUREDUR    2026-12-05 -> 2026-12-05  (2128 obs)
+    9.0s  IAINSUREDUR    2026-12-05 -> 2026-12-05  (2132 obs)
+    9.0s  IDINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    9.2s  ILINSUREDUR    2026-12-05 -> 2026-12-05  (2133 obs)
+    9.3s  ININSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    9.3s  KSINSUREDUR    2026-11-28 -> 2026-11-28  (2130 obs)
+    9.8s  KYINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+    9.8s  LAINSUREDUR    2026-12-05 -> 2026-12-05  (2128 obs)
+    9.9s  MAINSUREDUR    2026-12-05 -> 2026-12-05  (2132 obs)
+   10.1s  MDINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   10.2s  MEINSUREDUR    2026-11-28 -> 2026-11-28  (2130 obs)
+   10.3s  MIINSUREDUR    2026-12-05 -> 2026-12-05  (2133 obs)
+   10.5s  MNINSUREDUR    2026-12-05 -> 2026-12-05  (2132 obs)
+   10.5s  MOINSUREDUR    2026-12-05 -> 2026-12-05  (2129 obs)
+   11.5s  MSINSUREDUR    2026-11-28 -> 2026-11-28  (2131 obs)
+   11.5s  MTINSUREDUR    2026-12-05 -> 2026-12-05  (2149 obs)
+   11.5s  NCINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+   11.5s  NDINSUREDUR    2026-12-05 -> 2026-12-05  (2142 obs)
+   12.0s  NEINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   12.0s  NHINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   12.1s  NJINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+   12.2s  NMINSUREDUR    2026-12-05 -> 2026-12-05  (2124 obs)
+   12.4s  NVINSUREDUR    2026-12-05 -> 2026-12-05  (2127 obs)
+   12.4s  NYINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   12.6s  OHINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+   12.7s  OKINSUREDUR    2026-12-05 -> 2026-12-05  (2127 obs)
+   12.7s  ORINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   13.0s  PAINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   13.0s  PRIINSUREDUR   2026-12-05 -> 2026-12-05  (2128 obs)
+   13.2s  RIINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+   13.4s  SCINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   13.5s  SDINSUREDUR    2026-12-05 -> 2026-12-05  (2151 obs)
+   13.5s  TNINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+   13.7s  TXINSUREDUR    2026-12-05 -> 2026-12-05  (2132 obs)
+   14.0s  UTINSUREDUR    2026-12-05 -> 2026-12-05  (2151 obs)
+   14.0s  VAINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   14.0s  VIRINSUREDUR   2026-12-05 -> 2026-12-05  (2131 obs)
+   14.2s  VTINSUREDUR    2026-12-05 -> 2026-12-05  (2127 obs)
+   14.2s  WAINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   14.5s  WIINSUREDUR    2026-12-05 -> 2026-12-05  (2130 obs)
+   14.6s  WVINSUREDUR    2026-12-05 -> 2026-12-05  (2131 obs)
+   14.6s  WYINSUREDUR    2026-11-28 -> 2026-11-28  (2149 obs)
+   15.9s  first prints: collection 45 already carries every week ALFRED has (through 2026-12-12, released 2026-12-17)
+   16.1s  DOL release of 2026-12-17: week ending 2026-12-12 already in collection 45
+   51.9s  search week (unemp): 1 day(s) appended, through 2026-12-19 (scale 0.082 on 249 overlap days)
+   51.9s  search week (unemp): Google's 90-day view through 2026-12-19 = 38
+   51.9s  search week (layoffs): 1 day(s) appended, through 2026-12-19 (scale 0.870 on 249 overlap days)
+   51.9s  search week (layoffs): Google's 90-day view through 2026-12-19 = 19
+   51.9s  search week (laidoff): 1 day(s) appended, through 2026-12-19 (scale 0.121 on 249 overlap days)
+   51.9s  search week (laidoff): Google's 90-day view through 2026-12-19 = 42
+   53.5s  state 539: nothing new (panel and the Department both through 2026-12-05)
+   54.6s  state first prints: nothing new (insured unemployment through 2026-12-05; 14 press release(s) on file)
+   59.3s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
+   59.3s  home tiles: CPIAUCSL: FRED lists no coming release day; the release calendar gives 2027-01-12
+   59.3s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
+   59.3s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
+   59.3s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
+   59.3s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
+   59.3s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 12, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-24, IURSA 2026-12-24, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
+   59.3s  bls_fetch: requests this process (production role, run 50652221646-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+   80.1s  WTB3MS         2026-12-11 -> 2026-12-11  (3806 obs)
+   80.6s  DCPN30         2026-12-17 -> 2026-12-17  (7044 obs)
+   80.9s  DCPF1M         2026-12-16 -> 2026-12-16  (6079 obs)
+   81.5s  PERMIT         2026-11-01 -> 2026-11-01  (803 obs)
+   82.0s  SAHMREALTIME    through 2026-11: -0.03
+   82.3s  UNRATE         no new print (through 2026-11-01, last vintage UNRATE_20261204)
+   82.7s  HOUST          no new print (through 2026-11-01, last vintage HOUST_20261217)
+   83.1s  AWHMAN         no new print (through 2026-11-01, last vintage AWHMAN_20261204)
+   83.4s  NDMANEMP       no new print (through 2026-11-01, last vintage NDMANEMP_20261204)
+   83.7s  JTSJOL         no new print (through 2026-10-01, last vintage JTSJOL_20261201)
+   84.0s  CLF16OV        no new print (through 2026-11-01, last vintage CLF16OV_20261204)
+   84.4s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
+   84.6s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
+   84.9s  GDPNOW         no new vintage since 2026-12-17 (through 2026-10-01)
+   85.2s  INDPRO         no new vintage since 2026-12-16 (through 2026-11-01)
+   85.6s  PERMIT         no new vintage since 2026-12-17 (through 2026-11-01)
+   85.8s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
+   86.5s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
+   86.8s  UNRATE         no new vintage since 2026-12-04 (through 2026-11-01)
+   87.1s  JTSJOL         no new vintage since 2026-12-01 (through 2026-10-01)
+   87.7s  c1021 claims NSA first prints: unchanged
+   87.7s  indeed postings  4998 rows, last 2026-12-04
+   88.0s  alfred_first_JTSJOL: unchanged (through 2026-10)
+   88.2s  alfred_first_CLF16OV: unchanged (through 2026-11)
+   88.3s  relcal_HOUST: unchanged (through 2026-11)
+   88.4s  relcal_UNRATE: unchanged (through 2026-11)
+   88.4s  relcal_JTSJOL: unchanged (through 2026-10)
+   88.7s  JTSJOL         2026-10-01 -> 2026-10-01  (311 obs)
+   89.0s  CLF16OV        2026-11-01 -> 2026-11-01  (946 obs)
+   89.0s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
+   89.3s  S&P 500: nothing new (through 2026-12-18)
+   90.3s  Sahm gap: unchanged (through 2026-11-01)
+   90.3s  insured rate base: unchanged (through 2026-12-05)
+   90.3s  ---- the damage index's unemployment rate ----
+   90.5s  UNRATE         2026-11-01 -> 2026-11-01  (946 obs)
+   90.8s  UNRATE firstprint: unchanged (through 2026-11)
+   90.8s  FRED stamps: 68 series recorded as pulled
+   90.8s  full refresh: every series pulled (the day's first run)

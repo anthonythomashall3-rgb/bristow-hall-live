@@ -4,6 +4,7 @@
   warn("""Cannot parse header or footer so it will be ignored""")
 fred_csv: BSCICP02USM460S read from the FRED API (the chart download failed: HTTP Error 403: Forbidden)
 fred_csv: TOTBUSSMSA read from the FRED API (the chart download failed: HTTP Error 403: Forbidden)
+fred_csv: MANEMP read from the FRED API (the chart download failed: HTTP Error 403: Forbidden)
    peak  trough             status    class_rule_1167  dev_fall_pp  damage  grade  confirmed confirmed_on graded_on
 1948-01 1949-10          recession          recession         9.63    4.78   4.13       True          NaN  activity
 1951-01 1952-07 disturbance_class1 disturbance_class1         3.45    1.33   0.67       True          NaN  activity

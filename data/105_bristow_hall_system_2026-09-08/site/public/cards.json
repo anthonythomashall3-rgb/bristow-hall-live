@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T02:23:37Z",
+ "built": "2026-12-20T16:49:33Z",
  "size": [
   1200,
   760
@@ -7,12 +7,12 @@
  "cards": {
   "/detector/": {
    "png": "/detector/card.png",
-   "sha256": "f9c78e248ed3d0bb10d6b39bc16fa89efc10469e78c2449fd82bc2006173fcca",
+   "sha256": "eac0ec9ea42e4e6607e1d446e39eec894fb6e5584905bd20379080c9ea08f529",
    "on_home": true,
    "w": 2400,
    "h": 1044,
-   "colours": 598,
-   "share_not_main": 0.2276
+   "colours": 631,
+   "share_not_main": 0.2259
   },
   "/disturbance/": {
    "png": "/disturbance/card.png",
@@ -52,21 +52,21 @@
   },
   "/time-machine/": {
    "png": "/time-machine/card.png",
-   "sha256": "ac5182583f6e8c842fae7f84500ef1121defb3af7d8631b423b06bdaa56d6d0b",
+   "sha256": "c9e92a174f4545411cda3ee462b627bba6f92d9209fe5a69d26a2405e0c51404",
    "on_home": true,
    "w": 2400,
    "h": 1044,
-   "colours": 338,
-   "share_not_main": 0.5107
+   "colours": 339,
+   "share_not_main": 0.5114
   },
   "/data/": {
    "png": "/data/card.png",
-   "sha256": "aee086678e78e6881834427e4b10069f68acb22f77c033d665dfc0c9020f9bbd",
+   "sha256": "2e23ca5f8d283d57c2f45c1af104b7f00224cf534ea620c2ea4353707a5094f6",
    "on_home": false,
    "w": 1200,
    "h": 522,
-   "colours": 1691,
-   "share_not_main": 0.1227
+   "colours": 1692,
+   "share_not_main": 0.1228
   }
  }
 }
