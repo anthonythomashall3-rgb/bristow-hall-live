@@ -1,11 +1,14 @@
 {
- "came_in": [],
- "early": {
-  "cfnaima3": {
-   "at": "2026-12-21 08:38",
-   "through": "2026-11-01"
+ "came_in": [
+  {
+   "came_in": "2026-12-21 08:38",
+   "due_ny": "2026-12-21 08:30",
+   "early": true,
+   "ids": "cfnaima3",
+   "short": "the Chicago Fed index"
   }
- },
+ ],
+ "early": {},
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -38,7 +41,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-21 08:33",
+ "last_check_ny": "2026-12-21 11:43",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
