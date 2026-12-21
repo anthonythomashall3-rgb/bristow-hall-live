@@ -1,9 +1,9 @@
 {
  "came_in": [],
  "early": {
-  "icsa, ccsa, icnsa, ccnsa": {
-   "at": "2026-12-17 08:32",
-   "through": "2026-12-12"
+  "cfnaima3": {
+   "at": "2026-12-21 08:38",
+   "through": "2026-11-01"
   }
  },
  "expired": [
@@ -38,7 +38,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-20 21:17",
+ "last_check_ny": "2026-12-21 08:33",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }

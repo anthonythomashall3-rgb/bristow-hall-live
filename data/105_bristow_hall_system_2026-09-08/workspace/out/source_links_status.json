@@ -1,5 +1,5 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "fetch": {
   "the ETA 539 file (s2/state539_live.py, s2/activity_opener.py, s2/backstop.py)": "blocked",
   "the Indeed postings index (bhs_update.py)": "ok",
@@ -168,5 +168,7 @@
    ]
   ]
  },
- "rows_with_new_data_this_run": []
+ "rows_with_new_data_this_run": [
+  "row|backstop|CFNAIMA3|Chicago Fed National Activity Index, three-month average"
+ ]
 }
