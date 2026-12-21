@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-20 11:48",
+ "built_at": "2026-12-20 21:16",
  "version": "C1019+E22",
  "census_date": "2026-12-20",
  "feeds": [
@@ -206,11 +206,11 @@
    "JTSJOL": "FRED API",
    "UNRATE": "FRED API",
    "PAYEMS": "FRED API",
-   "JTSQUR": "FRED API",
    "UNEMPLOY": "FRED API",
+   "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
-   "IURSA": "FRED API",
-   "ICSA": "FRED API"
+   "ICSA": "FRED API",
+   "IURSA": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",

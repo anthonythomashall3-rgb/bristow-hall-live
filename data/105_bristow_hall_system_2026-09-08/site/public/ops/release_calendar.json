@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-20 11:48",
+ "built_at": "2026-12-20 21:16",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-20T16:55:35Z",
+ "generated_utc": "2026-12-21T02:18:04Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1519,11 +1519,6 @@
    "times": [
     {
      "expected": false,
-     "ny": "2026-12-10 15:55",
-     "utc": "2026-12-10T20:55:00Z"
-    },
-    {
-     "expected": false,
      "ny": "2026-12-17 15:55",
      "utc": "2026-12-17T20:55:00Z"
     },
@@ -1560,11 +1555,6 @@
    "time_known": true,
    "time_note": "the Department's ETA 539 State file, posted on the national claims day at about 3:55 PM ET (measured; the Department publishes no hour)",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-10 15:55",
-     "utc": "2026-12-10T20:55:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-17 15:55",
