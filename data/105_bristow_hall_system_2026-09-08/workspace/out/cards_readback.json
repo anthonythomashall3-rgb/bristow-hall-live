@@ -1,10 +1,10 @@
 {
- "at": "2026-12-22T15:23:44Z",
+ "at": "2026-12-22T16:48:23Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=cb3b05ed",
    "same_as_build": true,
-   "page_vs_card_pixels_differing": 0.0024,
+   "page_vs_card_pixels_differing": 0.0,
    "ok": true
   },
   "/disturbance/": {
