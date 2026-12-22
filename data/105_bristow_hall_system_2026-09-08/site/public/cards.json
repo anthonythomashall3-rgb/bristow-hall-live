@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T16:53:25Z",
+ "built": "2026-12-22T21:05:41Z",
  "size": [
   1200,
   760
@@ -61,11 +61,11 @@
   },
   "/data/": {
    "png": "/data/card.png",
-   "sha256": "f633b97a2cfe9b827e480375c61aa9fb89543098ccbd87fbbb534fd197ea19b1",
+   "sha256": "81e620c5cb98dfc5ddc7c1432e9434202fcf23685987be6dddd02ab1220e5cfe",
    "on_home": false,
    "w": 1200,
    "h": 522,
-   "colours": 1688,
+   "colours": 1684,
    "share_not_main": 0.1228
   }
  }
