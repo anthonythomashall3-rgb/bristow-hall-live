@@ -1,11 +1,14 @@
 {
- "came_in": [],
- "early": {
-  "sp500": {
-   "at": "2026-12-22 16:05",
-   "through": "2026-12-22"
+ "came_in": [
+  {
+   "came_in": "2026-12-22 16:05",
+   "due_ny": "2026-12-22 16:00",
+   "early": true,
+   "ids": "sp500",
+   "short": "the S&P 500 close"
   }
- },
+ ],
+ "early": {},
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -38,7 +41,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-22 16:00",
+ "last_check_ny": "2026-12-22 16:17",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
