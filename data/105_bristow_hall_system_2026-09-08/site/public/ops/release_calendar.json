@@ -1,12 +1,12 @@
 {
- "built_at": "2026-12-21 21:16",
+ "built_at": "2026-12-22 10:21",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-22T02:22:20Z",
+ "generated_utc": "2026-12-22T15:22:28Z",
  "rows": [
   {
    "agrees_with_build": true,
    "build_next": "2026-12-22",
-   "confirmed_through": "2027-04-12",
+   "confirmed_through": "2027-04-13",
    "fred_clock": null,
    "freq": "daily",
    "ids": "sp500",
@@ -23,11 +23,6 @@
    "time_known": true,
    "time_note": "the market close",
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-14 16:00",
-     "utc": "2026-12-14T21:00:00Z"
-    },
     {
      "expected": false,
      "ny": "2026-12-15 16:00",
@@ -427,6 +422,11 @@
      "expected": false,
      "ny": "2027-04-12 16:00",
      "utc": "2027-04-12T20:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-13 16:00",
+     "utc": "2027-04-13T20:00:00Z"
     }
    ],
    "waiting_since_due": null
