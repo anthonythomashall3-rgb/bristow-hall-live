@@ -69,7 +69,8 @@ def fetch_fred(dest):
     os.makedirs(dest, exist_ok=True)
     for s in SERIES:
         if True:   # 1167: a fresh read (FRED's fredgraph answers carry max-age up to 600 s; on 24 Nov a run 5 min after the G.17 revision posted read the old file)
-            open(os.path.join(dest, f'{s}.csv'), 'wb').write(fred_csv.read(s, timeout=60))
+            body = fred_csv.read(s, timeout=60)   # 1289f: read first; open() before a failed read left the held file empty
+            open(os.path.join(dest, f'{s}.csv'), 'wb').write(body)
     return dest
 
 

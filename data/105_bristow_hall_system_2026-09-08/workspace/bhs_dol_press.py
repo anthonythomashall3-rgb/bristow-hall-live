@@ -27,7 +27,14 @@ def parse(t,release):
     m=re.search(r'In the week ending ([A-Za-z]+ \d{1,2}(?:, \d{4})?),? the advance figure for seasonally adjusted initial claims was ([\d,]+)',t,re.I)
     if not m: raise ValueError('no advance initial claims sentence')
     icw=m.group(1).split(',')[0]; icsa=float(m.group(2).replace(',',''))
-    m2=re.search(r"previous week'?s? level was revised (?:up|down) by [\d,]+ from [\d,]+ to ([\d,]+)",t,re.I); prev=float(m2.group(1).replace(',','')) if m2 else ''
+    # 1289f (22 Dec 2026): only in the initial-claims paragraph (up to the insured-rate sentence). When the Department leaves the prior
+    # week unrevised it prints no "revised ... to" there, and the first such sentence of the whole text is insured unemployment's: the
+    # release of 10 December 2026 put 1,712,000 in this column. An unrevised week's figure is printed as "unrevised at"; else left
+    # empty for bhs_update.py to fill from ALFRED. A figure outside 0.4 to 2.5 times the advance figure is not initial claims.
+    _e=re.search(r'advance seasonally adjusted insured unemployment rate',t,re.I); _seg=t[m.end():(_e.start() if _e and _e.start()>m.end() else m.end()+900)]
+    m2=re.search(r"previous week'?s? level was revised (?:up|down) by [\d,]+ from [\d,]+ to ([\d,]+)",_seg,re.I) or re.search(r"previous week'?s? (?:level|unrevised level) (?:was|of|remained)? ?(?:unrevised at )?([\d,]{6,})",_seg,re.I)
+    prev=float(m2.group(1).replace(',','')) if m2 else ''
+    if prev!='' and not (0.4*icsa<=prev<=2.5*icsa): prev=''
     m4=re.search(r'advance number of actual initial claims under state programs, unadjusted, totaled ([\d,]+)',t,re.I); icn=float(m4.group(1).replace(',','')) if m4 else ''
     m3=re.search(r'advance seasonally adjusted insured unemployment rate was ([\d.]+) percent for the week ending ([A-Za-z]+ \d{1,2}(?:, \d{4})?)',t,re.I)
     iur=float(m3.group(1)) if m3 else ''; iuw=m3.group(2).split(',')[0] if m3 else ''

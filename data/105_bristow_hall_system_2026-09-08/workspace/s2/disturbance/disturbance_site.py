@@ -100,6 +100,14 @@ def build():
     src = ['--data', os.path.join(OUT, 'fred_latest')] if os.environ.get('BHS_DIST_FRED_READY') == '1' else ['--fred', '--fred-dir', os.path.join(OUT, 'fred_latest')]
     r = subprocess.run([sys.executable, os.path.join(H, 'disturbance_chronology.py')] + src + ['--out', OUT],
                        capture_output=True, text=True, timeout=600)
+    if r.returncode != 0 and src[0] == '--fred':
+        # 1289f (22 Dec 2026): FRED not read (its keyless download refuses the runners since 19 December, and the clock drill has no key and
+        # is meant to read no network): date from the six files held from the last read instead of failing. The drill of 21 December called
+        # this network failure "a coming day would break the build" for all nine days.
+        held = os.path.join(OUT, 'fred_latest')
+        if all(os.path.getsize(os.path.join(held, f)) > 1000 for f in os.listdir(held) if f.endswith('.csv')) and len([f for f in os.listdir(held) if f.endswith('.csv')]) >= 6:
+            print('disturbance chronology: FRED was not read (%s); dated from the six files held from the last read' % (r.stderr.strip().splitlines() or ['?'])[-1][:120])
+            r = subprocess.run([sys.executable, os.path.join(H, 'disturbance_chronology.py'), '--data', held, '--out', OUT], capture_output=True, text=True, timeout=600)
     if r.returncode != 0: raise RuntimeError('chronology failed: ' + r.stderr[-800:])
     J = json.load(open(os.path.join(OUT, 'chronology.json')))
     J.pop('data', None)
