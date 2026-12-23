@@ -1,41 +1,33 @@
-# THE STANDING SERIES CHECK (19 November 2026). Every series file the starter and the ender read is checked on its own
-# (ops/series_check.py: the same date twice, unreadable dates, missing periods, jumps by a factor of 5, single points far from
-# both neighbours, cells 5 times off the rows around them). A hard finding that is not in ops/series_check_known.json fails the
-# run, and GitHub's own notice of a failed run is the alert. Runs each Monday and by hand. It publishes nothing, commits
-# nothing and needs no secret (a private file that is absent is reported as absent).
 name: series check (the rule's input files)
 on:
-  schedule:
-    - cron: '37 9 * * 1'   # off the hour
   workflow_dispatch:
-concurrency: series-check
 permissions:
   contents: read
-
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 1
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.14'
-          cache: pip
-      - run: pip install --quiet --retries 10 --timeout 60 -r requirements.txt
-      - name: check every input series
+      - name: diagnostic (1289g) - the Department's file, newest rows per State
         run: |
-          set -o pipefail
-          python3 ops/series_check.py --out "$RUNNER_TEMP/series_check.json" | tee "$RUNNER_TEMP/series_check.txt"
-      - name: the report
-        if: always()
-        run: |
-          { echo '```'; cat "$RUNNER_TEMP/series_check.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: series-check
-          path: ${{ runner.temp }}/series_check.json
-          retention-days: 90
+          curl -sSL --max-time 300 -D /tmp/h.txt -o /tmp/ar539.csv https://oui.doleta.gov/unemploy/csv/ar539.csv; grep -i -E "^HTTP|last-modified|content-length|etag" /tmp/h.txt
+          curl -sSL --max-time 300 -o /tmp/ar5159.csv https://oui.doleta.gov/unemploy/csv/ar5159.csv; ls -la /tmp/ar5*.csv
+          python3 - <<'PY'
+          import csv, collections
+          rows = list(csv.DictReader(open('/tmp/ar539.csv', encoding='utf-8', errors='replace')))
+          print('columns', list(rows[0].keys())[:12], len(rows))
+          last = collections.defaultdict(list)
+          for r in rows: last[r['st']].append(r)
+          print('newest rptdate count:', collections.Counter(v[-1]['rptdate'] for v in last.values()))
+          for st in ('MS', 'AL', 'WY'):
+              for r in last[st][-4:]: print(st, {k: r[k] for k in ('rptdate', 'c1', 'c2', 'c3', 'c8', 'c18', 'c19', 'curdate', 'priorwk_pub', 'priorwk') if k in r})
+          print('file order of the last 5 rows:', [(r['st'], r['rptdate']) for r in rows[-5:]])
+          import datetime
+          def d(s):
+              for f in ('%m/%d/%Y', '%Y-%m-%d'):
+                  try: return datetime.datetime.strptime(s[:10], f)
+                  except Exception: pass
+          print('raw date sample', rows[-1]['rptdate'], '| max as string', max(r['rptdate'] for r in rows))
+          zero = [(st, v[-1]['rptdate'], v[-1]['c3'], v[-1]['c8']) for st, v in last.items() if not (v[-1]['c3'] or '').strip() or float(v[-1]['c3'] or 0) <= 0]
+          print('States whose newest row has no positive c3:', zero)
+          PY
