@@ -1,12 +1,12 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 15:24 UTC",
- "seconds": 3.2,
- "source_calls": 6,
+ "checked_at": "2026-12-23 15:36 UTC",
+ "seconds": 10.3,
+ "source_calls": 11,
  "source_errors": {},
  "counts": {
   "home": {
@@ -22,16 +22,14 @@
    "WARN": 6
   },
   "data/state-onset": {
-   "PASS": 14,
+   "PASS": 15,
    "WARN": 23,
-   "FAIL": 1,
    "INFO": 1
   },
   "data/stress-map": {
    "WARN": 19,
-   "PASS": 27,
-   "INFO": 5,
-   "FAIL": 1
+   "PASS": 28,
+   "INFO": 5
   },
   "data/forecaster": {
    "PASS": 11,
@@ -55,37 +53,12 @@
  "totals": {
   "checks": 403,
   "figures": 268,
-  "fail": 2,
+  "fail": 0,
   "warn": 90,
   "unverified": 0,
-  "passed": 305
+  "passed": 307
  },
- "failures": [
-  {
-   "page": "data/state-onset",
-   "label": "state personal income, quarterly (sqinc4)",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "",
-   "period": "2026-07-01",
-   "series": "ALOTOT",
-   "transform": "file",
-   "expected": "2026-04-01",
-   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state personal income, quarterly (sqinc4)",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "",
-   "period": "2026-07-01",
-   "series": "ALOTOT",
-   "transform": "file",
-   "expected": "2026-04-01",
-   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "behind_failures": [],
  "rows": [
@@ -1905,13 +1878,13 @@
    "page": "data/state-onset",
    "label": "state personal income, quarterly (sqinc4)",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "",
    "period": "2026-07-01",
    "series": "ALOTOT",
    "transform": "file",
-   "expected": "2026-04-01",
-   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
+   "expected": "2026-07-01",
+   "detail": ""
   },
   {
    "page": "data/state-onset",
@@ -2469,13 +2442,13 @@
    "page": "data/stress-map",
    "label": "state personal income, quarterly (sqinc4)",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "",
    "period": "2026-07-01",
    "series": "ALOTOT",
    "transform": "file",
-   "expected": "2026-04-01",
-   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
+   "expected": "2026-07-01",
+   "detail": ""
   },
   {
    "page": "data/stress-map",

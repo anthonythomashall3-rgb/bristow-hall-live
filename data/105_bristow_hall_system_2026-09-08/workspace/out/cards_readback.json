@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T15:25:31Z",
+ "at": "2026-12-23T15:37:04Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=83fef0bc",
@@ -22,8 +22,8 @@
   "/stress-map/": {
    "img": "/stress-map/card.png?v=0a4756e8",
    "same_as_build": true,
-   "page_vs_card_pixels_differing": null,
-   "ok": false
+   "page_vs_card_pixels_differing": 0.0,
+   "ok": true
   },
   "/forecaster/": {
    "img": "/forecaster/card.png?v=fcd0aa28",
@@ -38,5 +38,5 @@
    "ok": true
   }
  },
- "ok": false
+ "ok": true
 }
