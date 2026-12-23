@@ -1,23 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-23 09:04",
-   "due_ny": "2026-12-23 08:30",
-   "expected_day": false,
-   "ids": "cmrmtspl",
-   "short": "fred series cmrmtspl",
-   "since_ny": "2026-12-23 08:46",
-   "through_before": "2026-09-01",
-   "through_now": "2026-10-01",
-   "value_before": "1599738.000"
-  },
-  {
-   "came_in": "2026-12-23 09:04",
-   "due_ny": "2026-12-23 08:30",
-   "ids": "fdefx",
-   "short": "GDP (BEA)"
-  }
- ],
+ "came_in": [],
  "early": {},
  "expired": [
   {
@@ -51,7 +33,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-23 08:59",
+ "last_check_ny": "2026-12-23 09:13",
  "pending": [
   {
    "due_ny": "2026-12-23 08:05",

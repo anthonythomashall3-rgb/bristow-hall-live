@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-23 09:03",
+ "built_at": "2026-12-23 09:17",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-23T14:04:28Z",
+ "generated_utc": "2026-12-23T14:18:17Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1326,7 +1326,7 @@
    "agrees_with_build": true,
    "build_next": "2027-01-28",
    "confirmed_through": null,
-   "fred_clock": "08:52",
+   "fred_clock": "08:53",
    "freq": "monthly",
    "ids": "gdpc1",
    "link": "/detector/",
@@ -2286,7 +2286,7 @@
    "agrees_with_build": true,
    "build_next": "2027-01-28",
    "confirmed_through": null,
-   "fred_clock": "08:52",
+   "fred_clock": "08:53",
    "freq": "monthly",
    "ids": "fdefx",
    "link": "/forecaster/",
