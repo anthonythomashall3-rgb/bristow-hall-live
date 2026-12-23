@@ -704,7 +704,9 @@ class Gate:
     def _withdrawn1289(self, st, week):
         """True when the week was published, whatever the Department's file says now: this gate itself saw it in the file before
         (ops/state/first_seen.json, no request), or FRED's State initial claims carry it"""
-        if str(((self.seen or {}).get('file week ' + st) or {}).get('period') or '') >= week: return True
+        k = 'dolseen:' + st      # kept with the run's sources, so a replay from them (the self-test) judges the page as this run did
+        if str(self.src.c.get(k) or '') >= week: return True
+        if str(((self.seen or {}).get('file week ' + st) or {}).get('period') or '') >= week: self.src.c[k] = week; return True
         try:
             f = self.S(st + 'ICLAIMS', '2026-01-01')
             return bool(f is not None and f.dates and week in f.dates)
