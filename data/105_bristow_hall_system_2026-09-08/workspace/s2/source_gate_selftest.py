@@ -202,15 +202,18 @@ def main():
         # 1289 (12 Dec 2026): since 1257 (1 Dec) a wrong 'Next published' day is found and reported (calendar_failures) and the build is
         # published, not held; this test still asked for a hold and has failed on every pull request since. A mutation whose expected
         # checks are all 'next published' is caught when the gate reports them there.
-        cal_only = all(chk == 'next published' for _, _, chk in must)
-        if cal_only: new = {(r['page'], r['label'], r['check']) for r in rep.get('calendar_failures') or []} - {(r['page'], r['label'], r['check']) for r in base.get('calendar_failures') or []}
+        # 1289g (23 Dec 2026): the same for a figure that is behind its source (behind_failures): found, reported and told, published.
+        soft = lambda rp: {(r['page'], r['label'], r['check']) for r in (rp.get('calendar_failures') or []) + (rp.get('behind_failures') or [])}
+        hard_new = new
+        new = new | (soft(rep) - soft(base))
+        cal_only = not hard_new      # nothing that holds is new: the mutation is caught when every expected check is reported
         got = []
         for pg, lab, chk in must:
             hit = [x for x in new if x[0].startswith(pg) and lab.lower() in x[1].lower() and (x[2] == chk or chk in x[2])]
             got.append(bool(hit))
         caught = all(got) and (cal_only or rep['decision'] == 'HOLD')
         allok &= caught
-        details = [r for r in rep['rows'] if (r['status'] == 'FAIL' or cal_only) and (r['page'], r['label'], r['check']) in new]
+        details = [r for r in rep['rows'] if (r['page'], r['label'], r['check']) in new and (r['status'] == 'FAIL' or (r['page'], r['label'], r['check']) in soft(rep))]
         out['mutations'].append({'name': name, 'what': what, 'caught': caught, 'decision': rep['decision'], 'new_fails': len(new),
                                  'expected': [list(m) for m in must], 'expected_hit': got,
                                  'fails': [{k: x[k] for k in ('page', 'label', 'check', 'value', 'expected', 'detail')} for x in details]})

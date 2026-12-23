@@ -261,7 +261,13 @@ jobs:
           set +e
           WARM=""; if [ -s "$RUNNER_TEMP/lt_gate_cache/sources.json" ]; then cp "$RUNNER_TEMP/lt_gate_cache/sources.json" "$RUNNER_TEMP/lt_gate_prev.json"; WARM="--warm $RUNNER_TEMP/lt_gate_prev.json"; fi
           python3 s2/source_gate.py --site ../site/public --pages state,stress $WARM --cache-out "$RUNNER_TEMP/lt_gate_cache/sources.json" --out "$LT_OUT/source_gate_report.json" --no-verified-write 2>&1 | tee "$LT_OUT/source_gate.log"; rc=${PIPESTATUS[0]}
-          if [ "$rc" != 0 ]; then bash s2/alert.sh "HOLD" "live tools held by the source gate: $(grep -m1 '^HOLD' "$LT_OUT/source_gate.log" | cut -c1-300)"; fi
+          # 1289g (23 Dec 2026): the same hold is told once, not at every run. On 22-23 December seven runs in eleven hours each sent
+          # this message for one row. Not told again while another full run on main failed in the last 6 hours.
+          if [ "$rc" != 0 ]; then
+            SINCE=$(date -u -d '6 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            TOLD=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/live-tools.yml/runs?branch=main&per_page=30" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"pull_request\" and .conclusion == \"failure\" and .created_at >= \"$SINCE\")] | length" 2>/dev/null || echo 0)
+            if [ "${TOLD:-0}" = "0" ]; then bash s2/alert.sh "HOLD" "live tools held by the source gate: $(grep -m1 '^HOLD' "$LT_OUT/source_gate.log" | cut -c1-300)"; else echo "the hold was already told ($TOLD failed run(s) in the last 6 hours): no second message"; fi
+          fi
           exit $rc
 
       - name: commit to main (only what passed and changed)
