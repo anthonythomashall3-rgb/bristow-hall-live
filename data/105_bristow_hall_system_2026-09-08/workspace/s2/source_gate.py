@@ -270,6 +270,34 @@ class Sources:
         except Exception as e:
             self.c[key + ':err'] = str(e)[:300]; return None
 
+    def bea_state_newest(self, table='SQINC4', line='10'):
+        """1289h (23 Dec 2026): the newest quarter ('YYYY-MM-01', its first month) the BEA itself has for the States in a Regional table
+        (SQINC4 line 10, personal income), in one request (key BEA_API_KEY). On 23 December the BEA released the third quarter of State
+        personal income, the live tools read it from the BEA, FRED had not posted it, and the gate, which knew only FRED for these
+        rows, called the quarter a phantom and held the data page. None when the BEA did not answer."""
+        key = 'beastate:%s:%s' % (table, line)
+        if key in self.c: return self.c[key]
+        if key + ':err' in self.c: return None
+        try:
+            k = os.environ.get('BEA_API_KEY', '').strip()
+            if not k: raise RuntimeError('no BEA key')
+            q = urllib.parse.urlencode(dict(UserID=k, method='GetData', datasetname='Regional', TableName=table, LineCode=line, GeoFips='STATE', Year='LAST5', ResultFormat='JSON'))
+            res = json.loads(self._get('https://apps.bea.gov/api/data?' + q).replace(k, '[key]'))['BEAAPI']['Results']
+            res = res[0] if isinstance(res, list) else res
+            n = {}
+            for o in res.get('Data', []):
+                tp = str(o.get('TimePeriod') or '')
+                if len(tp) != 6 or tp[4] != 'Q': continue
+                try: float(str(o.get('DataValue') or '').replace(',', ''))
+                except ValueError: continue
+                n[tp] = n.get(tp, 0) + 1
+            full = sorted(t for t, c in n.items() if c >= 40)      # a quarter the BEA has for the States, not a stray row
+            if not full: raise RuntimeError('BEA Regional %s line %s: no quarter with 40 States (%s)' % (table, line, str(res.get('Error') or sorted(n)[-3:])[:120]))
+            out = '%s-%02d-01' % (full[-1][:4], (int(full[-1][5]) - 1) * 3 + 1)
+            self.c[key] = out; return out
+        except Exception as e:
+            self.c[key + ':err'] = str(e); self.errors['BEA State ' + table] = str(e); return None
+
     def bea(self, table, line, freq):
         """one NIPA line from the BEA API (key BEA_API_KEY): {'YYYY-MM': value in billions}. 1052: the publisher fallback for GDP."""
         key = 'bea:%s:%s:%s' % (table, line, freq)
@@ -813,6 +841,7 @@ class Gate:
         # is posted before FRED has it. On 1 Dec 2026 the file had October, FRED had September, and the data-page row was held as 'carried forward'.
         if len(sid) == 6 and sid.endswith('PHCI'): return self.src.philly_newest()
         if len(sid) == 4 and sid.endswith('NA') and sid[:2] in STATES: return self.state_pub_month('na')       # 1289b: State payrolls (thru.ind_st)
+        if len(sid) == 6 and sid[2:] in ('OTOT', 'WTOT') and sid[:2] in STATES: return self.src.bea_state_newest()       # 1289h: State personal income (SQINC4), the BEA before FRED
         return None
 
     def bls_pub(self, sid):
