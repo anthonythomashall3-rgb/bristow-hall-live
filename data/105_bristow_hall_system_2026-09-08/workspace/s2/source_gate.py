@@ -439,8 +439,11 @@ class Sources:
             out = {}
             for r in csv.DictReader(io.StringIO(txt)):
                 st = r.get('st'); o = out.setdefault(st, {'ic': '', 'cc': ''})
-                if (r.get('c3') or '').strip() and r['rptdate'] > o['ic']: o['ic'] = r['rptdate'][:10]
-                if (r.get('c8') or '').strip() and (r.get('c2') or '')[:10] > o['cc']: o['cc'] = r['c2'][:10]
+                # 1289g (23 Dec 2026): a ZERO is a row the Department opened for a State that has not reported, not a published week. On
+                # 22 December it posted Mississippi's week of 12 December as 0 claims and 0 weeks claimed; the State page (which reads
+                # only weeks above zero, as it should) stayed at 5 December and this gate failed seven live-tools runs on it.
+                if _pos1289(r.get('c3')) and r['rptdate'] > o['ic']: o['ic'] = r['rptdate'][:10]
+                if _pos1289(r.get('c8')) and (r.get('c2') or '')[:10] > o['cc']: o['cc'] = r['c2'][:10]
             if len(out) < 50: raise RuntimeError('the ETA 539 file has %d States' % len(out))
             if sig.strip('|'):
                 try: json.dump(dict(what='each State\'s newest week in the Department\'s ar539.csv, as last parsed by the source gate (1289c), and that file\'s headers', sig=sig, weeks=out), open(keep_p, 'w'), indent=0, sort_keys=True)
@@ -460,6 +463,12 @@ class Sources:
 
     def save(self, path):
         json.dump(self.c, open(path, 'w'))
+
+
+def _pos1289(v):
+    """a published count: a number above zero"""
+    try: return float(str(v).replace(',', '').strip()) > 0
+    except (TypeError, ValueError): return False
 
 
 class Series:
@@ -691,6 +700,18 @@ class Gate:
             return rows
         except Exception:
             return None
+
+    def _withdrawn1289(self, st, week):
+        """True when the week was published, whatever the Department's file says now: this gate itself saw it in the file before
+        (ops/state/first_seen.json, no request), or FRED's State initial claims carry it"""
+        k = 'dolseen:' + st      # kept with the run's sources, so a replay from them (the self-test) judges the page as this run did
+        if str(self.src.c.get(k) or '') >= week: return True
+        if str(((self.seen or {}).get('file week ' + st) or {}).get('period') or '') >= week: self.src.c[k] = week; return True
+        try:
+            f = self.S(st + 'ICLAIMS', '2026-01-01')
+            return bool(f is not None and f.dates and week in f.dates)
+        except Exception:
+            return False
 
     def dol_series(self, st, which):
         """a State's newest DOL week as a one-observation series (which: 'ic' initial claims, 'cc' continued/insured); st='US*' = the
@@ -1432,6 +1453,13 @@ class Gate:
                                       'stale: shows %s but %s was published before the build' % (c, ic.newest))
                 elif fred_only and ic.dates and c < ic.newest:
                     self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest, DOL_UNREAD % ic.newest)
+                elif ic is not None and ic.dates and not fred_only and c > ic.newest and self._withdrawn1289(st, c):
+                    # 1289g (23 Dec 2026): THE DEPARTMENT TOOK A WEEK BACK. On 22 December it replaced Mississippi's week of 12 December
+                    # (1,179 claims, which FRED still carries) with a zero. The page shows a week that was published, so it is no
+                    # phantom; holding it would only keep the same page. It is reported on a NEW line, which starts the live tools,
+                    # and they rebuild the page from the file as it now stands.
+                    self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest,
+                               'NEW at the publisher: the Department\'s file now ends at %s for this State (the week of %s, published earlier, was withdrawn or set to zero); the live tools rebuild the page from the file' % (ic.newest, c))
                 else:
                     if ic is not None and ic.dates and not fred_only: self.first_seen('file week ' + st, ic.newest)       # kept for every State, at every run
                     self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
@@ -1752,6 +1780,22 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
     # sent to the phone by the run's notification, and the build is published.
     calf = [r for r in R.rows if r['status'] == 'FAIL' and r['check'] == 'next published']
     for r in calf: r['status'] = 'WARN'; r['detail'] = 'NEXT DAY DIFFERS (published, not held): ' + (r.get('detail') or '')
+    # 1289g (23 Dec 2026; Anthony: "data is still being held ... how do we fix this forever?"). A PAGE THAT IS BEHIND ITS SOURCE IS
+    # PUBLISHED AND REPORTED, NEVER HELD. Every hold of 10 to 23 December was a 'stale' verdict (a file posted minutes before, a
+    # publisher ahead of FRED, a file that could not be read, a download the publisher refused, a placeholder row), each fixed by its own
+    # patch, and each new cause held the pages again. A hold cannot make a page fresher: what stays on the site instead is the last
+    # build, which is at least as old. So a figure that is right but older than its source no longer fails the gate: it is printed
+    # ('  BEHIND ...'), listed in the report (behind_failures) and told to the phone once (ops/behind_notice.py). What still holds a
+    # page: a value that disagrees with its source, a phantom or carried-forward period, a gate that crashed, and a page that would go
+    # BACK to an older period than the one last verified on the live site (then the live page is the fresher one).
+    behind = []
+    for r in R.rows:
+        if r['status'] != 'FAIL' or r['check'] not in ('freshness', 'carried forward') or not str(r.get('detail') or '').startswith(('stale', 'carries the week')): continue
+        shown = str(r.get('period') or '')
+        was = [str((v or {}).get('period') or '') for k, v in verified.items() if k.split('|')[:2] == [r['page'], r['label']]]
+        if any(len(w) == len(shown) and w > shown for w in was if w and shown):
+            r['detail'] = 'OLDER THAN THE LIVE PAGE (%s verified there): %s' % (max(was), r.get('detail') or ''); continue
+        r['status'] = 'WARN'; r['detail'] = 'BEHIND ITS SOURCE (published, not held): ' + (r.get('detail') or ''); behind.append(r)
     fails = [r for r in R.rows if r['status'] == 'FAIL']
     warns = [r for r in R.rows if r['status'] == 'WARN']
     unver = [r for r in R.rows if r['status'] == 'UNVERIFIED']
@@ -1762,7 +1806,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
                source_calls=src.calls, source_errors=src.errors, counts=R.counts(),
                totals=dict(checks=len(R.rows), figures=len(set((r['page'], r['label']) for r in R.rows)), fail=len(fails),
                            warn=len(warns), unverified=len(unver), passed=sum(1 for r in R.rows if r['status'] == 'PASS')),
-               failures=fails, calendar_failures=calf, rows=R.rows)
+               failures=fails, calendar_failures=calf, behind_failures=behind, rows=R.rows)
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         json.dump(rep, open(out, 'w'), indent=1, default=str)
@@ -1791,6 +1835,9 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
             print('  NEW  %-22s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[:170]))
         for r in calf[:30]:
             print('  NEXT DAY %-18s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[:200]))
+        for r in behind[:60]:      # 1289g: update.yml starts the live tools on the State pages' lines; ops/behind_notice.py tells the phone once
+            print('  BEHIND %-20s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[len('BEHIND ITS SOURCE (published, not held): '):][:170]))
+        if behind: print('source gate: %d figure(s) are behind their source: published, not held (1289g)' % len(behind))
         if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))
         if src.errors: print('  sources not reached: %s' % ', '.join('%s (%s)' % (k, str(src.errors[k])[:150]) if k == 'ETA539' else k for k in sorted(src.errors)[:20]))
         if hold:

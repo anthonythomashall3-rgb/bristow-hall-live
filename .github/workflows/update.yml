@@ -941,6 +941,16 @@ jobs:
       # 1289 (12 Dec 2026; Anthony: "make sure that this never happens again"): the gate no longer holds the State pages for a period
       # the publisher posted minutes ago (its NEW lines, s2/source_gate.py first_seen): the build is published and this step, which
       # now runs after every gate, starts the live tools for it exactly as it does for a hold.
+      # 1289g (23 Dec 2026; Anthony: "how do we fix this forever?"): a figure that is right but older than its source no longer holds
+      # its page (s2/source_gate.py); it is published and the phone is told once per set of figures, again after 24 hours if still so.
+      - name: a figure behind its source is told once (published, not held)
+        if: always() && (steps.srcgate.outcome == 'failure' || steps.srcgate.outcome == 'success') && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          ALERT_NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ops/behind_notice.py --report "${{ steps.tool.outputs.workspace }}/out/source_gate_report.json" 2>&1 | tee -a "$GITHUB_WORKSPACE/run.log"
+
       - name: a hold on State figures starts the live tools
         if: always() && (steps.srcgate.outcome == 'failure' || steps.srcgate.outcome == 'success') && github.ref_name == 'main'
         continue-on-error: true
