@@ -702,7 +702,9 @@ class Gate:
             return None
 
     def _withdrawn1289(self, st, week):
-        """True when FRED's State initial claims carry `week`: the week was published, whatever the Department's file says now"""
+        """True when the week was published, whatever the Department's file says now: this gate itself saw it in the file before
+        (ops/state/first_seen.json, no request), or FRED's State initial claims carry it"""
+        if str(((self.seen or {}).get('file week ' + st) or {}).get('period') or '') >= week: return True
         try:
             f = self.S(st + 'ICLAIMS', '2026-01-01')
             return bool(f is not None and f.dates and week in f.dates)
@@ -1455,7 +1457,7 @@ class Gate:
                     # phantom; holding it would only keep the same page. It is reported on a NEW line, which starts the live tools,
                     # and they rebuild the page from the file as it now stands.
                     self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest,
-                               'NEW at the publisher: the Department\'s file now ends at %s for this State (the week of %s, which FRED carries, was withdrawn or set to zero); the live tools rebuild the page from the file' % (ic.newest, c))
+                               'NEW at the publisher: the Department\'s file now ends at %s for this State (the week of %s, published earlier, was withdrawn or set to zero); the live tools rebuild the page from the file' % (ic.newest, c))
                 else:
                     if ic is not None and ic.dates and not fred_only: self.first_seen('file week ' + st, ic.newest)       # kept for every State, at every run
                     self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
