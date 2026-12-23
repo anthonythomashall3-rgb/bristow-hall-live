@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T14:52:30Z",
+ "generated_at": "2026-12-23T15:20:47Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -30,8 +30,8 @@
      "url": "/state-onset/",
      "freq": "monthly",
      "release": "derived_state",
-     "through": "2026-10",
-     "refreshed": "2026-12-23T14:49Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-23T15:18Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -42,12 +42,12 @@
        ],
        [
         "States in disturbance",
-        "14",
-        "AL, AR, AZ, CO, GA, HI, IL, KY, ME, NY, OK, TX, VA, WA"
+        "10",
+        "AL, AR, AZ, GA, HI, KY, ME, OK, SD, TX"
        ]
       ],
       "units": "",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "each live-tools run on GitHub: rebuilt (1032 routine step 2)"
     },
@@ -59,8 +59,8 @@
      "url": "/state-onset/",
      "freq": "monthly",
      "release": "derived_state",
-     "through": "2026-10",
-     "refreshed": "2026-12-23T14:49Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-23T15:18Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -86,7 +86,7 @@
        ],
        [
         "CO",
-        "0.71"
+        "0.0"
        ],
        [
         "CT",
@@ -106,7 +106,7 @@
        ],
        [
         "HI",
-        "0.99"
+        "0.84"
        ],
        [
         "ID",
@@ -114,7 +114,7 @@
        ],
        [
         "IL",
-        "0.99"
+        "0.0"
        ],
        [
         "IN",
@@ -190,7 +190,7 @@
        ],
        [
         "NY",
-        "0.99"
+        "0.0"
        ],
        [
         "NC",
@@ -226,7 +226,7 @@
        ],
        [
         "SD",
-        "0.0"
+        "0.99"
        ],
        [
         "TN",
@@ -246,11 +246,11 @@
        ],
        [
         "VA",
-        "0.86"
+        "0.0"
        ],
        [
         "WA",
-        "0.99"
+        "0.0"
        ],
        [
         "WV",
@@ -266,7 +266,7 @@
        ]
       ],
       "units": "damage grade v4 (1.00 = recession), latest month",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "each live-tools run on GitHub: rebuilt (1032 routine step 2)"
     },
@@ -278,98 +278,98 @@
      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/state-coincident-indexes",
      "freq": "monthly",
      "release": "fred:109",
-     "through": "2026-10",
-     "refreshed": "2026-12-01T15:28Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-23T15:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/philly/coincident-revised.xls",
      "held": {
       "vlist": [
        [
         "AL",
-        "139.84"
+        "139.65"
        ],
        [
         "AK",
-        "125.63"
+        "125.42"
        ],
        [
         "AZ",
-        "191.66"
+        "192.19"
        ],
        [
         "AR",
-        "150.85"
+        "151.55"
        ],
        [
         "CA",
-        "179.22"
+        "179.78"
        ],
        [
         "CO",
-        "177.97"
+        "178.92"
        ],
        [
         "CT",
-        "142.87"
+        "142.93"
        ],
        [
         "DE",
-        "152.14"
+        "152.16"
        ],
        [
         "FL",
-        "186.73"
+        "187.60"
        ],
        [
         "GA",
-        "179.61"
+        "179.96"
        ],
        [
         "HI",
-        "131.88"
+        "132.12"
        ],
        [
         "ID",
-        "183.82"
+        "184.29"
        ],
        [
         "IL",
-        "139.10"
+        "139.69"
        ],
        [
         "IN",
-        "145.29"
+        "144.97"
        ],
        [
         "IA",
-        "144.41"
+        "144.82"
        ],
        [
         "KS",
-        "146.37"
+        "146.40"
        ],
        [
         "KY",
-        "142.83"
+        "143.51"
        ],
        [
         "LA",
-        "118.43"
+        "118.32"
        ],
        [
         "ME",
-        "145.77"
+        "146.13"
        ],
        [
         "MD",
-        "151.38"
+        "151.94"
        ],
        [
         "MA",
-        "167.85"
+        "168.66"
        ],
        [
         "MI",
-        "130.83"
+        "131.45"
        ],
        [
         "MN",
@@ -377,115 +377,115 @@
        ],
        [
         "MS",
-        "137.15"
+        "136.96"
        ],
        [
         "MO",
-        "145.27"
+        "145.32"
        ],
        [
         "MT",
-        "138.28"
+        "139.65"
        ],
        [
         "NE",
-        "159.39"
+        "159.65"
        ],
        [
         "NV",
-        "179.99"
+        "181.01"
        ],
        [
         "NH",
-        "180.73"
+        "181.57"
        ],
        [
         "NJ",
-        "148.24"
+        "148.53"
        ],
        [
         "NM",
-        "153.14"
+        "153.86"
        ],
        [
         "NY",
-        "144.46"
+        "145.00"
        ],
        [
         "NC",
-        "170.50"
+        "170.79"
        ],
        [
         "ND",
-        "171.27"
+        "171.32"
        ],
        [
         "OH",
-        "141.15"
+        "141.25"
        ],
        [
         "OK",
-        "147.37"
+        "147.96"
        ],
        [
         "OR",
-        "170.89"
+        "171.62"
        ],
        [
         "PA",
-        "137.65"
+        "138.05"
        ],
        [
         "RI",
-        "141.65"
+        "142.11"
        ],
        [
         "SC",
-        "180.02"
+        "179.83"
        ],
        [
         "SD",
-        "160.48"
+        "160.71"
        ],
        [
         "TN",
-        "168.30"
+        "168.43"
        ],
        [
         "TX",
-        "187.14"
+        "187.86"
        ],
        [
         "UT",
-        "189.90"
+        "190.18"
        ],
        [
         "VT",
-        "159.54"
+        "159.64"
        ],
        [
         "VA",
-        "159.63"
+        "160.06"
        ],
        [
         "WA",
-        "172.62"
+        "173.51"
        ],
        [
         "WV",
-        "121.86"
+        "122.66"
        ],
        [
         "WI",
-        "142.20"
+        "142.66"
        ],
        [
         "WY",
-        "130.00"
+        "129.71"
        ]
       ],
       "units": "index, 2007=100, seasonally adjusted (to two decimals)",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
     },
@@ -1185,7 +1185,7 @@
      "freq": "quarterly",
      "release": "bea_spi",
      "through": "2026-06",
-     "refreshed": "2026-12-23T14:48Z",
+     "refreshed": "2026-12-23T15:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/bea/SQGDP1__ALL_AREAS_2005_2026.csv",
      "held": {
       "vlist": [
@@ -1854,7 +1854,7 @@
      "freq": "daily",
      "release": "derived_detector",
      "through": "2026-12-23 09:44",
-     "refreshed": "2026-12-23T14:50Z",
+     "refreshed": "2026-12-23T15:18Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -4560,98 +4560,98 @@
      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/state-coincident-indexes",
      "freq": "monthly",
      "release": "fred:109",
-     "through": "2026-10",
-     "refreshed": "2026-12-01T15:28Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-23T15:17Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/philly/coincident-revised.xls",
      "held": {
       "vlist": [
        [
         "AL",
-        "139.84"
+        "139.65"
        ],
        [
         "AK",
-        "125.63"
+        "125.42"
        ],
        [
         "AZ",
-        "191.66"
+        "192.19"
        ],
        [
         "AR",
-        "150.85"
+        "151.55"
        ],
        [
         "CA",
-        "179.22"
+        "179.78"
        ],
        [
         "CO",
-        "177.97"
+        "178.92"
        ],
        [
         "CT",
-        "142.87"
+        "142.93"
        ],
        [
         "DE",
-        "152.14"
+        "152.16"
        ],
        [
         "FL",
-        "186.73"
+        "187.60"
        ],
        [
         "GA",
-        "179.61"
+        "179.96"
        ],
        [
         "HI",
-        "131.88"
+        "132.12"
        ],
        [
         "ID",
-        "183.82"
+        "184.29"
        ],
        [
         "IL",
-        "139.10"
+        "139.69"
        ],
        [
         "IN",
-        "145.29"
+        "144.97"
        ],
        [
         "IA",
-        "144.41"
+        "144.82"
        ],
        [
         "KS",
-        "146.37"
+        "146.40"
        ],
        [
         "KY",
-        "142.83"
+        "143.51"
        ],
        [
         "LA",
-        "118.43"
+        "118.32"
        ],
        [
         "ME",
-        "145.77"
+        "146.13"
        ],
        [
         "MD",
-        "151.38"
+        "151.94"
        ],
        [
         "MA",
-        "167.85"
+        "168.66"
        ],
        [
         "MI",
-        "130.83"
+        "131.45"
        ],
        [
         "MN",
@@ -4659,115 +4659,115 @@
        ],
        [
         "MS",
-        "137.15"
+        "136.96"
        ],
        [
         "MO",
-        "145.27"
+        "145.32"
        ],
        [
         "MT",
-        "138.28"
+        "139.65"
        ],
        [
         "NE",
-        "159.39"
+        "159.65"
        ],
        [
         "NV",
-        "179.99"
+        "181.01"
        ],
        [
         "NH",
-        "180.73"
+        "181.57"
        ],
        [
         "NJ",
-        "148.24"
+        "148.53"
        ],
        [
         "NM",
-        "153.14"
+        "153.86"
        ],
        [
         "NY",
-        "144.46"
+        "145.00"
        ],
        [
         "NC",
-        "170.50"
+        "170.79"
        ],
        [
         "ND",
-        "171.27"
+        "171.32"
        ],
        [
         "OH",
-        "141.15"
+        "141.25"
        ],
        [
         "OK",
-        "147.37"
+        "147.96"
        ],
        [
         "OR",
-        "170.89"
+        "171.62"
        ],
        [
         "PA",
-        "137.65"
+        "138.05"
        ],
        [
         "RI",
-        "141.65"
+        "142.11"
        ],
        [
         "SC",
-        "180.02"
+        "179.83"
        ],
        [
         "SD",
-        "160.48"
+        "160.71"
        ],
        [
         "TN",
-        "168.30"
+        "168.43"
        ],
        [
         "TX",
-        "187.14"
+        "187.86"
        ],
        [
         "UT",
-        "189.90"
+        "190.18"
        ],
        [
         "VT",
-        "159.54"
+        "159.64"
        ],
        [
         "VA",
-        "159.63"
+        "160.06"
        ],
        [
         "WA",
-        "172.62"
+        "173.51"
        ],
        [
         "WV",
-        "121.86"
+        "122.66"
        ],
        [
         "WI",
-        "142.20"
+        "142.66"
        ],
        [
         "WY",
-        "130.00"
+        "129.71"
        ]
       ],
       "units": "index, 2007=100, seasonally adjusted (to two decimals)",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
     },
@@ -5045,7 +5045,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10-01",
-     "refreshed": "2026-12-23T14:49Z",
+     "refreshed": "2026-12-23T15:18Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/spi/spi_state_monthly_benchmarked_1167.csv",
      "held": {
       "vlist": [
@@ -5709,8 +5709,8 @@
      "url": "/state-onset/",
      "freq": "monthly",
      "release": "derived_state",
-     "through": "2026-10",
-     "refreshed": "2026-12-23T14:49Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-23T15:18Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5721,12 +5721,12 @@
        ],
        [
         "States in disturbance",
-        "14",
-        "AL, AR, AZ, CO, GA, HI, IL, KY, ME, NY, OK, TX, VA, WA"
+        "10",
+        "AL, AR, AZ, GA, HI, KY, ME, OK, SD, TX"
        ]
       ],
       "units": "",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "each live-tools run on GitHub: rebuilt (1032 routine step 2)"
     },
@@ -5738,8 +5738,8 @@
      "url": "/state-onset/",
      "freq": "monthly",
      "release": "derived_state",
-     "through": "2026-10",
-     "refreshed": "2026-12-23T14:49Z",
+     "through": "2026-11",
+     "refreshed": "2026-12-23T15:18Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -5765,7 +5765,7 @@
        ],
        [
         "CO",
-        "0.71"
+        "0.0"
        ],
        [
         "CT",
@@ -5785,7 +5785,7 @@
        ],
        [
         "HI",
-        "0.99"
+        "0.84"
        ],
        [
         "ID",
@@ -5793,7 +5793,7 @@
        ],
        [
         "IL",
-        "0.99"
+        "0.0"
        ],
        [
         "IN",
@@ -5869,7 +5869,7 @@
        ],
        [
         "NY",
-        "0.99"
+        "0.0"
        ],
        [
         "NC",
@@ -5905,7 +5905,7 @@
        ],
        [
         "SD",
-        "0.0"
+        "0.99"
        ],
        [
         "TN",
@@ -5925,11 +5925,11 @@
        ],
        [
         "VA",
-        "0.86"
+        "0.0"
        ],
        [
         "WA",
-        "0.99"
+        "0.0"
        ],
        [
         "WV",
@@ -5945,7 +5945,7 @@
        ]
       ],
       "units": "damage grade v4 (1.00 = recession), latest month",
-      "period": "2026-10"
+      "period": "2026-11"
      },
      "refresh": "each live-tools run on GitHub: rebuilt (1032 routine step 2)"
     }
