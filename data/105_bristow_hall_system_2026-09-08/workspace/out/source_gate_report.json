@@ -1,13 +1,91 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "PASS",
+ "decision": "HOLD",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 13:32 UTC",
- "seconds": 3.5,
- "source_calls": 6,
- "source_errors": {},
+ "checked_at": "2026-12-23 13:55 UTC",
+ "seconds": 420.5,
+ "source_calls": 189,
+ "source_errors": {
+  "IDPHCI": "time budget spent",
+  "ILUR": "time budget spent",
+  "ILPHCI": "time budget spent",
+  "INUR": "time budget spent",
+  "INPHCI": "time budget spent",
+  "KSUR": "time budget spent",
+  "KSPHCI": "time budget spent",
+  "KYUR": "time budget spent",
+  "KYPHCI": "time budget spent",
+  "LAUR": "time budget spent",
+  "LAPHCI": "time budget spent",
+  "MAUR": "time budget spent",
+  "MAPHCI": "time budget spent",
+  "MDUR": "time budget spent",
+  "MDPHCI": "time budget spent",
+  "MEUR": "time budget spent",
+  "MEPHCI": "time budget spent",
+  "MIUR": "time budget spent",
+  "MIPHCI": "time budget spent",
+  "MNUR": "time budget spent",
+  "MNPHCI": "time budget spent",
+  "MOUR": "time budget spent",
+  "MOPHCI": "time budget spent",
+  "MSUR": "time budget spent",
+  "MSPHCI": "time budget spent",
+  "MSICLAIMS": "time budget spent",
+  "MTUR": "time budget spent",
+  "MTPHCI": "time budget spent",
+  "NCUR": "time budget spent",
+  "NCPHCI": "time budget spent",
+  "NDUR": "time budget spent",
+  "NDPHCI": "time budget spent",
+  "NEUR": "time budget spent",
+  "NEPHCI": "time budget spent",
+  "NHUR": "time budget spent",
+  "NHPHCI": "time budget spent",
+  "NJUR": "time budget spent",
+  "NJPHCI": "time budget spent",
+  "NMUR": "time budget spent",
+  "NMPHCI": "time budget spent",
+  "NVUR": "time budget spent",
+  "NVPHCI": "time budget spent",
+  "NYUR": "time budget spent",
+  "NYPHCI": "time budget spent",
+  "OHUR": "time budget spent",
+  "OHPHCI": "time budget spent",
+  "OKUR": "time budget spent",
+  "OKPHCI": "time budget spent",
+  "ORUR": "time budget spent",
+  "ORPHCI": "time budget spent",
+  "PAUR": "time budget spent",
+  "PAPHCI": "time budget spent",
+  "RIUR": "time budget spent",
+  "RIPHCI": "time budget spent",
+  "SCUR": "time budget spent",
+  "SCPHCI": "time budget spent",
+  "SDUR": "time budget spent",
+  "SDPHCI": "time budget spent",
+  "TNUR": "time budget spent",
+  "TNPHCI": "time budget spent",
+  "TXUR": "time budget spent",
+  "TXPHCI": "time budget spent",
+  "UTUR": "time budget spent",
+  "UTPHCI": "time budget spent",
+  "VAUR": "time budget spent",
+  "VAPHCI": "time budget spent",
+  "VTUR": "time budget spent",
+  "VTPHCI": "time budget spent",
+  "WAUR": "time budget spent",
+  "WAPHCI": "time budget spent",
+  "WIUR": "time budget spent",
+  "WIPHCI": "time budget spent",
+  "WVUR": "time budget spent",
+  "WVPHCI": "time budget spent",
+  "DCUR": "time budget spent",
+  "CALOSA7URN": "time budget spent",
+  "TB3MS": "time budget spent"
+ },
  "counts": {
   "home": {
    "PASS": 21,
@@ -16,9 +94,6 @@
   "data/detector": {
    "PASS": 58,
    "WARN": 14
-  },
-  "sources": {
-   "WARN": 1
   },
   "data/disturbance": {
    "PASS": 12,
@@ -43,26 +118,57 @@
    "WARN": 14
   },
   "state-onset": {
-   "PASS": 100
+   "PASS": 63,
+   "UNVERIFIED": 36,
+   "FAIL": 1
   },
   "stress-map": {
-   "PASS": 10
+   "PASS": 8,
+   "UNVERIFIED": 1,
+   "FAIL": 1
   },
   "forecaster": {
-   "PASS": 6,
+   "UNVERIFIED": 1,
+   "PASS": 4,
    "WARN": 1
   }
  },
  "totals": {
-  "checks": 404,
-  "figures": 269,
-  "fail": 0,
-  "warn": 90,
-  "unverified": 0,
-  "passed": 308
+  "checks": 402,
+  "figures": 268,
+  "fail": 2,
+  "warn": 89,
+  "unverified": 38,
+  "passed": 267
  },
- "failures": [],
+ "failures": [
+  {
+   "page": "state-onset",
+   "label": "MS claims through",
+   "check": "freshness",
+   "status": "FAIL",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MS:ic",
+   "transform": "week",
+   "expected": "2026-12-05",
+   "detail": "labelled 2026-12-12 but the publisher has nothing after 2026-12-05: carried forward or phantom"
+  },
+  {
+   "page": "stress-map",
+   "label": "county jobs (QCEW) through",
+   "check": "freshness",
+   "status": "FAIL",
+   "value": "2026-06",
+   "period": "2026-06",
+   "series": "QCEW",
+   "transform": "quarter",
+   "expected": null,
+   "detail": "UNVERIFIED and new since the last verified build (the QCEW API could not be read): a new number that cannot be checked is held"
+  }
+ ],
  "calendar_failures": [],
+ "behind_failures": [],
  "rows": [
   {
    "page": "home",
@@ -1229,18 +1335,6 @@
    "detail": "FRED lists no release day after 2026-12-23 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
-   "page": "sources",
-   "label": "GDPC1",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "the publisher (BEA API T10106 line 1) revised 1 period(s) today that FRED has not posted yet (2026-07-01): checked against the publisher's values as the vintage of 2026-12-23; FRED cross-checks them on the next run"
-  },
-  {
    "page": "data/detector",
    "label": "real gdp: GDPC1",
    "check": "freshness",
@@ -1350,6 +1444,42 @@
   },
   {
    "page": "data/disturbance",
+   "label": "fred series w875rx1",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "17120.1",
+   "period": "2026-11-01",
+   "series": "W875RX1",
+   "transform": "level",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/disturbance",
+   "label": "fred series w875rx1",
+   "check": "value",
+   "status": "PASS",
+   "value": 17120.1,
+   "period": "2026-11-01",
+   "series": "W875RX1",
+   "transform": "level",
+   "expected": 17120.1,
+   "detail": ""
+  },
+  {
+   "page": "data/disturbance",
+   "label": "fred series w875rx1",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-28",
+   "period": null,
+   "series": "W875RX1",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 54; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/disturbance",
    "label": "fred series unrate",
    "check": "freshness",
    "status": "PASS",
@@ -1386,62 +1516,26 @@
   },
   {
    "page": "data/disturbance",
-   "label": "fred series w875rx1",
+   "label": "fred series cmrmtspl",
    "check": "freshness",
    "status": "PASS",
-   "value": "17056.8",
+   "value": "1609979.000",
    "period": "2026-10-01",
-   "series": "W875RX1",
+   "series": "CMRMTSPL",
    "transform": "level",
    "expected": "2026-10-01",
    "detail": ""
   },
   {
    "page": "data/disturbance",
-   "label": "fred series w875rx1",
+   "label": "fred series cmrmtspl",
    "check": "value",
    "status": "PASS",
-   "value": 17056.8,
+   "value": 1609980.0,
    "period": "2026-10-01",
-   "series": "W875RX1",
-   "transform": "level",
-   "expected": 17056.8,
-   "detail": ""
-  },
-  {
-   "page": "data/disturbance",
-   "label": "fred series w875rx1",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-28",
-   "period": null,
-   "series": "W875RX1",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 54; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/disturbance",
-   "label": "fred series cmrmtspl",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "1599738.000",
-   "period": "2026-09-01",
    "series": "CMRMTSPL",
    "transform": "level",
-   "expected": "2026-09-01",
-   "detail": ""
-  },
-  {
-   "page": "data/disturbance",
-   "label": "fred series cmrmtspl",
-   "check": "value",
-   "status": "PASS",
-   "value": 1599740.0,
-   "period": "2026-09-01",
-   "series": "CMRMTSPL",
-   "transform": "level",
-   "expected": 1599740.0,
+   "expected": 1609980.0,
    "detail": ""
   },
   {
@@ -3802,11 +3896,11 @@
    "check": "freshness",
    "status": "PASS",
    "value": "2026-10",
-   "period": "2026-10-01",
+   "period": "2026-10",
    "series": "IDPHCI",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": "2026-10",
+   "detail": "newest in the Philadelphia Fed's file (FRED has not posted it yet)"
   },
   {
    "page": "state-onset",
@@ -3824,13 +3918,13 @@
    "page": "state-onset",
    "label": "IL chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "ILPHCI",
+   "period": "2026-10",
+   "series": "ILUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3848,13 +3942,13 @@
    "page": "state-onset",
    "label": "IN chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "INPHCI",
+   "period": "2026-10",
+   "series": "INUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3872,13 +3966,13 @@
    "page": "state-onset",
    "label": "KS chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "KSPHCI",
+   "period": "2026-10",
+   "series": "KSUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3896,13 +3990,13 @@
    "page": "state-onset",
    "label": "KY chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "KYPHCI",
+   "period": "2026-10",
+   "series": "KYUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3920,13 +4014,13 @@
    "page": "state-onset",
    "label": "LA chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "LAPHCI",
+   "period": "2026-10",
+   "series": "LAUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3944,13 +4038,13 @@
    "page": "state-onset",
    "label": "MA chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MAPHCI",
+   "period": "2026-10",
+   "series": "MAUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3968,13 +4062,13 @@
    "page": "state-onset",
    "label": "MD chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MDPHCI",
+   "period": "2026-10",
+   "series": "MDUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -3992,13 +4086,13 @@
    "page": "state-onset",
    "label": "ME chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MEPHCI",
+   "period": "2026-10",
+   "series": "MEUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4016,13 +4110,13 @@
    "page": "state-onset",
    "label": "MI chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MIPHCI",
+   "period": "2026-10",
+   "series": "MIUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4040,13 +4134,13 @@
    "page": "state-onset",
    "label": "MN chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MNPHCI",
+   "period": "2026-10",
+   "series": "MNUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4064,13 +4158,13 @@
    "page": "state-onset",
    "label": "MO chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MOPHCI",
+   "period": "2026-10",
+   "series": "MOUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4088,37 +4182,37 @@
    "page": "state-onset",
    "label": "MS chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MSPHCI",
+   "period": "2026-10",
+   "series": "MSUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
    "label": "MS claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "FAIL",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:MS:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-05",
+   "detail": "labelled 2026-12-12 but the publisher has nothing after 2026-12-05: carried forward or phantom"
   },
   {
    "page": "state-onset",
    "label": "MT chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "MTPHCI",
+   "period": "2026-10",
+   "series": "MTUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4136,13 +4230,13 @@
    "page": "state-onset",
    "label": "NC chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NCPHCI",
+   "period": "2026-10",
+   "series": "NCUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4160,13 +4254,13 @@
    "page": "state-onset",
    "label": "ND chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NDPHCI",
+   "period": "2026-10",
+   "series": "NDUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4184,13 +4278,13 @@
    "page": "state-onset",
    "label": "NE chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NEPHCI",
+   "period": "2026-10",
+   "series": "NEUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4208,13 +4302,13 @@
    "page": "state-onset",
    "label": "NH chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NHPHCI",
+   "period": "2026-10",
+   "series": "NHUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4232,13 +4326,13 @@
    "page": "state-onset",
    "label": "NJ chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NJPHCI",
+   "period": "2026-10",
+   "series": "NJUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4256,13 +4350,13 @@
    "page": "state-onset",
    "label": "NM chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NMPHCI",
+   "period": "2026-10",
+   "series": "NMUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4280,13 +4374,13 @@
    "page": "state-onset",
    "label": "NV chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NVPHCI",
+   "period": "2026-10",
+   "series": "NVUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4304,13 +4398,13 @@
    "page": "state-onset",
    "label": "NY chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "NYPHCI",
+   "period": "2026-10",
+   "series": "NYUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4328,13 +4422,13 @@
    "page": "state-onset",
    "label": "OH chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "OHPHCI",
+   "period": "2026-10",
+   "series": "OHUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4352,13 +4446,13 @@
    "page": "state-onset",
    "label": "OK chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "OKPHCI",
+   "period": "2026-10",
+   "series": "OKUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4376,13 +4470,13 @@
    "page": "state-onset",
    "label": "OR chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "ORPHCI",
+   "period": "2026-10",
+   "series": "ORUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4400,13 +4494,13 @@
    "page": "state-onset",
    "label": "PA chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "PAPHCI",
+   "period": "2026-10",
+   "series": "PAUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4424,13 +4518,13 @@
    "page": "state-onset",
    "label": "RI chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "RIPHCI",
+   "period": "2026-10",
+   "series": "RIUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4448,13 +4542,13 @@
    "page": "state-onset",
    "label": "SC chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "SCPHCI",
+   "period": "2026-10",
+   "series": "SCUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4472,13 +4566,13 @@
    "page": "state-onset",
    "label": "SD chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "SDPHCI",
+   "period": "2026-10",
+   "series": "SDUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4496,13 +4590,13 @@
    "page": "state-onset",
    "label": "TN chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "TNPHCI",
+   "period": "2026-10",
+   "series": "TNUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4520,13 +4614,13 @@
    "page": "state-onset",
    "label": "TX chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "TXPHCI",
+   "period": "2026-10",
+   "series": "TXUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4544,13 +4638,13 @@
    "page": "state-onset",
    "label": "UT chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "UTPHCI",
+   "period": "2026-10",
+   "series": "UTUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4568,13 +4662,13 @@
    "page": "state-onset",
    "label": "VA chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "VAPHCI",
+   "period": "2026-10",
+   "series": "VAUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4592,13 +4686,13 @@
    "page": "state-onset",
    "label": "VT chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "VTPHCI",
+   "period": "2026-10",
+   "series": "VTUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4616,13 +4710,13 @@
    "page": "state-onset",
    "label": "WA chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "WAPHCI",
+   "period": "2026-10",
+   "series": "WAUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4640,13 +4734,13 @@
    "page": "state-onset",
    "label": "WI chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "WIPHCI",
+   "period": "2026-10",
+   "series": "WIUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4664,13 +4758,13 @@
    "page": "state-onset",
    "label": "WV chronology: last month",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-10",
-   "period": "2026-10-01",
-   "series": "WVPHCI",
+   "period": "2026-10",
+   "series": "WVUR",
    "transform": "month",
-   "expected": "2026-10-01",
-   "detail": ""
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "state-onset",
@@ -4808,49 +4902,37 @@
    "page": "stress-map",
    "label": "thru.county_laus",
    "check": "freshness",
-   "status": "PASS",
+   "status": "UNVERIFIED",
    "value": "2026-11",
    "period": "2026-11",
-   "series": "LAUCN060370000000003",
+   "series": "BLS LAUS county",
    "transform": "month",
-   "expected": "2026-11",
-   "detail": ""
+   "expected": null,
+   "detail": "the BLS API could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "stress-map",
    "label": "county jobs (QCEW) through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "FAIL",
    "value": "2026-06",
    "period": "2026-06",
    "series": "QCEW",
    "transform": "quarter",
-   "expected": "2026Q3 not yet published",
-   "detail": ""
+   "expected": null,
+   "detail": "UNVERIFIED and new since the last verified build (the QCEW API could not be read): a new number that cannot be checked is held"
   },
   {
    "page": "forecaster",
    "label": "spread_10y_3m",
-   "check": "freshness",
-   "status": "PASS",
+   "check": "source",
+   "status": "UNVERIFIED",
    "value": 0.85,
-   "period": "2026-11-01",
-   "series": "GS10/TB3MS",
-   "transform": "ratio",
-   "expected": "2026-11-01",
-   "detail": ""
-  },
-  {
-   "page": "forecaster",
-   "label": "spread_10y_3m",
-   "check": "value",
-   "status": "PASS",
-   "value": 0.85,
-   "period": "2026-11-01",
+   "period": "2026-11",
    "series": "GS10-TB3MS",
-   "transform": "GS10 minus TB3MS, monthly",
-   "expected": 0.85,
-   "detail": ""
+   "transform": "spread",
+   "expected": null,
+   "detail": "the source could not be read; unchanged since the last verified build: it may stay"
   },
   {
    "page": "forecaster",

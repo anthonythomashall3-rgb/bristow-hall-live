@@ -1,5 +1,18 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-23 08:55",
+   "due_ny": "2026-12-23 08:30",
+   "ids": "w875rx1",
+   "short": "fred series w875rx1"
+  },
+  {
+   "came_in": "2026-12-23 08:55",
+   "due_ny": "2026-12-23 08:30",
+   "ids": "cmrmtspl",
+   "short": "fred series cmrmtspl"
+  }
+ ],
  "early": {},
  "expired": [
   {
@@ -33,7 +46,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-23 08:27",
+ "last_check_ny": "2026-12-23 08:50",
  "pending": [
   {
    "due_ny": "2026-12-23 08:05",
@@ -42,6 +55,24 @@
    "short": "state building permits, units",
    "since_ny": "2026-12-23 08:14",
    "through_before": "2026-10-31",
+   "value_before": ""
+  },
+  {
+   "due_ny": "2026-12-23 08:30",
+   "expected_day": false,
+   "ids": "alotot ... wyotot, alwtot ... wywtot",
+   "short": "state personal income, quarterly (sqinc4",
+   "since_ny": "2026-12-23 08:55",
+   "through_before": "2026-06-30",
+   "value_before": ""
+  },
+  {
+   "due_ny": "2026-12-23 08:30",
+   "expected_day": false,
+   "ids": "alrqgsp ... wyrqgsp",
+   "short": "state real gdp, quarterly (sqgdp1)",
+   "since_ny": "2026-12-23 08:55",
+   "through_before": "2026-06-30",
    "value_before": ""
   }
  ],
