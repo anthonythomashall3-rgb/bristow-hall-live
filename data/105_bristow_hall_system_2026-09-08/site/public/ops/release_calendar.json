@@ -1,7 +1,7 @@
 {
  "built_at": "2026-12-23 09:44",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-23T14:44:53Z",
+ "generated_utc": "2026-12-23T14:54:13Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1605,6 +1605,49 @@
   },
   {
    "agrees_with_build": false,
+   "build_next": "2027-01-27",
+   "confirmed_through": null,
+   "fred_clock": null,
+   "freq": "monthly",
+   "ids": "albppriv ... wybppriv",
+   "link": "/state-onset/",
+   "name": "state building permits, units",
+   "next_expected": true,
+   "next_ny": "2027-01-05 08:05",
+   "read_lag_min": 0,
+   "release_id": 148,
+   "short": "state building permits, units",
+   "slots": false,
+   "source": "FRED release 148 (Housing Units Authorized By Building Permits)",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-23 08:05",
+     "utc": "2026-12-23T13:05:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-05 08:05",
+     "utc": "2027-01-05T13:05:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-16 08:05",
+     "utc": "2027-02-16T13:05:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-16 08:05",
+     "utc": "2027-03-16T12:05:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
+   "agrees_with_build": false,
    "build_next": "2027-01-26",
    "confirmed_through": null,
    "fred_clock": "10:45",
@@ -1733,49 +1776,6 @@
    "waiting_since_due": null
   },
   {
-   "agrees_with_build": false,
-   "build_next": "2027-01-27",
-   "confirmed_through": null,
-   "fred_clock": null,
-   "freq": "monthly",
-   "ids": "albppriv ... wybppriv",
-   "link": "/state-onset/",
-   "name": "state building permits, units",
-   "next_expected": true,
-   "next_ny": "2027-01-05 08:05",
-   "read_lag_min": 0,
-   "release_id": 148,
-   "short": "state building permits, units",
-   "slots": false,
-   "source": "FRED release 148 (Housing Units Authorized By Building Permits)",
-   "through": "2026-10-31",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-23 08:05",
-     "utc": "2026-12-23T13:05:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-05 08:05",
-     "utc": "2027-01-05T13:05:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-16 08:05",
-     "utc": "2027-02-16T13:05:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-16 08:05",
-     "utc": "2027-03-16T12:05:00Z"
-    }
-   ],
-   "waiting_since_due": "2026-12-23 08:05"
-  },
-  {
    "agrees_with_build": true,
    "build_next": "2026-12-23",
    "confirmed_through": "2026-12-23",
@@ -1834,7 +1834,7 @@
    "short": "state personal income, quarterly (sqinc4",
    "slots": false,
    "source": "FRED release 110 (Personal Income by State)",
-   "through": "2026-06-30",
+   "through": "2026-09-30",
    "time_known": true,
    "time_note": null,
    "times": [
@@ -1859,7 +1859,7 @@
      "utc": "2027-03-23T12:30:00Z"
     }
    ],
-   "waiting_since_due": "2026-12-23 08:30"
+   "waiting_since_due": null
   },
   {
    "agrees_with_build": true,

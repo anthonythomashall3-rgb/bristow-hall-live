@@ -1,12 +1,12 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "PASS",
+ "decision": "HOLD",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 14:44 UTC",
- "seconds": 5.0,
- "source_calls": 6,
+ "checked_at": "2026-12-23 14:54 UTC",
+ "seconds": 9.0,
+ "source_calls": 11,
  "source_errors": {},
  "counts": {
   "home": {
@@ -22,14 +22,16 @@
    "WARN": 6
   },
   "data/state-onset": {
-   "PASS": 16,
+   "PASS": 15,
    "WARN": 22,
+   "FAIL": 1,
    "INFO": 1
   },
   "data/stress-map": {
    "WARN": 18,
-   "PASS": 29,
-   "INFO": 5
+   "PASS": 28,
+   "INFO": 5,
+   "FAIL": 1
   },
   "data/forecaster": {
    "PASS": 11,
@@ -40,8 +42,7 @@
    "WARN": 14
   },
   "state-onset": {
-   "PASS": 99,
-   "WARN": 1
+   "PASS": 100
   },
   "stress-map": {
    "PASS": 10
@@ -54,12 +55,37 @@
  "totals": {
   "checks": 403,
   "figures": 268,
-  "fail": 0,
-  "warn": 89,
+  "fail": 2,
+  "warn": 88,
   "unverified": 0,
-  "passed": 308
+  "passed": 307
  },
- "failures": [],
+ "failures": [
+  {
+   "page": "data/state-onset",
+   "label": "state personal income, quarterly (sqinc4)",
+   "check": "freshness",
+   "status": "FAIL",
+   "value": "",
+   "period": "2026-07-01",
+   "series": "ALOTOT",
+   "transform": "file",
+   "expected": "2026-04-01",
+   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state personal income, quarterly (sqinc4)",
+   "check": "freshness",
+   "status": "FAIL",
+   "value": "",
+   "period": "2026-07-01",
+   "series": "ALOTOT",
+   "transform": "file",
+   "expected": "2026-04-01",
+   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
+  }
+ ],
  "calendar_failures": [],
  "behind_failures": [],
  "rows": [
@@ -1565,6 +1591,30 @@
   },
   {
    "page": "data/state-onset",
+   "label": "state building permits, units",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALBPPRIV",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state building permits, units",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-27",
+   "period": null,
+   "series": "ALBPPRIV",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 148; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
    "label": "state cps microdata tallies",
    "check": "freshness",
    "status": "WARN",
@@ -1769,30 +1819,6 @@
   },
   {
    "page": "data/state-onset",
-   "label": "state building permits, units",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALBPPRIV",
-   "transform": "file",
-   "expected": "2026-10-01",
-   "detail": ""
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state building permits, units",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-27",
-   "period": null,
-   "series": "ALBPPRIV",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 148; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/state-onset",
    "label": "state coincident indexes, 50 states",
    "check": "freshness",
    "status": "PASS",
@@ -1879,13 +1905,13 @@
    "page": "data/state-onset",
    "label": "state personal income, quarterly (sqinc4)",
    "check": "freshness",
-   "status": "PASS",
+   "status": "FAIL",
    "value": "",
-   "period": "2026-04-01",
+   "period": "2026-07-01",
    "series": "ALOTOT",
    "transform": "file",
    "expected": "2026-04-01",
-   "detail": ""
+   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
   },
   {
    "page": "data/state-onset",
@@ -1953,7 +1979,7 @@
    "check": "value",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-22",
+   "period": "2026-12-23",
    "series": "",
    "transform": "derived",
    "expected": null,
@@ -1965,7 +1991,7 @@
    "check": "freshness",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-22",
+   "period": "2026-12-23",
    "series": null,
    "transform": null,
    "expected": null,
@@ -2441,6 +2467,30 @@
   },
   {
    "page": "data/stress-map",
+   "label": "state personal income, quarterly (sqinc4)",
+   "check": "freshness",
+   "status": "FAIL",
+   "value": "",
+   "period": "2026-07-01",
+   "series": "ALOTOT",
+   "transform": "file",
+   "expected": "2026-04-01",
+   "detail": "labelled 2026-07-01 but the publisher has nothing after 2026-04-01: carried forward or phantom"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state personal income, quarterly (sqinc4)",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-20",
+   "period": null,
+   "series": "ALOTOT",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 110; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/stress-map",
    "label": "state payroll employment, not seasonally adjusted (history layer before 1979-07)",
    "check": "freshness",
    "status": "INFO",
@@ -2486,30 +2536,6 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-23 for release 140; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state personal income, quarterly (sqinc4)",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "",
-   "period": "2026-04-01",
-   "series": "ALOTOT",
-   "transform": "file",
-   "expected": "2026-04-01",
-   "detail": ""
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state personal income, quarterly (sqinc4)",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-20",
-   "period": null,
-   "series": "ALOTOT",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 110; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -4087,13 +4113,13 @@
    "page": "state-onset",
    "label": "MS claims through",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-12-12",
-   "period": "2026-12-12",
+   "status": "PASS",
+   "value": "2026-12-05",
+   "period": "2026-12-05",
    "series": "DOL539:MS:ic",
    "transform": "week",
    "expected": "2026-12-05",
-   "detail": "NEW at the publisher: the Department's file now ends at 2026-12-05 for this State (the week of 2026-12-12, published earlier, was withdrawn or set to zero); the live tools rebuild the page from the file"
+   "detail": ""
   },
   {
    "page": "state-onset",
