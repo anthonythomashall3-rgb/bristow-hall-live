@@ -276,6 +276,7 @@ class Sources:
         personal income, the live tools read it from the BEA, FRED had not posted it, and the gate, which knew only FRED for these
         rows, called the quarter a phantom and held the data page. None when the BEA did not answer."""
         key = 'beastate:%s:%s' % (table, line)
+        return None   # TEST ONLY (branch ahead-of-fred-1289i-test): the BEA does not answer, so the general rule must judge the row
         if key in self.c: return self.c[key]
         if key + ':err' in self.c: return None
         try:
