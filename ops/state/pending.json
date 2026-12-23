@@ -1,17 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-23 13:47",
-   "due_ny": "2026-12-23 12:03",
-   "expected_day": false,
-   "ids": "gdpnow",
-   "short": "GDPNow",
-   "since_ny": "2026-12-23 12:16",
-   "through_before": "2026-12-17",
-   "through_now": "2026-12-23",
-   "value_before": "1.47"
-  }
- ],
+ "came_in": [],
  "early": {
   "albppriv ... wybppriv": {
    "at": "2026-12-23 10:36",
@@ -24,6 +12,10 @@
   "alphci ... wyphci": {
    "at": "2026-12-23 10:36",
    "through": "2026-11-30"
+  },
+  "sp500": {
+   "at": "2026-12-23 16:04",
+   "through": "2026-12-23"
   }
  },
  "expired": [
@@ -58,7 +50,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-23 13:42",
+ "last_check_ny": "2026-12-23 15:59",
  "pending": [
   {
    "due_ny": "2026-12-23 08:30",
