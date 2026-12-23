@@ -376,7 +376,7 @@
    "through": "2026-11-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
-   "cur": 84,
+   "cur": 53,
    "first": 82,
    "last": "2026-12-23",
    "n": "2026-12-24T02:10",
@@ -384,13 +384,14 @@
    "p": "2026-12-23T15:16",
    "p_expected": false,
    "peaks": [
-    92
+    92,
+    84
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "2 state-onset|bristow-hall state damage line v4|": {
-   "cur": 84,
+   "cur": 53,
    "first": 52,
    "last": "2026-12-23",
    "n": "2026-12-24T02:10",
@@ -398,10 +399,11 @@
    "p": "2026-12-23T15:16",
    "p_expected": false,
    "peaks": [
-    92
+    92,
+    84
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "2 state-onset|consumer price index|cpiaucsl": {
    "cur": 73,
@@ -491,7 +493,7 @@
    "through": "2026-11-30"
   },
   "2 state-onset|state coincident indexes, 50 states|alphci ... wyphci": {
-   "cur": 99,
+   "cur": 68,
    "first": 94,
    "last": "2026-12-23",
    "n": "2027-01-08T15:00",
@@ -499,10 +501,11 @@
    "p": "2026-12-23T15:00",
    "p_expected": false,
    "peaks": [
-    94
+    94,
+    99
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "2 state-onset|state cps microdata tallies|": {
    "cur": 74,
@@ -662,7 +665,7 @@
    "through": "2026-12-12"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
-   "cur": 84,
+   "cur": 53,
    "first": 82,
    "last": "2026-12-23",
    "n": "2026-12-24T02:10",
@@ -670,13 +673,14 @@
    "p": "2026-12-23T15:16",
    "p_expected": false,
    "peaks": [
-    92
+    92,
+    84
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "3 stress-map|bristow-hall state damage line v4|": {
-   "cur": 84,
+   "cur": 53,
    "first": 52,
    "last": "2026-12-23",
    "n": "2026-12-24T02:10",
@@ -684,10 +688,11 @@
    "p": "2026-12-23T15:16",
    "p_expected": false,
    "peaks": [
-    92
+    92,
+    84
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "3 stress-map|county unemployment rates and labor force, 3,143 counties (bls flat file)|": {
    "cur": 59,
@@ -720,7 +725,7 @@
    "cur": 0,
    "first": 1,
    "last": "2026-12-23",
-   "n": "2026-12-23T16:50",
+   "n": "2026-12-23T16:48",
    "n_expected": false,
    "p": "2026-12-23T15:16",
    "p_expected": false,
@@ -804,7 +809,7 @@
    "through": "2026-11-30"
   },
   "3 stress-map|state coincident indexes, 50 states|alphci ... wyphci": {
-   "cur": 99,
+   "cur": 68,
    "first": 94,
    "last": "2026-12-23",
    "n": "2027-01-08T15:00",
@@ -812,10 +817,11 @@
    "p": "2026-12-23T15:00",
    "p_expected": false,
    "peaks": [
-    94
+    94,
+    99
    ],
    "since": "2026-11-20",
-   "through": "2026-10-31"
+   "through": "2026-11-30"
   },
   "3 stress-map|state initial claims, not seasonally adjusted (history layer before 1979-07)|aliclaims ... wyiclaims": {
    "cur": 1088,

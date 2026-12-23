@@ -4,8 +4,8 @@
  "decision": "HOLD",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 15:19 UTC",
- "seconds": 5.0,
+ "checked_at": "2026-12-23 15:24 UTC",
+ "seconds": 3.2,
  "source_calls": 6,
  "source_errors": {},
  "counts": {
@@ -22,14 +22,14 @@
    "WARN": 6
   },
   "data/state-onset": {
-   "PASS": 13,
-   "WARN": 24,
+   "PASS": 14,
+   "WARN": 23,
    "FAIL": 1,
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 20,
-   "PASS": 26,
+   "WARN": 19,
+   "PASS": 27,
    "INFO": 5,
    "FAIL": 1
   },
@@ -42,12 +42,10 @@
    "WARN": 14
   },
   "state-onset": {
-   "WARN": 50,
-   "PASS": 50
+   "PASS": 100
   },
   "stress-map": {
-   "WARN": 3,
-   "PASS": 7
+   "PASS": 10
   },
   "forecaster": {
    "PASS": 6,
@@ -58,9 +56,9 @@
   "checks": 403,
   "figures": 268,
   "fail": 2,
-  "warn": 145,
+  "warn": 90,
   "unverified": 0,
-  "passed": 250
+  "passed": 305
  },
  "failures": [
   {
@@ -1665,6 +1663,30 @@
   },
   {
    "page": "data/state-onset",
+   "label": "state coincident indexes, 50 states",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALPHCI",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state coincident indexes, 50 states",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-08",
+   "period": null,
+   "series": "ALPHCI",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 109; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
    "label": "state payrolls by industry, as first published",
    "check": "freshness",
    "status": "PASS",
@@ -1686,6 +1708,42 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-23 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "bristow-hall state chronology v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-23",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "bristow-hall state damage line v4",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-11-30",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "bristow-hall state damage line v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-23",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/state-onset",
@@ -1821,66 +1879,6 @@
   },
   {
    "page": "data/state-onset",
-   "label": "state coincident indexes, 50 states",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALPHCI",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-23, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "state coincident indexes, 50 states",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-08",
-   "period": null,
-   "series": "ALPHCI",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 109; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "bristow-hall state chronology v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-23",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "bristow-hall state damage line v4",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-31",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/state-onset",
-   "label": "bristow-hall state damage line v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-23",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/state-onset",
    "label": "state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)",
    "check": "freshness",
    "status": "WARN",
@@ -2010,6 +2008,66 @@
    "transform": null,
    "expected": null,
    "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "bristow-hall state chronology v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-23",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "bristow-hall state damage line v4",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-11-30",
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "bristow-hall state damage line v4",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-23",
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state coincident indexes, 50 states",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-11-01",
+   "series": "ALPHCI",
+   "transform": "file",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state coincident indexes, 50 states",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-08",
+   "period": null,
+   "series": "ALPHCI",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 109; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -2394,66 +2452,6 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-23 for release 112; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "bristow-hall state chronology v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-23",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "bristow-hall state damage line v4",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-31",
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "no series id on the row: its period cannot be checked against a publisher (listed as remaining risk)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "bristow-hall state damage line v4",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-23",
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state coincident indexes, 50 states",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-10-01",
-   "series": "ALPHCI",
-   "transform": "file",
-   "expected": "2026-11-01",
-   "detail": "a newer period (2026-11-01) was published 2026-12-23, on or after the build day: the next run takes it"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state coincident indexes, 50 states",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-08",
-   "period": null,
-   "series": "ALPHCI",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 109; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -3527,13 +3525,13 @@
    "page": "state-onset",
    "label": "AK chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "AKUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3551,13 +3549,13 @@
    "page": "state-onset",
    "label": "AL chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "ALUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3575,13 +3573,13 @@
    "page": "state-onset",
    "label": "AR chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "ARUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3599,13 +3597,13 @@
    "page": "state-onset",
    "label": "AZ chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "AZUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3623,13 +3621,13 @@
    "page": "state-onset",
    "label": "CA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "CAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3647,13 +3645,13 @@
    "page": "state-onset",
    "label": "CO chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "COUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3671,13 +3669,13 @@
    "page": "state-onset",
    "label": "CT chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "CTUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3695,13 +3693,13 @@
    "page": "state-onset",
    "label": "DE chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "DEUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3719,13 +3717,13 @@
    "page": "state-onset",
    "label": "FL chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "FLUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3743,13 +3741,13 @@
    "page": "state-onset",
    "label": "GA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "GAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3767,13 +3765,13 @@
    "page": "state-onset",
    "label": "HI chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "HIUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3791,13 +3789,13 @@
    "page": "state-onset",
    "label": "IA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "IAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3815,13 +3813,13 @@
    "page": "state-onset",
    "label": "ID chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "IDUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3839,13 +3837,13 @@
    "page": "state-onset",
    "label": "IL chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "ILUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3863,13 +3861,13 @@
    "page": "state-onset",
    "label": "IN chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "INUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3887,13 +3885,13 @@
    "page": "state-onset",
    "label": "KS chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "KSUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3911,13 +3909,13 @@
    "page": "state-onset",
    "label": "KY chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "KYUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3935,13 +3933,13 @@
    "page": "state-onset",
    "label": "LA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "LAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3959,13 +3957,13 @@
    "page": "state-onset",
    "label": "MA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -3983,13 +3981,13 @@
    "page": "state-onset",
    "label": "MD chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MDUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4007,13 +4005,13 @@
    "page": "state-onset",
    "label": "ME chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MEUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4031,13 +4029,13 @@
    "page": "state-onset",
    "label": "MI chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MIUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4055,13 +4053,13 @@
    "page": "state-onset",
    "label": "MN chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MNUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4079,13 +4077,13 @@
    "page": "state-onset",
    "label": "MO chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MOUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4103,13 +4101,13 @@
    "page": "state-onset",
    "label": "MS chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MSUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4127,13 +4125,13 @@
    "page": "state-onset",
    "label": "MT chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "MTUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4151,13 +4149,13 @@
    "page": "state-onset",
    "label": "NC chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NCUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4175,13 +4173,13 @@
    "page": "state-onset",
    "label": "ND chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NDUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4199,13 +4197,13 @@
    "page": "state-onset",
    "label": "NE chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NEUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4223,13 +4221,13 @@
    "page": "state-onset",
    "label": "NH chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NHUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4247,13 +4245,13 @@
    "page": "state-onset",
    "label": "NJ chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NJUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4271,13 +4269,13 @@
    "page": "state-onset",
    "label": "NM chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NMUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4295,13 +4293,13 @@
    "page": "state-onset",
    "label": "NV chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NVUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4319,13 +4317,13 @@
    "page": "state-onset",
    "label": "NY chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "NYUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4343,13 +4341,13 @@
    "page": "state-onset",
    "label": "OH chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "OHUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4367,13 +4365,13 @@
    "page": "state-onset",
    "label": "OK chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "OKUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4391,13 +4389,13 @@
    "page": "state-onset",
    "label": "OR chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "ORUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4415,13 +4413,13 @@
    "page": "state-onset",
    "label": "PA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "PAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4439,13 +4437,13 @@
    "page": "state-onset",
    "label": "RI chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "RIUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4463,13 +4461,13 @@
    "page": "state-onset",
    "label": "SC chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "SCUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4487,13 +4485,13 @@
    "page": "state-onset",
    "label": "SD chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "SDUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4511,13 +4509,13 @@
    "page": "state-onset",
    "label": "TN chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "TNUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4535,13 +4533,13 @@
    "page": "state-onset",
    "label": "TX chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "TXUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4559,13 +4557,13 @@
    "page": "state-onset",
    "label": "UT chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "UTUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4583,13 +4581,13 @@
    "page": "state-onset",
    "label": "VA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "VAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4607,13 +4605,13 @@
    "page": "state-onset",
    "label": "VT chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "VTUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4631,13 +4629,13 @@
    "page": "state-onset",
    "label": "WA chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "WAUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4655,13 +4653,13 @@
    "page": "state-onset",
    "label": "WI chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "WIUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4679,13 +4677,13 @@
    "page": "state-onset",
    "label": "WV chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "WVUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4703,13 +4701,13 @@
    "page": "state-onset",
    "label": "WY chronology: last month",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10-01",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11-01",
    "series": "WYUR",
    "transform": "month",
    "expected": "2026-11-01",
-   "detail": "NEW at the publisher: 2026-11-01 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": ""
   },
   {
    "page": "state-onset",
@@ -4727,37 +4725,37 @@
    "page": "stress-map",
    "label": "thru.state",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11",
    "series": "xxUR+xxPHCI",
    "transform": "month",
    "expected": "2026-11",
-   "detail": "NEW at the publisher: 2026-11 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "v4 inputs: State unemployment rates through 2026-11, State coincident indexes through 2026-11"
   },
   {
    "page": "stress-map",
    "label": "last_v4",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11",
    "series": "xxUR+xxPHCI",
    "transform": "month",
    "expected": "2026-11",
-   "detail": "NEW at the publisher: 2026-11 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "v4 inputs: State unemployment rates through 2026-11, State coincident indexes through 2026-11"
   },
   {
    "page": "stress-map",
    "label": "prov.v4_last",
    "check": "freshness",
-   "status": "WARN",
-   "value": "2026-10",
-   "period": "2026-10",
+   "status": "PASS",
+   "value": "2026-11",
+   "period": "2026-11",
    "series": "xxUR+xxPHCI",
    "transform": "month",
    "expected": "2026-11",
-   "detail": "NEW at the publisher: 2026-11 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "v4 inputs: State unemployment rates through 2026-11, State coincident indexes through 2026-11"
   },
   {
    "page": "stress-map",

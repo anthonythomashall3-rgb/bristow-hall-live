@@ -1,7 +1,7 @@
 {
  "built_at": "2026-12-23 10:17",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-23T15:18:24Z",
+ "generated_utc": "2026-12-23T15:24:23Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1647,6 +1647,49 @@
    "waiting_since_due": null
   },
   {
+   "agrees_with_build": true,
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
+   "fred_clock": null,
+   "freq": "monthly",
+   "ids": "alphci ... wyphci",
+   "link": "/state-onset/",
+   "name": "state coincident indexes, 50 states",
+   "next_expected": true,
+   "next_ny": "2027-01-08 10:00",
+   "read_lag_min": 0,
+   "release_id": 109,
+   "short": "state coincident indexes, 50 states",
+   "slots": false,
+   "source": "FRED release 109 (State Coincident Indexes)",
+   "through": "2026-11-30",
+   "time_known": true,
+   "time_note": null,
+   "times": [
+    {
+     "expected": false,
+     "ny": "2026-12-23 10:00",
+     "utc": "2026-12-23T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-01-08 10:00",
+     "utc": "2027-01-08T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-02-24 10:00",
+     "utc": "2027-02-24T15:00:00Z"
+    },
+    {
+     "expected": true,
+     "ny": "2027-03-24 10:00",
+     "utc": "2027-03-24T14:00:00Z"
+    }
+   ],
+   "waiting_since_due": null
+  },
+  {
    "agrees_with_build": false,
    "build_next": "2027-01-26",
    "confirmed_through": null,
@@ -1774,49 +1817,6 @@
     }
    ],
    "waiting_since_due": null
-  },
-  {
-   "agrees_with_build": true,
-   "build_next": "2027-01-08",
-   "confirmed_through": null,
-   "fred_clock": null,
-   "freq": "monthly",
-   "ids": "alphci ... wyphci",
-   "link": "/state-onset/",
-   "name": "state coincident indexes, 50 states",
-   "next_expected": true,
-   "next_ny": "2027-01-08 10:00",
-   "read_lag_min": 0,
-   "release_id": 109,
-   "short": "state coincident indexes, 50 states",
-   "slots": false,
-   "source": "FRED release 109 (State Coincident Indexes)",
-   "through": "2026-10-31",
-   "time_known": true,
-   "time_note": null,
-   "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-23 10:00",
-     "utc": "2026-12-23T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-01-08 10:00",
-     "utc": "2027-01-08T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-02-24 10:00",
-     "utc": "2027-02-24T15:00:00Z"
-    },
-    {
-     "expected": true,
-     "ny": "2027-03-24 10:00",
-     "utc": "2027-03-24T14:00:00Z"
-    }
-   ],
-   "waiting_since_due": "2026-12-23 10:00"
   },
   {
    "agrees_with_build": true,

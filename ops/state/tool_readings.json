@@ -45,11 +45,11 @@
 "since": null
 },
 "CO": {
-"class": "disturbance",
-"in": true,
+"class": null,
+"in": false,
 "name": "Colorado",
 "signal": false,
-"since": "2026-01"
+"since": null
 },
 "CT": {
 "class": null,
@@ -84,7 +84,7 @@
 "in": true,
 "name": "Hawaii",
 "signal": false,
-"since": "2021-11"
+"since": "2025-12"
 },
 "IA": {
 "class": null,
@@ -101,11 +101,11 @@
 "since": null
 },
 "IL": {
-"class": "disturbance",
-"in": true,
+"class": null,
+"in": false,
 "name": "Illinois",
 "signal": false,
-"since": "2025-08"
+"since": null
 },
 "IN": {
 "class": null,
@@ -241,11 +241,11 @@
 "since": null
 },
 "NY": {
-"class": "disturbance",
-"in": true,
+"class": null,
+"in": false,
 "name": "New York",
 "signal": false,
-"since": "2022-09"
+"since": null
 },
 "OH": {
 "class": null,
@@ -290,11 +290,11 @@
 "since": null
 },
 "SD": {
-"class": null,
-"in": false,
+"class": "disturbance",
+"in": true,
 "name": "South Dakota",
 "signal": false,
-"since": null
+"since": "2024-04"
 },
 "TN": {
 "class": null,
@@ -318,11 +318,11 @@
 "since": null
 },
 "VA": {
-"class": "disturbance",
-"in": true,
+"class": null,
+"in": false,
 "name": "Virginia",
 "signal": false,
-"since": "2025-06"
+"since": null
 },
 "VT": {
 "class": null,
@@ -332,11 +332,11 @@
 "since": null
 },
 "WA": {
-"class": "disturbance",
-"in": true,
+"class": null,
+"in": false,
 "name": "Washington",
 "signal": false,
-"since": "2022-04"
+"since": null
 },
 "WI": {
 "class": null,
