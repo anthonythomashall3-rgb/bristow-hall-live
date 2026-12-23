@@ -4,7 +4,7 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 13:25 UTC",
+ "checked_at": "2026-12-23 13:32 UTC",
  "seconds": 3.5,
  "source_calls": 6,
  "source_errors": {},
@@ -14,26 +14,29 @@
    "WARN": 7
   },
   "data/detector": {
-   "PASS": 60,
-   "WARN": 12
+   "PASS": 58,
+   "WARN": 14
+  },
+  "sources": {
+   "WARN": 1
   },
   "data/disturbance": {
-   "PASS": 15,
-   "WARN": 3
+   "PASS": 12,
+   "WARN": 6
   },
   "data/state-onset": {
-   "PASS": 17,
-   "WARN": 21,
+   "PASS": 16,
+   "WARN": 22,
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 16,
-   "PASS": 31,
+   "WARN": 18,
+   "PASS": 29,
    "INFO": 5
   },
   "data/forecaster": {
-   "PASS": 12,
-   "WARN": 6
+   "PASS": 11,
+   "WARN": 7
   },
   "detector": {
    "PASS": 45,
@@ -51,12 +54,12 @@
   }
  },
  "totals": {
-  "checks": 403,
-  "figures": 268,
+  "checks": 404,
+  "figures": 269,
   "fail": 0,
-  "warn": 80,
+  "warn": 90,
   "unverified": 0,
-  "passed": 317
+  "passed": 308
  },
  "failures": [],
  "calendar_failures": [],
@@ -1226,6 +1229,18 @@
    "detail": "FRED lists no release day after 2026-12-23 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
+   "page": "sources",
+   "label": "GDPC1",
+   "check": "source",
+   "status": "WARN",
+   "value": null,
+   "period": null,
+   "series": null,
+   "transform": null,
+   "expected": null,
+   "detail": "the publisher (BEA API T10106 line 1) revised 1 period(s) today that FRED has not posted yet (2026-07-01): checked against the publisher's values as the vintage of 2026-12-23; FRED cross-checks them on the next run"
+  },
+  {
    "page": "data/detector",
    "label": "real gdp: GDPC1",
    "check": "freshness",
@@ -1241,25 +1256,25 @@
    "page": "data/detector",
    "label": "real gdp: GDPC1",
    "check": "value",
-   "status": "PASS",
+   "status": "WARN",
    "value": 24665.2,
    "period": "2026-07-01",
    "series": "GDPC1",
    "transform": "level",
-   "expected": 24665.2,
-   "detail": ""
+   "expected": 24663.4,
+   "detail": "published 24665.2 = FRED until 2026-12-22; FRED revised it to 24663.4 on 2026-12-23, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
    "label": "real gdp",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-28",
    "period": null,
    "series": "GDPC1",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 53 (Gross Domestic Product)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 53; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/disturbance",
@@ -1397,13 +1412,13 @@
    "page": "data/disturbance",
    "label": "fred series w875rx1",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-28",
    "period": null,
    "series": "W875RX1",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 54 (Personal Income and Outlays)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 54; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/disturbance",
@@ -1433,20 +1448,20 @@
    "page": "data/disturbance",
    "label": "fred series cmrmtspl",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-28",
    "period": null,
    "series": "CMRMTSPL",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 282 (Supplemental Estimates, Underlying Detail Tables, Spliced Series)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 282; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/disturbance",
    "label": "fred series gdpc1",
    "check": "freshness",
    "status": "PASS",
-   "value": "24665.201",
+   "value": "24663.36",
    "period": "2026-07-01",
    "series": "GDPC1",
    "transform": "level",
@@ -1458,24 +1473,24 @@
    "label": "fred series gdpc1",
    "check": "value",
    "status": "PASS",
-   "value": 24665.2,
+   "value": 24663.4,
    "period": "2026-07-01",
    "series": "GDPC1",
    "transform": "level",
-   "expected": 24665.2,
+   "expected": 24663.4,
    "detail": ""
   },
   {
    "page": "data/disturbance",
    "label": "fred series gdpc1",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-28",
    "period": null,
    "series": "GDPC1",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 53 (Gross Domestic Product)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 53; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -1889,13 +1904,13 @@
    "page": "data/state-onset",
    "label": "state personal income, quarterly (sqinc4)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-20",
    "period": null,
    "series": "ALOTOT",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 110 (Personal Income by State)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 110; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/state-onset",
@@ -2477,13 +2492,13 @@
    "page": "data/stress-map",
    "label": "state real gdp, quarterly (sqgdp1)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-20",
    "period": null,
    "series": "ALRQGSP",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 140 (Gross Domestic Product by State)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 140; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -2501,13 +2516,13 @@
    "page": "data/stress-map",
    "label": "state personal income, quarterly (sqinc4)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-20",
    "period": null,
    "series": "ALOTOT",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 110 (Personal Income by State)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 110; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",
@@ -2777,13 +2792,13 @@
    "page": "data/forecaster",
    "label": "federal defense consumption and investment (war-surge veto)",
    "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-23",
+   "status": "WARN",
+   "value": "2027-01-28",
    "period": null,
    "series": "FDEFX",
    "transform": null,
-   "expected": "9999",
-   "detail": "FRED release 53 (Gross Domestic Product)"
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 53; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "detector",
