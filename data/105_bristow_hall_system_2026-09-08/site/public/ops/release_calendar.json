@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-23 09:44",
+ "built_at": "2026-12-23 10:17",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-23T14:54:13Z",
+ "generated_utc": "2026-12-23T15:18:24Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1777,15 +1777,15 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2026-12-23",
-   "confirmed_through": "2026-12-23",
+   "build_next": "2027-01-08",
+   "confirmed_through": null,
    "fred_clock": null,
    "freq": "monthly",
    "ids": "alphci ... wyphci",
    "link": "/state-onset/",
    "name": "state coincident indexes, 50 states",
-   "next_expected": false,
-   "next_ny": "2026-12-23 10:00",
+   "next_expected": true,
+   "next_ny": "2027-01-08 10:00",
    "read_lag_min": 0,
    "release_id": 109,
    "short": "state coincident indexes, 50 states",
@@ -1816,7 +1816,7 @@
      "utc": "2027-03-24T14:00:00Z"
     }
    ],
-   "waiting_since_due": null
+   "waiting_since_due": "2026-12-23 10:00"
   },
   {
    "agrees_with_build": true,
