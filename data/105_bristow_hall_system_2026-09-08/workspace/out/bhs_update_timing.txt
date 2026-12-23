@@ -1,26 +1,27 @@
-    0.6s  FRED change check: 112 series tracked; 40 changed since last pulled (1 updated since 07:30 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
-   10.7s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
-   10.7s  home tiles: CPIAUCSL: FRED lists no coming release day; the release calendar gives 2027-01-12
-   10.7s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
-   10.7s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
-   10.7s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
-   10.7s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
-   10.7s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 12, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-24, IURSA 2026-12-24, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
-   10.7s  bls_fetch: requests this process (production role, run 51347135480-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
-   11.1s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
-   14.3s  GDPC1          no new vintage since 2026-11-25 (through 2026-07-01)
-   18.1s  GDPNOW         no new vintage since 2026-12-17 (through 2026-10-01)
-   18.4s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
-   20.5s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
-   20.9s  GDPC1          PUBLISHER FIRST: vintage GDPC1_20261223 appended from the BEA API at 13:45:34 UTC: data through 2026-07-01 (319 months); FRED cross-checks it when it posts
-   21.5s  c1021 claims NSA first prints: unchanged
-   21.6s  indeed postings  4998 rows, last 2026-12-04
-   21.7s  relcal_HOUST: unchanged (through 2026-11)
-   21.8s  relcal_UNRATE: unchanged (through 2026-11)
-   21.8s  relcal_JTSJOL: unchanged (through 2026-10)
-   21.8s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
-   24.2s  S&P 500: nothing new (through 2026-12-22)
-   25.1s  Sahm gap: unchanged (through 2026-11-01)
-   25.1s  insured rate base: unchanged (through 2026-12-05)
-   25.1s  ---- the damage index's unemployment rate ----
-   25.1s  left as they stand: 82 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+   15.0s  FRED change check: 112 series tracked; 40 changed since last pulled (every release asked (the list since the last check ran long)): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+   22.2s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
+   22.2s  home tiles: CPIAUCSL: FRED lists no coming release day; the release calendar gives 2027-01-12
+   22.2s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
+   22.2s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
+   22.2s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
+   22.2s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
+   22.2s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 12, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-24, IURSA 2026-12-24, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
+   22.2s  bls_fetch: requests this process (production role, run 51350741738-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+   23.7s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
+   25.2s  GDPC1          no new vintage since 2026-12-23 (through 2026-07-01)
+   25.4s  GDPNOW         no new vintage since 2026-12-17 (through 2026-10-01)
+   25.7s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
+   26.9s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
+   28.9s  GDPC1          publisher first: GDPC1_20261223 equals FRED's vintage of 2026-12-23 on all 319 months (verified)
+   29.2s  publisher first: the publishers could not be read (HTTP Error 503: Service Unavailable); FRED stays the source this run
+   30.3s  c1021 claims NSA first prints: unchanged
+   30.5s  indeed postings  4998 rows, last 2026-12-04
+   30.5s  relcal_HOUST: unchanged (through 2026-11)
+   30.6s  relcal_UNRATE: unchanged (through 2026-11)
+   30.6s  relcal_JTSJOL: unchanged (through 2026-10)
+   30.6s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
+   31.0s  S&P 500: nothing new (through 2026-12-22)
+   31.7s  Sahm gap: unchanged (through 2026-11-01)
+   31.7s  insured rate base: unchanged (through 2026-12-05)
+   31.7s  ---- the damage index's unemployment rate ----
+   31.7s  left as they stand: 82 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)

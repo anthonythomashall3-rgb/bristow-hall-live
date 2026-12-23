@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 13:46 UTC",
- "seconds": 21.0,
- "source_calls": 10,
+ "checked_at": "2026-12-23 14:04 UTC",
+ "seconds": 9.2,
+ "source_calls": 12,
  "source_errors": {},
  "counts": {
   "home": {
@@ -16,9 +16,6 @@
   "data/detector": {
    "PASS": 59,
    "WARN": 13
-  },
-  "sources": {
-   "WARN": 1
   },
   "data/disturbance": {
    "PASS": 12,
@@ -54,10 +51,10 @@
   }
  },
  "totals": {
-  "checks": 404,
-  "figures": 269,
+  "checks": 403,
+  "figures": 268,
   "fail": 0,
-  "warn": 89,
+  "warn": 88,
   "unverified": 0,
   "passed": 309
  },
@@ -1229,18 +1226,6 @@
    "detail": "FRED lists no release day after 2026-12-23 for release 192; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
-   "page": "sources",
-   "label": "GDPC1",
-   "check": "source",
-   "status": "WARN",
-   "value": null,
-   "period": null,
-   "series": null,
-   "transform": null,
-   "expected": null,
-   "detail": "the publisher (BEA API T10106 line 1) revised 1 period(s) today that FRED has not posted yet (2026-07-01): checked against the publisher's values as the vintage of 2026-12-23; FRED cross-checks them on the next run"
-  },
-  {
    "page": "data/detector",
    "label": "real gdp: GDPC1",
    "check": "freshness",
@@ -1425,11 +1410,11 @@
    "label": "fred series cmrmtspl",
    "check": "freshness",
    "status": "PASS",
-   "value": "1599738.000",
-   "period": "2026-09-01",
+   "value": "1609979.000",
+   "period": "2026-10-01",
    "series": "CMRMTSPL",
    "transform": "level",
-   "expected": "2026-09-01",
+   "expected": "2026-10-01",
    "detail": ""
   },
   {
@@ -1437,11 +1422,11 @@
    "label": "fred series cmrmtspl",
    "check": "value",
    "status": "PASS",
-   "value": 1599740.0,
-   "period": "2026-09-01",
+   "value": 1609980.0,
+   "period": "2026-10-01",
    "series": "CMRMTSPL",
    "transform": "level",
-   "expected": 1599740.0,
+   "expected": 1609980.0,
    "detail": ""
   },
   {
@@ -1461,7 +1446,7 @@
    "label": "fred series gdpc1",
    "check": "freshness",
    "status": "PASS",
-   "value": "24663.36",
+   "value": "24663.360",
    "period": "2026-07-01",
    "series": "GDPC1",
    "transform": "level",
@@ -2769,7 +2754,7 @@
    "label": "federal defense consumption and investment (war-surge veto)",
    "check": "value",
    "status": "WARN",
-   "value": "1232.183",
+   "value": "1232.567",
    "period": "2026-07-01",
    "series": "fdefx",
    "transform": "derived",
@@ -2781,7 +2766,7 @@
    "label": "federal defense consumption and investment (war-surge veto)",
    "check": "freshness",
    "status": "PASS",
-   "value": "1232.183",
+   "value": "1232.567",
    "period": "2026-07-01",
    "series": "FDEFX",
    "transform": "file",

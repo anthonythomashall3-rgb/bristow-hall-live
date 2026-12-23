@@ -1,10 +1,21 @@
 {
  "came_in": [
   {
-   "came_in": "2026-12-23 08:46",
+   "came_in": "2026-12-23 09:04",
    "due_ny": "2026-12-23 08:30",
-   "ids": "w875rx1",
-   "short": "fred series w875rx1"
+   "expected_day": false,
+   "ids": "cmrmtspl",
+   "short": "fred series cmrmtspl",
+   "since_ny": "2026-12-23 08:46",
+   "through_before": "2026-09-01",
+   "through_now": "2026-10-01",
+   "value_before": "1599738.000"
+  },
+  {
+   "came_in": "2026-12-23 09:04",
+   "due_ny": "2026-12-23 08:30",
+   "ids": "fdefx",
+   "short": "GDP (BEA)"
   }
  ],
  "early": {},
@@ -40,7 +51,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-23 08:41",
+ "last_check_ny": "2026-12-23 08:59",
  "pending": [
   {
    "due_ny": "2026-12-23 08:05",
@@ -50,15 +61,6 @@
    "since_ny": "2026-12-23 08:14",
    "through_before": "2026-10-31",
    "value_before": ""
-  },
-  {
-   "due_ny": "2026-12-23 08:30",
-   "expected_day": false,
-   "ids": "cmrmtspl",
-   "short": "fred series cmrmtspl",
-   "since_ny": "2026-12-23 08:46",
-   "through_before": "2026-09-01",
-   "value_before": "1599738.000"
   },
   {
    "due_ny": "2026-12-23 08:30",
@@ -77,6 +79,15 @@
    "since_ny": "2026-12-23 08:46",
    "through_before": "2026-06-30",
    "value_before": ""
+  },
+  {
+   "due_ny": "2026-12-23 08:30",
+   "expected_day": false,
+   "ids": "gdpc1",
+   "short": "GDP (BEA)",
+   "since_ny": "2026-12-23 09:04",
+   "through_before": "2026-07-31",
+   "value_before": "24,663.4"
   }
  ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
