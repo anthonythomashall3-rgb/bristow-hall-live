@@ -46,7 +46,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-23 10:34",
+ "last_check_ny": "2026-12-23 12:11",
  "pending": [
   {
    "due_ny": "2026-12-23 08:30",
@@ -65,6 +65,15 @@
    "since_ny": "2026-12-23 09:04",
    "through_before": "2026-07-31",
    "value_before": "24,663.4"
+  },
+  {
+   "due_ny": "2026-12-23 12:03",
+   "expected_day": false,
+   "ids": "gdpnow",
+   "short": "GDPNow",
+   "since_ny": "2026-12-23 12:16",
+   "through_before": "2026-12-17",
+   "value_before": "1.47"
   }
  ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
