@@ -701,6 +701,14 @@ class Gate:
         except Exception:
             return None
 
+    def _withdrawn1289(self, st, week):
+        """True when FRED's State initial claims carry `week`: the week was published, whatever the Department's file says now"""
+        try:
+            f = self.S(st + 'ICLAIMS', '2026-01-01')
+            return bool(f is not None and f.dates and week in f.dates)
+        except Exception:
+            return False
+
     def dol_series(self, st, which):
         """a State's newest DOL week as a one-observation series (which: 'ic' initial claims, 'cc' continued/insured); st='US*' = the
         newest across States."""
@@ -1441,6 +1449,13 @@ class Gate:
                                       'stale: shows %s but %s was published before the build' % (c, ic.newest))
                 elif fred_only and ic.dates and c < ic.newest:
                     self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest, DOL_UNREAD % ic.newest)
+                elif ic is not None and ic.dates and not fred_only and c > ic.newest and self._withdrawn1289(st, c):
+                    # 1289g (23 Dec 2026): THE DEPARTMENT TOOK A WEEK BACK. On 22 December it replaced Mississippi's week of 12 December
+                    # (1,179 claims, which FRED still carries) with a zero. The page shows a week that was published, so it is no
+                    # phantom; holding it would only keep the same page. It is reported on a NEW line, which starts the live tools,
+                    # and they rebuild the page from the file as it now stands.
+                    self.R.add('state-onset', '%s claims through' % st, 'freshness', 'WARN', c, c, ic.sid, 'week', ic.newest,
+                               'NEW at the publisher: the Department\'s file now ends at %s for this State (the week of %s, which FRED carries, was withdrawn or set to zero); the live tools rebuild the page from the file' % (ic.newest, c))
                 else:
                     if ic is not None and ic.dates and not fred_only: self.first_seen('file week ' + st, ic.newest)       # kept for every State, at every run
                     self.fresh('state-onset', '%s claims through' % st, ic, c, 'weekly', c, 'week')
