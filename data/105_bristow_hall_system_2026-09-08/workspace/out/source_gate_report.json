@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 14:18 UTC",
- "seconds": 7.2,
- "source_calls": 7,
+ "checked_at": "2026-12-23 14:44 UTC",
+ "seconds": 5.0,
+ "source_calls": 6,
  "source_errors": {},
  "counts": {
   "home": {
@@ -40,7 +40,8 @@
    "WARN": 14
   },
   "state-onset": {
-   "PASS": 100
+   "PASS": 99,
+   "WARN": 1
   },
   "stress-map": {
    "PASS": 10
@@ -54,12 +55,13 @@
   "checks": 403,
   "figures": 268,
   "fail": 0,
-  "warn": 88,
+  "warn": 89,
   "unverified": 0,
-  "passed": 309
+  "passed": 308
  },
  "failures": [],
  "calendar_failures": [],
+ "behind_failures": [],
  "rows": [
   {
    "page": "home",
@@ -4085,13 +4087,13 @@
    "page": "state-onset",
    "label": "MS claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:MS:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-05",
+   "detail": "NEW at the publisher: the Department's file now ends at 2026-12-05 for this State (the week of 2026-12-12, published earlier, was withdrawn or set to zero); the live tools rebuild the page from the file"
   },
   {
    "page": "state-onset",
