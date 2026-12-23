@@ -322,10 +322,12 @@ def main():
         nc = os.path.join(tmp, 'v4_inputs_newer_sources.json'); json.dump(cache, open(nc, 'w')); json.dump({}, open(vfile, 'w'))
         r5 = G.run(a.site, mode='hold', sources_in=nc, verified_path=vfile, quiet=True, write_verified=False)
         st5 = [(x['label'], x['status'], x['check']) for x in r5['rows'] if x['page'] == 'stress-map' and x['label'] in ('thru.state', 'last_v4', 'prov.v4_last')]
-        o5 = n5 > 0 and len(st5) == 3 and all(s == 'FAIL' and c == 'freshness' for _, s, c in st5) and r5['decision'] == 'HOLD'
+        # 1289g (23 Dec 2026): behind its source is reported (behind_failures) and published, not held
+        b5 = {(x['page'], x['label']) for x in r5.get('behind_failures') or []}
+        o5 = n5 > 0 and len(st5) == 3 and all(c == 'freshness' for _, s, c in st5) and all(('stress-map', l) in b5 for l, _, _ in st5)
     else:
         o5 = False
-    print('  %-22s %s  every State rate and coincident index has %s, the stress map\'s v4 shows %s: %s (held)' % (
+    print('  %-22s %s  every State rate and coincident index has %s, the stress map\'s v4 shows %s: %s (reported as behind)' % (
         'v4_all_inputs_newer', 'CAUGHT' if o5 else 'MISSED', G.madd(v4, 1) if v4 else '?', v4, st5))
     allok &= o5
     out['v4_all_inputs_newer'] = {'v4': v4, 'rows': st5, 'caught': o5}
