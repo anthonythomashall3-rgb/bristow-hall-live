@@ -66,15 +66,15 @@
    "p": "2026-12-23T17:05",
    "p_expected": false,
    "peaks": [
-    55,
     61,
     69,
     76,
     76,
-    77
+    77,
+    90
    ],
    "since": "2026-11-20",
-   "through": "2026-12-17"
+   "through": "2026-12-23"
   },
   "0 detector|industrial production|indpro": {
    "cur": 75,

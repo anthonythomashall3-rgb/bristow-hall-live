@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 17:48 UTC",
- "seconds": 2.7,
- "source_calls": 6,
+ "checked_at": "2026-12-23 18:47 UTC",
+ "seconds": 6.7,
+ "source_calls": 7,
  "source_errors": {},
  "counts": {
   "home": {
@@ -400,6 +400,42 @@
   },
   {
    "page": "data/detector",
+   "label": "gdpnow: GDPNOW",
+   "check": "value",
+   "status": "PASS",
+   "value": 0.78,
+   "period": "2026-10-01",
+   "series": "GDPNOW",
+   "transform": "level (newest update)",
+   "expected": 0.7758,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "gdpnow: GDPNOW",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "0.78",
+   "period": "2026-12-23",
+   "series": "GDPNOW",
+   "transform": "update day",
+   "expected": "2026-12-23",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "gdpnow",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2026-12-30",
+   "period": null,
+   "series": "GDPNOW",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 386; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/detector",
    "label": "s&p 500 daily close: SP500",
    "check": "freshness",
    "status": "PASS",
@@ -433,42 +469,6 @@
    "transform": null,
    "expected": "2026-12-24",
    "detail": "the next NYSE trading day"
-  },
-  {
-   "page": "data/detector",
-   "label": "gdpnow: GDPNOW",
-   "check": "value",
-   "status": "PASS",
-   "value": 1.47,
-   "period": "2026-10-01",
-   "series": "GDPNOW",
-   "transform": "level (newest update)",
-   "expected": 1.4654,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "gdpnow: GDPNOW",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "1.47",
-   "period": "2026-12-17",
-   "series": "GDPNOW",
-   "transform": "update day",
-   "expected": "2026-12-17",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "gdpnow",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2026-12-30",
-   "period": null,
-   "series": "GDPNOW",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 386; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/detector",

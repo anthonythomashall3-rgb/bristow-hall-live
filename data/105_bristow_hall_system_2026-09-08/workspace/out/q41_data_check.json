@@ -421,7 +421,7 @@
 },
 {
 "name": "feed is not dated in the future: GDPNow (the output dimension's bridge fo",
-"got": "2026-12-17",
+"got": "2026-12-23",
 "want": "<= 2026-12-23",
 "status": "PASS",
 "gate": "soft"
@@ -827,8 +827,8 @@
 },
 {
 "name": "public state copies are this build",
-"got": "('2026-12-23 12:47', '2026-12-23 12:47')",
-"want": "('2026-12-23 12:47', '2026-12-23 12:47')",
+"got": "('2026-12-23 13:47', '2026-12-23 13:47')",
+"want": "('2026-12-23 13:47', '2026-12-23 13:47')",
 "status": "PASS",
 "gate": "hard"
 },
