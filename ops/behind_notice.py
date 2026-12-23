@@ -19,8 +19,8 @@ def decide(rows, seen, now):
     key = sorted('%s|%s|%s' % (r.get('page'), r.get('label'), r.get('expected')) for r in rows)
     if seen and seen.get('key') == key and now - float(seen.get('told') or 0) < AGAIN_H * 3600: return None, seen
     pages = sorted({str(r.get('page')) for r in rows}); r0 = rows[0]
-    why = str(r0.get('detail') or '').replace('BEHIND ITS SOURCE (published, not held): ', '')[:140]
-    msg = ('%d figure(s) on %s are behind their source. Nothing is held: every page is published as built. First: %s - %s'
+    why = str(r0.get('detail') or '').replace('BEHIND ITS SOURCE (published, not held): ', '').replace('AHEAD OF FRED (published, not held): ', '')[:140]
+    msg = ('%d figure(s) on %s differ in period from the source the check reads (behind it, or a release FRED has not posted yet). Nothing is held: every page is published as built. First: %s - %s'
            % (len(rows), ', '.join(pages)[:80], str(r0.get('label'))[:60], why))
     return msg, dict(what='the figures the source gate last reported as behind their source, and when the phone was told (ops/behind_notice.py)',
                      key=key, told=now, told_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime(now)))
@@ -29,7 +29,7 @@ def decide(rows, seen, now):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--report', required=True); ap.add_argument('--dry', action='store_true'); a = ap.parse_args()
     try:
-        rows = json.load(open(a.report)).get('behind_failures') or []
+        rep = json.load(open(a.report)); rows = (rep.get('behind_failures') or []) + (rep.get('ahead_unconfirmed') or [])   # 1289i: and a release FRED has not posted yet
         try: seen = json.load(open(SEEN))
         except Exception: seen = None
         msg, keep = decide(rows, seen, time.time())
