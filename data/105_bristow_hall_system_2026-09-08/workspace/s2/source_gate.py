@@ -665,6 +665,7 @@ class Gate:
                 last = max([r[0] for r in rows if r[3] is not None] or [''])
                 extra = [[d, d, '9999-12-31', v] for d, v in sorted((self.src.spx() or {}).items()) if d > last]   # a close is published on its own day
                 if extra:
+                    self.spx_feed = {r[0] for r in extra}      # 1289j: the days whose close is the feed's, not yet FRED's
                     rows = [r for r in rows if r[0] <= last] + extra
                     self.R.add('sources', 'SP500', 'source', 'WARN', detail='FRED has not posted the close of %s yet: checked against the chart feed the page names (Yahoo Finance ^GSPC)' % extra[-1][0])
             self._s[k] = Series(sid, rows) if rows is not None else None
@@ -921,6 +922,8 @@ class Gate:
             if d.get(DOL_OF[s.sid][0]) == period[:10] and d.get(DOL_OF[s.sid][1]) not in (None, ''): v = float(d[DOL_OF[s.sid][1]])
         return v
 
+    SPX_SETTLE = 0.0002      # 1289j: two hundredths of a per cent (about 1.5 index points): the feed's settling prints moved the close 0.11 on 25 Nov, 0.01 on 23 Dec
+
     def compare(self, page, label, published, expected, tol, series, period, transform, detail='', read_at_build=False, sids=None, scale=1.0):
         if expected is None:
             return self.unverified(page, label, published, period, series, transform,
@@ -973,6 +976,18 @@ class Gate:
                             return
                 except Exception:
                     pass
+            # 1289j (23 Dec 2026; Anthony: "data was held again make sure that this never happens again"): THE CLOSE WHILE THE FEED STILL
+            # SETTLES IT. The 4:03 PM build took the S&P 500's close from the chart feed at 16:02:46 (7378.43, still for 71 s); the feed's
+            # last print moved it to 7378.44 before the gate read it three minutes later, and the data page was held for 23 minutes over
+            # one cent on a figure that was the feed's when it was read (s2/publisher_first.py: "the 4:20 PM run corrects a later move
+            # and FRED's official close corrects both"). A close FRED has not posted, within SPX_SETTLE of the feed's present print, is
+            # published and reported; a close further off, and any close FRED has posted, is judged to the cent as before.
+            if series == 'SP500' and transform == 'level' and period in getattr(self, 'spx_feed', ()) and expected and \
+                    abs(pv - expected) <= self.SPX_SETTLE * abs(expected):
+                self.R.add(page, label, 'value', 'WARN', fmt(pv), period, series, transform, fmt(expected),
+                           'PROVISIONAL CLOSE (published, not held): published %s, the chart feed now gives %s for %s, which FRED has not posted; '
+                           'the next run takes the settled close' % (fmt(pv), fmt(expected), period))
+                return
             self.R.add(page, label, 'value', 'FAIL', fmt(pv), period, series, transform, fmt(expected),
                        'published %s, the source gives %s (%s)%s' % (fmt(pv), fmt(expected), transform, ('; ' + detail) if detail else ''))
 
