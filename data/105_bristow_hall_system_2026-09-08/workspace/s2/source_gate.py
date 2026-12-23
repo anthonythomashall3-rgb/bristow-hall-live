@@ -270,6 +270,34 @@ class Sources:
         except Exception as e:
             self.c[key + ':err'] = str(e)[:300]; return None
 
+    def bea_state_newest(self, table='SQINC4', line='10'):
+        """1289h (23 Dec 2026): the newest quarter ('YYYY-MM-01', its first month) the BEA itself has for the States in a Regional table
+        (SQINC4 line 10, personal income), in one request (key BEA_API_KEY). On 23 December the BEA released the third quarter of State
+        personal income, the live tools read it from the BEA, FRED had not posted it, and the gate, which knew only FRED for these
+        rows, called the quarter a phantom and held the data page. None when the BEA did not answer."""
+        key = 'beastate:%s:%s' % (table, line)
+        if key in self.c: return self.c[key]
+        if key + ':err' in self.c: return None
+        try:
+            k = os.environ.get('BEA_API_KEY', '').strip()
+            if not k: raise RuntimeError('no BEA key')
+            q = urllib.parse.urlencode(dict(UserID=k, method='GetData', datasetname='Regional', TableName=table, LineCode=line, GeoFips='STATE', Year='LAST5', ResultFormat='JSON'))
+            res = json.loads(self._get('https://apps.bea.gov/api/data?' + q).replace(k, '[key]'))['BEAAPI']['Results']
+            res = res[0] if isinstance(res, list) else res
+            n = {}
+            for o in res.get('Data', []):
+                tp = str(o.get('TimePeriod') or '')
+                if len(tp) != 6 or tp[4] != 'Q': continue
+                try: float(str(o.get('DataValue') or '').replace(',', ''))
+                except ValueError: continue
+                n[tp] = n.get(tp, 0) + 1
+            full = sorted(t for t, c in n.items() if c >= 40)      # a quarter the BEA has for the States, not a stray row
+            if not full: raise RuntimeError('BEA Regional %s line %s: no quarter with 40 States (%s)' % (table, line, str(res.get('Error') or sorted(n)[-3:])[:120]))
+            out = '%s-%02d-01' % (full[-1][:4], (int(full[-1][5]) - 1) * 3 + 1)
+            self.c[key] = out; return out
+        except Exception as e:
+            self.c[key + ':err'] = str(e); self.errors['BEA State ' + table] = str(e); return None
+
     def bea(self, table, line, freq):
         """one NIPA line from the BEA API (key BEA_API_KEY): {'YYYY-MM': value in billions}. 1052: the publisher fallback for GDP."""
         key = 'bea:%s:%s:%s' % (table, line, freq)
@@ -566,6 +594,42 @@ class Gate:
         ms = [m for sid in self.STATE_PROBE[kind] for m in (j.get(sid) or {}) if m[5:7] <= '12']
         return max(ms) if ms else None
 
+    # 1289i (23 Dec 2026; Anthony: "how do we fix this forever?"). THE PAGE AHEAD OF FRED, FOR EVERY SERIES AT ONCE. The tools read many
+    # series from the agency itself, minutes after a release; the gate judges them against FRED, which posts later. Each time an agency
+    # was first ahead of FRED for a series the gate had no direct question for, the gate called the new period 'carried forward or
+    # phantom' and held the page (1 Dec the Philadelphia Fed, 4 Dec payrolls, 18 Dec the State release, 23 Dec State personal income),
+    # and each got its own question to its agency. This is the rule for all the rest, and for a day an agency does not answer: a period
+    # that is exactly the next one after FRED's newest, on or within AHEAD_DAYS days after a day FRED's own release calendar lists for
+    # that series' release, with nothing posted on FRED since that day, is a release FRED has not posted yet. It is published and
+    # reported (ahead_unconfirmed, told once). Anything else ahead of FRED - two periods ahead, no release day, FRED already posted
+    # that release without the period, or still missing after AHEAD_DAYS - is held as before: that is what an invented or
+    # carried-forward figure looks like.
+    AHEAD_DAYS = 3
+
+    def released_not_on_fred(self, s, p):
+        """(release day, release name) when `p` is the next period after FRED's newest and FRED's calendar lists a release day of the
+        series in the last AHEAD_DAYS days that FRED has not posted data for; else None"""
+        k_ = 'ahead:%s:%s' % (s.sid, p)
+        if k_ in self.src.c: return self.src.c[k_]
+        out = None
+        try:
+            if len(s.dates) >= 2 and len(str(p)) == 10:
+                step = (D(s.dates[-1]) - D(s.dates[-2])).days
+                gap = (D(p) - D(s.newest)).days
+                if step >= 28 and 0 < gap <= step + 5:      # monthly and quarterly series only
+                    rel = self.src.release_dates(s.sid, self.today) or {}
+                    lo = (D(self.today) - dt.timedelta(days=self.AHEAD_DAYS)).isoformat()
+                    past = [d for d in rel.get('dates') or [] if d <= self.today]      # the calendar reaches 40 days back
+                    # a release that comes out daily or weekly (H.15, the claims) always has 'a release day' in the last three: no evidence
+                    days = [d for d in past if lo <= d and D(p) < D(d)] if len(past) <= 3 else []
+                    posted = s.first_pub.get(s.newest) or ''
+                    days = [d for d in days if d > posted[:10]]      # FRED has posted nothing for the series since that day
+                    if days and posted: out = [max(days), str(rel.get('release') or 'its release')]
+        except Exception:
+            out = None
+        self.src.c[k_] = out
+        return out
+
     def new_or_stale(self, page, label, check, key, newest, value, period, series, transform, stale_detail):
         """the page is behind `newest`: NEW (a WARN) while the live tools can still be bringing it in, a FAIL after that"""
         age = self.first_seen(key, newest)
@@ -782,6 +846,11 @@ class Gate:
             b = self.pub_newest(s.sid)
             if b and b >= p[:len(b)]:
                 self.R.add(page, label, 'freshness', 'PASS', value, p, s.sid, transform, b, 'newest at the publisher (FRED has not posted it yet)')
+            elif b is None and self.released_not_on_fred(s, p):
+                r_ = self.released_not_on_fred(s, p)
+                self.R.add(page, label, 'freshness', 'WARN', value, p, s.sid, transform, newest,
+                           'AHEAD OF FRED (published, not held): %s is the next period after FRED\'s %s and the release day of "%s" was %s; FRED has not posted it yet (held if FRED still lacks it %d days after that day)'
+                           % (p, newest, r_[1][:60], r_[0], self.AHEAD_DAYS))
             elif b is None and s.sid not in BLS_OF and s.sid not in PUB_ANY:
                 self.R.add(page, label, 'freshness', 'FAIL', value, p, s.sid, transform, newest,
                            'labelled %s but the publisher has nothing after %s: carried forward or phantom' % (p, newest))
@@ -814,6 +883,11 @@ class Gate:
         # is posted before FRED has it. On 1 Dec 2026 the file had October, FRED had September, and the data-page row was held as 'carried forward'.
         if len(sid) == 6 and sid.endswith('PHCI'): return self.src.philly_newest()
         if len(sid) == 4 and sid.endswith('NA') and sid[:2] in STATES: return self.state_pub_month('na')       # 1289b: State payrolls (thru.ind_st)
+        if len(sid) == 6 and sid[2:] in ('OTOT', 'WTOT') and sid[:2] in STATES: return self.src.bea_state_newest()       # 1289h: State personal income (SQINC4), the BEA before FRED
+        # 1289i (23 Dec 2026): the other State series the live tools read from the agency itself, which the gate judged against FRED alone
+        if sid[:2] in STATES and sid[2:] in ('UR', 'URN'): return self.state_pub_month('ur')       # State unemployment rates (the BLS posts both on one day)
+        if sid[:2] in STATES and sid[2:] == 'NAN': return self.state_pub_month('na')               # State payrolls, not seasonally adjusted
+        if sid[:2] in STATES and sid[2:] == 'RQGSP': return self.src.bea_state_newest('SQGDP1', '1')   # State real GDP (the BEA's SQGDP1)
         return None
 
     def bls_pub(self, sid):
@@ -1814,6 +1888,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
     fails = [r for r in R.rows if r['status'] == 'FAIL']
     warns = [r for r in R.rows if r['status'] == 'WARN']
     unver = [r for r in R.rows if r['status'] == 'UNVERIFIED']
+    ahead = [r for r in R.rows if r['status'] == 'WARN' and str(r.get('detail') or '').startswith('AHEAD OF FRED')]
     hold = bool(fails) and mode == 'hold'
     decision = 'HOLD' if hold else ('PASS' if not fails else 'WARN-ONLY (would hold)')
     rep = dict(gate='source gate (s2/source_gate.py, collection 1052)', mode=mode, decision=decision, site=site,
@@ -1821,7 +1896,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
                source_calls=src.calls, source_errors=src.errors, counts=R.counts(),
                totals=dict(checks=len(R.rows), figures=len(set((r['page'], r['label']) for r in R.rows)), fail=len(fails),
                            warn=len(warns), unverified=len(unver), passed=sum(1 for r in R.rows if r['status'] == 'PASS')),
-               failures=fails, calendar_failures=calf, behind_failures=behind, rows=R.rows)
+               failures=fails, calendar_failures=calf, behind_failures=behind, ahead_unconfirmed=ahead, rows=R.rows)
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         json.dump(rep, open(out, 'w'), indent=1, default=str)
@@ -1853,6 +1928,8 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         for r in behind[:60]:      # 1289g: update.yml starts the live tools on the State pages' lines; ops/behind_notice.py tells the phone once
             print('  BEHIND %-20s %-55s %-15s %s' % (r['page'], (r['label'] or '')[:55], r['check'], (r['detail'] or '')[len('BEHIND ITS SOURCE (published, not held): '):][:170]))
         if behind: print('source gate: %d figure(s) are behind their source: published, not held (1289g)' % len(behind))
+        for r in ahead[:30]:
+            print('  AHEAD  %-20s %-55s %s' % (r['page'], (r['label'] or '')[:55], (r['detail'] or '')[len('AHEAD OF FRED (published, not held): '):][:190]))
         if calf: print('source gate: %d next-published day(s) differ from the publisher\'s calendar: published, to be corrected (1257)' % len(calf))
         if src.errors: print('  sources not reached: %s' % ', '.join('%s (%s)' % (k, str(src.errors[k])[:150]) if k == 'ETA539' else k for k in sorted(src.errors)[:20]))
         if hold:
