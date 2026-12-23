@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-23 09:44",
+ "built_at": "2026-12-23 10:08",
  "fallback": "weekdays 08:35, 09:35, 10:20 and 16:35 (New York time; the Cloudflare Worker's own times), used only if this list cannot be read",
- "generated_utc": "2026-12-23T14:54:13Z",
+ "generated_utc": "2026-12-23T15:08:36Z",
  "made_by": "ops/calendar_build.py (22 September 2026; faster from 25 September 2026, collection 411; 1167, 24 November 2026): a run 3 minutes BEFORE each release read from its publisher or polled on FRED, set up and waiting at the release minute (release_ny) and asking the publisher every 5 seconds from then; a run 5 minutes after each other release the site shows (FRED-read releases: FRED's measured post plus 5 minutes), the S&P 500 close and its official close at FRED's evening post on NYSE trading days, a look-again only for a release that is due and not posted (10, 30 and 90 minutes); nothing else",
  "refresh_incomplete": null,
  "rule": "a run is started when a slot has passed since built_at and no run is under way, at most three times for one slot, eight minutes apart; the Cloudflare Worker checks every five minutes and GitHub's own schedule is the second line; nothing depends on the Mac",
@@ -140,22 +140,31 @@
   },
   {
    "live_tools": true,
-   "ny": "2026-12-23 10:16",
-   "utc": "2026-12-23T15:16:00Z",
+   "ny": "2026-12-23 10:18",
+   "utc": "2026-12-23T15:18:00Z",
    "why": [
     "state coincident indexes, 50 states (10:00 AM ET)",
-    "look again: state real gdp, quarterly (sqgdp1) (due 08:30, not yet posted)"
+    "look again: state real gdp, quarterly (sqgdp1) (due 08:30, not yet posted)",
+    "look again: state coincident indexes, 50 states (due 10:00, not yet posted)"
    ]
   },
   {
-   "ny": "2026-12-23 10:34",
-   "utc": "2026-12-23T15:34:00Z",
+   "ny": "2026-12-23 10:38",
+   "utc": "2026-12-23T15:38:00Z",
    "why": [
-    "look again: GDP (BEA) (due 08:30, not yet posted)"
+    "look again: GDP (BEA) (due 08:30, not yet posted)",
+    "look again: state coincident indexes, 50 states (due 10:00, not yet posted)"
    ]
   },
   {
    "live_tools": true,
+   "ny": "2026-12-23 11:38",
+   "utc": "2026-12-23T16:38:00Z",
+   "why": [
+    "look again: state coincident indexes, 50 states (due 10:00, not yet posted)"
+   ]
+  },
+  {
    "ny": "2026-12-23 12:00",
    "release_ny": "2026-12-23 12:03",
    "utc": "2026-12-23T17:00:00Z",
