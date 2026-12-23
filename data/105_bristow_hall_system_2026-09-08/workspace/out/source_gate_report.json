@@ -1,10 +1,10 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 21:04 UTC",
+ "checked_at": "2026-12-23 21:22 UTC",
  "seconds": 5.6,
  "source_calls": 6,
  "source_errors": {},
@@ -17,8 +17,7 @@
    "WARN": 1
   },
   "data/detector": {
-   "PASS": 57,
-   "FAIL": 1,
+   "PASS": 58,
    "WARN": 14
   },
   "data/disturbance": {
@@ -57,25 +56,12 @@
  "totals": {
   "checks": 404,
   "figures": 269,
-  "fail": 1,
+  "fail": 0,
   "warn": 93,
   "unverified": 0,
-  "passed": 304
+  "passed": 305
  },
- "failures": [
-  {
-   "page": "data/detector",
-   "label": "s&p 500 daily close: SP500",
-   "check": "value",
-   "status": "FAIL",
-   "value": 7378.43,
-   "period": "2026-12-23",
-   "series": "SP500",
-   "transform": "level",
-   "expected": 7378.44,
-   "detail": "published 7378.43, the source gives 7378.44 (level)"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "behind_failures": [],
  "rows": [
@@ -432,7 +418,7 @@
    "label": "s&p 500 daily close: SP500",
    "check": "freshness",
    "status": "PASS",
-   "value": "7,378.43",
+   "value": "7,378.44",
    "period": "2026-12-23",
    "series": "SP500",
    "transform": "level",
@@ -443,13 +429,13 @@
    "page": "data/detector",
    "label": "s&p 500 daily close: SP500",
    "check": "value",
-   "status": "FAIL",
-   "value": 7378.43,
+   "status": "PASS",
+   "value": 7378.44,
    "period": "2026-12-23",
    "series": "SP500",
    "transform": "level",
    "expected": 7378.44,
-   "detail": "published 7378.43, the source gives 7378.44 (level)"
+   "detail": ""
   },
   {
    "page": "data/detector",

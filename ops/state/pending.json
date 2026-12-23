@@ -1,5 +1,12 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-23 16:22",
+   "due_ny": "2026-12-23 16:00",
+   "ids": "sp500",
+   "short": "the S&P 500 close"
+  }
+ ],
  "early": {
   "albppriv ... wybppriv": {
    "at": "2026-12-23 10:36",
@@ -50,7 +57,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-23 15:59",
+ "last_check_ny": "2026-12-23 16:17",
  "pending": [
   {
    "due_ny": "2026-12-23 08:30",
