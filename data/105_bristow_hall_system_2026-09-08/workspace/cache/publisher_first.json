@@ -1,5 +1,15 @@
 {
  "columns": {
+  "GDPC1_20261223": {
+   "day": "2026-12-23",
+   "months": 319,
+   "newest": "2026-07-01",
+   "publisher": "bea",
+   "publisher_id": "T10106:1:Q",
+   "series": "GDPC1",
+   "status": "provisional",
+   "written_utc": "2026-12-23T13:45:34Z"
+  },
   "INDPRO_20261216": {
    "checked_utc": "2026-12-16T14:29:12Z",
    "day": "2026-12-16",

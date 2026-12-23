@@ -360,7 +360,7 @@
    "through": "2026-11-01"
   },
   "1 disturbance|fred series w875rx1|w875rx1": {
-   "cur": 119,
+   "cur": 88,
    "first": 85,
    "last": "2026-12-23",
    "n": "2027-01-28T13:30",
@@ -368,10 +368,11 @@
    "p": "2026-12-23T13:30",
    "p_expected": false,
    "peaks": [
-    85
+    85,
+    119
    ],
    "since": "2026-11-20",
-   "through": "2026-10-01"
+   "through": "2026-11-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
    "cur": 83,
@@ -715,9 +716,9 @@
    "cur": 1,
    "first": 1,
    "last": "2026-12-23",
-   "n": "2026-12-23T13:44",
+   "n": "2026-12-23T15:05",
    "n_expected": false,
-   "p": "2026-12-23T13:10",
+   "p": "2026-12-23T13:44",
    "p_expected": false,
    "peaks": [
     1,

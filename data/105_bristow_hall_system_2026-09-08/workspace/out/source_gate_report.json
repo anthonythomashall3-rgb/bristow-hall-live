@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-23",
- "checked_at": "2026-12-23 13:32 UTC",
- "seconds": 3.5,
- "source_calls": 6,
+ "checked_at": "2026-12-23 13:46 UTC",
+ "seconds": 21.0,
+ "source_calls": 10,
  "source_errors": {},
  "counts": {
   "home": {
@@ -14,8 +14,8 @@
    "WARN": 7
   },
   "data/detector": {
-   "PASS": 58,
-   "WARN": 14
+   "PASS": 59,
+   "WARN": 13
   },
   "sources": {
    "WARN": 1
@@ -57,9 +57,9 @@
   "checks": 404,
   "figures": 269,
   "fail": 0,
-  "warn": 90,
+  "warn": 89,
   "unverified": 0,
-  "passed": 308
+  "passed": 309
  },
  "failures": [],
  "calendar_failures": [],
@@ -1245,7 +1245,7 @@
    "label": "real gdp: GDPC1",
    "check": "freshness",
    "status": "PASS",
-   "value": "24,665.2",
+   "value": "24,663.4",
    "period": "2026-07-01",
    "series": "GDPC1",
    "transform": "level",
@@ -1256,13 +1256,13 @@
    "page": "data/detector",
    "label": "real gdp: GDPC1",
    "check": "value",
-   "status": "WARN",
-   "value": 24665.2,
+   "status": "PASS",
+   "value": 24663.4,
    "period": "2026-07-01",
    "series": "GDPC1",
    "transform": "level",
    "expected": 24663.4,
-   "detail": "published 24665.2 = FRED until 2026-12-22; FRED revised it to 24663.4 on 2026-12-23, on or after the build day: the next run takes it"
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -1350,6 +1350,42 @@
   },
   {
    "page": "data/disturbance",
+   "label": "fred series w875rx1",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "17120.1",
+   "period": "2026-11-01",
+   "series": "W875RX1",
+   "transform": "level",
+   "expected": "2026-11-01",
+   "detail": ""
+  },
+  {
+   "page": "data/disturbance",
+   "label": "fred series w875rx1",
+   "check": "value",
+   "status": "PASS",
+   "value": 17120.1,
+   "period": "2026-11-01",
+   "series": "W875RX1",
+   "transform": "level",
+   "expected": 17120.1,
+   "detail": ""
+  },
+  {
+   "page": "data/disturbance",
+   "label": "fred series w875rx1",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-28",
+   "period": null,
+   "series": "W875RX1",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-23 for release 54; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/disturbance",
    "label": "fred series unrate",
    "check": "freshness",
    "status": "PASS",
@@ -1383,42 +1419,6 @@
    "transform": null,
    "expected": null,
    "detail": "FRED lists no release day after 2026-12-23 for release 50; the next day shown is the expected one, until the publisher's calendar carries it"
-  },
-  {
-   "page": "data/disturbance",
-   "label": "fred series w875rx1",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "17056.8",
-   "period": "2026-10-01",
-   "series": "W875RX1",
-   "transform": "level",
-   "expected": "2026-10-01",
-   "detail": ""
-  },
-  {
-   "page": "data/disturbance",
-   "label": "fred series w875rx1",
-   "check": "value",
-   "status": "PASS",
-   "value": 17056.8,
-   "period": "2026-10-01",
-   "series": "W875RX1",
-   "transform": "level",
-   "expected": 17056.8,
-   "detail": ""
-  },
-  {
-   "page": "data/disturbance",
-   "label": "fred series w875rx1",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-28",
-   "period": null,
-   "series": "W875RX1",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-23 for release 54; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/disturbance",
