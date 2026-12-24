@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-24",
- "checked_at": "2026-12-24 14:14 UTC",
- "seconds": 3.7,
+ "checked_at": "2026-12-24 14:33 UTC",
+ "seconds": 2.8,
  "source_calls": 5,
  "source_errors": {},
  "counts": {
@@ -36,9 +36,8 @@
    "WARN": 7
   },
   "detector": {
-   "PASS": 44,
-   "WARN": 14,
-   "UNVERIFIED": 1
+   "PASS": 45,
+   "WARN": 14
   },
   "state-onset": {
    "PASS": 100
@@ -47,8 +46,7 @@
    "PASS": 10
   },
   "forecaster": {
-   "PASS": 5,
-   "UNVERIFIED": 1,
+   "PASS": 6,
    "WARN": 1
   }
  },
@@ -57,8 +55,8 @@
   "figures": 268,
   "fail": 0,
   "warn": 92,
-  "unverified": 2,
-  "passed": 303
+  "unverified": 0,
+  "passed": 305
  },
  "failures": [],
  "calendar_failures": [],
@@ -77,6 +75,7 @@
   }
  ],
  "ahead_unconfirmed": [],
+ "verified_earlier": [],
  "rows": [
   {
    "page": "home",
@@ -3286,13 +3285,13 @@
    "page": "detector",
    "label": "feed ICNSA",
    "check": "value",
-   "status": "UNVERIFIED",
+   "status": "PASS",
    "value": 218957.0,
    "period": "2026-12-19",
    "series": "ICNSA",
    "transform": "first print (the vintage of 2026-12-23)",
-   "expected": null,
-   "detail": "the source has no value to recompute it from (missing observation); unchanged since the last verified build: it may stay"
+   "expected": 218957.0,
+   "detail": ""
   },
   {
    "page": "detector",
@@ -4894,13 +4893,13 @@
    "page": "forecaster",
    "label": "insured unemployment rate",
    "check": "value",
-   "status": "UNVERIFIED",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "first print (the vintage of 2026-12-23)",
-   "expected": null,
-   "detail": "the source has no value to recompute it from (missing observation); unchanged since the last verified build: it may stay"
+   "expected": 1.1,
+   "detail": ""
   },
   {
    "page": "forecaster",
