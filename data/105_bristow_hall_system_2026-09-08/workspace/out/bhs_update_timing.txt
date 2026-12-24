@@ -1,29 +1,29 @@
-    0.2s  FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 15:17 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
-    1.8s  first prints: collection 45 already carries every week ALFRED has (through 2026-12-19, released 2026-12-24)
-    2.0s  DOL release of 2026-12-23: week ending 2026-12-19 already in collection 45
-    3.7s  r: [Errno 2] No such file or directory: '/home/runner/Projects/Onset Detector Data/37_dol_eta5159_2026-09/raw/ar539.csv'
-    4.5s  state first prints: nothing new (insured unemployment through 2026-12-12; 15 press release(s) on file)
-    8.2s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
-    8.2s  home tiles: CPIAUCSL: FRED lists no coming release day; the release calendar gives 2027-01-12
-    8.2s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
-    8.2s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
-    8.2s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
-    8.2s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
-    8.2s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 19, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-31, IURSA 2026-12-31, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
-    8.2s  bls_fetch: requests this process (production role, run 51669007002-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
-    8.6s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
-    8.9s  GDPC1          no new vintage since 2026-12-23 (through 2026-07-01)
-    9.2s  GDPNOW         no new vintage since 2026-12-23 (through 2026-10-01)
-    9.5s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
-    9.7s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
-   10.7s  c1021 claims NSA first prints: unchanged
-   10.8s  indeed postings  4998 rows, last 2026-12-04
-   10.8s  relcal_HOUST: unchanged (through 2026-11)
-   10.9s  relcal_UNRATE: unchanged (through 2026-11)
-   10.9s  relcal_JTSJOL: unchanged (through 2026-10)
-   10.9s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
-   11.4s  S&P 500: nothing new (through 2026-12-24)
-   11.9s  Sahm gap: unchanged (through 2026-11-01)
-   11.9s  insured rate base: unchanged (through 2026-12-12)
-   11.9s  ---- the damage index's unemployment rate ----
-   11.9s  left as they stand: 78 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
+    0.2s  FRED change check: 112 series tracked; 40 changed since last pulled (0 updated since 15:21 CT): AWOTMAN, AUTHNOTT, BBKMCOIX, BSCICP02DEM460S, BORROW, CASACBW027NBOG, CCNSA, BUSINV, CFNAIMA3, DCOILWTICO, DCPF3M, DEXSLUS ...
+    2.0s  first prints: collection 45 already carries every week ALFRED has (through 2026-12-19, released 2026-12-24)
+    2.2s  DOL release of 2026-12-23: week ending 2026-12-19 already in collection 45
+    3.6s  state 539: nothing new (panel and the Department both through 2026-12-12)
+    4.4s  state first prints: nothing new (insured unemployment through 2026-12-12; 15 press release(s) on file)
+    7.7s  home tiles: second source: 8 series compared with the BLS and the Department of Labor, 0 mismatch
+    7.7s  home tiles: CPIAUCSL: FRED lists no coming release day; the release calendar gives 2027-01-12
+    7.7s  home tiles: JTSJOL: FRED lists no coming release day; the release calendar gives 2027-01-05
+    7.7s  home tiles: JTSQUR: FRED lists no coming release day; the release calendar gives 2027-01-05
+    7.7s  home tiles: PAYEMS: FRED lists no coming release day; the release calendar gives 2027-01-08
+    7.7s  home tiles: UNRATE: FRED lists no coming release day; the release calendar gives 2027-01-08
+    7.7s  home tiles: unchanged | 9 readings through Nov 2026 (unemployment rate), Dec 19, 2026 (claims); next releases CPIAUCSL 2027-01-12, ICSA 2026-12-31, IURSA 2026-12-31, JTSJOL 2027-01-05, JTSQUR 2027-01-05, PAYEMS 2027-01-08, UNRATE 2027-01-08; saved to collection 109
+    7.7s  bls_fetch: requests this process (production role, run 51671250869-1): bls_v2_key1 1; this run so far: bls_v2_key1 1
+    7.9s  PAYEMS         no new vintage since 2026-12-04 (through 2026-11-01)
+    8.2s  GDPC1          no new vintage since 2026-12-23 (through 2026-07-01)
+    8.4s  GDPNOW         no new vintage since 2026-12-23 (through 2026-10-01)
+    8.8s  UNEMPLOY       no new vintage since 2026-12-04 (through 2026-11-01)
+    9.0s  LNS13023621    no new vintage since 2026-12-04 (through 2026-11-01)
+    9.6s  c1021 claims NSA first prints: unchanged
+    9.8s  indeed postings  4998 rows, last 2026-12-04
+    9.8s  relcal_HOUST: unchanged (through 2026-11)
+    9.9s  relcal_UNRATE: unchanged (through 2026-11)
+    9.9s  relcal_JTSJOL: unchanged (through 2026-10)
+    9.9s  vacancy: openings/labour force does not reproduce the level file on recent months [(Timestamp('2026-05-01 00:00:00'), 4.431496137066523, 4.431496137066523), (Timestamp('2026-06-01 00:00:00'), 4.240720839877656, 4.240720839877656), (Timestamp('2026-07-01 00:00:00'), 4.299975161744356, 4.337823932250701)]; NOT appended
+   10.3s  S&P 500: nothing new (through 2026-12-24)
+   11.0s  Sahm gap: unchanged (through 2026-11-01)
+   11.0s  insured rate base: unchanged (through 2026-12-12)
+   11.0s  ---- the damage index's unemployment rate ----
+   11.0s  left as they stand: 78 series/steps (FRED reports no change since they were last pulled; the rest not due by the calendar)
