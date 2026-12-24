@@ -1,5 +1,13 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-24 13:05",
+   "due_ny": "2026-12-24 13:00",
+   "early": true,
+   "ids": "sp500",
+   "short": "the S&P 500 close"
+  }
+ ],
  "early": {
   "albppriv ... wybppriv": {
    "at": "2026-12-23 10:36",
@@ -16,10 +24,6 @@
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-24 05:45",
    "through": "2026-12-19"
-  },
-  "sp500": {
-   "at": "2026-12-24 13:05",
-   "through": "2026-12-24"
   }
  },
  "expired": [
@@ -54,7 +58,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-24 13:00",
+ "last_check_ny": "2026-12-24 13:17",
  "pending": [
   {
    "due_ny": "2026-12-23 08:30",
