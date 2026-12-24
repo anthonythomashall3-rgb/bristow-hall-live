@@ -338,6 +338,7 @@ class Sources:
             row = m.parse(m._text(tmp), _pd.Timestamp(dt.date.today()))
             self.c[key] = {k: row[k] for k in ('ic_week_ended', 'icsa', 'icnsa', 'iu_week_ended', 'iur_sa', 'iusa', 'release_date')}; return self.c[key]
         except Exception as e:
+            if not self.offline: self.errors['DOL release'] = str(e)[:150]      # 1289k: said in the gate's 'sources not reached' line (it was silent on 24 Dec)
             self.c[key + ':err'] = str(e); return None
 
     def g17(self, code='B50001'):
@@ -1885,6 +1886,33 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
         if any(len(w) == len(shown) and w > shown for w in was if w and shown):
             r['detail'] = 'OLDER THAN THE LIVE PAGE (%s verified there): %s' % (max(was), r.get('detail') or ''); continue
         r['status'] = 'WARN'; r['detail'] = 'BEHIND ITS SOURCE (published, not held): ' + (r.get('detail') or ''); behind.append(r)
+    # 1289k (24 Dec 2026; Anthony: "check if all the data is updating properly"). A FIGURE THIS GATE HAS ALREADY CHECKED AGAINST ITS
+    # SOURCE IS NOT CALLED INVENTED LATER. At 5:40 AM ET the build took the claims week of 19 December from the Department's release and
+    # the gate passed every figure against that release (verified store, 10:45 UTC). Eight minutes later a run that only re-rendered the
+    # same build could not read the release again, fell back to FRED (still at 12 December) and held four pages as 'carried forward or
+    # phantom' and 'UNVERIFIED and changed' (the level arrives here as a number, the store keeps it as printed, so 'unchanged' was
+    # missed). A source does not go back: a figure with the period, and where it is a value the value, that the store holds as verified
+    # is published and reported (verified_earlier). A period or value never verified is held as before.
+    def _num1289(x):
+        try: return float(str(x).replace(',', '').replace('%', '').strip())
+        except Exception: return None
+    earlier = []
+    for r in R.rows:
+        det = str(r.get('detail') or '')
+        phantom = r['check'] == 'freshness' and 'carried forward or phantom' in det
+        unv = det.startswith('UNVERIFIED and changed')
+        if r['status'] != 'FAIL' or not (phantom or unv) or not r.get('period'): continue
+        was = [v for k, v in verified.items() if isinstance(v, dict) and k.split('|')[:2] == [r['page'], r['label']]
+               and (not r.get('series') or k.split('|')[2:] == [str(r['series'])]) and str(v.get('period')) == str(r['period'])]
+        if phantom and not was and r.get('series'):      # a date row (the detector's 'current through') is not kept itself: the series' period is,
+            was = [v for k, v in verified.items() if isinstance(v, dict) and k.split('|')[2:] == [str(r['series'])] and str(v.get('period')) == str(r['period'])]   # under the figures read from it
+        if unv:
+            a_ = _num1289(r.get('value'))
+            was = [v for v in was if str(v.get('value')) == str(r.get('value'))
+                   or (a_ is not None and _num1289(v.get('value')) is not None and abs(a_ - _num1289(v.get('value'))) <= 1e-9 * max(1.0, abs(a_)))]
+        if not was: continue
+        r['status'] = 'WARN'; earlier.append(r)
+        r['detail'] = 'VERIFIED EARLIER (published, not held): checked against its source at %s; the source read now is older or failed: %s' % (was[0].get('verified'), det)
     fails = [r for r in R.rows if r['status'] == 'FAIL']
     warns = [r for r in R.rows if r['status'] == 'WARN']
     unver = [r for r in R.rows if r['status'] == 'UNVERIFIED']
@@ -1896,7 +1924,7 @@ def run(site, mode='warn', pages=None, sources_in=None, sources_out=None, now=No
                source_calls=src.calls, source_errors=src.errors, counts=R.counts(),
                totals=dict(checks=len(R.rows), figures=len(set((r['page'], r['label']) for r in R.rows)), fail=len(fails),
                            warn=len(warns), unverified=len(unver), passed=sum(1 for r in R.rows if r['status'] == 'PASS')),
-               failures=fails, calendar_failures=calf, behind_failures=behind, ahead_unconfirmed=ahead, rows=R.rows)
+               failures=fails, calendar_failures=calf, behind_failures=behind, ahead_unconfirmed=ahead, verified_earlier=earlier, rows=R.rows)
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         json.dump(rep, open(out, 'w'), indent=1, default=str)
