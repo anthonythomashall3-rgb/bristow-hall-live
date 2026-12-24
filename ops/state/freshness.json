@@ -3,7 +3,7 @@
   "0 detector|10-year and 1-year treasury yields, monthly averages|gs10, gs1": {
    "cur": 64,
    "first": 61,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-04T21:15",
    "n_expected": false,
    "p": "2026-12-01T21:15",
@@ -17,7 +17,7 @@
   "0 detector|chicago fed national activity index, three-month average|cfnaima3": {
    "cur": 85,
    "first": 83,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-25T13:30",
    "n_expected": true,
    "p": "2026-12-21T13:30",
@@ -32,7 +32,7 @@
   "0 detector|cpi inflation|cpiaucsl": {
    "cur": 72,
    "first": 100,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-12T13:30",
    "n_expected": true,
    "p": "2026-12-10T13:30",
@@ -46,7 +46,7 @@
   "0 detector|effective federal funds rate, monthly average|fedfunds": {
    "cur": 64,
    "first": 61,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-04T21:15",
    "n_expected": false,
    "p": "2026-12-01T21:15",
@@ -60,7 +60,7 @@
   "0 detector|gdpnow|gdpnow": {
    "cur": 90,
    "first": 55,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-30T17:03",
    "n_expected": true,
    "p": "2026-12-23T17:05",
@@ -79,7 +79,7 @@
   "0 detector|industrial production|indpro": {
    "cur": 75,
    "first": 54,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-15T14:15",
    "n_expected": false,
    "p": "2026-12-16T14:15",
@@ -93,7 +93,7 @@
   "0 detector|initial claims and continued claims, seasonally adjusted and not|icsa, ccsa, icnsa, ccnsa": {
    "cur": 12,
    "first": 11,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T13:30",
    "n_expected": false,
    "p": "2026-12-17T13:30",
@@ -110,7 +110,7 @@
   "0 detector|insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)|ccnsa / covemp": {
    "cur": 19,
    "first": 18,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T13:30",
    "n_expected": false,
    "p": "2026-12-17T13:30",
@@ -127,7 +127,7 @@
   "0 detector|insured unemployment rate|iursa": {
    "cur": 19,
    "first": 18,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T13:30",
    "n_expected": false,
    "p": "2026-12-17T13:30",
@@ -144,7 +144,7 @@
   "0 detector|job openings|jtsjol": {
    "cur": 96,
    "first": 91,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-05T15:00",
    "n_expected": true,
    "p": "2026-12-01T15:00",
@@ -158,7 +158,7 @@
   "0 detector|michaillat and saez's rule: the smaller of the unemployment indicator and the vacancy indicator|unrate, jtsjol": {
    "cur": 68,
    "first": 64,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T13:30",
    "n_expected": true,
    "p": "2026-12-04T13:30",
@@ -172,7 +172,7 @@
   "0 detector|moody's baa corporate bond yield, monthly average|baa": {
    "cur": 64,
    "first": 61,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-04T20:30",
    "n_expected": false,
    "p": "2026-12-01T20:30",
@@ -186,7 +186,7 @@
   "0 detector|quits rate|jtsqur": {
    "cur": 96,
    "first": 91,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-05T15:00",
    "n_expected": true,
    "p": "2026-12-01T15:00",
@@ -200,7 +200,7 @@
   "0 detector|real gdp|gdpc1": {
    "cur": 211,
    "first": 147,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-28T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -212,7 +212,7 @@
   "0 detector|s&p 500 daily close|sp500": {
    "cur": 1,
    "first": 3,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T18:00",
    "n_expected": false,
    "p": "2026-12-23T21:00",
@@ -231,7 +231,7 @@
   "0 detector|sahm rule, real time|sahmrealtime": {
    "cur": 68,
    "first": 64,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T14:36",
    "n_expected": true,
    "p": "2026-12-04T16:50",
@@ -245,7 +245,7 @@
   "0 detector|states with the insured rate accelerating (13-week average at least 0.20 point above a year earlier)|alinsuredur ... wyinsuredur": {
    "cur": 19,
    "first": 18,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T13:30",
    "n_expected": false,
    "p": "2026-12-17T13:30",
@@ -262,7 +262,7 @@
   "0 detector|unemployment rate, payrolls, the unemployed count, job losers|unrate, payems, unemploy, lns13023621": {
    "cur": 68,
    "first": 64,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T13:30",
    "n_expected": true,
    "p": "2026-12-04T13:30",
@@ -276,7 +276,7 @@
   "0 detector|weekly economic index (lewis, mertens and stock), 13-week mean|wei": {
    "cur": 12,
    "first": 18,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T16:30",
    "n_expected": false,
    "p": "2026-12-17T16:30",
@@ -294,7 +294,7 @@
   "1 disturbance|fred series cmrmtspl|cmrmtspl": {
    "cur": 119,
    "first": 116,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-28T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -309,7 +309,7 @@
   "1 disturbance|fred series gdpc1|gdpc1": {
    "cur": 211,
    "first": 147,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-28T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -321,7 +321,7 @@
   "1 disturbance|fred series indpro|indpro": {
    "cur": 75,
    "first": 54,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-15T14:15",
    "n_expected": false,
    "p": "2026-12-16T14:15",
@@ -335,7 +335,7 @@
   "1 disturbance|fred series payems|payems": {
    "cur": 68,
    "first": 64,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T13:30",
    "n_expected": true,
    "p": "2026-12-04T13:30",
@@ -349,7 +349,7 @@
   "1 disturbance|fred series unrate|unrate": {
    "cur": 68,
    "first": 64,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T13:30",
    "n_expected": true,
    "p": "2026-12-04T13:30",
@@ -363,7 +363,7 @@
   "1 disturbance|fred series w875rx1|w875rx1": {
    "cur": 88,
    "first": 85,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-28T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -378,7 +378,7 @@
   "2 state-onset|bristow-hall state chronology v4|": {
    "cur": 53,
    "first": 82,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T15:16",
@@ -393,7 +393,7 @@
   "2 state-onset|bristow-hall state damage line v4|": {
    "cur": 53,
    "first": 52,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T15:16",
@@ -408,7 +408,7 @@
   "2 state-onset|consumer price index|cpiaucsl": {
    "cur": 73,
    "first": 70,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-13T13:30",
    "n_expected": false,
    "p": "2026-12-10T13:30",
@@ -422,7 +422,7 @@
   "2 state-onset|qcew county total covered employment|": {
    "cur": 336,
    "first": 335,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-03-03T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -436,7 +436,7 @@
   "2 state-onset|qcew release dates|": {
    "cur": 153,
    "first": 154,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-03-03T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -451,7 +451,7 @@
   "2 state-onset|qcew state total covered employment|": {
    "cur": 336,
    "first": 335,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-03-03T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -466,7 +466,7 @@
   "2 state-onset|state building permits, units|albppriv ... wybppriv": {
    "cur": 87,
    "first": 85,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-27T13:05",
    "n_expected": false,
    "p": "2026-12-23T13:05",
@@ -481,7 +481,7 @@
   "2 state-onset|state claims and payments, eta 5159|": {
    "cur": 53,
    "first": 51,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T20:55",
@@ -495,7 +495,7 @@
   "2 state-onset|state coincident indexes, 50 states|alphci ... wyphci": {
    "cur": 68,
    "first": 94,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T15:00",
    "n_expected": true,
    "p": "2026-12-23T15:00",
@@ -510,7 +510,7 @@
   "2 state-onset|state cps microdata tallies|": {
    "cur": 74,
    "first": 70,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-14T17:05",
    "n_expected": false,
    "p": "2026-12-10T17:05",
@@ -524,7 +524,7 @@
   "2 state-onset|state initial claims, weekly, 1945 on|aliclaims ... wyiclaims": {
    "cur": 12,
    "first": 11,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-17T20:55",
@@ -541,7 +541,7 @@
   "2 state-onset|state insured unemployment rates, monthly, 1948 on|alinsuredur ... wyinsuredur": {
    "cur": 53,
    "first": 55,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-17T20:55",
@@ -555,7 +555,7 @@
   "2 state-onset|state payroll employment, 50 states and dc|alna ... wyna": {
    "cur": 86,
    "first": 78,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -569,7 +569,7 @@
   "2 state-onset|state payrolls and unemployment rates, not seasonally adjusted|alnan ... wynan, alurn ... wyurn": {
    "cur": 86,
    "first": 78,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -583,7 +583,7 @@
   "2 state-onset|state payrolls by industry, as first published|alna ... wyna": {
    "cur": 86,
    "first": 108,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -598,7 +598,7 @@
   "2 state-onset|state payrolls, as first published 1994-2007|alna ... wyna": {
    "cur": 7026,
    "first": 6987,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -610,7 +610,7 @@
   "2 state-onset|state personal income, quarterly (sqinc4)|alotot ... wyotot, alwtot ... wywtot": {
    "cur": 203,
    "first": 266,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-20T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -624,7 +624,7 @@
   "2 state-onset|state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)|": {
    "cur": 84,
    "first": 58,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T15:16",
@@ -636,7 +636,7 @@
   "2 state-onset|state unemployment rates, 50 states and dc|alur ... wyur": {
    "cur": 86,
    "first": 78,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -650,7 +650,7 @@
   "2 state-onset|state weekly claims, eta 539|aliclaims ... wyiclaims, alcclaims ... wycclaims": {
    "cur": 12,
    "first": 11,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-17T20:55",
@@ -667,7 +667,7 @@
   "3 stress-map|bristow-hall state chronology v4|": {
    "cur": 53,
    "first": 82,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T15:16",
@@ -682,7 +682,7 @@
   "3 stress-map|bristow-hall state damage line v4|": {
    "cur": 53,
    "first": 52,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T15:16",
@@ -697,7 +697,7 @@
   "3 stress-map|county unemployment rates and labor force, 3,143 counties (bls flat file)|": {
    "cur": 59,
    "first": 92,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-30T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -712,7 +712,7 @@
   "3 stress-map|county unemployment rates and labor force, 3,143 counties (held base file; each stress-map run merges the newest bls county file over it)|": {
    "cur": 182,
    "first": 154,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-30T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -724,10 +724,10 @@
   "3 stress-map|live recession chronology (the detector)|": {
    "cur": 1,
    "first": 1,
-   "last": "2026-12-23",
-   "n": "2026-12-24T02:10",
+   "last": "2026-12-24",
+   "n": "2026-12-24T10:40",
    "n_expected": false,
-   "p": "2026-12-23T17:03",
+   "p": "2026-12-24T02:10",
    "p_expected": false,
    "peaks": [
     1,
@@ -743,7 +743,7 @@
   "3 stress-map|national disturbance register v3.2|payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1": {
    "cur": 99,
    "first": 54,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -755,7 +755,7 @@
   "3 stress-map|national payrolls by supersector|payems, usmine, uscons, manemp, ustpu, usinfo, usfire, uspbs, usehs, uslah, usserv, usgovt": {
    "cur": 68,
    "first": 64,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T13:30",
    "n_expected": true,
    "p": "2026-12-04T13:30",
@@ -769,7 +769,7 @@
   "3 stress-map|qcew county and industry employment|": {
    "cur": 336,
    "first": 335,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-03-03T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -783,7 +783,7 @@
   "3 stress-map|qcew county total covered employment|": {
    "cur": 336,
    "first": 335,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-03-03T15:00",
    "n_expected": false,
    "p": "2026-12-02T15:00",
@@ -797,7 +797,7 @@
   "3 stress-map|state claims and payments, eta 5159|": {
    "cur": 53,
    "first": 58,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-23T20:55",
@@ -811,7 +811,7 @@
   "3 stress-map|state coincident indexes, 50 states|alphci ... wyphci": {
    "cur": 68,
    "first": 94,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-08T15:00",
    "n_expected": true,
    "p": "2026-12-23T15:00",
@@ -826,7 +826,7 @@
   "3 stress-map|state initial claims, not seasonally adjusted (history layer before 1979-07)|aliclaims ... wyiclaims": {
    "cur": 1088,
    "first": 1059,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T20:55",
    "n_expected": false,
    "p": "2026-12-17T20:55",
@@ -838,7 +838,7 @@
   "3 stress-map|state payroll employment, not seasonally adjusted (history layer before 1979-07)|alnan ... wynan": {
    "cur": 147,
    "first": 108,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -850,7 +850,7 @@
   "3 stress-map|state payrolls by supersector|": {
    "cur": 86,
    "first": 78,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -864,7 +864,7 @@
   "3 stress-map|state personal income, quarterly (sqinc4)|alotot ... wyotot, alwtot ... wywtot": {
    "cur": 203,
    "first": 266,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-20T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -878,7 +878,7 @@
   "3 stress-map|state real gdp, quarterly (sqgdp1)|alrqgsp ... wyrqgsp": {
    "cur": 294,
    "first": 266,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-20T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -890,7 +890,7 @@
   "3 stress-map|state unemployment rates, 50 states and dc|alur ... wyur": {
    "cur": 86,
    "first": 78,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-26T15:00",
    "n_expected": false,
    "p": "2026-12-18T15:00",
@@ -904,7 +904,7 @@
   "4 forecaster|1-year treasury yield, monthly average|gs1": {
    "cur": 64,
    "first": 61,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-04T21:15",
    "n_expected": false,
    "p": "2026-12-01T21:15",
@@ -918,7 +918,7 @@
   "4 forecaster|10-year treasury yield, monthly average|gs10": {
    "cur": 64,
    "first": 61,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-04T21:15",
    "n_expected": false,
    "p": "2026-12-01T21:15",
@@ -932,7 +932,7 @@
   "4 forecaster|3-month treasury bill rate, monthly average|tb3ms": {
    "cur": 64,
    "first": 61,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-04T21:15",
    "n_expected": false,
    "p": "2026-12-01T21:15",
@@ -946,7 +946,7 @@
   "4 forecaster|consumer prices, not seasonally adjusted (war-surge veto)|cpiaucns": {
    "cur": 73,
    "first": 70,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-13T13:30",
    "n_expected": false,
    "p": "2026-12-10T13:30",
@@ -960,7 +960,7 @@
   "4 forecaster|federal defense consumption and investment (war-surge veto)|fdefx": {
    "cur": 211,
    "first": 147,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2027-01-28T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
@@ -972,7 +972,7 @@
   "4 forecaster|insured unemployment rate, first print|iursa": {
    "cur": 19,
    "first": 18,
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "n": "2026-12-24T13:30",
    "n_expected": false,
    "p": "2026-12-17T13:30",
