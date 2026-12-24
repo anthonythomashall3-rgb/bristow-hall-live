@@ -213,23 +213,23 @@
    "through": "2026-07-31"
   },
   "0 detector|s&p 500 daily close|sp500": {
-   "cur": 1,
+   "cur": 4,
    "first": 3,
    "last": "2026-12-24",
-   "n": "2026-12-24T18:00",
+   "n": "2026-12-28T21:00",
    "n_expected": false,
-   "p": "2026-12-23T21:00",
+   "p": "2026-12-24T18:00",
    "p_expected": false,
    "peaks": [
     1,
     1,
-    1,
     3,
+    1,
     1,
     1
    ],
    "since": "2026-11-20",
-   "through": "2026-12-23"
+   "through": "2026-12-24"
   },
   "0 detector|sahm rule, real time|sahmrealtime": {
    "cur": 68,
