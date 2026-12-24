@@ -57,6 +57,10 @@ fi
 # restored state before the tools run: the State page's last column is the fall against trend; the stress map starts each period where the State page does.
 for d in 1032_state_recession_indicator_all_states_dc_2026-11-09:1032 1052_stress_map_fix_parse_collect_2026-11-12:1052 823_live_release_readiness_2026-10-23:823; do   # 823 since 1153: the shadow page's 2024 row is Paper 1's, not the NBER's
   ( cd "$OPS/overlay/${d##*:}" && find . -type f ! -name '*.md' | sed 's#^\./##' ) | while read -r f; do
+    # 1289k (24 Dec 2026): the BEA State GDP file is refreshed from the BEA just above (bea_state_refresh_1234.py). The overlay's copy
+    # (through 2026:Q2) was laid over the refreshed file at every run, so the stress map's State GDP stayed a quarter behind after the
+    # release of 23 December. The overlay's copy is used only where the restored state has no such file.
+    case "$f" in data/bea/SQGDP1__ALL_AREAS_*) [ -s "$P/${d%%:*}/$f" ] && continue;; esac
     cmp -s "$OPS/overlay/${d##*:}/$f" "$P/${d%%:*}/$f" || { mkdir -p "$(dirname "$P/${d%%:*}/$f")" && cp "$OPS/overlay/${d##*:}/$f" "$P/${d%%:*}/$f" && say "overlay: $f"; }
   done
 done
