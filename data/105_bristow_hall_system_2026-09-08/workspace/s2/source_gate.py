@@ -921,6 +921,15 @@ class Gate:
         if v is None and s.sid in DOL_OF and period not in s.cur:     # 1052 speed: the Department's release before FRED posts it
             d = self.src.dol_press() or {}
             if d.get(DOL_OF[s.sid][0]) == period[:10] and d.get(DOL_OF[s.sid][1]) not in (None, ''): v = float(d[DOL_OF[s.sid][1]])
+        # 1289k (24 Dec 2026): THE FIRST PRINT WHEN THE AGENCY'S RELEASE DAY IS BEFORE FRED'S FIRST VINTAGE. The claims release of
+        # Christmas week is dated Wednesday 23 December; FRED's first vintage of the week of 19 December starts on the 24th. Asked for the
+        # value 'as it stood on the 23rd', FRED has none, and once FRED carries the week the Department's release is no longer asked
+        # (above), so the detector's first-print feed and the forecaster's insured rate were UNVERIFIED from 8:42 AM on. FRED's first
+        # vintage of a period, begun within 3 days after the day asked for, is that first print.
+        if v is None and s.first_pub.get(period) and day and s.first_pub[period] > day:
+            try:
+                if (D(s.first_pub[period]) - D(day)).days <= 3: v = s.first_val.get(period)
+            except Exception: pass
         return v
 
     SPX_SETTLE = 0.0002      # 1289j: two hundredths of a per cent (about 1.5 index points): the feed's settling prints moved the close 0.11 on 25 Nov, 0.01 on 23 Dec
