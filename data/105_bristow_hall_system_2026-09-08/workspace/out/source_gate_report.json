@@ -1,23 +1,21 @@
 {
  "gate": "source gate (s2/source_gate.py, collection 1052)",
  "mode": "hold",
- "decision": "HOLD",
+ "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-24",
- "checked_at": "2026-12-24 10:49 UTC",
- "seconds": 4.7,
+ "checked_at": "2026-12-24 13:12 UTC",
+ "seconds": 2.3,
  "source_calls": 5,
  "source_errors": {},
  "counts": {
   "home": {
-   "PASS": 17,
-   "WARN": 7,
-   "FAIL": 4
+   "PASS": 21,
+   "WARN": 7
   },
   "data/detector": {
-   "PASS": 50,
-   "WARN": 14,
-   "FAIL": 8
+   "PASS": 58,
+   "WARN": 14
   },
   "data/disturbance": {
    "PASS": 12,
@@ -34,16 +32,12 @@
    "INFO": 5
   },
   "data/forecaster": {
-   "FAIL": 1,
-   "UNVERIFIED": 1,
-   "PASS": 9,
+   "PASS": 11,
    "WARN": 7
   },
   "detector": {
-   "PASS": 40,
-   "WARN": 14,
-   "FAIL": 4,
-   "UNVERIFIED": 1
+   "PASS": 45,
+   "WARN": 14
   },
   "state-onset": {
    "PASS": 100
@@ -52,238 +46,19 @@
    "PASS": 10
   },
   "forecaster": {
-   "PASS": 4,
-   "FAIL": 1,
-   "UNVERIFIED": 1,
+   "PASS": 6,
    "WARN": 1
   }
  },
  "totals": {
   "checks": 403,
   "figures": 268,
-  "fail": 18,
+  "fail": 0,
   "warn": 92,
-  "unverified": 3,
-  "passed": 284
+  "unverified": 0,
+  "passed": 305
  },
- "failures": [
-  {
-   "page": "home",
-   "label": "Initial claims (week)",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "181,000",
-   "period": "2026-12-19",
-   "series": "ICSA",
-   "transform": "level",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
-  },
-  {
-   "page": "home",
-   "label": "Initial claims (week)",
-   "check": "value",
-   "status": "FAIL",
-   "value": 181000.0,
-   "period": "2026-12-19",
-   "series": "ICSA",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "home",
-   "label": "Insured unemployment rate",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "1.1%",
-   "period": "2026-12-12",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
-  },
-  {
-   "page": "home",
-   "label": "Insured unemployment rate",
-   "check": "value",
-   "status": "FAIL",
-   "value": 1.1,
-   "period": "2026-12-12",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/detector",
-   "label": "initial claims and continued claims, seasonally adjusted and not: ICSA",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "181,000",
-   "period": "2026-12-19",
-   "series": "ICSA",
-   "transform": "level",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
-  },
-  {
-   "page": "data/detector",
-   "label": "initial claims and continued claims, seasonally adjusted and not: ICSA",
-   "check": "value",
-   "status": "FAIL",
-   "value": 181000.0,
-   "period": "2026-12-19",
-   "series": "ICSA",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/detector",
-   "label": "initial claims and continued claims, seasonally adjusted and not: CCSA",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "1,652,000",
-   "period": "2026-12-12",
-   "series": "CCSA",
-   "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
-  },
-  {
-   "page": "data/detector",
-   "label": "initial claims and continued claims, seasonally adjusted and not: CCSA",
-   "check": "value",
-   "status": "FAIL",
-   "value": 1652000.0,
-   "period": "2026-12-12",
-   "series": "CCSA",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/detector",
-   "label": "initial claims and continued claims, seasonally adjusted and not: ICNSA",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "218,957",
-   "period": "2026-12-19",
-   "series": "ICNSA",
-   "transform": "level",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
-  },
-  {
-   "page": "data/detector",
-   "label": "initial claims and continued claims, seasonally adjusted and not: ICNSA",
-   "check": "value",
-   "status": "FAIL",
-   "value": 218957.0,
-   "period": "2026-12-19",
-   "series": "ICNSA",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "1.1%",
-   "period": "2026-12-12",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
-  },
-  {
-   "page": "data/detector",
-   "label": "insured unemployment rate",
-   "check": "value",
-   "status": "FAIL",
-   "value": 1.1,
-   "period": "2026-12-12",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
-  },
-  {
-   "page": "data/forecaster",
-   "label": "insured unemployment rate, first print",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "1.1",
-   "period": "2026-12-12",
-   "series": "IURSA",
-   "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
-  },
-  {
-   "page": "detector",
-   "label": "count door: initial or insured claims",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": 0.8838,
-   "period": "2026-12-19",
-   "series": "ICSA",
-   "transform": "reading",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
-  },
-  {
-   "page": "detector",
-   "label": "E22 leg A: insured unemployment",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": 1681.5,
-   "period": "2026-12-12",
-   "series": "CCSA",
-   "transform": "reading",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
-  },
-  {
-   "page": "detector",
-   "label": "feed ICNSA",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": 218957.0,
-   "period": "2026-12-19",
-   "series": "ICNSA",
-   "transform": "first print",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
-  },
-  {
-   "page": "detector",
-   "label": "current through: claims",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": "2026-12-19",
-   "period": "2026-12-19",
-   "series": "ICSA",
-   "transform": "through",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
-  },
-  {
-   "page": "forecaster",
-   "label": "insured unemployment rate",
-   "check": "freshness",
-   "status": "FAIL",
-   "value": 1.1,
-   "period": "2026-12-12",
-   "series": "IURSA",
-   "transform": "first print",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
-  }
- ],
+ "failures": [],
  "calendar_failures": [],
  "behind_failures": [
   {
@@ -413,25 +188,25 @@
    "page": "home",
    "label": "Initial claims (week)",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "181,000",
    "period": "2026-12-19",
    "series": "ICSA",
    "transform": "level",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
+   "expected": "2026-12-19",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "home",
    "label": "Initial claims (week)",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 181000.0,
    "period": "2026-12-19",
    "series": "ICSA",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 181000.0,
+   "detail": ""
   },
   {
    "page": "home",
@@ -449,25 +224,25 @@
    "page": "home",
    "label": "Insured unemployment rate",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "1.1%",
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
+   "expected": "2026-12-12",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "home",
    "label": "Insured unemployment rate",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 1.1,
+   "detail": ""
   },
   {
    "page": "home",
@@ -713,73 +488,73 @@
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: ICSA",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "181,000",
    "period": "2026-12-19",
    "series": "ICSA",
    "transform": "level",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
+   "expected": "2026-12-19",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: ICSA",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 181000.0,
    "period": "2026-12-19",
    "series": "ICSA",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 181000.0,
+   "detail": ""
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: CCSA",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "1,652,000",
    "period": "2026-12-12",
    "series": "CCSA",
    "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
+   "expected": "2026-12-12",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: CCSA",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 1652000.0,
    "period": "2026-12-12",
    "series": "CCSA",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 1652000.0,
+   "detail": ""
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: ICNSA",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "218,957",
    "period": "2026-12-19",
    "series": "ICNSA",
    "transform": "level",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
+   "expected": "2026-12-19",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "initial claims and continued claims, seasonally adjusted and not: ICNSA",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 218957.0,
    "period": "2026-12-19",
    "series": "ICNSA",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 218957.0,
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -821,25 +596,25 @@
    "page": "data/detector",
    "label": "insured unemployment rate",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "1.1%",
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
+   "expected": "2026-12-12",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/detector",
    "label": "insured unemployment rate",
    "check": "value",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "level",
-   "expected": null,
-   "detail": "UNVERIFIED and changed since the last verified build (the source has no value to recompute it from (missing observation)): a new number that cannot be checked is held"
+   "expected": 1.1,
+   "detail": ""
   },
   {
    "page": "data/detector",
@@ -2813,25 +2588,25 @@
    "page": "data/forecaster",
    "label": "insured unemployment rate, first print",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "1.1",
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "level",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
+   "expected": "2026-12-12",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "data/forecaster",
    "label": "insured unemployment rate, first print",
    "check": "value",
-   "status": "UNVERIFIED",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "level",
-   "expected": null,
-   "detail": "the source has no value to recompute it from (missing observation); unchanged since the last verified build: it may stay"
+   "expected": 1.1,
+   "detail": ""
   },
   {
    "page": "data/forecaster",
@@ -3269,13 +3044,13 @@
    "page": "detector",
    "label": "count door: initial or insured claims",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 0.8838,
    "period": "2026-12-19",
    "series": "ICSA",
    "transform": "reading",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
+   "expected": "2026-12-19",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
@@ -3413,13 +3188,13 @@
    "page": "detector",
    "label": "E22 leg A: insured unemployment",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 1681.5,
    "period": "2026-12-12",
    "series": "CCSA",
    "transform": "reading",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
+   "expected": "2026-12-12",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
@@ -3497,25 +3272,25 @@
    "page": "detector",
    "label": "feed ICNSA",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 218957.0,
    "period": "2026-12-19",
    "series": "ICNSA",
    "transform": "first print",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
+   "expected": "2026-12-19",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
    "label": "feed ICNSA",
    "check": "value",
-   "status": "UNVERIFIED",
+   "status": "PASS",
    "value": 218957.0,
    "period": "2026-12-19",
    "series": "ICNSA",
    "transform": "first print (the vintage of 2026-12-23)",
-   "expected": null,
-   "detail": "the source has no value to recompute it from (missing observation); unchanged since the last verified build: it may stay"
+   "expected": 218957.0,
+   "detail": ""
   },
   {
    "page": "detector",
@@ -3545,13 +3320,13 @@
    "page": "detector",
    "label": "current through: claims",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": "2026-12-19",
    "period": "2026-12-19",
    "series": "ICSA",
    "transform": "through",
-   "expected": "2026-12-12",
-   "detail": "labelled 2026-12-19 but the newest published is 2026-12-12: carried forward or phantom"
+   "expected": "2026-12-19",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "detector",
@@ -5105,25 +4880,25 @@
    "page": "forecaster",
    "label": "insured unemployment rate",
    "check": "freshness",
-   "status": "FAIL",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "first print",
-   "expected": "2026-12-05",
-   "detail": "labelled 2026-12-12 but the newest published is 2026-12-05: carried forward or phantom"
+   "expected": "2026-12-12",
+   "detail": "newest at the publisher (FRED has not posted it yet)"
   },
   {
    "page": "forecaster",
    "label": "insured unemployment rate",
    "check": "value",
-   "status": "UNVERIFIED",
+   "status": "PASS",
    "value": 1.1,
    "period": "2026-12-12",
    "series": "IURSA",
    "transform": "first print (the vintage of 2026-12-23)",
-   "expected": null,
-   "detail": "the source has no value to recompute it from (missing observation); unchanged since the last verified build: it may stay"
+   "expected": 1.1,
+   "detail": ""
   },
   {
    "page": "forecaster",
