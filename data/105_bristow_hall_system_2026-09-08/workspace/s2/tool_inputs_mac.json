@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T15:20:47Z",
+ "generated_at": "2026-12-24T14:37:15Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-23T15:18Z",
+     "refreshed": "2026-12-24T14:34Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-23T15:18Z",
+     "refreshed": "2026-12-24T14:34Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1184,218 +1184,218 @@
      "url": "https://apps.bea.gov/regional/downloadzip.htm",
      "freq": "quarterly",
      "release": "bea_spi",
-     "through": "2026-06",
-     "refreshed": "2026-12-23T15:17Z",
+     "through": "2026-09",
+     "refreshed": "2026-12-24T14:32Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/bea/SQGDP1__ALL_AREAS_2005_2026.csv",
      "held": {
       "vlist": [
        [
         "AL",
-        "264,356.2"
+        "266,866.3"
        ],
        [
         "AK",
-        "56,159.6"
+        "57,009.0"
        ],
        [
         "AZ",
-        "457,896.5"
+        "462,331.4"
        ],
        [
         "AR",
-        "149,101.1"
+        "150,961.6"
        ],
        [
         "CA",
-        "3,515,203.1"
+        "3,549,390.6"
        ],
        [
         "CO",
-        "462,626.5"
+        "467,494.5"
        ],
        [
         "CT",
-        "303,998.6"
+        "307,953.7"
        ],
        [
         "DE",
-        "91,625.4"
+        "92,333.2"
        ],
        [
         "DC",
-        "145,732.3"
+        "147,008.2"
        ],
        [
         "FL",
-        "1,411,321.1"
+        "1,425,530.3"
        ],
        [
         "GA",
-        "733,586.6"
+        "739,348.3"
        ],
        [
         "HI",
-        "93,812.1"
+        "94,554.5"
        ],
        [
         "ID",
-        "107,717.6"
+        "108,553.4"
        ],
        [
         "IL",
-        "967,139.3"
+        "977,011.0"
        ],
        [
         "IN",
-        "426,705.8"
+        "432,349.3"
        ],
        [
         "IA",
-        "208,758.8"
+        "211,122.0"
        ],
        [
         "KS",
-        "182,294.1"
+        "182,861.9"
        ],
        [
         "KY",
-        "241,149.0"
+        "243,350.3"
        ],
        [
         "LA",
-        "265,577.6"
+        "268,103.0"
        ],
        [
         "ME",
-        "77,016.6"
+        "77,636.0"
        ],
        [
         "MD",
-        "436,951.0"
+        "440,422.7"
        ],
        [
         "MA",
-        "652,520.9"
+        "658,755.0"
        ],
        [
         "MI",
-        "586,515.9"
+        "592,921.4"
        ],
        [
         "MN",
-        "399,184.2"
+        "404,952.0"
        ],
        [
         "MS",
-        "123,473.1"
+        "124,914.2"
        ],
        [
         "MO",
-        "367,741.2"
+        "372,345.8"
        ],
        [
         "MT",
-        "62,311.0"
+        "62,617.5"
        ],
        [
         "NE",
-        "160,109.6"
+        "160,980.7"
        ],
        [
         "NV",
-        "212,577.6"
+        "214,992.4"
        ],
        [
         "NH",
-        "99,979.5"
+        "100,919.9"
        ],
        [
         "NJ",
-        "697,438.5"
+        "702,451.0"
        ],
        [
         "NM",
-        "122,530.8"
+        "124,216.0"
        ],
        [
         "NY",
-        "1,962,063.0"
+        "1,981,604.3"
        ],
        [
         "NC",
-        "695,413.8"
+        "702,786.8"
        ],
        [
         "ND",
-        "65,057.5"
+        "66,438.3"
        ],
        [
         "OH",
-        "751,813.9"
+        "759,885.9"
        ],
        [
         "OK",
-        "218,818.1"
+        "221,824.3"
        ],
        [
         "OR",
-        "267,787.8"
+        "270,856.3"
        ],
        [
         "PA",
-        "825,662.6"
+        "835,039.1"
        ],
        [
         "RI",
-        "67,949.0"
+        "68,526.9"
        ],
        [
         "SC",
-        "293,939.3"
+        "297,222.6"
        ],
        [
         "SD",
-        "61,057.4"
+        "61,575.5"
        ],
        [
         "TN",
-        "454,363.2"
+        "458,878.8"
        ],
        [
         "TX",
-        "2,376,525.1"
+        "2,414,336.2"
        ],
        [
         "UT",
-        "249,285.6"
+        "252,274.8"
        ],
        [
         "VT",
-        "38,329.0"
+        "38,524.2"
        ],
        [
         "VA",
-        "639,147.7"
+        "645,141.9"
        ],
        [
         "WA",
-        "727,417.0"
+        "733,892.8"
        ],
        [
         "WV",
-        "85,478.7"
+        "86,629.7"
        ],
        [
         "WI",
-        "367,898.2"
+        "371,120.0"
        ],
        [
         "WY",
-        "40,511.7"
+        "40,943.9"
        ]
       ],
       "units": "real GDP, millions of chained 2017 dollars, seasonally adjusted annual rate; quarter",
-      "period": "2026-06"
+      "period": "2026-09"
      },
      "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
     },
@@ -1853,13 +1853,13 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-12-23 09:44",
-     "refreshed": "2026-12-23T15:18Z",
+     "through": "2026-12-24 09:32",
+     "refreshed": "2026-12-24T14:34Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
       "units": "the detector's standing (closed: no recession open; open: a recession called)",
-      "period": "2026-12-23"
+      "period": "2026-12-24"
      },
      "refresh": "each cloud run (a Mac copy of the published state)"
     },
@@ -5045,7 +5045,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10-01",
-     "refreshed": "2026-12-23T15:18Z",
+     "refreshed": "2026-12-24T14:34Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/spi/spi_state_monthly_benchmarked_1167.csv",
      "held": {
       "vlist": [
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-23T15:18Z",
+     "refreshed": "2026-12-24T14:34Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-23T15:18Z",
+     "refreshed": "2026-12-24T14:34Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
