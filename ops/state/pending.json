@@ -1,5 +1,13 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-24 11:33",
+   "due_ny": "2026-12-24 11:30",
+   "early": true,
+   "ids": "wei",
+   "short": "weekly economic index (lewis, mertens an"
+  }
+ ],
  "early": {
   "albppriv ... wybppriv": {
    "at": "2026-12-23 10:36",
@@ -20,10 +28,6 @@
   "sp500": {
    "at": "2026-12-23 16:04",
    "through": "2026-12-23"
-  },
-  "wei": {
-   "at": "2026-12-24 11:33",
-   "through": "2026-12-19"
   }
  },
  "expired": [
@@ -58,7 +62,7 @@
    "value_before": ""
   }
  ],
- "last_check_ny": "2026-12-24 11:28",
+ "last_check_ny": "2026-12-24 11:42",
  "pending": [
   {
    "due_ny": "2026-12-23 08:30",

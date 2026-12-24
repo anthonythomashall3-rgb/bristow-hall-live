@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-24 11:33",
+ "built_at": "2026-12-24 11:46",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-24T16:33:40Z",
+ "generated_utc": "2026-12-24T16:47:11Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -536,7 +536,7 @@
    "agrees_with_build": true,
    "build_next": "2026-12-31",
    "confirmed_through": "2026-12-31",
-   "fred_clock": "11:40",
+   "fred_clock": "11:39",
    "freq": "weekly",
    "ids": "wei",
    "link": "/detector/",
