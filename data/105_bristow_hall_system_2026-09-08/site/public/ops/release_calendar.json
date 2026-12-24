@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-24 16:17",
+ "built_at": "2026-12-24 16:21",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-24T21:18:21Z",
+ "generated_utc": "2026-12-24T21:22:18Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -692,7 +692,7 @@
    "short": "weekly claims",
    "slots": true,
    "source": "FRED release 180",
-   "through": "2026-12-05",
+   "through": "2026-12-12",
    "time_known": true,
    "time_note": null,
    "times": [
@@ -722,7 +722,7 @@
      "utc": "2027-01-14T13:30:00Z"
     }
    ],
-   "waiting_since_due": "2026-12-24 08:30"
+   "waiting_since_due": null
   },
   {
    "agrees_with_build": true,
