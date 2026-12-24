@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-24",
- "checked_at": "2026-12-24 15:15 UTC",
- "seconds": 4.0,
- "source_calls": 5,
+ "checked_at": "2026-12-24 16:33 UTC",
+ "seconds": 5.6,
+ "source_calls": 8,
  "source_errors": {},
  "counts": {
   "home": {
@@ -582,6 +582,54 @@
   },
   {
    "page": "data/detector",
+   "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "3.15",
+   "period": "2026-12-19",
+   "series": "WEI",
+   "transform": "mean13",
+   "expected": "2026-12-19",
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
+   "check": "value",
+   "status": "PASS",
+   "value": 3.15,
+   "period": "2026-12-19",
+   "series": "WEI",
+   "transform": "mean13",
+   "expected": 3.14615,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "weekly economic index (lewis, mertens and stock), 13-week mean: latest week",
+   "check": "value",
+   "status": "PASS",
+   "value": 3.33,
+   "period": "2026-12-19",
+   "series": "WEI",
+   "transform": "level",
+   "expected": 3.33,
+   "detail": ""
+  },
+  {
+   "page": "data/detector",
+   "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
+   "check": "next published",
+   "status": "PASS",
+   "value": "2026-12-31",
+   "period": null,
+   "series": "WEI",
+   "transform": null,
+   "expected": "2026-12-31",
+   "detail": "FRED release 465 (Weekly Economic Index (Lewis-Mertens-Stock))"
+  },
+  {
+   "page": "data/detector",
    "label": "insured unemployment rate",
    "check": "freshness",
    "status": "PASS",
@@ -651,54 +699,6 @@
    "transform": null,
    "expected": "2026-12-31",
    "detail": "FRED release 180 (Unemployment Insurance Weekly Claims Report)"
-  },
-  {
-   "page": "data/detector",
-   "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
-   "check": "freshness",
-   "status": "PASS",
-   "value": "3.13",
-   "period": "2026-12-12",
-   "series": "WEI",
-   "transform": "mean13",
-   "expected": "2026-12-12",
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
-   "check": "value",
-   "status": "PASS",
-   "value": 3.13,
-   "period": "2026-12-12",
-   "series": "WEI",
-   "transform": "mean13",
-   "expected": 3.12615,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "weekly economic index (lewis, mertens and stock), 13-week mean: latest week",
-   "check": "value",
-   "status": "PASS",
-   "value": 2.6,
-   "period": "2026-12-12",
-   "series": "WEI",
-   "transform": "level",
-   "expected": 2.6,
-   "detail": ""
-  },
-  {
-   "page": "data/detector",
-   "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
-   "check": "next published",
-   "status": "PASS",
-   "value": "2026-12-24",
-   "period": null,
-   "series": "WEI",
-   "transform": null,
-   "expected": "2026-12-31",
-   "detail": "FRED release 465 (Weekly Economic Index (Lewis-Mertens-Stock))"
   },
   {
    "page": "data/detector",
