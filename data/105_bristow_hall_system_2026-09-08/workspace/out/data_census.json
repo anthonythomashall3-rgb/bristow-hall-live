@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-24 08:11",
+ "built_at": "2026-12-24 08:42",
  "version": "C1019+E22",
  "census_date": "2026-12-24",
  "feeds": [
@@ -11,7 +11,7 @@
    "through": "2026-12-19",
    "next": "2026-12-31",
    "link": "https://www.dol.gov/ui/data.pdf",
-   "value": "181,000; 1,652,000; 218,957; 1,658,055",
+   "value": "181,000; 1,652,000; 218,957; 1,716,019",
    "backup": "the states' ETA 539 weekly file with the Bureau's seasonal factors (s2/claims_substitute.py, exact where tested; collection 329)",
    "format_check": "q41 feed checks; the claims loader asserts the release week columns (45)",
    "auto": "yes"
@@ -206,14 +206,14 @@
  "note": "every input the live tool reads, with its backup, schedule, holdings and format guard; the quarterly census reads this and closes the gaps (plan item 15, R1)",
  "tiles": {
   "routes": {
+   "PAYEMS": "FRED API",
    "JTSJOL": "FRED API",
    "UNRATE": "FRED API",
-   "PAYEMS": "FRED API",
-   "JTSQUR": "FRED API",
    "UNEMPLOY": "FRED API",
+   "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
-   "ICSA": "FRED API + Department of Labor release (newer week)",
-   "IURSA": "FRED API + Department of Labor release (newer week)"
+   "ICSA": "FRED API",
+   "IURSA": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",
@@ -221,7 +221,9 @@
    "UNEMPLOY",
    "JTSJOL",
    "JTSQUR",
-   "CPIAUCSL"
+   "CPIAUCSL",
+   "ICSA",
+   "IURSA"
   ],
   "mismatch": [],
   "backups": "FRED API, then the FRED keyless file, then the file on disk; the BLS API read every run for the six monthly series, compared with FRED, and used for any month FRED lacks"
