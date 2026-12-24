@@ -91,7 +91,7 @@
    "through": "2026-11-30"
   },
   "0 detector|initial claims and continued claims, seasonally adjusted and not|icsa, ccsa, icnsa, ccnsa": {
-   "cur": 12,
+   "cur": 5,
    "first": 11,
    "last": "2026-12-24",
    "n": "2026-12-24T13:30",
@@ -102,10 +102,11 @@
     11,
     12,
     12,
+    12,
     12
    ],
    "since": "2026-11-20",
-   "through": "2026-12-12"
+   "through": "2026-12-19"
   },
   "0 detector|insured unemployment rate, not seasonally adjusted (52-week change of the 26-week average)|ccnsa / covemp": {
    "cur": 19,
@@ -125,7 +126,7 @@
    "through": "2026-12-05"
   },
   "0 detector|insured unemployment rate|iursa": {
-   "cur": 19,
+   "cur": 12,
    "first": 18,
    "last": "2026-12-24",
    "n": "2026-12-24T13:30",
@@ -136,10 +137,11 @@
     18,
     19,
     19,
+    19,
     19
    ],
    "since": "2026-11-20",
-   "through": "2026-12-05"
+   "through": "2026-12-12"
   },
   "0 detector|job openings|jtsjol": {
    "cur": 96,
@@ -725,9 +727,9 @@
    "cur": 1,
    "first": 1,
    "last": "2026-12-24",
-   "n": "2026-12-24T10:40",
+   "n": "2026-12-24T16:45",
    "n_expected": false,
-   "p": "2026-12-24T02:10",
+   "p": "2026-12-24T10:40",
    "p_expected": false,
    "peaks": [
     1,
@@ -970,7 +972,7 @@
    "through": "2026-07-01"
   },
   "4 forecaster|insured unemployment rate, first print|iursa": {
-   "cur": 19,
+   "cur": 12,
    "first": 18,
    "last": "2026-12-24",
    "n": "2026-12-24T13:30",
@@ -981,10 +983,11 @@
     18,
     19,
     19,
+    19,
     19
    ],
    "since": "2026-11-20",
-   "through": "2026-12-05"
+   "through": "2026-12-12"
   }
  },
  "what": "each data-page row's highest days from the start of the period it shows to its next listed release, in each of its last six periods, learned at every update run (ops/freshness_check.py); a row is behind its schedule when it exceeds the lowest of them by more than its cadence allows. Seeded 5 December 2026 from the pages published since 20 November (collection 1281)."

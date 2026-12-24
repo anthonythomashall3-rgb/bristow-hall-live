@@ -1,17 +1,17 @@
 {
- "built_at": "2026-12-23 21:11",
+ "built_at": "2026-12-24 05:44",
  "version": "C1019+E22",
- "census_date": "2026-12-23",
+ "census_date": "2026-12-24",
  "feeds": [
   {
    "feed": "Initial claims and continued claims, seasonally adjusted and not (the route's insured-unemployment pillar, the count door's claims condition, the closer)",
    "series": "ICSA, CCSA, ICNSA, CCNSA",
    "source": "Department of Labor (the UI claims news release; ALFRED vintages after it; the first prints back to August 1975 from the release archive, the bound news releases and volumes, the captures of the Internet Archive, the closing table of the release and the press: collections 45, 399, 396, 382, 397 and 404)",
    "every": "Weekly - Thursday 8:30 AM ET (Wednesday before a Thursday holiday)",
-   "through": "2026-12-12",
-   "next": "2026-12-24",
+   "through": "2026-12-19",
+   "next": "2026-12-31",
    "link": "https://www.dol.gov/ui/data.pdf",
-   "value": "181,000; 1,683,000; 208,581; 1,658,055",
+   "value": "181,000; 1,652,000; 218,957; 1,658,055",
    "backup": "the states' ETA 539 weekly file with the Bureau's seasonal factors (s2/claims_substitute.py, exact where tested; collection 329)",
    "format_check": "q41 feed checks; the claims loader asserts the release week columns (45)",
    "auto": "yes"
@@ -138,7 +138,7 @@
   {
    "channel": "initial and continued claims, insured unemployment rate (DOL weekly)",
    "status": "current",
-   "last": "2026-12-12",
+   "last": "2026-12-19",
    "limit_days": 13,
    "substitute": null
   },
@@ -207,13 +207,13 @@
  "tiles": {
   "routes": {
    "PAYEMS": "FRED API",
-   "JTSJOL": "FRED API",
    "UNRATE": "FRED API",
    "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",
-   "CPIAUCSL": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "JTSJOL": "FRED API",
+   "ICSA": "FRED API + Department of Labor release (newer week)",
+   "IURSA": "FRED API + Department of Labor release (newer week)",
+   "CPIAUCSL": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",
@@ -221,9 +221,7 @@
    "UNEMPLOY",
    "JTSJOL",
    "JTSQUR",
-   "CPIAUCSL",
-   "ICSA",
-   "IURSA"
+   "CPIAUCSL"
   ],
   "mismatch": [],
   "backups": "FRED API, then the FRED keyless file, then the file on disk; the BLS API read every run for the six monthly series, compared with FRED, and used for any month FRED lacks"
