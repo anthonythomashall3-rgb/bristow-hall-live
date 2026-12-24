@@ -4,7 +4,7 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-24",
- "checked_at": "2026-12-24 14:33 UTC",
+ "checked_at": "2026-12-24 14:38 UTC",
  "seconds": 2.8,
  "source_calls": 5,
  "source_errors": {},
@@ -27,8 +27,8 @@
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 20,
-   "PASS": 27,
+   "WARN": 19,
+   "PASS": 28,
    "INFO": 5
   },
   "data/forecaster": {
@@ -54,26 +54,13 @@
   "checks": 403,
   "figures": 268,
   "fail": 0,
-  "warn": 92,
+  "warn": 91,
   "unverified": 0,
-  "passed": 305
+  "passed": 306
  },
  "failures": [],
  "calendar_failures": [],
- "behind_failures": [
-  {
-   "page": "data/stress-map",
-   "label": "state real gdp, quarterly (sqgdp1)",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-04-01",
-   "series": "ALRQGSP",
-   "transform": "file",
-   "expected": "2026-07-01",
-   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-04-01 but 2026-07-01 was published 2026-12-23"
-  }
- ],
+ "behind_failures": [],
  "ahead_unconfirmed": [],
  "verified_earlier": [],
  "rows": [
@@ -1967,7 +1954,7 @@
    "check": "value",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-23",
+   "period": "2026-12-24",
    "series": "",
    "transform": "derived",
    "expected": null,
@@ -1979,7 +1966,7 @@
    "check": "freshness",
    "status": "WARN",
    "value": "closed since jun 5, 2020",
-   "period": "2026-12-23",
+   "period": "2026-12-24",
    "series": null,
    "transform": null,
    "expected": null,
@@ -2455,6 +2442,30 @@
   },
   {
    "page": "data/stress-map",
+   "label": "state real gdp, quarterly (sqgdp1)",
+   "check": "freshness",
+   "status": "PASS",
+   "value": "",
+   "period": "2026-07-01",
+   "series": "ALRQGSP",
+   "transform": "file",
+   "expected": "2026-07-01",
+   "detail": ""
+  },
+  {
+   "page": "data/stress-map",
+   "label": "state real gdp, quarterly (sqgdp1)",
+   "check": "next published",
+   "status": "WARN",
+   "value": "2027-01-20",
+   "period": null,
+   "series": "ALRQGSP",
+   "transform": null,
+   "expected": null,
+   "detail": "FRED lists no release day after 2026-12-24 for release 140; the next day shown is the expected one, until the publisher's calendar carries it"
+  },
+  {
+   "page": "data/stress-map",
    "label": "state personal income, quarterly (sqinc4)",
    "check": "freshness",
    "status": "PASS",
@@ -2500,30 +2511,6 @@
    "transform": null,
    "expected": null,
    "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state real gdp, quarterly (sqgdp1)",
-   "check": "freshness",
-   "status": "WARN",
-   "value": "",
-   "period": "2026-04-01",
-   "series": "ALRQGSP",
-   "transform": "file",
-   "expected": "2026-07-01",
-   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-04-01 but 2026-07-01 was published 2026-12-23"
-  },
-  {
-   "page": "data/stress-map",
-   "label": "state real gdp, quarterly (sqgdp1)",
-   "check": "next published",
-   "status": "WARN",
-   "value": "2027-01-20",
-   "period": null,
-   "series": "ALRQGSP",
-   "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-24 for release 140; the next day shown is the expected one, until the publisher's calendar carries it"
   },
   {
    "page": "data/stress-map",

@@ -725,7 +725,7 @@
    "through": "2026-07-31"
   },
   "3 stress-map|live recession chronology (the detector)|": {
-   "cur": 1,
+   "cur": 0,
    "first": 1,
    "last": "2026-12-24",
    "n": "2026-12-24T16:45",
@@ -734,14 +734,14 @@
    "p_expected": false,
    "peaks": [
     1,
+    2,
+    2,
+    2,
     1,
-    2,
-    2,
-    2,
     1
    ],
    "since": "2026-11-20",
-   "through": "2026-12-23"
+   "through": "2026-12-24"
   },
   "3 stress-map|national disturbance register v3.2|payems, indpro, w875rx1, cmrmtspl, unrate, gdpc1": {
    "cur": 99,
@@ -879,16 +879,18 @@
    "through": "2026-09-30"
   },
   "3 stress-map|state real gdp, quarterly (sqgdp1)|alrqgsp ... wyrqgsp": {
-   "cur": 294,
+   "cur": 203,
    "first": 266,
    "last": "2026-12-24",
    "n": "2027-01-20T13:30",
    "n_expected": true,
    "p": "2026-12-23T13:30",
    "p_expected": false,
-   "peaks": [],
+   "peaks": [
+    294
+   ],
    "since": "2026-11-28",
-   "through": "2026-06-30"
+   "through": "2026-09-30"
   },
   "3 stress-map|state unemployment rates, 50 states and dc|alur ... wyur": {
    "cur": 86,
