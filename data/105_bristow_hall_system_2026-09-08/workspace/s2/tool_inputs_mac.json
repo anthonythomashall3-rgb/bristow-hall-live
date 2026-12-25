@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:37:15Z",
+ "generated_at": "2026-12-25T02:16:27Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-24T14:34Z",
+     "refreshed": "2026-12-25T02:13Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-24T14:34Z",
+     "refreshed": "2026-12-25T02:13Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1853,8 +1853,8 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-12-24 09:32",
-     "refreshed": "2026-12-24T14:34Z",
+     "through": "2026-12-24 16:57",
+     "refreshed": "2026-12-25T02:14Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
@@ -3198,89 +3198,89 @@
      "url": "https://oui.doleta.gov/unemploy/claims.asp",
      "freq": "weekly",
      "release": "eta539",
-     "through": "2026-12-12",
-     "refreshed": "2026-12-19T16:28Z",
+     "through": "2026-12-19",
+     "refreshed": "2026-12-25T02:12Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/claims/legT/state_ic_weekly_1945_2026.csv",
      "held": {
       "vlist": [
        [
         "AL",
-        "1,509"
+        "1,544"
        ],
        [
         "AK",
-        "517"
+        "502"
        ],
        [
         "AZ",
-        "2,117"
+        "1,665"
        ],
        [
         "AR",
-        "1,389"
+        "1,364"
        ],
        [
         "CA",
-        "39,740"
+        "42,742"
        ],
        [
         "CO",
-        "3,827"
+        "3,978"
        ],
        [
         "CT",
-        "2,909"
+        "4,852"
        ],
        [
         "DE",
-        "588"
+        "648"
        ],
        [
         "DC",
-        "586"
+        "597"
        ],
        [
         "FL",
-        "4,835"
+        "4,566"
        ],
        [
         "GA",
-        "4,334"
+        "2,341"
        ],
        [
         "HI",
-        "1,163"
+        "1,136"
        ],
        [
         "ID",
-        "1,429"
+        "1,827"
        ],
        [
         "IL",
-        "12,848"
+        "14,744"
        ],
        [
         "IN",
-        "2,747"
+        "3,353"
        ],
        [
         "IA",
-        "3,026"
+        "3,696"
        ],
        [
-        "KS",
+        "KS (Dec 12, 2026)",
         "1,732"
        ],
        [
         "KY",
-        "2,589"
+        "1,967"
        ],
        [
         "LA",
-        "805"
+        "1,070"
        ],
        [
-        "ME",
+        "ME (Dec 12, 2026)",
         "1,104"
        ],
        [
@@ -3289,127 +3289,127 @@
        ],
        [
         "MA",
-        "6,926"
+        "7,581"
        ],
        [
         "MI",
-        "7,970"
+        "9,540"
        ],
        [
         "MN",
-        "6,694"
+        "7,064"
        ],
        [
-        "MS",
+        "MS (Dec 12, 2026)",
         "1,179"
        ],
        [
         "MO",
-        "1,619"
+        "2,544"
        ],
        [
         "MT",
-        "956"
+        "1,024"
        ],
        [
-        "NE",
+        "NE (Dec 12, 2026)",
         "974"
        ],
        [
         "NV",
-        "3,220"
+        "3,724"
        ],
        [
         "NH",
-        "435"
+        "427"
        ],
        [
         "NJ",
-        "10,403"
+        "12,641"
        ],
        [
         "NM",
-        "781"
+        "739"
        ],
        [
         "NY",
-        "14,029"
+        "9,930"
        ],
        [
         "NC",
-        "2,798"
+        "2,458"
        ],
        [
         "ND",
-        "994"
+        "990"
        ],
        [
         "OH",
-        "7,023"
+        "7,907"
        ],
        [
         "OK",
-        "961"
+        "1,467"
        ],
        [
         "OR",
-        "4,874"
+        "5,531"
        ],
        [
         "PA",
-        "11,139"
+        "12,432"
        ],
        [
         "RI",
-        "1,061"
+        "1,251"
        ],
        [
         "SC",
-        "1,931"
+        "2,140"
        ],
        [
         "SD",
-        "396"
+        "509"
        ],
        [
         "TN",
-        "4,623"
+        "3,113"
        ],
        [
-        "TX",
+        "TX (Dec 12, 2026)",
         "7,623"
        ],
        [
         "UT",
-        "2,026"
+        "1,845"
        ],
        [
         "VT",
-        "614"
+        "555"
        ],
        [
         "VA",
-        "2,559"
+        "2,473"
        ],
        [
         "WA",
-        "5,467"
+        "6,583"
        ],
        [
         "WV",
-        "1,481"
+        "1,316"
        ],
        [
         "WI",
-        "3,215"
+        "4,729"
        ],
        [
-        "WY",
+        "WY (Dec 12, 2026)",
         "432"
        ]
       ],
       "units": "initial claims, not seasonally adjusted, week ending",
-      "period": "2026-12-12"
+      "period": "2026-12-19"
      },
      "refresh": "manual: Mac rebuild of the tool"
     },
@@ -3867,89 +3867,89 @@
      "url": "https://oui.doleta.gov/unemploy/DataDownloads.asp",
      "freq": "weekly",
      "release": "eta539",
-     "through": "2026-12-12",
-     "refreshed": "2026-12-23T02:17Z",
+     "through": "2026-12-19",
+     "refreshed": "2026-12-25T02:12Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar539.csv",
      "held": {
       "vlist": [
        [
         "AL",
-        "1,509; 6,582"
+        "1,544; 6,777"
        ],
        [
         "AK",
-        "517; 5,469"
+        "502; 5,561"
        ],
        [
         "AZ",
-        "2,117; 15,642"
+        "1,665; 13,481"
        ],
        [
         "AR",
-        "1,389; 5,047"
+        "1,364; 5,036"
        ],
        [
         "CA",
-        "39,740; 335,972"
+        "42,742; 363,554"
        ],
        [
         "CO",
-        "3,827; 32,790"
+        "3,978; 33,647"
        ],
        [
         "CT",
-        "2,909; 22,485"
+        "4,852; 23,515"
        ],
        [
         "DE",
-        "588; 4,578"
+        "648; 4,778"
        ],
        [
         "DC",
-        "586; 6,286"
+        "597; 6,447"
        ],
        [
         "FL",
-        "4,835; 25,262"
+        "4,566; 27,272"
        ],
        [
         "GA",
-        "4,334; 22,842"
+        "2,341; 16,063"
        ],
        [
         "HI",
-        "1,163; 6,396"
+        "1,136; 6,539"
        ],
        [
         "ID",
-        "1,429; 7,258"
+        "1,827; 7,738"
        ],
        [
         "IL",
-        "12,848; 90,421"
+        "14,744; 99,757"
        ],
        [
         "IN",
-        "2,747; 18,191"
+        "3,353; 18,412"
        ],
        [
         "IA",
-        "3,026; 8,172"
+        "3,696; 9,515"
        ],
        [
-        "KS",
+        "KS (Dec 12, 2026)",
         "1,732; 6,904"
        ],
        [
         "KY",
-        "2,589; 9,600"
+        "1,967; 8,699"
        ],
        [
         "LA",
-        "805; 4,862"
+        "1,070; 4,936"
        ],
        [
-        "ME",
+        "ME (Dec 12, 2026)",
         "1,104; 6,273"
        ],
        [
@@ -3958,127 +3958,127 @@
        ],
        [
         "MA",
-        "6,926; 70,790"
+        "7,581; 73,507"
        ],
        [
         "MI",
-        "7,970; 50,177"
+        "9,540; 46,562"
        ],
        [
         "MN",
-        "6,694; 52,196"
+        "7,064; 54,355"
        ],
        [
-        "MS",
+        "MS (Dec 12, 2026)",
         "0; 0"
        ],
        [
         "MO",
-        "1,619; 14,889"
+        "2,544; 14,075"
        ],
        [
         "MT",
-        "956; 7,714"
+        "1,024; 8,099"
        ],
        [
-        "NE",
+        "NE (Dec 12, 2026)",
         "974; 4,555"
        ],
        [
         "NV",
-        "3,220; 24,535"
+        "3,724; 25,682"
        ],
        [
         "NH",
-        "435; 3,550"
+        "427; 3,620"
        ],
        [
         "NJ",
-        "10,403; 93,040"
+        "12,641; 92,516"
        ],
        [
         "NM",
-        "781; 8,887"
+        "739; 9,097"
        ],
        [
         "NY",
-        "14,029; 149,971"
+        "9,930; 149,567"
        ],
        [
         "NC",
-        "2,798; 16,335"
+        "2,458; 16,803"
        ],
        [
         "ND",
-        "994; 3,150"
+        "990; 3,760"
        ],
        [
         "OH",
-        "7,023; 43,078"
+        "7,907; 45,389"
        ],
        [
         "OK",
-        "961; 8,760"
+        "1,467; 8,572"
        ],
        [
         "OR",
-        "4,874; 33,263"
+        "5,531; 33,491"
        ],
        [
         "PA",
-        "11,139; 86,897"
+        "12,432; 86,367"
        ],
        [
         "RI",
-        "1,061; 8,664"
+        "1,251; 9,054"
        ],
        [
         "SC",
-        "1,931; 13,673"
+        "2,140; 13,876"
        ],
        [
         "SD",
-        "396; 1,723"
+        "509; 1,936"
        ],
        [
         "TN",
-        "4,623; 12,704"
+        "3,113; 14,860"
        ],
        [
-        "TX",
+        "TX (Dec 12, 2026)",
         "7,623; 109,758"
        ],
        [
         "UT",
-        "2,026; 13,207"
+        "1,845; 13,689"
        ],
        [
         "VT",
-        "614; 2,879"
+        "555; 3,026"
        ],
        [
         "VA",
-        "2,559; 18,712"
+        "2,473; 19,050"
        ],
        [
         "WA",
-        "5,467; 76,773"
+        "6,583; 77,534"
        ],
        [
         "WV",
-        "1,481; 6,939"
+        "1,316; 6,815"
        ],
        [
         "WI",
-        "3,215; 19,397"
+        "4,729; 23,186"
        ],
        [
-        "WY",
+        "WY (Dec 12, 2026)",
         "432; 1,797"
        ]
       ],
       "units": "initial claims (c3); continued weeks claimed (c8); not seasonally adjusted, week ending",
-      "period": "2026-12-12"
+      "period": "2026-12-19"
      },
      "refresh": "each live-tools run on GitHub: publisher fetch (held file kept, dated copy)"
     },
@@ -5045,7 +5045,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10-01",
-     "refreshed": "2026-12-24T14:34Z",
+     "refreshed": "2026-12-25T02:13Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/spi/spi_state_monthly_benchmarked_1167.csv",
      "held": {
       "vlist": [
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-24T14:34Z",
+     "refreshed": "2026-12-25T02:13Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-24T14:34Z",
+     "refreshed": "2026-12-25T02:13Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
