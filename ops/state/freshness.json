@@ -527,7 +527,7 @@
    "through": "2026-11-30"
   },
   "2 state-onset|state initial claims, weekly, 1945 on|aliclaims ... wyiclaims": {
-   "cur": 19,
+   "cur": 12,
    "first": 11,
    "last": "2026-12-25",
    "n": "2026-12-31T20:55",
@@ -538,10 +538,11 @@
     19,
     19,
     19,
+    19,
     19
    ],
    "since": "2026-11-20",
-   "through": "2026-12-12"
+   "through": "2026-12-19"
   },
   "2 state-onset|state insured unemployment rates, monthly, 1948 on|alinsuredur ... wyinsuredur": {
    "cur": 60,
@@ -653,7 +654,7 @@
    "through": "2026-11-01"
   },
   "2 state-onset|state weekly claims, eta 539|aliclaims ... wyiclaims, alcclaims ... wycclaims": {
-   "cur": 19,
+   "cur": 12,
    "first": 11,
    "last": "2026-12-25",
    "n": "2026-12-31T20:55",
@@ -664,10 +665,11 @@
     19,
     19,
     19,
+    19,
     19
    ],
    "since": "2026-11-20",
-   "through": "2026-12-12"
+   "through": "2026-12-19"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
    "cur": 55,

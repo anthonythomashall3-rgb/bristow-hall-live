@@ -1,7 +1,7 @@
 {
  "built_at": "2026-12-24 21:11",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-25T02:12:09Z",
+ "generated_utc": "2026-12-25T02:17:54Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -1568,7 +1568,7 @@
    "short": "the State weekly claims (ETA 539)",
    "slots": false,
    "source": "rule: eta539",
-   "through": "2026-12-12",
+   "through": "2026-12-19",
    "time_known": true,
    "time_note": "the Department's ETA 539 State file, posted on the national claims day at about 3:55 PM ET (measured; the Department publishes no hour)",
    "times": [
@@ -1606,7 +1606,7 @@
    "short": "the State weekly claims (ETA 539)",
    "slots": false,
    "source": "rule: eta539",
-   "through": "2026-12-12",
+   "through": "2026-12-19",
    "time_known": true,
    "time_note": "the Department's ETA 539 State file, posted on the national claims day at about 3:55 PM ET (measured; the Department publishes no hour)",
    "times": [

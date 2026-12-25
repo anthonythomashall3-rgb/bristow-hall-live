@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T02:12:08Z",
+ "built": "2026-12-25T02:17:53Z",
  "size": [
   1200,
   760
@@ -34,11 +34,11 @@
   },
   "/stress-map/": {
    "png": "/stress-map/card.png",
-   "sha256": "0a4756e8a487e4fc4e362a0ad3449aaeffdf11c61c6a6db605bbf07cd309835d",
+   "sha256": "82cfecbbdaaa974bbce6435242134ebdf9ffe42cc86aff768979aed3b5b91470",
    "on_home": true,
    "w": 2400,
    "h": 1044,
-   "colours": 855,
+   "colours": 852,
    "share_not_main": 0.3409
   },
   "/forecaster/": {
@@ -61,12 +61,12 @@
   },
   "/data/": {
    "png": "/data/card.png",
-   "sha256": "4a6b72b103f9c7d3dd2ec2caf51aa038796d52ee6354ee76bc7fd6278687ac00",
+   "sha256": "db344d95b5a9c1c042e3c09f226bb6c64f6c3c40404249e62e2dda9ba48f8b58",
    "on_home": false,
    "w": 1200,
    "h": 522,
-   "colours": 1688,
-   "share_not_main": 0.1228
+   "colours": 1681,
+   "share_not_main": 0.1226
   }
  }
 }
