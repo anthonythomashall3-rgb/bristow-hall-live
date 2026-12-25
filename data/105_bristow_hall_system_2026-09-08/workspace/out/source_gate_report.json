@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-24",
- "checked_at": "2026-12-24 21:58 UTC",
- "seconds": 3.5,
- "source_calls": 5,
+ "checked_at": "2026-12-25 02:12 UTC",
+ "seconds": 40.1,
+ "source_calls": 73,
  "source_errors": {},
  "counts": {
   "home": {
@@ -65,7 +65,617 @@
  },
  "failures": [],
  "calendar_failures": [],
- "behind_failures": [],
+ "behind_failures": [
+  {
+   "page": "data/state-onset",
+   "label": "state initial claims, weekly, 1945 on",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-12-12",
+   "series": "DOL539:US*:ic",
+   "transform": "file",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build"
+  },
+  {
+   "page": "data/state-onset",
+   "label": "state weekly claims, eta 539",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "",
+   "period": "2026-12-12",
+   "series": "DOL539:US*:ic",
+   "transform": "file",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build"
+  },
+  {
+   "page": "state-onset",
+   "label": "AK claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:AK:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "AL claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:AL:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "AR claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:AR:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "AZ claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:AZ:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "CA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:CA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "CO claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:CO:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "CT claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:CT:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "DE claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:DE:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "FL claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:FL:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "GA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:GA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "HI claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:HI:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "IA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:IA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "ID claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:ID:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "IL claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:IL:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "IN claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:IN:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "KY claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:KY:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "LA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:LA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "MA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "MD claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MD:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "MI claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MI:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "MN claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MN:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "MO claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MO:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "MT claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:MT:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "NC claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:NC:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "ND claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:ND:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "NH claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:NH:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "NJ claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:NJ:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "NM claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:NM:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "NV claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:NV:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "NY claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:NY:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "OH claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:OH:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "OK claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:OK:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "OR claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:OR:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "PA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:PA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "RI claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:RI:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "SC claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:SC:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "SD claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:SD:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "TN claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:TN:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "UT claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:UT:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "VA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:VA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "VT claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:VT:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "WA claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:WA:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "WI claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:WI:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "state-onset",
+   "label": "WV claims through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "DOL539:WV:ic",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
+  },
+  {
+   "page": "stress-map",
+   "label": "provisional weeks through",
+   "check": "freshness",
+   "status": "WARN",
+   "value": "2026-12-12",
+   "period": "2026-12-12",
+   "series": "xxICLAIMS",
+   "transform": "week",
+   "expected": "2026-12-19",
+   "detail": "BEHIND ITS SOURCE (published, not held): stale",
+   "grace_spent": true
+  }
+ ],
  "ahead_unconfirmed": [],
  "verified_earlier": [],
  "rows": [
@@ -1507,7 +2117,7 @@
    "series": "DOL539:US*:ic",
    "transform": "file",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build"
   },
   {
    "page": "data/state-onset",
@@ -1531,7 +2141,7 @@
    "series": "DOL539:US*:ic",
    "transform": "file",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build"
   },
   {
    "page": "data/state-onset",
@@ -1994,12 +2604,12 @@
    "label": "live recession chronology (the detector)",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-24",
+   "value": "2026-12-25",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -3535,7 +4145,8 @@
    "series": "DOL539:AK:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3559,7 +4170,8 @@
    "series": "DOL539:AL:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3583,7 +4195,8 @@
    "series": "DOL539:AR:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3607,7 +4220,8 @@
    "series": "DOL539:AZ:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3631,7 +4245,8 @@
    "series": "DOL539:CA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3655,7 +4270,8 @@
    "series": "DOL539:CO:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3679,7 +4295,8 @@
    "series": "DOL539:CT:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3703,7 +4320,8 @@
    "series": "DOL539:DE:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3727,7 +4345,8 @@
    "series": "DOL539:FL:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3751,7 +4370,8 @@
    "series": "DOL539:GA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3775,7 +4395,8 @@
    "series": "DOL539:HI:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3799,7 +4420,8 @@
    "series": "DOL539:IA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3823,7 +4445,8 @@
    "series": "DOL539:ID:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3847,7 +4470,8 @@
    "series": "DOL539:IL:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3871,7 +4495,8 @@
    "series": "DOL539:IN:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3919,7 +4544,8 @@
    "series": "DOL539:KY:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3943,7 +4569,8 @@
    "series": "DOL539:LA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3967,7 +4594,8 @@
    "series": "DOL539:MA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -3991,7 +4619,8 @@
    "series": "DOL539:MD:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4039,7 +4668,8 @@
    "series": "DOL539:MI:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4063,7 +4693,8 @@
    "series": "DOL539:MN:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4087,7 +4718,8 @@
    "series": "DOL539:MO:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4135,7 +4767,8 @@
    "series": "DOL539:MT:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4159,7 +4792,8 @@
    "series": "DOL539:NC:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4183,7 +4817,8 @@
    "series": "DOL539:ND:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4231,7 +4866,8 @@
    "series": "DOL539:NH:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4255,7 +4891,8 @@
    "series": "DOL539:NJ:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4279,7 +4916,8 @@
    "series": "DOL539:NM:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4303,7 +4941,8 @@
    "series": "DOL539:NV:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4327,7 +4966,8 @@
    "series": "DOL539:NY:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4351,7 +4991,8 @@
    "series": "DOL539:OH:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4375,7 +5016,8 @@
    "series": "DOL539:OK:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4399,7 +5041,8 @@
    "series": "DOL539:OR:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4423,7 +5066,8 @@
    "series": "DOL539:PA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4447,7 +5091,8 @@
    "series": "DOL539:RI:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4471,7 +5116,8 @@
    "series": "DOL539:SC:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4495,7 +5141,8 @@
    "series": "DOL539:SD:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4519,7 +5166,8 @@
    "series": "DOL539:TN:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4567,7 +5215,8 @@
    "series": "DOL539:UT:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4591,7 +5240,8 @@
    "series": "DOL539:VA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4615,7 +5265,8 @@
    "series": "DOL539:VT:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4639,7 +5290,8 @@
    "series": "DOL539:WA:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4663,7 +5315,8 @@
    "series": "DOL539:WI:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4687,7 +5340,8 @@
    "series": "DOL539:WV:ic",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale: shows 2026-12-12 but 2026-12-19 was published before the build",
+   "grace_spent": true
   },
   {
    "page": "state-onset",
@@ -4759,7 +5413,8 @@
    "series": "xxICLAIMS",
    "transform": "week",
    "expected": "2026-12-19",
-   "detail": "NEW at the publisher: 2026-12-19 first seen 36 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
+   "detail": "BEHIND ITS SOURCE (published, not held): stale",
+   "grace_spent": true
   },
   {
    "page": "stress-map",
