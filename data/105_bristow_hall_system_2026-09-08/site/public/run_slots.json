@@ -1,58 +1,12 @@
 {
- "built_at": "2026-12-25 21:16",
+ "built_at": "2026-12-26 11:47",
  "fallback": "weekdays 08:35, 09:35, 10:20 and 16:35 (New York time; the Cloudflare Worker's own times), used only if this list cannot be read",
- "generated_utc": "2026-12-26T02:24:38Z",
+ "generated_utc": "2026-12-26T16:48:25Z",
  "made_by": "ops/calendar_build.py (22 September 2026; faster from 25 September 2026, collection 411; 1167, 24 November 2026): a run 3 minutes BEFORE each release read from its publisher or polled on FRED, set up and waiting at the release minute (release_ny) and asking the publisher every 5 seconds from then; a run 5 minutes after each other release the site shows (FRED-read releases: FRED's measured post plus 5 minutes), the S&P 500 close and its official close at FRED's evening post on NYSE trading days, a look-again only for a release that is due and not posted (10, 30 and 90 minutes); nothing else",
  "refresh_incomplete": null,
  "rule": "a run is started when a slot has passed since built_at and no run is under way, at most three times for one slot, eight minutes apart; the Cloudflare Worker checks every five minutes and GitHub's own schedule is the second line; nothing depends on the Mac",
  "slots": [
   {
-   "live_tools": true,
-   "ny": "2026-12-23 08:10",
-   "utc": "2026-12-23T13:10:00Z",
-   "why": [
-    "the day's full refresh before GDP (BEA) (8:30 AM ET)",
-    "state building permits, units (8:05 AM ET)"
-   ]
-  },
-  {
-   "ny": "2026-12-23 08:27",
-   "release_ny": "2026-12-23 08:30",
-   "utc": "2026-12-23T13:27:00Z",
-   "wait": [
-    "bea_gdp"
-   ],
-   "why": [
-    "GDP (BEA) (8:30 AM ET; read from the publisher)"
-   ]
-  },
-  {
-   "live_tools": true,
-   "ny": "2026-12-23 08:35",
-   "utc": "2026-12-23T13:35:00Z",
-   "why": [
-    "fred series w875rx1 (8:30 AM ET)",
-    "fred series cmrmtspl (8:30 AM ET)",
-    "state personal income, quarterly (sqinc4 (8:30 AM ET)"
-   ]
-  },
-  {
-   "ny": "2026-12-23 09:02",
-   "utc": "2026-12-23T14:02:00Z",
-   "why": [
-    "GDP (BEA) (8:30 AM ET; FRED by about 8:57 AM)"
-   ]
-  },
-  {
-   "live_tools": true,
-   "ny": "2026-12-23 10:05",
-   "utc": "2026-12-23T15:05:00Z",
-   "why": [
-    "state coincident indexes, 50 states (10:00 AM ET)"
-   ]
-  },
-  {
-   "live_tools": true,
    "ny": "2026-12-23 12:00",
    "release_ny": "2026-12-23 12:03",
    "utc": "2026-12-23T17:00:00Z",
@@ -1279,6 +1233,14 @@
    "utc": "2027-01-16T02:10:00Z",
    "why": [
     "the S&P 500 official close (FRED SP500, posted about 8:13 PM)"
+   ]
+  },
+  {
+   "live_tools": true,
+   "ny": "2027-01-16 11:45",
+   "utc": "2027-01-16T16:45:00Z",
+   "why": [
+    "the live tools' routine refresh (16:45 UTC; was live-tools.yml's GitHub cron only)"
    ]
   }
  ],
