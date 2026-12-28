@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-27T16:47:56Z",
+ "checked_utc": "2026-12-28T02:16:26Z",
  "release": {},
  "row_tokens": {
   "feed|BAA": "2026-10|6.59",
@@ -388,8 +388,7 @@
    "code": null,
    "day": "2026-12-27",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/IURSA": {
@@ -430,8 +429,7 @@
    "code": null,
    "day": "2026-12-27",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/SAHMREALTIME": {
@@ -455,8 +453,7 @@
    "code": null,
    "day": "2026-12-27",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/UNRATE": {
@@ -464,8 +461,7 @@
    "code": null,
    "day": "2026-12-27",
    "final": null,
-   "last_known": "ok",
-   "status": "unknown",
+   "status": "ok",
    "via": "FRED API"
   },
   "https://fred.stlouisfed.org/series/WEI": {
