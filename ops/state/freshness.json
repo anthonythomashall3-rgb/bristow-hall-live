@@ -213,23 +213,23 @@
    "through": "2026-07-31"
   },
   "0 detector|s&p 500 daily close|sp500": {
-   "cur": 4,
+   "cur": 1,
    "first": 3,
    "last": "2026-12-28",
-   "n": "2026-12-28T21:00",
+   "n": "2026-12-29T21:00",
    "n_expected": false,
-   "p": "2026-12-24T18:00",
+   "p": "2026-12-28T21:00",
    "p_expected": false,
    "peaks": [
-    1,
     1,
     3,
     1,
     1,
-    1
+    1,
+    4
    ],
    "since": "2026-11-20",
-   "through": "2026-12-24"
+   "through": "2026-12-28"
   },
   "0 detector|sahm rule, real time|sahmrealtime": {
    "cur": 68,
@@ -381,10 +381,10 @@
    "through": "2026-11-01"
   },
   "2 state-onset|bristow-hall state chronology v4|": {
-   "cur": 58,
+   "cur": 59,
    "first": 82,
    "last": "2026-12-28",
-   "n": "2026-12-29T02:10",
+   "n": "2026-12-30T02:10",
    "n_expected": false,
    "p": "2026-12-28T02:15",
    "p_expected": false,
@@ -396,10 +396,10 @@
    "through": "2026-11-30"
   },
   "2 state-onset|bristow-hall state damage line v4|": {
-   "cur": 58,
+   "cur": 59,
    "first": 52,
    "last": "2026-12-28",
-   "n": "2026-12-29T02:10",
+   "n": "2026-12-30T02:10",
    "n_expected": false,
    "p": "2026-12-28T02:15",
    "p_expected": false,
@@ -484,12 +484,12 @@
    "through": "2026-11-30"
   },
   "2 state-onset|state claims and payments, eta 5159|": {
-   "cur": 57,
+   "cur": 58,
    "first": 51,
    "last": "2026-12-28",
-   "n": "2026-12-28T20:55",
+   "n": "2026-12-29T20:55",
    "n_expected": false,
-   "p": "2026-12-27T20:55",
+   "p": "2026-12-28T20:55",
    "p_expected": false,
    "peaks": [
     64
@@ -628,10 +628,10 @@
    "through": "2026-09-30"
   },
   "2 state-onset|state production index, 50 states (mining, manufacturing and utilities; 2017 = 100)|": {
-   "cur": 89,
+   "cur": 90,
    "first": 58,
    "last": "2026-12-28",
-   "n": "2026-12-29T02:10",
+   "n": "2026-12-30T02:10",
    "n_expected": false,
    "p": "2026-12-28T02:15",
    "p_expected": false,
@@ -672,10 +672,10 @@
    "through": "2026-12-19"
   },
   "3 stress-map|bristow-hall state chronology v4|": {
-   "cur": 58,
+   "cur": 59,
    "first": 82,
    "last": "2026-12-28",
-   "n": "2026-12-29T02:10",
+   "n": "2026-12-30T02:10",
    "n_expected": false,
    "p": "2026-12-28T02:15",
    "p_expected": false,
@@ -687,10 +687,10 @@
    "through": "2026-11-30"
   },
   "3 stress-map|bristow-hall state damage line v4|": {
-   "cur": 58,
+   "cur": 59,
    "first": 52,
    "last": "2026-12-28",
-   "n": "2026-12-29T02:10",
+   "n": "2026-12-30T02:10",
    "n_expected": false,
    "p": "2026-12-28T02:15",
    "p_expected": false,
@@ -802,12 +802,12 @@
    "through": "2026-06-30"
   },
   "3 stress-map|state claims and payments, eta 5159|": {
-   "cur": 57,
+   "cur": 58,
    "first": 58,
    "last": "2026-12-28",
-   "n": "2026-12-28T20:55",
+   "n": "2026-12-29T20:55",
    "n_expected": false,
-   "p": "2026-12-27T20:55",
+   "p": "2026-12-28T20:55",
    "p_expected": false,
    "peaks": [
     64
