@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T02:21:23Z",
+ "generated_at": "2026-12-28T21:28:32Z",
  "generator": "s2/tool_inputs_mac.py (run on the Mac)",
  "tools": {
   "stress-map": {
@@ -31,7 +31,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-28T02:19Z",
+     "refreshed": "2026-12-28T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -60,7 +60,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-28T02:19Z",
+     "refreshed": "2026-12-28T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
@@ -1853,13 +1853,13 @@
      "url": "/detector/",
      "freq": "daily",
      "release": "derived_detector",
-     "through": "2026-12-27 11:47",
-     "refreshed": "2026-12-28T02:19Z",
+     "through": "2026-12-28 16:21",
+     "refreshed": "2026-12-28T21:25Z",
      "path": "~/Projects/Onset Detector Data/1052_stress_map_fix_parse_collect_2026-11-12/data/live_chronology/bhs_state_origin_main.json",
      "held": {
       "value": "Closed since Jun 5, 2020",
       "units": "the detector's standing (closed: no recession open; open: a recession called)",
-      "period": "2026-12-27"
+      "period": "2026-12-28"
      },
      "refresh": "each cloud run (a Mac copy of the published state)"
     },
@@ -3868,7 +3868,7 @@
      "freq": "weekly",
      "release": "eta539",
      "through": "2026-12-19",
-     "refreshed": "2026-12-25T02:12Z",
+     "refreshed": "2026-12-28T21:24Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/dol/ar539.csv",
      "held": {
       "vlist": [
@@ -3937,7 +3937,7 @@
         "3,696; 9,515"
        ],
        [
-        "KS (Dec 12, 2026)",
+        "KS",
         "1,732; 6,904"
        ],
        [
@@ -3949,7 +3949,7 @@
         "1,070; 4,936"
        ],
        [
-        "ME (Dec 12, 2026)",
+        "ME",
         "1,104; 6,273"
        ],
        [
@@ -3969,7 +3969,7 @@
         "7,064; 54,355"
        ],
        [
-        "MS (Dec 12, 2026)",
+        "MS",
         "0; 0"
        ],
        [
@@ -3981,8 +3981,8 @@
         "1,024; 8,099"
        ],
        [
-        "NE (Dec 12, 2026)",
-        "974; 4,555"
+        "NE",
+        "1,236; 4,635"
        ],
        [
         "NV",
@@ -4045,8 +4045,8 @@
         "3,113; 14,860"
        ],
        [
-        "TX (Dec 12, 2026)",
-        "7,623; 109,758"
+        "TX",
+        "8,231; 125,504"
        ],
        [
         "UT",
@@ -4073,8 +4073,8 @@
         "4,729; 23,186"
        ],
        [
-        "WY (Dec 12, 2026)",
-        "432; 1,797"
+        "WY",
+        "468; 1,919"
        ]
       ],
       "units": "initial claims (c3); continued weeks claimed (c8); not seasonally adjusted, week ending",
@@ -5045,7 +5045,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-10-01",
-     "refreshed": "2026-12-28T02:18Z",
+     "refreshed": "2026-12-28T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/data/spi/spi_state_monthly_benchmarked_1167.csv",
      "held": {
       "vlist": [
@@ -5710,7 +5710,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-28T02:19Z",
+     "refreshed": "2026-12-28T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/BH-STATE-CHRONOLOGY-V4-1032.csv",
      "held": {
       "values": [
@@ -5739,7 +5739,7 @@
      "freq": "monthly",
      "release": "derived_state",
      "through": "2026-11",
-     "refreshed": "2026-12-28T02:19Z",
+     "refreshed": "2026-12-28T21:25Z",
      "path": "~/Projects/Onset Detector Data/1032_state_recession_indicator_all_states_dc_2026-11-09/out/damage_line_v4_a198_1032.json",
      "held": {
       "vlist": [
