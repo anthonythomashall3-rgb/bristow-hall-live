@@ -1,12 +1,12 @@
 {
- "built_at": "2026-12-27 21:16",
+ "built_at": "2026-12-28 11:48",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-28T02:23:00Z",
+ "generated_utc": "2026-12-28T16:48:45Z",
  "rows": [
   {
    "agrees_with_build": true,
    "build_next": "2026-12-28",
-   "confirmed_through": "2027-04-16",
+   "confirmed_through": "2027-04-19",
    "fred_clock": null,
    "freq": "daily",
    "ids": "sp500",
@@ -422,6 +422,11 @@
      "expected": false,
      "ny": "2027-04-16 16:00",
      "utc": "2027-04-16T20:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-19 16:00",
+     "utc": "2027-04-19T20:00:00Z"
     }
    ],
    "waiting_since_due": null
@@ -1680,11 +1685,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-18 10:00",
-     "utc": "2026-12-18T15:00:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-08 10:00",
      "utc": "2027-01-08T15:00:00Z"
@@ -1723,11 +1723,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-18 10:00",
-     "utc": "2026-12-18T15:00:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-08 10:00",
      "utc": "2027-01-08T15:00:00Z"
@@ -1765,11 +1760,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-18 10:00",
-     "utc": "2026-12-18T15:00:00Z"
-    },
     {
      "expected": true,
      "ny": "2027-01-08 10:00",
