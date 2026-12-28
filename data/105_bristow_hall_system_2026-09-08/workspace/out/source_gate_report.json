@@ -4,8 +4,8 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-28",
- "checked_at": "2026-12-28 21:06 UTC",
- "seconds": 3.3,
+ "checked_at": "2026-12-28 21:22 UTC",
+ "seconds": 4.3,
  "source_calls": 5,
  "source_errors": {},
  "counts": {
@@ -43,7 +43,8 @@
    "WARN": 14
   },
   "state-onset": {
-   "PASS": 100
+   "PASS": 95,
+   "WARN": 5
   },
   "stress-map": {
    "PASS": 10
@@ -57,9 +58,9 @@
   "checks": 404,
   "figures": 269,
   "fail": 0,
-  "warn": 92,
+  "warn": 97,
   "unverified": 0,
-  "passed": 306
+  "passed": 301
  },
  "failures": [],
  "calendar_failures": [],
@@ -3887,13 +3888,13 @@
    "page": "state-onset",
    "label": "KS claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:KS:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-19",
+   "detail": "NEW at the publisher: 2026-12-19 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4007,13 +4008,13 @@
    "page": "state-onset",
    "label": "ME claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:ME:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-19",
+   "detail": "NEW at the publisher: 2026-12-19 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4199,13 +4200,13 @@
    "page": "state-onset",
    "label": "NE claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:NE:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-19",
+   "detail": "NEW at the publisher: 2026-12-19 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4535,13 +4536,13 @@
    "page": "state-onset",
    "label": "TX claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:TX:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-19",
+   "detail": "NEW at the publisher: 2026-12-19 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "state-onset",
@@ -4703,13 +4704,13 @@
    "page": "state-onset",
    "label": "WY claims through",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "2026-12-12",
    "period": "2026-12-12",
    "series": "DOL539:WY:ic",
    "transform": "week",
-   "expected": "2026-12-12",
-   "detail": ""
+   "expected": "2026-12-19",
+   "detail": "NEW at the publisher: 2026-12-19 first seen 0 minute(s) ago, the live tools are bringing it in (held only if still missing 45 minutes after it was first seen)"
   },
   {
    "page": "stress-map",
