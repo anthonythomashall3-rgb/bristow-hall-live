@@ -1,11 +1,11 @@
 {
- "at": "2026-12-29T16:50:48Z",
+ "at": "2026-12-29T16:55:05Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=d7aea22c",
-   "same_as_build": false,
+   "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
-   "ok": false
+   "ok": true
   },
   "/disturbance/": {
    "img": "/disturbance/card.png?v=b3d8d1e4",
@@ -33,10 +33,10 @@
   },
   "/time-machine/": {
    "img": "/time-machine/card.png?v=e347aa86",
-   "same_as_build": false,
+   "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
-   "ok": false
+   "ok": true
   }
  },
- "ok": false
+ "ok": true
 }
