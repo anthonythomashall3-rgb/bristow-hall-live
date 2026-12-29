@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-29T02:11:54",
+ "built_at": "2026-12-29T16:48:55",
  "standing": {
   "state": "closed",
   "since": "2020-06-05",
@@ -38,7 +38,7 @@
    "data_through": "2026-11-01",
    "unit": "CFNAI three-month average",
    "vintage": "current (the Chicago Fed revises the index)",
-   "next": null
+   "next": "2027-01-25"
   },
   "Michez": {
    "reading": -0.033,
