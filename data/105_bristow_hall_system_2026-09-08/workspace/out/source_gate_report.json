@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-29",
- "checked_at": "2026-12-29 21:22 UTC",
- "seconds": 4.1,
- "source_calls": 5,
+ "checked_at": "2026-12-30 02:12 UTC",
+ "seconds": 40.7,
+ "source_calls": 73,
  "source_errors": {},
  "counts": {
   "home": {
@@ -17,8 +17,8 @@
    "WARN": 1
   },
   "data/detector": {
-   "PASS": 58,
-   "WARN": 14
+   "PASS": 59,
+   "WARN": 13
   },
   "data/disturbance": {
    "PASS": 12,
@@ -57,9 +57,9 @@
   "checks": 404,
   "figures": 269,
   "fail": 0,
-  "warn": 92,
+  "warn": 91,
   "unverified": 0,
-  "passed": 306
+  "passed": 307
  },
  "failures": [],
  "calendar_failures": [],
@@ -1127,13 +1127,13 @@
    "page": "data/detector",
    "label": "chicago fed national activity index, three-month average",
    "check": "next published",
-   "status": "WARN",
+   "status": "PASS",
    "value": "2027-01-25",
    "period": null,
    "series": "CFNAIMA3",
    "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-29 for release 219; the next day shown is the expected one, until the publisher's calendar carries it"
+   "expected": "2027-01-25",
+   "detail": "FRED release 219 (Chicago Fed National Activity Index)"
   },
   {
    "page": "data/detector",
@@ -1992,12 +1992,12 @@
    "label": "live recession chronology (the detector)",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-29",
+   "value": "2026-12-30",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
