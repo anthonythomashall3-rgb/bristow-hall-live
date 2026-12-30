@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-29 21:11",
+ "built_at": "2026-12-30 10:08",
  "version": "C1019+E22",
- "census_date": "2026-12-29",
+ "census_date": "2026-12-30",
  "feeds": [
   {
    "feed": "Initial claims and continued claims, seasonally adjusted and not (the route's insured-unemployment pillar, the count door's claims condition, the closer)",
@@ -212,8 +212,8 @@
    "UNEMPLOY": "FRED API",
    "JTSQUR": "FRED API",
    "CPIAUCSL": "FRED API",
-   "ICSA": "FRED API",
-   "IURSA": "FRED API"
+   "IURSA": "FRED API",
+   "ICSA": "FRED API"
   },
   "compared_with_bls": [
    "UNRATE",
