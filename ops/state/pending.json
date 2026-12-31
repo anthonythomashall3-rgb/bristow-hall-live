@@ -1,17 +1,5 @@
 {
- "came_in": [
-  {
-   "came_in": "2026-12-31 12:19",
-   "due_ny": "2026-12-31 11:30",
-   "expected_day": false,
-   "ids": "wei",
-   "short": "weekly economic index (lewis, mertens an",
-   "since_ny": "2026-12-31 11:47",
-   "through_before": "2026-12-19",
-   "through_now": "2026-12-26",
-   "value_before": "3.15"
-  }
- ],
+ "came_in": [],
  "early": {
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-31 08:31",
@@ -60,7 +48,7 @@
    "value_before": "24,663.4"
   }
  ],
- "last_check_ny": "2026-12-31 12:14",
+ "last_check_ny": "2026-12-31 15:49",
  "pending": [
   {
    "due_ny": "2026-12-31 08:30",

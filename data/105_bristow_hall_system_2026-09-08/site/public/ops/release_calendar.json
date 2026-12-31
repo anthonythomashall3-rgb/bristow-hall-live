@@ -1,7 +1,7 @@
 {
- "built_at": "2026-12-31 12:18",
+ "built_at": "2026-12-31 15:53",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2026-12-31T17:19:15Z",
+ "generated_utc": "2026-12-31T20:54:28Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -3433,15 +3433,15 @@
   },
   {
    "agrees_with_build": true,
-   "build_next": "2027-01-08",
-   "confirmed_through": null,
+   "build_next": "2027-01-29",
+   "confirmed_through": "2027-12-22",
    "fred_clock": null,
    "freq": "monthly",
    "ids": "alphci ... wyphci",
    "link": "/state-onset/",
    "name": "state coincident indexes, 50 states",
-   "next_expected": true,
-   "next_ny": "2027-01-08 10:00",
+   "next_expected": false,
+   "next_ny": "2027-01-29 10:00",
    "read_lag_min": 0,
    "release_id": 109,
    "short": "state coincident indexes, 50 states",
@@ -3457,19 +3457,64 @@
      "utc": "2026-12-23T15:00:00Z"
     },
     {
-     "expected": true,
-     "ny": "2027-01-08 10:00",
-     "utc": "2027-01-08T15:00:00Z"
+     "expected": false,
+     "ny": "2027-01-29 10:00",
+     "utc": "2027-01-29T15:00:00Z"
     },
     {
-     "expected": true,
-     "ny": "2027-02-24 10:00",
-     "utc": "2027-02-24T15:00:00Z"
+     "expected": false,
+     "ny": "2027-03-31 10:00",
+     "utc": "2027-03-31T14:00:00Z"
     },
     {
-     "expected": true,
-     "ny": "2027-03-24 10:00",
-     "utc": "2027-03-24T14:00:00Z"
+     "expected": false,
+     "ny": "2027-04-06 10:00",
+     "utc": "2027-04-06T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-04-23 10:00",
+     "utc": "2027-04-23T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-05-26 10:00",
+     "utc": "2027-05-26T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-06-25 10:00",
+     "utc": "2027-06-25T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-07-23 10:00",
+     "utc": "2027-07-23T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-08-25 10:00",
+     "utc": "2027-08-25T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-09-24 10:00",
+     "utc": "2027-09-24T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-10-27 10:00",
+     "utc": "2027-10-27T14:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-11-23 10:00",
+     "utc": "2027-11-23T15:00:00Z"
+    },
+    {
+     "expected": false,
+     "ny": "2027-12-22 10:00",
+     "utc": "2027-12-22T15:00:00Z"
     }
    ],
    "waiting_since_due": null
