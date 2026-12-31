@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T21:23:15Z",
+ "at": "2026-12-31T21:29:08Z",
  "cards": {
   "/detector/": {
    "img": "/detector/card.png?v=5da3194a",
@@ -20,7 +20,7 @@
    "ok": true
   },
   "/stress-map/": {
-   "img": "/stress-map/card.png?v=82cfecbb",
+   "img": "/stress-map/card.png?v=5911cc6d",
    "same_as_build": true,
    "page_vs_card_pixels_differing": 0.0,
    "ok": true
