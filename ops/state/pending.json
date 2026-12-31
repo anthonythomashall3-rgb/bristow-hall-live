@@ -1,6 +1,15 @@
 {
  "came_in": [],
- "early": {},
+ "early": {
+  "icsa, ccsa, icnsa, ccnsa": {
+   "at": "2026-12-31 08:31",
+   "through": "2026-12-26"
+  },
+  "iursa": {
+   "at": "2026-12-31 08:31",
+   "through": "2026-12-19"
+  }
+ },
  "expired": [
   {
    "due_ny": "2026-10-20 10:00",
@@ -31,13 +40,11 @@
    "since_ny": "2026-12-04 10:07",
    "through_before": "2026-10-31",
    "value_before": ""
-  }
- ],
- "last_check_ny": "2026-12-31 08:07",
- "pending": [
+  },
   {
    "due_ny": "2026-12-23 08:30",
    "expected_day": false,
+   "expired_ny": "2026-12-31 08:31",
    "ids": "gdpc1",
    "short": "GDP (BEA)",
    "since_ny": "2026-12-23 09:04",
@@ -45,5 +52,7 @@
    "value_before": "24,663.4"
   }
  ],
+ "last_check_ny": "2026-12-31 08:26",
+ "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
