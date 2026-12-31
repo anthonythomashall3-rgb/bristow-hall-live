@@ -1,8 +1,8 @@
 {
- "sha": "45a33f4d960ad55cf1c62d88a21e2c2cbb7d1f15",
+ "sha": "ade8c22cf2e5b7a8205886656d01a980db47aa69",
  "version": "C1019+E22",
- "built_at": "2026-12-31 16:05",
- "run_id": "53037389214",
- "recorded_utc": "2026-12-31T21:07:38Z",
+ "built_at": "2026-12-31 16:18",
+ "run_id": "53039635891",
+ "recorded_utc": "2026-12-31T21:20:02Z",
  "what": "the commit whose code last updated the site by itself; ops/run.sh falls back to it if a new version fails"
 }
