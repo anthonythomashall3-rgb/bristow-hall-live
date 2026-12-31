@@ -1,13 +1,29 @@
 {
- "came_in": [],
+ "came_in": [
+  {
+   "came_in": "2026-12-31 08:38",
+   "due_ny": "2026-12-31 08:30",
+   "ids": "icsa, ccsa, icnsa, ccnsa",
+   "short": "weekly claims"
+  },
+  {
+   "came_in": "2026-12-31 08:31",
+   "due_ny": "2026-12-31 08:30",
+   "early": true,
+   "ids": "iursa",
+   "short": "weekly claims"
+  },
+  {
+   "came_in": "2026-12-31 08:38",
+   "due_ny": "2026-12-31 08:30",
+   "ids": "ccnsa / covemp",
+   "short": "weekly claims"
+  }
+ ],
  "early": {
   "icsa, ccsa, icnsa, ccnsa": {
    "at": "2026-12-31 08:31",
    "through": "2026-12-26"
-  },
-  "iursa": {
-   "at": "2026-12-31 08:31",
-   "through": "2026-12-19"
   }
  },
  "expired": [
@@ -52,7 +68,17 @@
    "value_before": "24,663.4"
   }
  ],
- "last_check_ny": "2026-12-31 08:26",
- "pending": [],
+ "last_check_ny": "2026-12-31 08:33",
+ "pending": [
+  {
+   "due_ny": "2026-12-31 08:30",
+   "expected_day": false,
+   "ids": "alinsuredur ... wyinsuredur",
+   "short": "weekly claims",
+   "since_ny": "2026-12-31 08:38",
+   "through_before": "2026-12-12",
+   "value_before": "1"
+  }
+ ],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }

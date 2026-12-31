@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-31T13:31:24",
+ "built_at": "2026-12-31T13:37:44",
  "standing": {
   "state": "closed",
   "since": "2020-06-05",
@@ -8,11 +8,11 @@
  },
  "rules": {
   "SOS_NSA": {
-   "reading": -0.126,
+   "reading": -0.129,
    "line": 0.2,
    "on": false,
    "since": "2023-12-16",
-   "data_through": "2026-12-12",
+   "data_through": "2026-12-19",
    "unit": "pp, 52-week change of the 26-week average of CCNSA/COVEMP",
    "vintage": "administrative, unrevised (one-tick margin measured in collection 248)"
   },
