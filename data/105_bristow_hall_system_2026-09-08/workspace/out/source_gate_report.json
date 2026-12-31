@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-31",
- "checked_at": "2026-12-31 16:59 UTC",
- "seconds": 3.6,
- "source_calls": 5,
+ "checked_at": "2026-12-31 17:06 UTC",
+ "seconds": 5.9,
+ "source_calls": 8,
  "source_errors": {},
  "counts": {
   "home": {
@@ -14,8 +14,8 @@
    "WARN": 7
   },
   "data/detector": {
-   "PASS": 59,
-   "WARN": 13
+   "PASS": 56,
+   "WARN": 16
   },
   "data/disturbance": {
    "PASS": 12,
@@ -54,9 +54,9 @@
   "checks": 403,
   "figures": 268,
   "fail": 0,
-  "warn": 90,
+  "warn": 93,
   "unverified": 0,
-  "passed": 307
+  "passed": 304
  },
  "failures": [],
  "calendar_failures": [],
@@ -656,37 +656,37 @@
    "page": "data/detector",
    "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
    "check": "freshness",
-   "status": "PASS",
+   "status": "WARN",
    "value": "3.15",
    "period": "2026-12-19",
    "series": "WEI",
    "transform": "mean13",
-   "expected": "2026-12-19",
-   "detail": ""
+   "expected": "2026-12-26",
+   "detail": "a newer period (2026-12-26) was published 2026-12-31, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
    "label": "weekly economic index (lewis, mertens and stock), 13-week mean",
    "check": "value",
-   "status": "PASS",
+   "status": "WARN",
    "value": 3.15,
    "period": "2026-12-19",
    "series": "WEI",
    "transform": "mean13",
-   "expected": 3.14615,
-   "detail": ""
+   "expected": 3.14077,
+   "detail": "published 3.15 = the figure from FRED until 2026-12-30; FRED posted 3.14077 on 2026-12-31, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
    "label": "weekly economic index (lewis, mertens and stock), 13-week mean: latest week",
    "check": "value",
-   "status": "PASS",
+   "status": "WARN",
    "value": 3.33,
    "period": "2026-12-19",
    "series": "WEI",
    "transform": "level",
-   "expected": 3.33,
-   "detail": ""
+   "expected": 3.26,
+   "detail": "published 3.33 = FRED until 2026-12-30; FRED revised it to 3.26 on 2026-12-31, on or after the build day: the next run takes it"
   },
   {
    "page": "data/detector",
