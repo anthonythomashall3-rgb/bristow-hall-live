@@ -281,12 +281,12 @@
    "through": "2026-11-30"
   },
   "0 detector|weekly economic index (lewis, mertens and stock), 13-week mean|wei": {
-   "cur": 12,
+   "cur": 19,
    "first": 18,
    "last": "2026-12-31",
-   "n": "2026-12-31T16:30",
+   "n": "2027-01-07T16:30",
    "n_expected": false,
-   "p": "2026-12-24T16:30",
+   "p": "2026-12-31T16:30",
    "p_expected": false,
    "peaks": [
     18,
