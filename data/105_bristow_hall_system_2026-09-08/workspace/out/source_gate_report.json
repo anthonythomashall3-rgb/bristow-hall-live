@@ -4,9 +4,9 @@
  "decision": "PASS",
  "site": "/home/runner/work/bristow-hall-live/bristow-hall-live/data/105_bristow_hall_system_2026-09-08/site/public",
  "build_day": "2026-12-31",
- "checked_at": "2026-12-31 21:58 UTC",
- "seconds": 3.8,
- "source_calls": 5,
+ "checked_at": "2027-01-01 02:17 UTC",
+ "seconds": 40.4,
+ "source_calls": 72,
  "source_errors": {},
  "counts": {
   "home": {
@@ -25,13 +25,13 @@
    "WARN": 6
   },
   "data/state-onset": {
-   "PASS": 15,
-   "WARN": 23,
+   "PASS": 16,
+   "WARN": 22,
    "INFO": 1
   },
   "data/stress-map": {
-   "WARN": 19,
-   "PASS": 28,
+   "WARN": 18,
+   "PASS": 29,
    "INFO": 5
   },
   "data/forecaster": {
@@ -57,9 +57,9 @@
   "checks": 404,
   "figures": 269,
   "fail": 0,
-  "warn": 91,
+  "warn": 89,
   "unverified": 0,
-  "passed": 307
+  "passed": 309
  },
  "failures": [],
  "calendar_failures": [],
@@ -1691,13 +1691,13 @@
    "page": "data/state-onset",
    "label": "state coincident indexes, 50 states",
    "check": "next published",
-   "status": "WARN",
+   "status": "PASS",
    "value": "2027-01-29",
    "period": null,
    "series": "ALPHCI",
    "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-31 for release 109; the next day shown is the expected one, until the publisher's calendar carries it"
+   "expected": "2027-01-29",
+   "detail": "FRED release 109 (State Coincident Indexes)"
   },
   {
    "page": "data/state-onset",
@@ -1992,12 +1992,12 @@
    "label": "live recession chronology (the detector)",
    "check": "next published",
    "status": "WARN",
-   "value": "2026-12-31",
+   "value": "2027-01-01",
    "period": null,
    "series": null,
    "transform": null,
    "expected": null,
-   "detail": "after the build time, but no publisher calendar to confirm it (no series id on the row)"
+   "detail": "after the build day, but no publisher calendar to confirm it (no series id on the row)"
   },
   {
    "page": "data/stress-map",
@@ -2051,13 +2051,13 @@
    "page": "data/stress-map",
    "label": "state coincident indexes, 50 states",
    "check": "next published",
-   "status": "WARN",
+   "status": "PASS",
    "value": "2027-01-29",
    "period": null,
    "series": "ALPHCI",
    "transform": null,
-   "expected": null,
-   "detail": "FRED lists no release day after 2026-12-31 for release 109; the next day shown is the expected one, until the publisher's calendar carries it"
+   "expected": "2027-01-29",
+   "detail": "FRED release 109 (State Coincident Indexes)"
   },
   {
    "page": "data/stress-map",

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T21:58:20Z",
+ "built": "2027-01-01T02:17:04Z",
  "size": [
   1200,
   760
@@ -43,11 +43,11 @@
   },
   "/forecaster/": {
    "png": "/forecaster/card.png",
-   "sha256": "dd0f2b39bc2e573070756ac95f506c83ae6b9ecd4f1198d639b5e75eaf135784",
+   "sha256": "74e11b309163ed417d00557fac6332b784df85b038d60b71f3f625a486334947",
    "on_home": true,
    "w": 2400,
    "h": 1044,
-   "colours": 1763,
+   "colours": 1780,
    "share_not_main": 0.2167
   },
   "/time-machine/": {
@@ -61,12 +61,12 @@
   },
   "/data/": {
    "png": "/data/card.png",
-   "sha256": "6db0be1e7c6f73ebaf1b9d4a5eee471701892e89a0e6ee87bff7de507ea353de",
+   "sha256": "d2efcfe9863bf2bcd78a30f9e0307b8d372423f4b43cb13dcc44b03eb65e90d8",
    "on_home": false,
    "w": 1200,
    "h": 522,
-   "colours": 1532,
-   "share_not_main": 0.1226
+   "colours": 1544,
+   "share_not_main": 0.1225
   }
  }
 }
