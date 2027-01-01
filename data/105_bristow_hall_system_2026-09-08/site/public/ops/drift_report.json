@@ -1,5 +1,5 @@
 {
- "written": "2027-01-01 02:22Z",
+ "written": "2027-01-01 16:49Z",
  "measures": {
   "coverage": {
    "by_year": {
@@ -64,11 +64,11 @@
     "2025": 0.2622,
     "2026": 0.2496
    },
-   "latest_complete_year": 2025,
-   "latest": 0.2622,
+   "latest_complete_year": 2026,
+   "latest": 0.2496,
    "prior_min": 0.2464,
    "prior_min_year": 2022,
-   "percentile": 3.4
+   "percentile": 1.7
   },
   "claims_per_loser": {
    "by_year": {
@@ -133,11 +133,11 @@
     "2025": 0.0663,
     "2026": 0.0617
    },
-   "latest_complete_year": 2025,
-   "latest": 0.0663,
+   "latest_complete_year": 2026,
+   "latest": 0.0617,
    "prior_min": 0.0498,
    "prior_min_year": 2010,
-   "percentile": 10.3
+   "percentile": 6.8
   },
   "insured_ratio": {
    "by_year": {
@@ -198,11 +198,11 @@
     "2025": 0.2941,
     "2026": 0.281
    },
-   "latest_complete_year": 2025,
-   "latest": 0.2941,
+   "latest_complete_year": 2026,
+   "latest": 0.281,
    "prior_min": 0.289,
    "prior_min_year": 2022,
-   "percentile": 1.9
+   "percentile": 0.0
   },
   "state_noise": {
    "by_year": {
@@ -365,16 +365,11 @@
      "month": "2025-12",
      "sd": 0.0447,
      "mad": 0.0605
-    },
-    "2026": {
-     "month": "2026-09",
-     "sd": 0.0418,
-     "mad": 0.0605
     }
    },
    "latest": {
-    "month": "2026-09",
-    "sd": 0.0418,
+    "month": "2025-12",
+    "sd": 0.0447,
     "mad": 0.0605
    },
    "line": 0.3
@@ -382,6 +377,6 @@
  },
  "flags": [],
  "notes": [],
- "summary": "claims coverage 0.262 in 2025 (3 per cent of the years since 1967 were lower; lowest 0.246 in 2022); claims per job loser 0.066 in 2025 (10 per cent of the years since 1967 were lower; lowest 0.050 in 2010); insured/total rate 0.294 in 2025 (2 per cent of the years since 1967 were lower; lowest 0.289 in 2022); state first-print noise 0.060 (robust; line 0.30; sd scale 0.042, 2026-09)",
- "year": 2026
+ "summary": "claims coverage 0.250 in 2026 (2 per cent of the years since 1967 were lower; lowest 0.246 in 2022); claims per job loser 0.062 in 2026 (7 per cent of the years since 1967 were lower; lowest 0.050 in 2010); insured/total rate 0.281 in 2026 (0 per cent of the years since 1967 were lower; lowest 0.289 in 2022); state first-print noise 0.060 (robust; line 0.30; sd scale 0.045, 2025-12)",
+ "year": 2027
 }

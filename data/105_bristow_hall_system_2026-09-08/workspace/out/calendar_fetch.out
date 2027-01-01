@@ -3,6 +3,6 @@ release schedule: 0 rows added; dated schedule now through 2026-12-17
   JTSJOL: FRED lists 13 dates, 0 from a week ago on, last 2026-12-01
   HOUST: FRED lists 23 dates, 0 from a week ago on, last 2026-12-23
   GDPC1: FRED lists 14 dates, 0 from a week ago on, last 2026-12-23
-  GDPNOW: FRED lists 70 dates, 0 from a week ago on, last 2026-12-23
+  GDPNOW: FRED lists 69 dates, 0 from a week ago on, last 2026-12-23
   INDPRO: FRED lists 15 dates, 0 from a week ago on, last 2026-12-16
-  claims: FRED lists 110 dates, 53 still to come, last 2027-12-30; not on a Thursday: ['2027-11-10', '2027-11-24']
+  claims: FRED lists 109 dates, 52 still to come, last 2027-12-30; not on a Thursday: ['2027-11-10', '2027-11-24']
