@@ -48,7 +48,7 @@
    "value_before": "24,663.4"
   }
  ],
- "last_check_ny": "2027-01-01 21:12",
+ "last_check_ny": "2027-01-01 21:16",
  "pending": [],
  "what": "releases whose time passed without their row moving: looked for again 30 and 90 minutes after they were found missing, then at every scheduled run (ops/calendar_build.py)"
 }
