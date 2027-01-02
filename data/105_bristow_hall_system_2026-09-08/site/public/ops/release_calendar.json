@@ -1,7 +1,7 @@
 {
- "built_at": "2027-01-01 21:16",
+ "built_at": "2027-01-02 11:48",
  "fomc_list_ends": "2028-01-26",
- "generated_utc": "2027-01-02T02:21:46Z",
+ "generated_utc": "2027-01-02T16:49:08Z",
  "rows": [
   {
    "agrees_with_build": true,
@@ -2633,11 +2633,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-23 08:30",
-     "utc": "2026-12-23T13:30:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-28 08:30",
      "utc": "2027-01-28T13:30:00Z"
@@ -2714,11 +2709,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-23 08:30",
-     "utc": "2026-12-23T13:30:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-28 08:30",
      "utc": "2027-01-28T13:30:00Z"
@@ -2794,11 +2784,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-23 08:30",
-     "utc": "2026-12-23T13:30:00Z"
-    },
     {
      "expected": true,
      "ny": "2027-01-28 08:30",
@@ -3424,11 +3409,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-23 08:05",
-     "utc": "2026-12-23T13:05:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-05 08:05",
      "utc": "2027-01-05T13:05:00Z"
@@ -3466,11 +3446,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-23 10:00",
-     "utc": "2026-12-23T15:00:00Z"
-    },
     {
      "expected": false,
      "ny": "2027-01-29 10:00",
@@ -3669,11 +3644,6 @@
    "time_note": null,
    "times": [
     {
-     "expected": false,
-     "ny": "2026-12-23 08:30",
-     "utc": "2026-12-23T13:30:00Z"
-    },
-    {
      "expected": true,
      "ny": "2027-01-20 08:30",
      "utc": "2027-01-20T13:30:00Z"
@@ -3787,11 +3757,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-23 08:30",
-     "utc": "2026-12-23T13:30:00Z"
-    },
     {
      "expected": true,
      "ny": "2027-01-20 08:30",
@@ -4147,11 +4112,6 @@
    "time_known": true,
    "time_note": null,
    "times": [
-    {
-     "expected": false,
-     "ny": "2026-12-23 08:30",
-     "utc": "2026-12-23T13:30:00Z"
-    },
     {
      "expected": true,
      "ny": "2027-01-28 08:30",
